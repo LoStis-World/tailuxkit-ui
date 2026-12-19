@@ -1,0 +1,66 @@
+@property --parallax-progress {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
+@utility parallax-scene {
+    view-timeline-name: --tailuxkit-parallax;
+    view-timeline-axis: block;
+
+    @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+            animation-name: parallax-progress;
+            animation-duration: auto;
+            animation-timing-function: linear;
+            animation-timeline: --tailuxkit-parallax;
+            animation-fill-mode: both;
+        }
+    }
+}
+
+@utility parallax-layer {
+    @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+            animation-name: parallax-layer;
+            animation-duration: auto;
+            animation-timing-function: linear;
+            animation-timeline: --tailuxkit-parallax;
+            animation-fill-mode: both;
+        }
+    }
+
+    @supports not (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+            transform: translateY(
+                calc(
+                    var(--parallax-depth, 0) * var(--parallax-range, 120px) *
+                        (1 - 2 * var(--parallax-progress, 0.5))
+                )
+            );
+            will-change: transform;
+        }
+    }
+}
+
+@keyframes parallax-layer {
+    from {
+        transform: translateY(
+            calc(var(--parallax-depth, 0) * var(--parallax-range, 120px))
+        );
+    }
+    to {
+        transform: translateY(
+            calc(var(--parallax-depth, 0) * var(--parallax-range, 120px) * -1)
+        );
+    }
+}
+
+@keyframes parallax-progress {
+    from {
+        --parallax-progress: 0;
+    }
+    to {
+        --parallax-progress: 1;
+    }
+}

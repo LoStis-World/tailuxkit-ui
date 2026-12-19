@@ -1,0 +1,138 @@
+<script lang="ts" module>
+    import type { HTMLAttributes } from 'svelte/elements';
+    import type { WithElementRef } from '@/lib/utils.js';
+
+    export type StepsAccordionStep = {
+        title: string;
+        description: string;
+        image?: string;
+        alt?: string;
+    };
+
+    export type StepsAccordionProps = WithElementRef<
+        HTMLAttributes<HTMLElement>
+    > & {
+        eyebrow?: string;
+        title?: string;
+        steps?: StepsAccordionStep[];
+    };
+</script>
+
+<script lang="ts">
+    import { cn } from '@/lib/utils.js';
+    import { Heading } from '@/components/heading';
+
+    let {
+        ref = $bindable(null),
+        eyebrow = 'Open a shop',
+        title = 'Four steps, one afternoon',
+        steps = [
+            {
+                title: 'Sign up',
+                description:
+                    'An email and a password. No card, no call with sales.',
+            },
+            {
+                title: 'Add products',
+                description:
+                    'Drag photos in, write a line about each one and set a price. Variants like size and color take one click.',
+            },
+            {
+                title: 'Choose a look',
+                description:
+                    'Pick one of twelve themes and your colors. Everything works on phones from the start.',
+            },
+            {
+                title: 'Go live',
+                description:
+                    'Connect payments, press publish and share the link wherever your customers are.',
+            },
+        ],
+        class: className,
+        ...restProps
+    }: StepsAccordionProps = $props();
+
+    const uid = $props.id();
+    const tints = [
+        'bg-foreground/10',
+        'bg-foreground/16',
+        'bg-foreground/7',
+        'bg-foreground/13',
+    ];
+</script>
+
+<section
+    bind:this={ref}
+    data-tlxk="steps-accordion"
+    {...restProps}
+    class={cn('mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24', className)}
+>
+    <div class="mb-10">
+        {#if eyebrow}
+            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+        {/if}
+        <Heading as="h2" class="mb-0">{title}</Heading>
+    </div>
+    <ol class="border-t">
+        {#each steps as step, i (step.title)}
+            <li class="border-b">
+                <details
+                    name="{uid}-step"
+                    open={i === 0}
+                    data-tlxk="steps-accordion-step"
+                    class="group"
+                >
+                    <summary
+                        class="flex cursor-pointer list-none items-center gap-6 py-6 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
+                    >
+                        <span
+                            aria-hidden="true"
+                            class="font-heading text-4xl font-semibold text-foreground/25 tabular-nums transition-colors group-open:text-[var(--primary-text,var(--primary))] sm:text-5xl"
+                        >
+                            {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span
+                            class="font-heading flex-1 text-xl font-semibold tracking-tight sm:text-2xl"
+                        >
+                            {step.title}
+                        </span>
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            class="size-5 shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                        >
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                    </summary>
+                    <div
+                        class="grid gap-6 pb-8 sm:grid-cols-[minmax(0,1fr)_14rem] sm:ps-[4.5rem]"
+                    >
+                        <p class="text-lg text-pretty text-muted-foreground">
+                            {step.description}
+                        </p>
+                        {#if step.image}
+                            <img
+                                src={step.image}
+                                alt={step.alt ?? ''}
+                                loading="lazy"
+                                class="aspect-4/3 w-full rounded-[calc(var(--radius)*1.5)] object-cover"
+                            />
+                        {:else}
+                            <div
+                                aria-hidden="true"
+                                class={cn(
+                                    'aspect-4/3 w-full rounded-[calc(var(--radius)*1.5)]',
+                                    tints[i % tints.length],
+                                )}
+                            ></div>
+                        {/if}
+                    </div>
+                </details>
+            </li>
+        {/each}
+    </ol>
+</section>

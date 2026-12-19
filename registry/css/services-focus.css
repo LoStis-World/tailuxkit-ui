@@ -1,0 +1,48 @@
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        [data-tlxk='services-focus-item'] {
+            view-timeline-name: --services-focus-row;
+        }
+
+        [data-tlxk='services-focus-link'] {
+            animation: services-focus-pointer linear both;
+            animation-timeline: --services-focus-row;
+        }
+
+        [data-tlxk='services-focus-item']:last-child
+            [data-tlxk='services-focus-link'] {
+            animation-name: services-focus-pointer-last;
+            animation-range: entry 0% entry 100%;
+        }
+    }
+}
+
+@keyframes services-focus-pointer-last {
+    0% {
+        pointer-events: none;
+        animation-timing-function: step-end;
+    }
+    88% {
+        pointer-events: auto;
+    }
+    100% {
+        pointer-events: auto;
+    }
+}
+
+@keyframes services-focus-pointer {
+    0% {
+        pointer-events: none;
+        animation-timing-function: step-end;
+    }
+    42% {
+        pointer-events: auto;
+        animation-timing-function: step-end;
+    }
+    58% {
+        pointer-events: none;
+    }
+    100% {
+        pointer-events: none;
+    }
+}

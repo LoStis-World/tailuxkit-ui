@@ -1,0 +1,40 @@
+@property --number-ticker-value {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+}
+
+@keyframes number-ticker-count {
+    from {
+        --number-ticker-value: var(--number-ticker-from, 0);
+    }
+    to {
+        --number-ticker-value: var(--number-ticker-to, 0);
+    }
+}
+
+@utility number-ticker {
+    --number-ticker-value: var(--number-ticker-to, 0);
+    counter-reset: number-ticker var(--number-ticker-value);
+
+    &::after {
+        content: counter(number-ticker);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: number-ticker-count;
+        animation-duration: var(--number-ticker-duration, 1.6s);
+        animation-timing-function: var(
+            --ease-emphasized,
+            cubic-bezier(0.16, 1, 0.3, 1)
+        );
+        animation-fill-mode: both;
+    }
+}
+
+@utility number-ticker-in-view {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+    }
+}

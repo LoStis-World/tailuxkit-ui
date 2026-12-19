@@ -1,0 +1,10 @@
+@theme inline {
+    --animate-waves-drift: waves-drift var(--waves-duration, 24s) linear
+        infinite;
+}
+
+@keyframes waves-drift {
+    to {
+        transform: translate3d(-100%, 0, 0);
+    }
+}

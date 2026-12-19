@@ -1,0 +1,69 @@
+@layer components {
+    [data-tlxk='choice-card'] {
+        --choice-check: 1.25em;
+        --choice-gap: 0.25em;
+        --choice-r: calc(var(--choice-check) / 2 + var(--choice-gap));
+        --choice-c: calc(var(--choice-r) * 1.4142);
+        --choice-inset: calc(var(--choice-c) - var(--choice-check) / 2 - 1px);
+        --choice-ox: 0%;
+        --choice-sx: 1;
+        --choice-oy: 0%;
+        --choice-sy: 1;
+    }
+
+    [data-tlxk='choice-card']:dir(rtl),
+    [data-tlxk='choice-card'][data-position$='end']:dir(ltr) {
+        --choice-ox: 100%;
+        --choice-sx: -1;
+    }
+
+    [data-tlxk='choice-card'][data-position$='end']:dir(rtl) {
+        --choice-ox: 0%;
+        --choice-sx: 1;
+    }
+
+    [data-tlxk='choice-card'][data-position^='bottom'] {
+        --choice-oy: 100%;
+        --choice-sy: -1;
+    }
+
+    [data-tlxk='choice-card-check'] {
+        inset-block-start: var(--choice-inset);
+        inset-inline-start: var(--choice-inset);
+    }
+
+    [data-position$='end'] > [data-tlxk='choice-card-check'] {
+        inset-inline-start: auto;
+        inset-inline-end: var(--choice-inset);
+    }
+
+    [data-position^='bottom'] > [data-tlxk='choice-card-check'] {
+        inset-block-start: auto;
+        inset-block-end: var(--choice-inset);
+    }
+
+    @supports (border-shape: polygon(round 1px, 0 0, 100% 0, 100% 100%)) {
+        [data-tlxk='choice-card'] {
+            border-shape: polygon(
+                round var(--choice-r),
+                var(--choice-ox)
+                    calc(var(--choice-oy) + var(--choice-sy) * var(--choice-c)),
+                calc(var(--choice-ox) + var(--choice-sx) * var(--choice-c))
+                    calc(
+                        var(--choice-oy) + var(--choice-sy) * var(--choice-c) *
+                            2
+                    ),
+                calc(var(--choice-ox) + var(--choice-sx) * var(--choice-c) * 2)
+                    calc(var(--choice-oy) + var(--choice-sy) * var(--choice-c)),
+                calc(var(--choice-ox) + var(--choice-sx) * var(--choice-c))
+                    var(--choice-oy),
+                calc(var(--choice-ox) + var(--choice-sx) * 100%)
+                    var(--choice-oy),
+                calc(var(--choice-ox) + var(--choice-sx) * 100%)
+                    calc(var(--choice-oy) + var(--choice-sy) * 100%),
+                var(--choice-ox)
+                    calc(var(--choice-oy) + var(--choice-sy) * 100%)
+            );
+        }
+    }
+}

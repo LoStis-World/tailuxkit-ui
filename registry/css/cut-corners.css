@@ -1,0 +1,41 @@
+@utility cut-corners {
+    --cut-size: 0.75rem;
+    clip-path: polygon(
+        var(--cut-size) 0,
+        calc(100% - var(--cut-size)) 0,
+        100% var(--cut-size),
+        100% calc(100% - var(--cut-size)),
+        calc(100% - var(--cut-size)) 100%,
+        var(--cut-size) 100%,
+        0 calc(100% - var(--cut-size)),
+        0 var(--cut-size)
+    );
+}
+
+@utility cut-corners-t {
+    --cut-size: 0.75rem;
+    clip-path: polygon(
+        var(--cut-size) 0,
+        calc(100% - var(--cut-size)) 0,
+        100% var(--cut-size),
+        100% 100%,
+        0 100%,
+        0 var(--cut-size)
+    );
+}
+
+@utility cut-corners-b {
+    --cut-size: 0.75rem;
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% calc(100% - var(--cut-size)),
+        calc(100% - var(--cut-size)) 100%,
+        var(--cut-size) 100%,
+        0 calc(100% - var(--cut-size))
+    );
+}
+
+@utility bevel {
+    corner-shape: bevel;
+}

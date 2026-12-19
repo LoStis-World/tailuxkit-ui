@@ -1,0 +1,4 @@
+@utility content-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto var(--content-intrinsic, 30rem);
+}

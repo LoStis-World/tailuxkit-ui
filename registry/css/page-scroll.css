@@ -1,0 +1,33 @@
+@property --page-scroll {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
+@property --page-scroll-range {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 200px;
+}
+
+@utility page-scroll {
+    @supports (animation-timeline: scroll()) {
+        @media (prefers-reduced-motion: no-preference) {
+            animation-name: page-scroll;
+            animation-duration: auto;
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: scroll(root block);
+            animation-range: 0 var(--page-scroll-range);
+        }
+    }
+}
+
+@keyframes page-scroll {
+    from {
+        --page-scroll: 0;
+    }
+    to {
+        --page-scroll: 1;
+    }
+}

@@ -1,0 +1,11 @@
+@theme inline {
+    --animate-textcircle-spin: textcircle-spin var(--tc-du, 30s)
+        var(--tc-ti, linear) var(--tc-de, 0s) var(--tc-di, normal)
+        var(--tc-c, infinite) var(--tc-play, running) forwards;
+}
+
+@keyframes textcircle-spin {
+    to {
+        transform: rotate(-1turn);
+    }
+}

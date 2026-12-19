@@ -1,0 +1,23 @@
+@utility grain-flicker {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: grain-flicker 0.8s steps(4) infinite;
+    }
+}
+
+@keyframes grain-flicker {
+    0% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(-6px, 4px);
+    }
+    50% {
+        transform: translate(4px, -8px);
+    }
+    75% {
+        transform: translate(-3px, -4px);
+    }
+    100% {
+        transform: translate(7px, 5px);
+    }
+}

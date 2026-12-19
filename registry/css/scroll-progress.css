@@ -1,0 +1,24 @@
+@utility scroll-progress-page {
+    transform: scaleX(0);
+    animation-name: scroll-progress-grow;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-timeline: scroll(root block);
+}
+
+@utility scroll-progress-parent {
+    transform: scaleX(0);
+    animation-name: scroll-progress-grow;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-timeline: scroll(nearest block);
+}
+
+@keyframes scroll-progress-grow {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}

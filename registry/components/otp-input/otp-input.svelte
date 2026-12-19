@@ -1,0 +1,69 @@
+<script lang="ts" module>
+    import type { HTMLInputAttributes } from 'svelte/elements';
+    import type { WithElementRef } from '@/lib/utils.js';
+
+    export type OtpInputProps = WithElementRef<
+        Omit<HTMLInputAttributes, 'type' | 'children' | 'files' | 'maxlength'>,
+        HTMLInputElement
+    > & {
+        length?: number;
+    };
+</script>
+
+<script lang="ts">
+    import { cn } from '@/lib/utils.js';
+
+    let {
+        ref = $bindable(null),
+        value = $bindable(),
+        length = 6,
+        class: className,
+        ...restProps
+    }: OtpInputProps = $props();
+
+    function paste(
+        event: ClipboardEvent & { currentTarget: HTMLInputElement },
+    ) {
+        const text = event.clipboardData?.getData('text') ?? '';
+        const code = text.replace(/[\s-]/g, '').slice(0, length);
+
+        if (code !== text) {
+            event.preventDefault();
+            value = code;
+        }
+    }
+</script>
+
+<div
+    data-tlxk="otp-input"
+    style:--otp-length={length}
+    class={cn(
+        'group/otp relative h-[1.9em] w-[calc(var(--otp-length)*var(--otp-cell)+(var(--otp-length)-1)*var(--otp-gap))] max-w-full overflow-clip text-2xl [overflow-clip-margin:4px] [--otp-cell:1.75em] [--otp-gap:0.35em]',
+        className,
+    )}
+>
+    <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 flex gap-(--otp-gap)"
+    >
+        {#each { length }, cell (cell)}
+            <span
+                data-tlxk="otp-input-cell"
+                class="h-full w-(--otp-cell) shrink-0 rounded-xl border border-input bg-input/30 transition-[border-color,box-shadow] group-has-focus-visible/otp:border-ring group-has-focus-visible/otp:ring-[3px] group-has-focus-visible/otp:ring-ring/50 group-has-aria-invalid/otp:border-destructive group-has-aria-invalid/otp:ring-destructive/20 group-has-disabled/otp:opacity-50"
+            ></span>
+        {/each}
+    </span>
+    <input
+        bind:this={ref}
+        bind:value
+        type="text"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        pattern={`[0-9]{${length}}`}
+        spellcheck="false"
+        {...restProps}
+        maxlength={length}
+        onpaste={paste}
+        class="absolute inset-y-0 left-0 w-[calc(var(--otp-length)*(var(--otp-cell)+var(--otp-gap))+var(--otp-cell))] bg-transparent ps-[calc((var(--otp-cell)-1ch)/2)] text-[length:inherit] font-mono font-medium tracking-[calc(var(--otp-cell)+var(--otp-gap)-1ch)] caret-primary outline-none disabled:cursor-not-allowed"
+    />
+</div>

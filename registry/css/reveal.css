@@ -1,0 +1,558 @@
+@utility reveal-fade {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: reveal-fade;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+}
+
+@utility reveal-up {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: reveal-up;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+}
+
+@utility reveal-down {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: reveal-down;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+}
+
+@utility reveal-left {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: reveal-left;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+}
+
+@utility reveal-right {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: reveal-right;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+}
+
+@utility reveal-scale {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: reveal-scale;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+}
+
+@utility reveal-blur {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: reveal-blur;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+    }
+}
+
+@utility reveal-tilt {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: reveal-tilt;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+        transform-origin: center bottom;
+    }
+}
+
+@utility reveal-wipe-up {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: reveal-wipe-up;
+        animation-duration: auto;
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+    }
+}
+
+@utility reveal-wipe-down {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: reveal-wipe-down;
+        animation-duration: auto;
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+    }
+}
+
+@utility reveal-wipe-left {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: reveal-wipe-left;
+        animation-duration: auto;
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+    }
+}
+
+@utility reveal-wipe-right {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: reveal-wipe-right;
+        animation-duration: auto;
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+    }
+}
+
+@utility reveal-iris {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: reveal-iris;
+        animation-duration: auto;
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+    }
+}
+
+@utility reveal-corner {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: reveal-corner;
+        animation-duration: auto;
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+    }
+}
+
+@utility reveal-wiper {
+    @media (prefers-reduced-motion: no-preference) {
+        mask-image: conic-gradient(
+            from -90deg at 50% 100%,
+            #000 var(--reveal-wiper),
+            transparent 0
+        );
+        animation-name: reveal-wiper;
+        animation-duration: auto;
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+    }
+}
+
+@utility reveal-doors {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: reveal-doors;
+        animation-duration: auto;
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+    }
+}
+
+@utility reveal-blinds {
+    @media (prefers-reduced-motion: no-preference) {
+        mask-image: repeating-linear-gradient(
+            #000 0 calc(var(--reveal-open) * var(--reveal-slat, 2.5rem)),
+            transparent 0 var(--reveal-slat, 2.5rem)
+        );
+        animation-name: reveal-blinds;
+        animation-duration: auto;
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+    }
+}
+
+@utility reveal-dots {
+    @media (prefers-reduced-motion: no-preference) {
+        mask-image: radial-gradient(
+            circle,
+            #000 calc(var(--reveal-open) * var(--reveal-dot, 1.5rem) * 0.72),
+            transparent
+                calc(
+                    var(--reveal-open) * var(--reveal-dot, 1.5rem) * 0.72 + 1px
+                )
+        );
+        mask-size: var(--reveal-dot, 1.5rem) var(--reveal-dot, 1.5rem);
+        animation-name: reveal-dots;
+        animation-duration: auto;
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+    }
+}
+
+@utility reveal-develop {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: reveal-develop;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+    }
+}
+
+@utility reveal-unfold {
+    @media (prefers-reduced-motion: no-preference) {
+        transform-origin: center top;
+        animation-name: reveal-unfold;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry min(100%, 75vh);
+    }
+}
+
+@utility reveal-swing {
+    @media (prefers-reduced-motion: no-preference) {
+        transform-origin: center top;
+        animation-name: reveal-swing;
+        animation-duration: auto;
+        animation-timing-function: ease-in-out;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 55%;
+    }
+}
+
+@utility reveal-once {
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-trigger: --reveal play-forwards) {
+            &[class*='reveal-'] {
+                animation-duration: var(--reveal-duration, 700ms);
+                animation-timing-function: var(
+                    --reveal-ease,
+                    cubic-bezier(0.16, 1, 0.3, 1)
+                );
+                animation-timeline: auto;
+                animation-range: normal;
+                timeline-trigger: --reveal view() entry 20% exit 100%;
+                animation-trigger: --reveal play-forwards;
+            }
+        }
+    }
+}
+
+@utility reveal-steps {
+    @media (prefers-reduced-motion: no-preference) {
+        :where(&)
+            :where(
+                :has(> :is(h1, h2)) > *,
+                li:not(
+                    & li li,
+                    &:has(> :is(h1, h2)) > * *,
+                    & :has(> :is(h1, h2)) > * *
+                ),
+                :has(> * :is(h1, h2)) > :not(h1, h2, li, :has(h1, h2, li))
+            ) {
+            --reveal-delay: calc(
+                min(sibling-index() - 1, 5) * var(--reveal-step, 90ms)
+            );
+            animation-name: var(--reveal-effect, reveal-up);
+            animation-duration: auto;
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: view();
+            animation-range: entry 0% entry min(100%, 45svh);
+
+            @supports (animation-trigger: --reveal play-forwards) {
+                animation-duration: var(--reveal-duration, 700ms);
+                animation-timing-function: var(
+                    --reveal-ease,
+                    cubic-bezier(0.16, 1, 0.3, 1)
+                );
+                animation-delay: var(--reveal-delay);
+                animation-fill-mode: backwards;
+                animation-timeline: auto;
+                animation-range: normal;
+                timeline-trigger: --reveal view() entry 20% exit 100%;
+                animation-trigger: --reveal play-forwards;
+            }
+        }
+    }
+}
+
+@property --reveal-delay {
+    syntax: '<time>';
+    inherits: false;
+    initial-value: 0s;
+}
+
+@property --reveal-wiper {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 180deg;
+}
+
+@property --reveal-open {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1.05;
+}
+
+@keyframes reveal-doors {
+    from {
+        clip-path: inset(0 50%);
+    }
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@keyframes reveal-blinds {
+    from {
+        --reveal-open: 0;
+    }
+    to {
+        --reveal-open: 1.05;
+    }
+}
+
+@keyframes reveal-dots {
+    from {
+        --reveal-open: 0;
+    }
+    to {
+        --reveal-open: 1.05;
+    }
+}
+
+@keyframes reveal-develop {
+    from {
+        opacity: 0.15;
+        filter: sepia(1) saturate(0.2) brightness(1.7) contrast(0.5);
+    }
+    to {
+        opacity: 1;
+        filter: sepia(0) saturate(1) brightness(1) contrast(1);
+    }
+}
+
+@keyframes reveal-unfold {
+    from {
+        filter: brightness(0.55);
+        transform: perspective(var(--reveal-depth, 1400px))
+            rotateX(var(--reveal-angle, -82deg));
+    }
+    to {
+        filter: brightness(1);
+        transform: perspective(var(--reveal-depth, 1400px)) rotateX(0deg);
+    }
+}
+
+@keyframes reveal-swing {
+    from {
+        opacity: 0;
+        transform: rotate(-14deg);
+    }
+    30% {
+        opacity: 1;
+        transform: rotate(8deg);
+    }
+    55% {
+        transform: rotate(-4deg);
+    }
+    78% {
+        transform: rotate(1.5deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes reveal-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes reveal-rise {
+    from {
+        transform: translateY(1.5rem);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes reveal-up {
+    from {
+        opacity: 0;
+        transform: translateY(1.5rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes reveal-down {
+    from {
+        opacity: 0;
+        transform: translateY(-1.5rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes reveal-left {
+    from {
+        opacity: 0;
+        transform: translateX(1.5rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes reveal-right {
+    from {
+        opacity: 0;
+        transform: translateX(-1.5rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes reveal-scale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes reveal-tilt {
+    from {
+        opacity: 0.45;
+        transform: perspective(1200px) rotateX(30deg) translateY(3rem)
+            scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
+    }
+}
+
+@keyframes reveal-blur {
+    from {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translateY(0.75rem);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+@keyframes reveal-wipe-up {
+    from {
+        clip-path: inset(100% 0 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes reveal-wipe-down {
+    from {
+        clip-path: inset(0 0 100% 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes reveal-wipe-left {
+    from {
+        clip-path: inset(0 0 0 100%);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes reveal-wipe-right {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes reveal-iris {
+    from {
+        clip-path: circle(0% at 50% 50%);
+    }
+    to {
+        clip-path: circle(71% at 50% 50%);
+    }
+}
+
+@keyframes reveal-wiper {
+    from {
+        --reveal-wiper: 0deg;
+    }
+    to {
+        --reveal-wiper: 180deg;
+    }
+}
+
+@keyframes reveal-corner {
+    from {
+        clip-path: circle(0% at 0% 0%);
+    }
+    to {
+        clip-path: circle(142% at 0% 0%);
+    }
+}

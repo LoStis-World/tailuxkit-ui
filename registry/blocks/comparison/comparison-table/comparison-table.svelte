@@ -1,0 +1,213 @@
+<script lang="ts" module>
+    import type { HTMLAttributes } from 'svelte/elements';
+    import type { WithElementRef } from '@/lib/utils.js';
+
+    export type ComparisonPlan = {
+        name: string;
+        price?: string;
+        highlight?: boolean;
+    };
+
+    export type ComparisonValue = boolean | string;
+
+    export type ComparisonRow = {
+        feature: string;
+        values: ComparisonValue[];
+    };
+
+    export type ComparisonGroup = {
+        title: string;
+        rows: ComparisonRow[];
+    };
+
+    export type ComparisonTableProps = WithElementRef<
+        HTMLAttributes<HTMLElement>
+    > & {
+        eyebrow?: string;
+        title?: string;
+        description?: string;
+        plans?: ComparisonPlan[];
+        groups?: ComparisonGroup[];
+        includedLabel?: string;
+        excludedLabel?: string;
+    };
+</script>
+
+<script lang="ts">
+    import { cn } from '@/lib/utils.js';
+    import { Heading } from '@/components/heading';
+
+    let {
+        ref = $bindable(null),
+        eyebrow = 'Compare plans',
+        title = 'Everything in each plan',
+        description = 'All plans include boards and client updates. The differences are in team size and control.',
+        plans = [
+            { name: 'Solo', price: '€9' },
+            { name: 'Studio', price: '€29', highlight: true },
+            { name: 'Agency', price: '€79' },
+        ],
+        groups = [
+            {
+                title: 'Projects',
+                rows: [
+                    {
+                        feature: 'Active projects',
+                        values: ['20', 'Unlimited', 'Unlimited'],
+                    },
+                    {
+                        feature: 'Client updates',
+                        values: [true, true, true],
+                    },
+                    {
+                        feature: 'Time tracking',
+                        values: [false, true, true],
+                    },
+                ],
+            },
+            {
+                title: 'Team',
+                rows: [
+                    {
+                        feature: 'Team members',
+                        values: ['1', '3', 'Unlimited'],
+                    },
+                    {
+                        feature: 'Approval steps',
+                        values: [false, false, true],
+                    },
+                    {
+                        feature: 'Priority support',
+                        values: [false, false, true],
+                    },
+                ],
+            },
+        ],
+        includedLabel = 'Included',
+        excludedLabel = 'Not included',
+        class: className,
+        ...restProps
+    }: ComparisonTableProps = $props();
+
+    const highlighted = (index: number) => plans[index]?.highlight === true;
+</script>
+
+<section
+    bind:this={ref}
+    data-tlxk="comparison-table"
+    {...restProps}
+    class={cn('mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24', className)}
+>
+    <div class="mx-auto mb-12 max-w-2xl text-center">
+        {#if eyebrow}
+            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+        {/if}
+        <Heading as="h2" class="mb-0">{title}</Heading>
+        {#if description}
+            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+                {description}
+            </p>
+        {/if}
+    </div>
+
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <div
+        role="region"
+        aria-label={title}
+        tabindex="0"
+        class="relative overflow-x-auto rounded-[calc(var(--radius)*1.5)] border outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+    >
+        <table class="w-full min-w-xl border-collapse text-sm">
+            <caption class="sr-only">{title}</caption>
+            <thead>
+                <tr>
+                    <td class="sticky left-0 z-1 bg-background p-4"></td>
+                    {#each plans as plan, p (plan.name)}
+                        <th
+                            scope="col"
+                            class={cn(
+                                'p-4 text-center align-bottom',
+                                highlighted(p) &&
+                                    'bg-[color-mix(in_oklab,var(--primary)_8%,var(--background))]',
+                            )}
+                        >
+                            <span class="block text-base font-semibold">
+                                {plan.name}
+                            </span>
+                            {#if plan.price}
+                                <span
+                                    class="mt-1 block font-normal text-muted-foreground"
+                                >
+                                    {plan.price}
+                                </span>
+                            {/if}
+                        </th>
+                    {/each}
+                </tr>
+            </thead>
+            {#each groups as group (group.title)}
+                <tbody>
+                    <tr>
+                        <th
+                            scope="colgroup"
+                            colspan={plans.length + 1}
+                            class="border-t bg-muted px-4 py-2.5 text-left text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+                        >
+                            {group.title}
+                        </th>
+                    </tr>
+                    {#each group.rows as row (row.feature)}
+                        <tr class="border-t">
+                            <th
+                                scope="row"
+                                class="sticky left-0 z-1 bg-background p-4 text-left font-medium"
+                            >
+                                {row.feature}
+                            </th>
+                            {#each plans as plan, p (plan.name)}
+                                {@const value = row.values[p]}
+                                <td
+                                    class={cn(
+                                        'p-4 text-center',
+                                        highlighted(p) &&
+                                            'bg-[color-mix(in_oklab,var(--primary)_8%,var(--background))]',
+                                    )}
+                                >
+                                    {#if value === true}
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2.5"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true"
+                                            class="mx-auto size-5 text-[var(--primary-text,var(--primary))]"
+                                        >
+                                            <path d="M5 12.5 10 17.5 19 7" />
+                                        </svg>
+                                        <span class="sr-only">
+                                            {includedLabel}
+                                        </span>
+                                    {:else if value === false || value === undefined}
+                                        <span
+                                            aria-hidden="true"
+                                            class="text-muted-foreground"
+                                        >
+                                            –
+                                        </span>
+                                        <span class="sr-only">
+                                            {excludedLabel}
+                                        </span>
+                                    {:else}
+                                        {value}
+                                    {/if}
+                                </td>
+                            {/each}
+                        </tr>
+                    {/each}
+                </tbody>
+            {/each}
+        </table>
+    </div>
+</section>

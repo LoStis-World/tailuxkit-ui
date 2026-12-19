@@ -1,0 +1,210 @@
+@layer components {
+    [data-tlxk='bento-grid'] {
+        container-type: inline-size;
+    }
+
+    .bento-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: minmax(
+            var(--bento-row-height, var(--_bento-row-height, 10rem)),
+            auto
+        );
+        grid-auto-flow: row dense;
+        gap: var(--bento-gap, 1rem);
+    }
+
+    .bento-grid[data-mirror] {
+        direction: rtl;
+    }
+
+    .bento-grid[data-mirror] > * {
+        direction: ltr;
+    }
+
+    .bento-grid[data-layout='uniform'] {
+        --bento-cols: 3;
+    }
+
+    .bento-grid[data-layout='features'],
+    .bento-grid[data-layout='showcase'],
+    .bento-grid[data-layout='mosaic'] {
+        --bento-cols: 12;
+    }
+
+    .bento-grid[data-layout='zigzag'],
+    .bento-grid[data-layout='spotlight'] {
+        --bento-cols: 4;
+    }
+
+    .bento-grid[data-layout='stats'] {
+        --bento-cols: 6;
+        --bento-cols-md: 6;
+        --_bento-row-height: 7rem;
+    }
+
+    .bento-grid[data-layout='portfolio'] {
+        --bento-cols: 12;
+        --bento-cols-md: 6;
+        --_bento-row-height: 8rem;
+    }
+
+    @container (min-width: 24rem) {
+        .bento-grid {
+            grid-template-columns: repeat(
+                var(--bento-cols-md, 2),
+                minmax(0, 1fr)
+            );
+        }
+
+        :where(.bento-grid[data-layout='features']) > :nth-child(5n + 5),
+        :where(.bento-grid[data-layout='zigzag']) > :nth-child(6n + 1),
+        :where(.bento-grid[data-layout='zigzag']) > :nth-child(6n + 6),
+        :where(.bento-grid[data-layout='spotlight']) > :nth-child(5n + 1) {
+            grid-column: span 2;
+        }
+
+        :where(.bento-grid[data-layout='showcase']) > :nth-child(6n + 3),
+        :where(.bento-grid[data-layout='showcase']) > :nth-child(6n + 6),
+        :where(.bento-grid[data-layout='mosaic']) > :nth-child(7n + 1),
+        :where(.bento-grid[data-layout='mosaic']) > :nth-child(7n + 6),
+        :where(.bento-grid[data-layout='mosaic']) > :nth-child(7n + 7) {
+            grid-column: span 2;
+        }
+
+        :where(.bento-grid[data-layout='stats']) > :nth-child(5n + 1),
+        :where(.bento-grid[data-layout='stats']) > :nth-child(5n + 2),
+        :where(.bento-grid[data-layout='stats']) > :nth-child(5n + 3),
+        :where(.bento-grid[data-layout='portfolio']) > :nth-child(-n + 3) {
+            grid-column: span 2;
+        }
+
+        :where(.bento-grid[data-layout='stats']) > :nth-child(5n + 4),
+        :where(.bento-grid[data-layout='stats']) > :nth-child(5n + 5),
+        :where(.bento-grid[data-layout='portfolio']) > :nth-child(4),
+        :where(.bento-grid[data-layout='portfolio']) > :nth-child(5) {
+            grid-column: span 6;
+        }
+
+        :where(.bento-grid[data-layout='portfolio']) > :nth-child(n + 6) {
+            grid-column: span 3;
+        }
+
+        .bento-grid > [data-col] {
+            grid-column: span min(var(--bento-col), var(--bento-cols-md, 2));
+        }
+
+        .bento-grid > [data-row] {
+            grid-row: span var(--bento-row);
+        }
+    }
+
+    @container (min-width: 34rem) {
+        .bento-grid {
+            grid-template-columns: repeat(var(--bento-cols, 3), minmax(0, 1fr));
+        }
+
+        :where(.bento-grid[data-layout='features']) > :nth-child(5n + 1) {
+            grid-column: span 4;
+        }
+
+        :where(.bento-grid[data-layout='features']) > :nth-child(5n + 2),
+        :where(.bento-grid[data-layout='features']) > :nth-child(5n + 4) {
+            grid-column: span 5;
+        }
+
+        :where(.bento-grid[data-layout='features']) > :nth-child(5n + 3) {
+            grid-column: span 3;
+        }
+
+        :where(.bento-grid[data-layout='features']) > :nth-child(5n + 5) {
+            grid-column: span 7;
+        }
+
+        :where(.bento-grid[data-layout='spotlight']) > :nth-child(5n + 1) {
+            grid-row: span 2;
+        }
+
+        :where(.bento-grid[data-layout='showcase']) > :nth-child(6n + 1),
+        :where(.bento-grid[data-layout='showcase']) > :nth-child(6n + 5),
+        :where(.bento-grid[data-layout='mosaic']) > :nth-child(7n + 3),
+        :where(.bento-grid[data-layout='mosaic']) > :nth-child(7n + 4) {
+            grid-column: span 3;
+        }
+
+        :where(.bento-grid[data-layout='showcase']) > :nth-child(6n + 2),
+        :where(.bento-grid[data-layout='showcase']) > :nth-child(6n + 4),
+        :where(.bento-grid[data-layout='mosaic']) > :nth-child(7n + 2),
+        :where(.bento-grid[data-layout='mosaic']) > :nth-child(7n + 5) {
+            grid-column: span 5;
+        }
+
+        :where(.bento-grid[data-layout='showcase']) > :nth-child(6n + 3) {
+            grid-column: span 4;
+            grid-row: span 3;
+        }
+
+        :where(.bento-grid[data-layout='mosaic']) > :nth-child(7n + 1) {
+            grid-column: span 4;
+            grid-row: span 2;
+        }
+
+        :where(.bento-grid[data-layout='mosaic']) > :nth-child(7n + 6) {
+            grid-column: span 4;
+        }
+
+        :where(.bento-grid[data-layout='showcase']) > :nth-child(6n + 6),
+        :where(.bento-grid[data-layout='mosaic']) > :nth-child(7n + 7) {
+            grid-column: span 8;
+        }
+
+        :where(.bento-grid[data-layout='stats']) > :nth-child(5n + 4),
+        :where(.bento-grid[data-layout='stats']) > :nth-child(5n + 5) {
+            grid-column: span 3;
+        }
+
+        :where(.bento-grid[data-layout='portfolio']) > :nth-child(1) {
+            grid-area: 1 / 1 / 2 / 3;
+        }
+
+        :where(.bento-grid[data-layout='portfolio']) > :nth-child(2) {
+            grid-area: 1 / 3 / 2 / 5;
+        }
+
+        :where(.bento-grid[data-layout='portfolio']) > :nth-child(3) {
+            grid-area: 1 / 5 / 2 / 7;
+        }
+
+        :where(.bento-grid[data-layout='portfolio']) > :nth-child(4) {
+            grid-area: 2 / 1 / 4 / 7;
+        }
+
+        :where(.bento-grid[data-layout='portfolio']) > :nth-child(5) {
+            grid-area: 4 / 1 / 5 / 7;
+        }
+
+        :where(.bento-grid[data-layout='portfolio']) > :nth-child(6) {
+            grid-area: 1 / 7 / 4 / 10;
+        }
+
+        :where(.bento-grid[data-layout='portfolio']) > :nth-child(7) {
+            grid-area: 1 / 10 / 4 / 13;
+        }
+
+        :where(.bento-grid[data-layout='portfolio']) > :nth-child(8) {
+            grid-area: 4 / 7 / 5 / 10;
+        }
+
+        :where(.bento-grid[data-layout='portfolio']) > :nth-child(9) {
+            grid-area: 4 / 10 / 5 / 13;
+        }
+
+        :where(.bento-grid[data-layout='portfolio']) > :nth-child(n + 10) {
+            grid-column: span 4;
+        }
+
+        .bento-grid > [data-col] {
+            grid-column: span min(var(--bento-col), var(--bento-cols, 3));
+        }
+    }
+}

@@ -1,0 +1,9 @@
+@utility writing-* {
+    writing-mode: --value(
+        'horizontal-tb',
+        'vertical-lr',
+        'vertical-rl',
+        'sideways-lr',
+        'sideways-rl'
+    );
+}

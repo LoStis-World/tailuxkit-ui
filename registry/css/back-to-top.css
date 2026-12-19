@@ -1,0 +1,92 @@
+@keyframes back-to-top-reveal {
+    from {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(0.75rem) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+}
+
+@keyframes back-to-top-fill {
+    from {
+        stroke-dashoffset: var(--btt-circumference);
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes back-to-top-grow {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
+@utility back-to-top {
+    animation-name: back-to-top-reveal;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+}
+
+@utility back-to-top-ring {
+    stroke-dashoffset: var(--btt-circumference);
+    animation-name: back-to-top-fill;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+}
+
+@utility back-to-top-rail {
+    transform: scaleY(0);
+    animation-name: back-to-top-grow;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+}
+
+@supports not (animation-timeline: scroll()) {
+    .back-to-top {
+        animation: none;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(0.75rem) scale(0.8);
+        transition:
+            opacity 0.25s var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1)),
+            transform 0.25s
+                var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+
+    .back-to-top[data-visible='true'] {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .back-to-top-ring {
+        animation: none;
+        stroke-dashoffset: calc(
+            var(--btt-circumference) * (1 - var(--btt-progress, 0))
+        );
+        transition: stroke-dashoffset 0.15s linear;
+    }
+
+    .back-to-top-rail {
+        animation: none;
+        transform: scaleY(var(--btt-progress, 0));
+        transition: transform 0.15s linear;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .back-to-top {
+            transition: opacity 0.15s ease;
+        }
+    }
+}

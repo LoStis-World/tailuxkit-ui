@@ -1,0 +1,30 @@
+@property --view-progress {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 1;
+}
+
+@utility view-progress {
+    @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+            animation-name: view-progress;
+            animation-duration: auto;
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: view(
+                var(--view-progress-axis, block)
+                    var(--view-progress-inset, auto)
+            );
+            animation-range: var(--view-progress-range, cover 0% cover 100%);
+        }
+    }
+}
+
+@keyframes view-progress {
+    from {
+        --view-progress: 0;
+    }
+    to {
+        --view-progress: 1;
+    }
+}

@@ -1,0 +1,56 @@
+@utility section-tab {
+    --_w: var(--tab-w, 12rem);
+    --_h: var(--tab-h, 3rem);
+    --_r: var(--tab-r, 1rem);
+    --_x0: var(--tab-x, calc(50% - var(--_w) / 2));
+    --_x1: calc(var(--_x0) + var(--_w));
+    --_f: var(--tab-flip, 0);
+    --_edge: calc(var(--_f) * 100%);
+    --_y-shoulder: calc(var(--_edge) + (1 - 2 * var(--_f)) * var(--_r));
+    --_y-floor: calc(
+        var(--_edge) + (1 - 2 * var(--_f)) * (var(--_h) - var(--_r))
+    );
+    mask:
+        radial-gradient(
+            circle var(--_r) at calc(var(--_x0) - var(--_r)) var(--_y-shoulder),
+            #000 calc(var(--_r) - 0.5px),
+            #0000 var(--_r)
+        ),
+        radial-gradient(
+            circle var(--_r) at calc(var(--_x1) + var(--_r)) var(--_y-shoulder),
+            #000 calc(var(--_r) - 0.5px),
+            #0000 var(--_r)
+        ),
+        linear-gradient(#000 0 0),
+        linear-gradient(
+                to right,
+                #0000 calc(var(--_x0) - var(--_r)),
+                #000 0 calc(var(--_x1) + var(--_r)),
+                #0000 0
+            )
+            0 var(--_edge) / 100% var(--_r) no-repeat,
+        linear-gradient(to right, #0000 var(--_x0), #000 0 var(--_x1), #0000 0)
+            0 var(--_edge) / 100% calc(var(--_h) - var(--_r)) no-repeat,
+        linear-gradient(
+                to right,
+                #0000 calc(var(--_x0) + var(--_r)),
+                #000 0 calc(var(--_x1) - var(--_r)),
+                #0000 0
+            )
+            0 var(--_edge) / 100% var(--_h) no-repeat,
+        radial-gradient(
+            circle var(--_r) at calc(var(--_x0) + var(--_r)) var(--_y-floor),
+            #000 calc(var(--_r) - 0.5px),
+            #0000 var(--_r)
+        ),
+        radial-gradient(
+            circle var(--_r) at calc(var(--_x1) - var(--_r)) var(--_y-floor),
+            #000 calc(var(--_r) - 0.5px),
+            #0000 var(--_r)
+        );
+    mask-composite: add, add, subtract, add, add, add, add, add;
+}
+
+@utility section-tab-b {
+    --tab-flip: 1;
+}

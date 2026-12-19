@@ -1,0 +1,120 @@
+@utility bg-pattern-dots {
+    background-image: radial-gradient(
+        circle,
+        var(--pattern-color, var(--border)) var(--pattern-line-width, 1px),
+        transparent var(--pattern-line-width, 1px)
+    );
+    background-size: var(--pattern-spacing, 1.5rem)
+        var(--pattern-spacing, 1.5rem);
+    background-position: center;
+}
+
+@utility bg-pattern-grid {
+    background-image:
+        linear-gradient(
+            to right,
+            var(--pattern-color, var(--border)) var(--pattern-line-width, 1px),
+            transparent var(--pattern-line-width, 1px)
+        ),
+        linear-gradient(
+            to bottom,
+            var(--pattern-color, var(--border)) var(--pattern-line-width, 1px),
+            transparent var(--pattern-line-width, 1px)
+        );
+    background-size: var(--pattern-spacing, 1.5rem)
+        var(--pattern-spacing, 1.5rem);
+    background-position: center;
+}
+
+@utility bg-pattern-checkerboard {
+    background-image: repeating-conic-gradient(
+        var(--pattern-color, var(--border)) 0% 25%,
+        transparent 0% 50%
+    );
+    background-size: var(--pattern-spacing, 1.5rem)
+        var(--pattern-spacing, 1.5rem);
+    background-position: center;
+}
+
+@utility bg-pattern-lines {
+    --pattern-line:
+        var(--pattern-color, var(--border)) 0,
+        var(--pattern-color, var(--border))
+            calc(var(--pattern-line-width, 1px) / 2),
+        transparent calc(var(--pattern-line-width, 1px) / 2 + 0.5px),
+        transparent
+            calc(
+                var(--pattern-spacing, 1.5rem) -
+                    var(--pattern-line-width, 1px) / 2 - 0.5px
+            ),
+        var(--pattern-color, var(--border))
+            calc(
+                var(--pattern-spacing, 1.5rem) -
+                    var(--pattern-line-width, 1px) / 2
+            ),
+        var(--pattern-color, var(--border)) var(--pattern-spacing, 1.5rem);
+    background-image: repeating-linear-gradient(
+        var(--pattern-angle, -45deg),
+        var(--pattern-line)
+    );
+}
+
+@utility bg-pattern-crosshatch {
+    --pattern-line:
+        var(--pattern-color, var(--border)) 0,
+        var(--pattern-color, var(--border))
+            calc(var(--pattern-line-width, 1px) / 2),
+        transparent calc(var(--pattern-line-width, 1px) / 2 + 0.5px),
+        transparent
+            calc(
+                var(--pattern-spacing, 1.5rem) -
+                    var(--pattern-line-width, 1px) / 2 - 0.5px
+            ),
+        var(--pattern-color, var(--border))
+            calc(
+                var(--pattern-spacing, 1.5rem) -
+                    var(--pattern-line-width, 1px) / 2
+            ),
+        var(--pattern-color, var(--border)) var(--pattern-spacing, 1.5rem);
+    background-image:
+        repeating-linear-gradient(
+            var(--pattern-angle, 45deg),
+            var(--pattern-line)
+        ),
+        repeating-linear-gradient(
+            calc(var(--pattern-angle, 45deg) * -1),
+            var(--pattern-line)
+        );
+}
+
+@utility bg-pattern-isometric {
+    --pattern-line:
+        var(--pattern-color, var(--border)) 0,
+        var(--pattern-color, var(--border))
+            calc(var(--pattern-line-width, 1px) / 2),
+        transparent calc(var(--pattern-line-width, 1px) / 2 + 0.5px),
+        transparent
+            calc(
+                var(--pattern-spacing, 1.5rem) -
+                    var(--pattern-line-width, 1px) / 2 - 0.5px
+            ),
+        var(--pattern-color, var(--border))
+            calc(
+                var(--pattern-spacing, 1.5rem) -
+                    var(--pattern-line-width, 1px) / 2
+            ),
+        var(--pattern-color, var(--border)) var(--pattern-spacing, 1.5rem);
+    background-image:
+        repeating-linear-gradient(
+            var(--pattern-angle, 30deg),
+            var(--pattern-line)
+        ),
+        repeating-linear-gradient(
+            calc(var(--pattern-angle, 30deg) + 60deg),
+            var(--pattern-line)
+        ),
+        repeating-linear-gradient(
+            calc(var(--pattern-angle, 30deg) + 120deg),
+            var(--pattern-line)
+        );
+}

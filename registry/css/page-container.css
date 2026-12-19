@@ -1,0 +1,9 @@
+@utility page-container {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--page-container, 100rem);
+    padding-inline: var(
+        --spacing-clamp-sm,
+        clamp(1rem, 0.8rem + 0.8vw, 1.5rem)
+    );
+}

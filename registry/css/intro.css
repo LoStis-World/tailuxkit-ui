@@ -1,0 +1,110 @@
+@utility intro-circle {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: intro-circle var(--intro-duration, 0.9s)
+            var(--intro-ease, cubic-bezier(0.16, 1, 0.3, 1))
+            var(--intro-delay, 0s) backwards;
+    }
+}
+
+@utility intro-expand {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: intro-expand var(--intro-duration, 0.9s)
+            var(--intro-ease, cubic-bezier(0.16, 1, 0.3, 1))
+            var(--intro-delay, 0s) backwards;
+    }
+}
+
+@utility intro-wipe {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: intro-wipe var(--intro-duration, 0.9s)
+            var(--intro-ease, cubic-bezier(0.16, 1, 0.3, 1))
+            var(--intro-delay, 0s) backwards;
+    }
+}
+
+@utility intro-wipe-up {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: intro-wipe-up var(--intro-duration, 0.9s)
+            var(--intro-ease, cubic-bezier(0.16, 1, 0.3, 1))
+            var(--intro-delay, 0s) backwards;
+    }
+}
+
+@utility intro-tilt {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: intro-tilt var(--intro-duration, 0.9s)
+            var(--intro-ease, cubic-bezier(0.16, 1, 0.3, 1))
+            var(--intro-delay, 0s) backwards;
+    }
+}
+
+@utility intro-drop {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: intro-drop var(--intro-duration, 0.9s)
+            var(--intro-ease, cubic-bezier(0.16, 1, 0.3, 1))
+            var(--intro-delay, 0s) backwards;
+    }
+}
+
+@keyframes intro-circle {
+    from {
+        clip-path: circle(0% at var(--intro-x, 50%) var(--intro-y, 50%));
+    }
+    to {
+        clip-path: circle(150% at var(--intro-x, 50%) var(--intro-y, 50%));
+    }
+}
+
+@keyframes intro-expand {
+    from {
+        clip-path: inset(
+            var(--intro-inset, 30% 36%) round var(--intro-radius, 0px)
+        );
+    }
+    to {
+        clip-path: inset(0 round var(--intro-radius, 0px));
+    }
+}
+
+@keyframes intro-wipe {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@keyframes intro-wipe-up {
+    from {
+        clip-path: inset(100% 0 0 0);
+    }
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@keyframes intro-tilt {
+    from {
+        clip-path: inset(46% 28% round var(--intro-radius, 0px));
+        rotate: var(--intro-tilt, 6deg);
+        filter: blur(var(--intro-blur, 12px));
+    }
+    to {
+        clip-path: inset(0 round var(--intro-radius, 0px));
+    }
+}
+
+@keyframes intro-drop {
+    from {
+        clip-path: inset(
+            0 0 100% 0 round 0 0 var(--intro-corner, 8rem)
+                var(--intro-corner, 8rem)
+        );
+    }
+    to {
+        clip-path: inset(
+            0 round 0 0 var(--intro-radius, 0px) var(--intro-radius, 0px)
+        );
+    }
+}

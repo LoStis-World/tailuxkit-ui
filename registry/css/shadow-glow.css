@@ -1,0 +1,10 @@
+@utility shadow-glow {
+    box-shadow: 0 0 var(--glow-size, 2.5rem) var(--glow-spread, -0.5rem)
+        var(--glow-color, oklch(0.72 0.14 166 / 0.45));
+}
+
+@utility shadow-glow-inset {
+    box-shadow: inset 0 0 var(--glow-size, 2rem)
+        var(--glow-spread, -0.25rem)
+        var(--glow-color, oklch(0.72 0.14 166 / 0.4));
+}

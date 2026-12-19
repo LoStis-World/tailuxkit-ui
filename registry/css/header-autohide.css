@@ -1,0 +1,30 @@
+@property --autohide-near {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+
+@keyframes autohide-near {
+    from,
+    to {
+        --autohide-near: 1;
+    }
+}
+
+@supports (container-type: scroll-state) {
+    html:has([data-tlxk='header-autohide']) {
+        container-type: scroll-state;
+    }
+
+    [data-tlxk='header-autohide'] {
+        animation: autohide-near auto linear none;
+        animation-timeline: scroll(root);
+        animation-range: 0px var(--autohide-threshold, 800px);
+    }
+
+    @container scroll-state(scrolled: bottom) {
+        [data-tlxk='header-autohide']:not(:has(:focus-visible, details[open])) {
+            translate: 0 calc(-100% * (1 - var(--autohide-near)));
+        }
+    }
+}

@@ -1,0 +1,18 @@
+@utility bg-lines-tb {
+    --bl-color: var(--border);
+    --bl-width: 1px;
+    --bl-gap: 6rem;
+    --bl-count: 3;
+    background-image: repeating-linear-gradient(
+        to right,
+        var(--bl-color) 0 var(--bl-width),
+        transparent var(--bl-width) var(--bl-gap)
+    );
+    background-size: calc(var(--bl-count) * var(--bl-gap)) 100%;
+    background-repeat: no-repeat;
+    background-position: calc(50% + var(--bl-gap) / 2 - var(--bl-width) / 2) 0;
+}
+
+@utility bg-lines-tb-split {
+    background-size: calc(var(--bl-count) * var(--bl-gap) * 2) 100%;
+}

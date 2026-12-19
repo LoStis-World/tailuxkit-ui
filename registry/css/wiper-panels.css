@@ -1,0 +1,56 @@
+@property --wiper {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@keyframes wiper-in {
+    from {
+        --wiper: 0deg;
+    }
+
+    to {
+        --wiper: 180deg;
+    }
+}
+
+[data-tlxk='wiper-panels'][data-trigger='scroll'] {
+    display: block;
+    overflow: visible;
+
+    & > [data-tlxk='wiper-panels-stage'] > [data-state] {
+        mask-image: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        [data-tlxk='wiper-panels'][data-trigger='scroll'] {
+            height: calc(var(--wiper-count) * var(--wiper-stage, 100svh));
+            view-timeline: --wiper-track block;
+
+            & > [data-tlxk='wiper-panels-stage'] {
+                position: sticky;
+                top: 0;
+                display: grid;
+                height: var(--wiper-stage, 100svh);
+                overflow: clip;
+            }
+
+            & > [data-tlxk='wiper-panels-stage'] > [data-state] {
+                z-index: var(--wiper-index);
+                mask-image: revert-layer;
+                transition: none;
+                animation: wiper-in linear both;
+                animation-timeline: --wiper-track;
+                animation-range: contain
+                    calc(
+                        (var(--wiper-index) - 1) / (var(--wiper-count) - 1) *
+                            100%
+                    )
+                    contain
+                    calc(var(--wiper-index) / (var(--wiper-count) - 1) * 100%);
+            }
+        }
+    }
+}

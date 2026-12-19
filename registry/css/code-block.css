@@ -1,0 +1,90 @@
+[data-tlxk='code-block'] .shiki {
+    overflow-x: auto;
+    background-color: transparent;
+    padding-block: 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.5rem;
+}
+
+[data-tlxk='code-block'] .shiki code {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+}
+
+[data-tlxk='code-block'] .shiki .line {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    padding-inline: 1rem;
+}
+
+[data-tlxk='code-block'] .shiki,
+[data-tlxk='code-block'] .shiki span {
+    color: var(--shiki-light);
+    font-style: var(--shiki-light-font-style, normal);
+    font-weight: var(--shiki-light-font-weight, 400);
+    text-decoration: var(--shiki-light-text-decoration, none);
+}
+
+.dark [data-tlxk='code-block'] .shiki,
+.dark [data-tlxk='code-block'] .shiki span {
+    color: var(--shiki-dark);
+    font-style: var(--shiki-dark-font-style, normal);
+    font-weight: var(--shiki-dark-font-weight, 400);
+    text-decoration: var(--shiki-dark-text-decoration, none);
+}
+
+[data-tlxk='code-block'] .shiki .line.highlighted {
+    background-color: color-mix(in oklab, var(--primary) 7%, transparent);
+    box-shadow: inset 2px 0 var(--primary);
+}
+
+[data-tlxk='code-block'] .shiki:has(.diff) .line {
+    padding-inline-start: 2rem;
+}
+
+[data-tlxk='code-block'] .shiki .line.diff::after {
+    position: absolute;
+    inset-inline-start: 0.75rem;
+    user-select: none;
+}
+
+[data-tlxk='code-block'] .shiki .line.add {
+    background-color: oklch(0.72 0.17 150 / 0.08);
+}
+
+[data-tlxk='code-block'] .shiki .line.add::after {
+    content: '+' / ' (added)';
+    color: oklch(0.6 0.16 150);
+}
+
+[data-tlxk='code-block'] .shiki .line.remove {
+    background-color: oklch(0.63 0.2 25 / 0.08);
+    user-select: none;
+}
+
+[data-tlxk='code-block'] .shiki .line.remove::after {
+    content: '−' / ' (removed)';
+    color: oklch(0.63 0.2 25);
+}
+
+[data-tlxk='code-block'][data-line-numbers] .shiki .line::before {
+    display: inline-block;
+    width: 2.5ch;
+    margin-inline-end: 1.5ch;
+    color: var(--muted-foreground);
+    text-align: end;
+    content: counter(line) / '';
+    counter-increment: line;
+    user-select: none;
+}
+
+[data-tlxk='code-block'][data-wrap] .shiki code {
+    width: auto;
+}
+
+[data-tlxk='code-block'][data-wrap] .shiki .line {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

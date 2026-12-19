@@ -1,0 +1,46 @@
+[data-tlxk='hero-reel-word'] {
+    opacity: 0;
+}
+
+[data-tlxk='hero-reel-word']:last-child {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-tlxk='hero-reel-word'] {
+        animation: hero-reel-word var(--hero-reel-step, 1.4s) ease both;
+        animation-delay: calc(var(--word-index) * var(--hero-reel-step, 1.4s));
+    }
+
+    [data-tlxk='hero-reel-word']:last-child {
+        animation-name: hero-reel-last;
+        animation-duration: 0.5s;
+    }
+}
+
+@keyframes hero-reel-word {
+    0% {
+        opacity: 0;
+        translate: 0 0.35em;
+        filter: blur(6px);
+    }
+    15%,
+    80% {
+        opacity: 1;
+        translate: 0 0;
+        filter: blur(0);
+    }
+    100% {
+        opacity: 0;
+        translate: 0 -0.35em;
+        filter: blur(6px);
+    }
+}
+
+@keyframes hero-reel-last {
+    from {
+        opacity: 0;
+        translate: 0 0.35em;
+        filter: blur(6px);
+    }
+}

@@ -1,0 +1,116 @@
+<script lang="ts" module>
+    import type { Snippet } from 'svelte';
+    import type { HTMLAttributes } from 'svelte/elements';
+    import type { WithElementRef } from '@/lib/utils.js';
+
+    export type GalleryImage = {
+        src: string;
+        alt: string;
+        caption?: string;
+    };
+
+    export type GalleryImagesProps<T extends GalleryImage = GalleryImage> =
+        WithElementRef<HTMLAttributes<HTMLElement>> & {
+            eyebrow?: string;
+            title?: string;
+            description?: string;
+            layout?: 'grid' | 'columns';
+            images?: T[];
+            media?: Snippet<[image: T, index: number]>;
+        };
+</script>
+
+<script lang="ts" generics="T extends GalleryImage = GalleryImage">
+    import { cn } from '@/lib/utils.js';
+    import { Heading } from '@/components/heading';
+
+    let {
+        ref = $bindable(null),
+        eyebrow = 'Gallery',
+        title = 'Inside the guesthouse',
+        description = 'Five rooms under one roof, a garden and a kitchen that is open all day.',
+        layout = 'grid',
+        images = [],
+        media,
+        class: className,
+        ...restProps
+    }: GalleryImagesProps<T> = $props();
+
+    const placeholders = [
+        { caption: 'Garden room', ratio: 'aspect-4/5' },
+        { caption: 'Kitchen', ratio: 'aspect-4/3' },
+        { caption: 'Reading corner', ratio: 'aspect-square' },
+        { caption: 'Bathroom', ratio: 'aspect-3/4' },
+        { caption: 'Terrace', ratio: 'aspect-3/2' },
+        { caption: 'Hallway', ratio: 'aspect-4/5' },
+    ];
+
+    const tints = ['bg-foreground/10', 'bg-foreground/16', 'bg-foreground/7'];
+</script>
+
+<section
+    bind:this={ref}
+    data-tlxk="gallery-images"
+    {...restProps}
+    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+>
+    <div class="mb-12 max-w-2xl">
+        {#if eyebrow}
+            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+        {/if}
+        <Heading as="h2" class="mb-0">{title}</Heading>
+        {#if description}
+            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+                {description}
+            </p>
+        {/if}
+    </div>
+
+    <ul
+        role="list"
+        data-layout={layout}
+        class="group/gallery grid auto-rows-[10rem] grid-cols-2 gap-3 data-[layout=columns]:block data-[layout=columns]:columns-2 sm:auto-rows-[13rem] sm:gap-4 md:grid-cols-4 md:data-[layout=columns]:columns-3"
+    >
+        {#each { length: images.length || (layout === 'grid' ? 5 : placeholders.length) } as _, i (i)}
+            {@const image = images[i]}
+            {@const placeholder = placeholders[i % placeholders.length]}
+            {@const caption = image ? image.caption : placeholder.caption}
+            <li
+                class="relative overflow-clip rounded-[calc(var(--radius)*1.5)] group-data-[layout=columns]/gallery:mb-3 group-data-[layout=columns]/gallery:break-inside-avoid group-data-[layout=grid]/gallery:first:col-span-2 group-data-[layout=grid]/gallery:first:row-span-2 sm:group-data-[layout=columns]/gallery:mb-4"
+            >
+                <figure class="size-full">
+                    {#if image && media}
+                        <div
+                            class="w-full group-data-[layout=grid]/gallery:h-full [&_img]:w-full [&_img]:object-cover group-data-[layout=grid]/gallery:[&_img]:h-full [&_picture]:contents"
+                        >
+                            {@render media(image, i)}
+                        </div>
+                    {:else if image}
+                        <img
+                            src={image.src}
+                            alt={image.alt}
+                            loading="lazy"
+                            class="w-full object-cover group-data-[layout=grid]/gallery:h-full"
+                        />
+                    {:else}
+                        <div
+                            aria-hidden="true"
+                            class={cn(
+                                'w-full group-data-[layout=grid]/gallery:h-full',
+                                tints[i % tints.length],
+                                placeholder.ratio,
+                            )}
+                        ></div>
+                    {/if}
+                    {#if caption}
+                        <figcaption
+                            class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/65 to-transparent px-4 pt-10 pb-3 text-sm font-medium text-white"
+                        >
+                            {caption}
+                        </figcaption>
+                    {/if}
+                </figure>
+            </li>
+        {/each}
+    </ul>
+</section>

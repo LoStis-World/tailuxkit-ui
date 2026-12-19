@@ -1,0 +1,67 @@
+@utility shine {
+    position: relative;
+    overflow: clip;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+            var(--shine-angle, 60deg),
+            transparent 42%,
+            var(--shine-color, oklch(1 0 0 / 0.28)) 50%,
+            transparent 58%
+        );
+        translate: -160% 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &::after {
+            transition: translate var(--shine-duration, 0.7s)
+                var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+        }
+    }
+
+    &:hover::after,
+    &:has(:focus-visible)::after {
+        translate: 160% 0;
+    }
+}
+
+@utility shine-loop {
+    position: relative;
+    overflow: clip;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+            var(--shine-angle, 60deg),
+            transparent 42%,
+            var(--shine-color, oklch(1 0 0 / 0.28)) 50%,
+            transparent 58%
+        );
+        translate: -160% 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &::after {
+            animation: shine-sweep
+                calc(var(--shine-duration, 2.4s) + var(--shine-gap, 1.6s))
+                linear infinite;
+        }
+    }
+}
+
+@keyframes shine-sweep {
+    0% {
+        translate: -160% 0;
+    }
+    60%,
+    100% {
+        translate: 160% 0;
+    }
+}

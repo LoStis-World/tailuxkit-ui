@@ -1,0 +1,266 @@
+<script lang="ts" module>
+    import type { HTMLAttributes, HTMLFormAttributes } from 'svelte/elements';
+    import type { WithElementRef } from '@/lib/utils.js';
+
+    export type AuthIdentifierLink = { label: string; href: string };
+
+    export type AuthIdentifierStep = 'identifier' | 'password';
+
+    export type AuthIdentifierProps = Omit<
+        WithElementRef<HTMLAttributes<HTMLElement>>,
+        'onsubmit'
+    > & {
+        title?: string;
+        description?: string;
+        step?: AuthIdentifierStep;
+        email?: string;
+        identifierAction?: string;
+        action?: string;
+        method?: 'get' | 'post';
+        onsubmit?: HTMLFormAttributes['onsubmit'];
+        errors?: Partial<Record<'email' | 'password', string>>;
+        processing?: boolean;
+        stepLabel?: string;
+        emailLabel?: string;
+        passwordLabel?: string;
+        continueLabel?: string;
+        change?: AuthIdentifierLink;
+        forgot?: AuthIdentifierLink | null;
+        rememberLabel?: string | null;
+        submitLabel?: string;
+        footerText?: string;
+        footerLink?: AuthIdentifierLink | null;
+    };
+</script>
+
+<script lang="ts">
+    import { tick } from 'svelte';
+    import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
+    import { Input } from '@/components/ui/input';
+    import * as Field from '@/components/ui/field';
+    import { Heading } from '@/components/heading';
+    import { Checkbox } from '@/components/checkbox';
+    import { PasswordInput } from '@/components/password-input';
+
+    let {
+        ref = $bindable(null),
+        title = 'Log in',
+        description = 'Start with your email. You enter the password on the next step.',
+        step = $bindable('identifier'),
+        email = $bindable(''),
+        identifierAction,
+        action = '#',
+        method = 'post',
+        onsubmit,
+        errors = {},
+        processing = false,
+        stepLabel = 'Step',
+        emailLabel = 'Email',
+        passwordLabel = 'Password',
+        continueLabel = 'Continue',
+        change = { label: 'Change', href: '#' },
+        forgot = { label: 'Forgot it?', href: '#' },
+        rememberLabel = 'Keep me logged in',
+        submitLabel = 'Log in',
+        footerText = 'No account yet?',
+        footerLink = { label: 'Sign up', href: '#' },
+        class: className,
+        ...restProps
+    }: AuthIdentifierProps = $props();
+
+    const uid = $props.id();
+
+    let form = $state<HTMLFormElement | null>(null);
+
+    async function goTo(next: AuthIdentifierStep, focusId: string) {
+        step = next;
+        await tick();
+        form?.querySelector<HTMLInputElement>(`#${focusId}`)?.focus();
+    }
+
+    function submit(event: SubmitEvent & { currentTarget: HTMLFormElement }) {
+        if (step === 'identifier') {
+            event.preventDefault();
+            goTo('password', `${uid}-password`);
+
+            return;
+        }
+
+        onsubmit?.call(event.currentTarget, event);
+    }
+
+    function back(event: MouseEvent) {
+        event.preventDefault();
+        goTo('identifier', `${uid}-email`);
+    }
+</script>
+
+{#snippet fieldError(name: 'email' | 'password')}
+    <Field.Error
+        id="{uid}-{name}-error"
+        errors={errors[name] ? [{ message: errors[name] }] : undefined}
+    />
+{/snippet}
+
+<section
+    bind:this={ref}
+    data-tlxk="auth-identifier"
+    {...restProps}
+    class={cn('grid place-items-center px-4 py-16 sm:py-24', className)}
+>
+    <div
+        class="w-full max-w-sm rounded-3xl border bg-card p-6 text-card-foreground shadow-xs sm:p-8"
+    >
+        <div class="mb-6 flex items-center gap-3">
+            <div aria-hidden="true" class="flex flex-1 gap-1.5">
+                <span class="h-1 flex-1 rounded-full bg-primary"></span>
+                <span
+                    class={cn(
+                        'h-1 flex-1 rounded-full transition-colors',
+                        step === 'password' ? 'bg-primary' : 'bg-muted',
+                    )}
+                ></span>
+            </div>
+            <p class="text-xs text-muted-foreground tabular-nums">
+                {stepLabel}
+                {step === 'password' ? 2 : 1}/2
+            </p>
+        </div>
+
+        <header class="mb-6 grid gap-1.5">
+            <Heading as="h1" class="mb-0 text-2xl">{title}</Heading>
+            {#if description}
+                <p class="text-sm text-pretty text-muted-foreground">
+                    {description}
+                </p>
+            {/if}
+        </header>
+
+        <form
+            bind:this={form}
+            action={step === 'identifier'
+                ? (identifierAction ?? action)
+                : action}
+            {method}
+            onsubmit={submit}
+            class="grid gap-4"
+        >
+            {#if step === 'identifier'}
+                <Field.Field
+                    data-invalid={errors.email ? true : undefined}
+                    class="gap-2"
+                >
+                    <Field.Label for="{uid}-email">{emailLabel}</Field.Label>
+                    <Input
+                        id="{uid}-email"
+                        type="email"
+                        name="email"
+                        autocomplete="username webauthn"
+                        required
+                        bind:value={email}
+                        aria-invalid={errors.email ? 'true' : undefined}
+                        aria-describedby={errors.email
+                            ? `${uid}-email-error`
+                            : undefined}
+                        class="h-10"
+                    />
+                    {@render fieldError('email')}
+                </Field.Field>
+                <Button type="submit" size="lg" class="w-full">
+                    {continueLabel}
+                </Button>
+            {:else}
+                <div
+                    class="flex items-center gap-3 rounded-full border bg-muted/40 py-1.5 ps-1.5 pe-4"
+                >
+                    <span
+                        aria-hidden="true"
+                        class="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-xs font-medium text-primary-foreground uppercase"
+                    >
+                        {email.charAt(0) || '@'}
+                    </span>
+                    <label for="{uid}-email-shown" class="sr-only">
+                        {emailLabel}
+                    </label>
+                    <input
+                        id="{uid}-email-shown"
+                        type="email"
+                        name="email"
+                        autocomplete="username"
+                        readonly
+                        value={email}
+                        aria-invalid={errors.email ? 'true' : undefined}
+                        aria-describedby={errors.email
+                            ? `${uid}-email-error`
+                            : undefined}
+                        class="min-w-0 flex-1 truncate bg-transparent text-sm outline-none"
+                    />
+                    <a
+                        href={change.href}
+                        onclick={back}
+                        class="shrink-0 rounded-sm text-xs font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    >
+                        {change.label}
+                    </a>
+                </div>
+                {@render fieldError('email')}
+                <Field.Field
+                    data-invalid={errors.password ? true : undefined}
+                    class="gap-2"
+                >
+                    <div class="flex items-center justify-between gap-2">
+                        <Field.Label for="{uid}-password">
+                            {passwordLabel}
+                        </Field.Label>
+                        {#if forgot}
+                            <a
+                                href={forgot.href}
+                                class="rounded-sm text-xs text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                            >
+                                {forgot.label}
+                            </a>
+                        {/if}
+                    </div>
+                    <PasswordInput
+                        id="{uid}-password"
+                        name="password"
+                        required
+                        aria-invalid={errors.password ? 'true' : undefined}
+                        aria-describedby={errors.password
+                            ? `${uid}-password-error`
+                            : undefined}
+                        class="[&_input]:h-10"
+                    />
+                    {@render fieldError('password')}
+                </Field.Field>
+                {#if rememberLabel}
+                    <label class="flex items-center gap-2 text-sm">
+                        <Checkbox name="remember" value="1" />
+                        {rememberLabel}
+                    </label>
+                {/if}
+                <Button
+                    type="submit"
+                    size="lg"
+                    disabled={processing}
+                    class="w-full"
+                >
+                    {submitLabel}
+                </Button>
+            {/if}
+        </form>
+
+        {#if footerLink}
+            <p class="mt-6 text-sm text-muted-foreground">
+                {footerText}
+                <a
+                    href={footerLink.href}
+                    class="rounded-sm font-medium text-foreground underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                >
+                    {footerLink.label}
+                </a>
+            </p>
+        {/if}
+    </div>
+</section>

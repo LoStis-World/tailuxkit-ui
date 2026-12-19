@@ -1,0 +1,16 @@
+@theme inline {
+    --animate-marquee-forwards: marquee var(--marquee-duration, 60s) linear
+        infinite forwards;
+    --animate-marquee-backwards: marquee var(--marquee-duration, 60s) linear
+        infinite reverse;
+}
+
+@keyframes marquee {
+    to {
+        transform: translate3d(
+            var(--marquee-shift, calc(-50% - var(--marquee-gap, 0px) / 2)),
+            0,
+            0
+        );
+    }
+}

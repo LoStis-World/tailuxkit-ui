@@ -1,0 +1,123 @@
+@utility halftone {
+    overflow: clip;
+    background-color: var(--ht-bg, transparent);
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--ht-fill, var(--foreground));
+        -webkit-mask-image:
+            radial-gradient(
+                circle at center,
+                #000 var(--ht-core, 6%),
+                transparent var(--ht-size, 72%)
+            ),
+            var(
+                --ht-ramp,
+                linear-gradient(
+                    var(--ht-angle, 65deg),
+                    #000 var(--ht-from, 0%),
+                    transparent var(--ht-to, 92%)
+                )
+            );
+        mask-image:
+            radial-gradient(
+                circle at center,
+                #000 var(--ht-core, 6%),
+                transparent var(--ht-size, 72%)
+            ),
+            var(
+                --ht-ramp,
+                linear-gradient(
+                    var(--ht-angle, 65deg),
+                    #000 var(--ht-from, 0%),
+                    transparent var(--ht-to, 92%)
+                )
+            );
+        -webkit-mask-size:
+            var(--ht-cell, 12px) var(--ht-cell, 12px),
+            100% 100%;
+        mask-size:
+            var(--ht-cell, 12px) var(--ht-cell, 12px),
+            100% 100%;
+        -webkit-mask-repeat: round, no-repeat;
+        mask-repeat: round, no-repeat;
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+    }
+}
+
+@utility halftone-lines {
+    &::before {
+        -webkit-mask-image:
+            repeating-linear-gradient(
+                var(--ht-line-angle, 0deg),
+                #000 0 var(--ht-line, calc(var(--ht-cell, 12px) * 0.4)),
+                transparent var(--ht-line, calc(var(--ht-cell, 12px) * 0.4))
+                    var(--ht-cell, 12px)
+            ),
+            var(
+                --ht-ramp,
+                linear-gradient(
+                    var(--ht-angle, 65deg),
+                    #000 var(--ht-from, 0%),
+                    transparent var(--ht-to, 92%)
+                )
+            );
+        mask-image:
+            repeating-linear-gradient(
+                var(--ht-line-angle, 0deg),
+                #000 0 var(--ht-line, calc(var(--ht-cell, 12px) * 0.4)),
+                transparent var(--ht-line, calc(var(--ht-cell, 12px) * 0.4))
+                    var(--ht-cell, 12px)
+            ),
+            var(
+                --ht-ramp,
+                linear-gradient(
+                    var(--ht-angle, 65deg),
+                    #000 var(--ht-from, 0%),
+                    transparent var(--ht-to, 92%)
+                )
+            );
+        -webkit-mask-size:
+            auto,
+            100% 100%;
+        mask-size:
+            auto,
+            100% 100%;
+        -webkit-mask-repeat: repeat, no-repeat;
+        mask-repeat: repeat, no-repeat;
+    }
+}
+
+@utility halftone-radial {
+    --ht-ramp: radial-gradient(
+        circle at var(--ht-origin, 50% 50%),
+        #000 var(--ht-from, 0%),
+        transparent var(--ht-to, 75%)
+    );
+}
+
+@utility halftone-flat {
+    --ht-ramp: linear-gradient(#000, #000);
+}
+
+@utility halftone-drift {
+    &::before {
+        @media (prefers-reduced-motion: no-preference) {
+            animation: halftone-drift var(--ht-duration, 6s) linear infinite;
+        }
+    }
+}
+
+@keyframes halftone-drift {
+    to {
+        -webkit-mask-position:
+            var(--ht-cell, 12px) var(--ht-cell, 12px),
+            0 0;
+        mask-position:
+            var(--ht-cell, 12px) var(--ht-cell, 12px),
+            0 0;
+    }
+}

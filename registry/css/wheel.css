@@ -1,0 +1,49 @@
+[data-tlxk='wheel'] {
+    container-type: size;
+    display: grid;
+    place-items: center;
+    overflow: clip;
+}
+
+[data-tlxk='wheel'] .wheel-track {
+    --wheel-cw: min(var(--wheel-card-w, 9rem), 28cqmin);
+
+    display: grid;
+    grid-template-columns: var(--wheel-cw);
+    place-content: center;
+    transform: rotate(var(--wheel-offset, 0deg));
+}
+
+[data-tlxk='wheel-card'] {
+    grid-area: 1 / 1;
+    align-self: stretch;
+    --wheel-angle: calc(
+        1turn / var(--sibling-count, var(--wheel-count, 1)) *
+            (var(--sibling-index, var(--wheel-index, 0) + 1) - 1)
+    );
+    transform: rotate(var(--wheel-angle))
+        translateY(calc((50cqmin - var(--wheel-cw) / 3) * -1)) translateY(50%);
+}
+
+@supports (order: sibling-index()) {
+    [data-tlxk='wheel-card'] {
+        --wheel-angle: calc(1turn / sibling-count() * (sibling-index() - 1));
+    }
+}
+
+@keyframes wheel-spin {
+    from {
+        transform: rotate(var(--wheel-offset, 0deg));
+    }
+    to {
+        transform: rotate(calc(var(--wheel-offset, 0deg) + 1turn));
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-tlxk='wheel'] .wheel-track {
+        animation: wheel-spin var(--wheel-speed, 40s) linear infinite;
+        animation-direction: var(--wheel-direction, normal);
+        animation-play-state: var(--wheel-play, running);
+    }
+}

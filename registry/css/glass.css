@@ -1,0 +1,4 @@
+@utility glass {
+    -webkit-backdrop-filter: url(#glass);
+    backdrop-filter: url(#glass);
+}

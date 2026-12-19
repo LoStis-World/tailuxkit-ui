@@ -1,0 +1,748 @@
+@property --glow-drift {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
+@utility glow {
+    position: relative;
+    isolation: isolate;
+    --_glow-strength: var(--glow-strength, 45%);
+
+    @variant dark {
+        --_glow-strength: var(--glow-strength, 65%);
+    }
+
+    &::after {
+        --_glow-x: var(--glow-x, 50%);
+        --_glow-y: var(--glow-y, 0%);
+        --_glow-w: calc(var(--glow-w, 90%) * var(--glow-scale, 1));
+        --_glow-h: calc(var(--glow-h, 55%) * var(--glow-scale, 1));
+        --_glow-base: var(--glow-color, var(--primary, oklch(0.6 0.15 258)));
+        --_glow-c: color-mix(
+            in oklab,
+            var(--_glow-base) var(--_glow-strength),
+            transparent
+        );
+        --_glow-t: color-mix(
+            in oklab,
+            var(--glow-tint, oklch(from var(--_glow-base) l c calc(h + 70)))
+                var(--_glow-strength),
+            transparent
+        );
+        --_glow-hot: color-mix(in oklab, var(--_glow-c), white 22%);
+        --_glow-soft: color-mix(in oklab, var(--_glow-c) 40%, transparent);
+        --_glow-faint: color-mix(in oklab, var(--_glow-c) 16%, transparent);
+        --_glow-fade:
+            var(--_glow-c) 0%,
+            color-mix(in oklab, var(--_glow-c) 74%, transparent) 19%,
+            color-mix(in oklab, var(--_glow-c) 54%, transparent) 34%,
+            color-mix(in oklab, var(--_glow-c) 38%, transparent) 47%,
+            color-mix(in oklab, var(--_glow-c) 28%, transparent) 56.5%,
+            color-mix(in oklab, var(--_glow-c) 19%, transparent) 65%,
+            color-mix(in oklab, var(--_glow-c) 13%, transparent) 73%,
+            color-mix(in oklab, var(--_glow-c) 7.5%, transparent) 80.2%,
+            color-mix(in oklab, var(--_glow-c) 4.2%, transparent) 86.1%,
+            color-mix(in oklab, var(--_glow-c) 2.1%, transparent) 91%,
+            color-mix(in oklab, var(--_glow-c) 0.8%, transparent) 95.2%,
+            transparent 100%;
+        --_glow-fade-t:
+            var(--_glow-t) 0%,
+            color-mix(in oklab, var(--_glow-t) 74%, transparent) 19%,
+            color-mix(in oklab, var(--_glow-t) 54%, transparent) 34%,
+            color-mix(in oklab, var(--_glow-t) 38%, transparent) 47%,
+            color-mix(in oklab, var(--_glow-t) 28%, transparent) 56.5%,
+            color-mix(in oklab, var(--_glow-t) 19%, transparent) 65%,
+            color-mix(in oklab, var(--_glow-t) 13%, transparent) 73%,
+            color-mix(in oklab, var(--_glow-t) 7.5%, transparent) 80.2%,
+            color-mix(in oklab, var(--_glow-t) 4.2%, transparent) 86.1%,
+            color-mix(in oklab, var(--_glow-t) 2.1%, transparent) 91%,
+            color-mix(in oklab, var(--_glow-t) 0.8%, transparent) 95.2%,
+            transparent 100%;
+        --_glow-fade-hot:
+            var(--_glow-hot) 0%,
+            color-mix(in oklab, var(--_glow-hot) 74%, transparent) 19%,
+            color-mix(in oklab, var(--_glow-hot) 54%, transparent) 34%,
+            color-mix(in oklab, var(--_glow-hot) 38%, transparent) 47%,
+            color-mix(in oklab, var(--_glow-hot) 28%, transparent) 56.5%,
+            color-mix(in oklab, var(--_glow-hot) 19%, transparent) 65%,
+            color-mix(in oklab, var(--_glow-hot) 13%, transparent) 73%,
+            color-mix(in oklab, var(--_glow-hot) 7.5%, transparent) 80.2%,
+            color-mix(in oklab, var(--_glow-hot) 4.2%, transparent) 86.1%,
+            color-mix(in oklab, var(--_glow-hot) 2.1%, transparent) 91%,
+            color-mix(in oklab, var(--_glow-hot) 0.8%, transparent) 95.2%,
+            transparent 100%;
+        --_glow-fade-soft:
+            var(--_glow-soft) 0%,
+            color-mix(in oklab, var(--_glow-soft) 74%, transparent) 19%,
+            color-mix(in oklab, var(--_glow-soft) 54%, transparent) 34%,
+            color-mix(in oklab, var(--_glow-soft) 38%, transparent) 47%,
+            color-mix(in oklab, var(--_glow-soft) 28%, transparent) 56.5%,
+            color-mix(in oklab, var(--_glow-soft) 19%, transparent) 65%,
+            color-mix(in oklab, var(--_glow-soft) 13%, transparent) 73%,
+            color-mix(in oklab, var(--_glow-soft) 7.5%, transparent) 80.2%,
+            color-mix(in oklab, var(--_glow-soft) 4.2%, transparent) 86.1%,
+            color-mix(in oklab, var(--_glow-soft) 2.1%, transparent) 91%,
+            color-mix(in oklab, var(--_glow-soft) 0.8%, transparent) 95.2%,
+            transparent 100%;
+        --_glow-fade-faint:
+            var(--_glow-faint) 0%,
+            color-mix(in oklab, var(--_glow-faint) 74%, transparent) 19%,
+            color-mix(in oklab, var(--_glow-faint) 54%, transparent) 34%,
+            color-mix(in oklab, var(--_glow-faint) 38%, transparent) 47%,
+            color-mix(in oklab, var(--_glow-faint) 28%, transparent) 56.5%,
+            color-mix(in oklab, var(--_glow-faint) 19%, transparent) 65%,
+            color-mix(in oklab, var(--_glow-faint) 13%, transparent) 73%,
+            color-mix(in oklab, var(--_glow-faint) 7.5%, transparent) 80.2%,
+            color-mix(in oklab, var(--_glow-faint) 4.2%, transparent) 86.1%,
+            color-mix(in oklab, var(--_glow-faint) 2.1%, transparent) 91%,
+            color-mix(in oklab, var(--_glow-faint) 0.8%, transparent) 95.2%,
+            transparent 100%;
+        --_glow-fade-mask:
+            rgb(0 0 0 / 1) 0%, rgb(0 0 0 / 0.74) 19%, rgb(0 0 0 / 0.54) 34%,
+            rgb(0 0 0 / 0.38) 47%, rgb(0 0 0 / 0.28) 56.5%,
+            rgb(0 0 0 / 0.19) 65%, rgb(0 0 0 / 0.13) 73%,
+            rgb(0 0 0 / 0.075) 80.2%, rgb(0 0 0 / 0.042) 86.1%,
+            rgb(0 0 0 / 0.021) 91%, rgb(0 0 0 / 0.008) 95.2%,
+            rgb(0 0 0 / 0) 100%;
+        --_glow-layers:
+            radial-gradient(
+                calc(var(--_glow-w) * 0.6) calc(var(--_glow-h) * 0.6) at
+                    var(--_glow-x) var(--_glow-y),
+                var(--_glow-fade)
+            ),
+            radial-gradient(
+                calc(var(--_glow-w) * 1.15) calc(var(--_glow-h) * 1.25) at
+                    var(--_glow-x) var(--_glow-y),
+                var(--_glow-fade-soft)
+            );
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        pointer-events: none;
+        background: var(--_glow-layers);
+        mask-image: var(--_glow-mask, none);
+    }
+}
+
+@utility glow-edge {
+    @apply glow;
+
+    &::after {
+        --_glow-layers:
+            radial-gradient(
+                calc(var(--_glow-w) * 0.5) calc(var(--_glow-h) * 0.22) at
+                    var(--_glow-x) var(--_glow-y),
+                var(--_glow-fade-hot)
+            ),
+            radial-gradient(
+                calc(var(--_glow-w) * 0.65) calc(var(--_glow-h) * 0.5) at
+                    var(--_glow-x) var(--_glow-y),
+                var(--_glow-fade)
+            ),
+            radial-gradient(
+                calc(var(--_glow-w) * 1.25) calc(var(--_glow-h) * 1.2) at
+                    var(--_glow-x) var(--_glow-y),
+                var(--_glow-fade-soft)
+            );
+    }
+}
+
+@utility glow-beam {
+    @apply glow;
+
+    &::after {
+        --_glow-a: calc(var(--glow-angle, 180deg) + var(--glow-drift) * 8deg);
+        --_glow-layers:
+            linear-gradient(
+                calc(var(--_glow-a) + 90deg),
+                transparent 41%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-hot) 40%, transparent)
+                            2%,
+                        transparent
+                    )
+                    43.25%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-hot) 40%, transparent)
+                            8%,
+                        transparent
+                    )
+                    44.78%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-hot) 40%, transparent)
+                            19%,
+                        transparent
+                    )
+                    46.04%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-hot) 40%, transparent)
+                            35%,
+                        transparent
+                    )
+                    47.12%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-hot) 40%, transparent)
+                            56%,
+                        transparent
+                    )
+                    48.11%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-hot) 40%, transparent)
+                            77%,
+                        transparent
+                    )
+                    48.92%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-hot) 40%, transparent)
+                            91%,
+                        transparent
+                    )
+                    49.46%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-hot) 40%, transparent)
+                            98.5%,
+                        transparent
+                    )
+                    49.82%,
+                color-mix(in oklab, var(--_glow-hot) 40%, transparent) 50%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-hot) 40%, transparent)
+                            98.5%,
+                        transparent
+                    )
+                    50.18%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-hot) 40%, transparent)
+                            91%,
+                        transparent
+                    )
+                    50.54%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-hot) 40%, transparent)
+                            77%,
+                        transparent
+                    )
+                    51.08%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-hot) 40%, transparent)
+                            56%,
+                        transparent
+                    )
+                    51.89%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-hot) 40%, transparent)
+                            35%,
+                        transparent
+                    )
+                    52.88%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-hot) 40%, transparent)
+                            19%,
+                        transparent
+                    )
+                    53.96%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-hot) 40%, transparent)
+                            8%,
+                        transparent
+                    )
+                    55.22%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-hot) 40%, transparent)
+                            2%,
+                        transparent
+                    )
+                    56.75%,
+                transparent 59%
+            ),
+            linear-gradient(
+                calc(var(--_glow-a) + 90deg),
+                transparent 30%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-c) 80%, transparent) 2%,
+                        transparent
+                    )
+                    35%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-c) 80%, transparent) 8%,
+                        transparent
+                    )
+                    38.4%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-c) 80%, transparent) 19%,
+                        transparent
+                    )
+                    41.2%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-c) 80%, transparent) 35%,
+                        transparent
+                    )
+                    43.6%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-c) 80%, transparent) 56%,
+                        transparent
+                    )
+                    45.8%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-c) 80%, transparent) 77%,
+                        transparent
+                    )
+                    47.6%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-c) 80%, transparent) 91%,
+                        transparent
+                    )
+                    48.8%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-c) 80%, transparent)
+                            98.5%,
+                        transparent
+                    )
+                    49.6%,
+                color-mix(in oklab, var(--_glow-c) 80%, transparent) 50%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-c) 80%, transparent)
+                            98.5%,
+                        transparent
+                    )
+                    50.4%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-c) 80%, transparent) 91%,
+                        transparent
+                    )
+                    51.2%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-c) 80%, transparent) 77%,
+                        transparent
+                    )
+                    52.4%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-c) 80%, transparent) 56%,
+                        transparent
+                    )
+                    54.2%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-c) 80%, transparent) 35%,
+                        transparent
+                    )
+                    56.4%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-c) 80%, transparent) 19%,
+                        transparent
+                    )
+                    58.8%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-c) 80%, transparent) 8%,
+                        transparent
+                    )
+                    61.6%,
+                color-mix(
+                        in oklab,
+                        color-mix(in oklab, var(--_glow-c) 80%, transparent) 2%,
+                        transparent
+                    )
+                    65%,
+                transparent 70%
+            ),
+            linear-gradient(
+                calc(var(--_glow-a) + 90deg),
+                transparent 8%,
+                color-mix(in oklab, var(--_glow-faint) 2%, transparent) 18.5%,
+                color-mix(in oklab, var(--_glow-faint) 8%, transparent) 25.64%,
+                color-mix(in oklab, var(--_glow-faint) 19%, transparent) 31.52%,
+                color-mix(in oklab, var(--_glow-faint) 35%, transparent) 36.56%,
+                color-mix(in oklab, var(--_glow-faint) 56%, transparent) 41.18%,
+                color-mix(in oklab, var(--_glow-faint) 77%, transparent) 44.96%,
+                color-mix(in oklab, var(--_glow-faint) 91%, transparent) 47.48%,
+                color-mix(in oklab, var(--_glow-faint) 98.5%, transparent)
+                    49.16%,
+                var(--_glow-faint) 50%,
+                color-mix(in oklab, var(--_glow-faint) 98.5%, transparent)
+                    50.84%,
+                color-mix(in oklab, var(--_glow-faint) 91%, transparent) 52.52%,
+                color-mix(in oklab, var(--_glow-faint) 77%, transparent) 55.04%,
+                color-mix(in oklab, var(--_glow-faint) 56%, transparent) 58.82%,
+                color-mix(in oklab, var(--_glow-faint) 35%, transparent) 63.44%,
+                color-mix(in oklab, var(--_glow-faint) 19%, transparent) 68.48%,
+                color-mix(in oklab, var(--_glow-faint) 8%, transparent) 74.36%,
+                color-mix(in oklab, var(--_glow-faint) 2%, transparent) 81.5%,
+                transparent 92%
+            ),
+            radial-gradient(
+                calc(var(--_glow-w) * 0.45) calc(var(--_glow-h) * 0.45) at
+                    var(--_glow-x) var(--_glow-y),
+                var(--_glow-fade)
+            );
+        --_glow-mask: radial-gradient(
+            calc(var(--_glow-w) * 1.6) calc(var(--_glow-h) * 1.9) at
+                var(--_glow-x) var(--_glow-y),
+            var(--_glow-fade-mask)
+        );
+    }
+}
+
+@utility glow-arc {
+    @apply glow;
+
+    &::after {
+        --_glow-r: calc(var(--glow-scale, 1) * 12rem);
+        --_glow-a: calc(var(--glow-angle, 180deg) + var(--glow-drift) * 8deg);
+        --_glow-layers:
+            radial-gradient(
+                circle var(--_glow-r) at var(--_glow-x) var(--_glow-y),
+                transparent 78.2%,
+                color-mix(in oklab, var(--_glow-hot) 2%, transparent) 78.65%,
+                color-mix(in oklab, var(--_glow-hot) 8%, transparent) 78.96%,
+                color-mix(in oklab, var(--_glow-hot) 19%, transparent) 79.21%,
+                color-mix(in oklab, var(--_glow-hot) 35%, transparent) 79.42%,
+                color-mix(in oklab, var(--_glow-hot) 56%, transparent) 79.62%,
+                color-mix(in oklab, var(--_glow-hot) 77%, transparent) 79.78%,
+                color-mix(in oklab, var(--_glow-hot) 91%, transparent) 79.89%,
+                color-mix(in oklab, var(--_glow-hot) 98.5%, transparent) 79.96%,
+                var(--_glow-hot) 80%,
+                color-mix(in oklab, var(--_glow-hot) 98.5%, transparent) 80.04%,
+                color-mix(in oklab, var(--_glow-hot) 91%, transparent) 80.11%,
+                color-mix(in oklab, var(--_glow-hot) 77%, transparent) 80.22%,
+                color-mix(in oklab, var(--_glow-hot) 56%, transparent) 80.38%,
+                color-mix(in oklab, var(--_glow-hot) 35%, transparent) 80.58%,
+                color-mix(in oklab, var(--_glow-hot) 19%, transparent) 80.79%,
+                color-mix(in oklab, var(--_glow-hot) 8%, transparent) 81.04%,
+                color-mix(in oklab, var(--_glow-hot) 2%, transparent) 81.35%,
+                transparent 81.8%
+            ),
+            radial-gradient(
+                circle var(--_glow-r) at var(--_glow-x) var(--_glow-y),
+                transparent 71%,
+                color-mix(in oklab, var(--_glow-soft) 2%, transparent) 73%,
+                color-mix(in oklab, var(--_glow-soft) 8%, transparent) 74.36%,
+                color-mix(in oklab, var(--_glow-soft) 19%, transparent) 75.48%,
+                color-mix(in oklab, var(--_glow-soft) 35%, transparent) 76.44%,
+                color-mix(in oklab, var(--_glow-soft) 56%, transparent) 77.32%,
+                color-mix(in oklab, var(--_glow-soft) 77%, transparent) 78.04%,
+                color-mix(in oklab, var(--_glow-soft) 91%, transparent) 78.52%,
+                color-mix(in oklab, var(--_glow-soft) 98.5%, transparent) 78.84%,
+                var(--_glow-soft) 79%,
+                color-mix(in oklab, var(--_glow-soft) 98.5%, transparent) 79.16%,
+                color-mix(in oklab, var(--_glow-soft) 91%, transparent) 79.48%,
+                color-mix(in oklab, var(--_glow-soft) 77%, transparent) 79.96%,
+                color-mix(in oklab, var(--_glow-soft) 56%, transparent) 80.68%,
+                color-mix(in oklab, var(--_glow-soft) 35%, transparent) 81.56%,
+                color-mix(in oklab, var(--_glow-soft) 19%, transparent) 82.52%,
+                color-mix(in oklab, var(--_glow-soft) 8%, transparent) 83.64%,
+                color-mix(in oklab, var(--_glow-soft) 2%, transparent) 85%,
+                transparent 87%
+            ),
+            radial-gradient(
+                circle var(--_glow-r) at var(--_glow-x) var(--_glow-y),
+                transparent 52%,
+                color-mix(in oklab, var(--_glow-faint) 2%, transparent) 57.5%,
+                color-mix(in oklab, var(--_glow-faint) 8%, transparent) 61.24%,
+                color-mix(in oklab, var(--_glow-faint) 19%, transparent) 64.32%,
+                color-mix(in oklab, var(--_glow-faint) 35%, transparent) 66.96%,
+                color-mix(in oklab, var(--_glow-faint) 56%, transparent) 69.38%,
+                color-mix(in oklab, var(--_glow-faint) 77%, transparent) 71.36%,
+                color-mix(in oklab, var(--_glow-faint) 91%, transparent) 72.68%,
+                color-mix(in oklab, var(--_glow-faint) 98.5%, transparent)
+                    73.56%,
+                var(--_glow-faint) 74%,
+                color-mix(in oklab, var(--_glow-faint) 98.5%, transparent)
+                    74.44%,
+                color-mix(in oklab, var(--_glow-faint) 91%, transparent) 75.32%,
+                color-mix(in oklab, var(--_glow-faint) 77%, transparent) 76.64%,
+                color-mix(in oklab, var(--_glow-faint) 56%, transparent) 78.62%,
+                color-mix(in oklab, var(--_glow-faint) 35%, transparent) 81.04%,
+                color-mix(in oklab, var(--_glow-faint) 19%, transparent) 83.68%,
+                color-mix(in oklab, var(--_glow-faint) 8%, transparent) 86.76%,
+                color-mix(in oklab, var(--_glow-faint) 2%, transparent) 90.5%,
+                transparent 96%
+            );
+        --_glow-mask: conic-gradient(
+            from calc(var(--_glow-a) - 100deg) at var(--_glow-x) var(--_glow-y),
+            rgb(0 0 0 / 0) 0deg,
+            rgb(0 0 0 / 0.02) 25deg,
+            rgb(0 0 0 / 0.08) 42deg,
+            rgb(0 0 0 / 0.19) 56deg,
+            rgb(0 0 0 / 0.35) 68deg,
+            rgb(0 0 0 / 0.56) 79deg,
+            rgb(0 0 0 / 0.77) 88deg,
+            rgb(0 0 0 / 0.91) 94deg,
+            rgb(0 0 0 / 0.985) 98deg,
+            rgb(0 0 0 / 1) 100deg,
+            rgb(0 0 0 / 0.985) 102deg,
+            rgb(0 0 0 / 0.91) 106deg,
+            rgb(0 0 0 / 0.77) 112deg,
+            rgb(0 0 0 / 0.56) 121deg,
+            rgb(0 0 0 / 0.35) 132deg,
+            rgb(0 0 0 / 0.19) 144deg,
+            rgb(0 0 0 / 0.08) 158deg,
+            rgb(0 0 0 / 0.02) 175deg,
+            rgb(0 0 0 / 0) 200deg
+        );
+    }
+}
+
+@utility glow-aurora {
+    @apply glow;
+
+    &::after {
+        --_glow-ix: calc(var(--_glow-x) + (50% - var(--_glow-x)) * 0.4);
+        --_glow-iy: calc(var(--_glow-y) + (50% - var(--_glow-y)) * 0.4);
+        --_glow-layers:
+            radial-gradient(
+                calc(var(--_glow-w) * 0.8) calc(var(--_glow-h) * 1) at
+                    calc(var(--_glow-ix) - 18% + var(--glow-drift) * 10%)
+                    calc(var(--_glow-iy) - 6%),
+                var(--_glow-fade)
+            ),
+            radial-gradient(
+                calc(var(--_glow-w) * 0.8) calc(var(--_glow-h) * 0.9) at
+                    calc(var(--_glow-ix) + 18% - var(--glow-drift) * 12%)
+                    calc(var(--_glow-iy) + 8%),
+                var(--_glow-fade-t)
+            ),
+            radial-gradient(
+                calc(var(--_glow-w) * 0.6) calc(var(--_glow-h) * 0.7) at
+                    calc(var(--_glow-ix) + var(--glow-drift) * 6%)
+                    calc(var(--_glow-iy) + 18% - var(--glow-drift) * 8%),
+                var(--_glow-fade-soft)
+            );
+    }
+}
+
+@utility glow-mesh {
+    @apply glow;
+
+    &::after {
+        --_glow-m: calc(var(--glow-scale, 1) * 130%);
+        --_glow-layers:
+            radial-gradient(
+                var(--_glow-m) var(--_glow-m) at var(--_glow-x) var(--_glow-y),
+                var(--_glow-fade)
+            ),
+            radial-gradient(
+                var(--_glow-m) var(--_glow-m) at calc(100% - var(--_glow-x))
+                    calc(100% - var(--_glow-y)),
+                var(--_glow-fade-t)
+            );
+    }
+}
+
+@utility glow-dots {
+    @apply glow;
+
+    &::after {
+        --_glow-layers:
+            radial-gradient(
+                    circle,
+                    color-mix(in oklab, var(--_glow-base) 90%, transparent) 1px,
+                    transparent 1.5px
+                )
+                center / var(--glow-gap, 16px) var(--glow-gap, 16px),
+            radial-gradient(
+                calc(var(--_glow-w) * 0.9) calc(var(--_glow-h) * 0.9) at
+                    var(--_glow-x) var(--_glow-y),
+                var(--_glow-fade-soft)
+            );
+        --_glow-mask: radial-gradient(
+            calc(var(--_glow-w) * 1.2) calc(var(--_glow-h) * 1.4) at
+                var(--_glow-x) var(--_glow-y),
+            var(--_glow-fade-mask)
+        );
+    }
+}
+
+@utility glow-rim {
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+        --_glow-rim: color-mix(
+            in oklab,
+            var(--glow-color, var(--primary, oklch(0.6 0.15 258))),
+            white 25%
+        );
+        content: '';
+        position: absolute;
+        inset: var(--glow-rim-inset, 0);
+        z-index: -1;
+        padding: var(--glow-rim-width, 1px);
+        border-radius: inherit;
+        pointer-events: none;
+        background: radial-gradient(
+            calc(var(--glow-w, 90%) * var(--glow-scale, 1) * 1.4)
+                calc(var(--glow-h, 55%) * var(--glow-scale, 1) * 1.7) at
+                var(--glow-x, 50%) var(--glow-y, 0%),
+            var(--_glow-rim) 0%,
+            color-mix(in oklab, var(--_glow-rim) 74%, transparent) 19%,
+            color-mix(in oklab, var(--_glow-rim) 54%, transparent) 34%,
+            color-mix(in oklab, var(--_glow-rim) 38%, transparent) 47%,
+            color-mix(in oklab, var(--_glow-rim) 28%, transparent) 56.5%,
+            color-mix(in oklab, var(--_glow-rim) 19%, transparent) 65%,
+            color-mix(in oklab, var(--_glow-rim) 13%, transparent) 73%,
+            color-mix(in oklab, var(--_glow-rim) 7.5%, transparent) 80.2%,
+            color-mix(in oklab, var(--_glow-rim) 4.2%, transparent) 86.1%,
+            color-mix(in oklab, var(--_glow-rim) 2.1%, transparent) 91%,
+            color-mix(in oklab, var(--_glow-rim) 0.8%, transparent) 95.2%,
+            transparent 100%
+        );
+        -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+    }
+}
+
+@utility glow-animate {
+    @media (prefers-reduced-motion: no-preference) {
+        &::after {
+            animation: glow-drift var(--glow-duration, 9s) ease-in-out infinite
+                alternate;
+        }
+    }
+}
+
+@utility glow-at-top {
+    --glow-x: 50%;
+    --glow-y: 0%;
+    --glow-w: 90%;
+    --glow-h: 55%;
+    --glow-angle: 180deg;
+}
+
+@utility glow-at-bottom {
+    --glow-x: 50%;
+    --glow-y: 100%;
+    --glow-w: 90%;
+    --glow-h: 55%;
+    --glow-angle: 0deg;
+}
+
+@utility glow-at-left {
+    --glow-x: 0%;
+    --glow-y: 50%;
+    --glow-w: 55%;
+    --glow-h: 90%;
+    --glow-angle: 90deg;
+}
+
+@utility glow-at-right {
+    --glow-x: 100%;
+    --glow-y: 50%;
+    --glow-w: 55%;
+    --glow-h: 90%;
+    --glow-angle: 270deg;
+}
+
+@utility glow-at-top-left {
+    --glow-x: 0%;
+    --glow-y: 0%;
+    --glow-w: 75%;
+    --glow-h: 75%;
+    --glow-angle: 135deg;
+}
+
+@utility glow-at-top-right {
+    --glow-x: 100%;
+    --glow-y: 0%;
+    --glow-w: 75%;
+    --glow-h: 75%;
+    --glow-angle: 225deg;
+}
+
+@utility glow-at-bottom-left {
+    --glow-x: 0%;
+    --glow-y: 100%;
+    --glow-w: 75%;
+    --glow-h: 75%;
+    --glow-angle: 45deg;
+}
+
+@utility glow-at-bottom-right {
+    --glow-x: 100%;
+    --glow-y: 100%;
+    --glow-w: 75%;
+    --glow-h: 75%;
+    --glow-angle: 315deg;
+}
+
+@utility glow-at-center {
+    --glow-x: 50%;
+    --glow-y: 50%;
+    --glow-w: 60%;
+    --glow-h: 60%;
+    --glow-angle: 180deg;
+}
+
+@utility glow-x-* {
+    --glow-x: --value([percentage], [length], percentage);
+}
+
+@utility glow-y-* {
+    --glow-y: --value([percentage], [length], percentage);
+}
+
+@utility glow-angle-* {
+    --glow-angle: calc(--value(integer) * 1deg);
+    --glow-angle: --value([angle]);
+}
+
+@utility glow-color-* {
+    --glow-color: --value(--color-*, [color]);
+}
+
+@utility glow-tint-* {
+    --glow-tint: --value(--color-*, [color]);
+}
+
+@utility glow-scale-* {
+    --glow-scale: calc(--value(integer) / 100);
+}
+
+@utility glow-strength-* {
+    --glow-strength: calc(--value(integer) * 1%);
+}
+
+@keyframes glow-drift {
+    to {
+        --glow-drift: 1;
+        opacity: 0.75;
+    }
+}

@@ -1,0 +1,28 @@
+@property --fan-offset {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
+@utility fan {
+    display: grid;
+    place-items: center;
+
+    & > * {
+        --fan-offset: calc(
+            var(--sibling-index, sibling-index()) -
+                (var(--sibling-count, sibling-count()) + 1) / 2
+        );
+        grid-area: 1 / 1;
+        transform-origin: var(--fan-origin, 50% 150%);
+        rotate: calc(var(--fan-offset) * var(--fan-angle, 8deg));
+        translate: calc(
+                var(--fan-offset) * var(--fan-spread, 0px) +
+                    var(--fan-shift, 0px)
+            )
+            calc(
+                var(--fan-offset) * var(--fan-offset) * var(--fan-lift, 0px) +
+                    var(--fan-rise, 0px)
+            );
+    }
+}

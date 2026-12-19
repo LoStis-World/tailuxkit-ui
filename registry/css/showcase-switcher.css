@@ -1,0 +1,60 @@
+@keyframes sw-fill {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+[data-tlxk='showcase-switcher-trigger']::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--color-primary, currentColor);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+[data-tlxk='showcase-switcher-trigger'][data-active]::after {
+    animation: sw-fill var(--sw-dwell, 5s) linear forwards;
+}
+
+[data-tlxk='showcase-switcher']:hover
+    [data-tlxk='showcase-switcher-trigger'][data-active]::after,
+[data-tlxk='showcase-switcher']:focus-within
+    [data-tlxk='showcase-switcher-trigger'][data-active]::after,
+[data-tlxk='showcase-switcher'][data-sw-idle]
+    [data-tlxk='showcase-switcher-trigger'][data-active]::after {
+    animation-play-state: paused;
+}
+
+[data-tlxk='showcase-switcher-panel'] {
+    opacity: 0;
+    transition: opacity 0.5s
+        var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+[data-tlxk='showcase-switcher-panel'][data-active] {
+    opacity: 1;
+}
+
+[data-tlxk='showcase-switcher-panel']:not([data-active]) [data-tlxk],
+[data-tlxk='showcase-switcher-panel']:not([data-active]) [data-tlxk]::before,
+[data-tlxk='showcase-switcher-panel']:not([data-active]) [data-tlxk]::after {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-tlxk='showcase-switcher-trigger'][data-active]::after {
+        animation: none;
+        transform: scaleX(1);
+    }
+
+    [data-tlxk='showcase-switcher-panel'] {
+        transition-duration: 0.01ms;
+    }
+}

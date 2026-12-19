@@ -1,0 +1,226 @@
+@layer components {
+    .rich-text {
+        --rt-flow: var(--spacing-clamp-xs);
+        --rt-block: var(--spacing-clamp-sm);
+        --rt-lead: var(--spacing-clamp-md);
+        --rt-lead-major: var(--spacing-clamp-lg);
+
+        font-size: 1rem;
+        line-height: 1.7;
+        @apply text-foreground;
+
+        & :where(h1):not(:where(.not-rich-text, .not-rich-text *)) {
+            margin-block: 0 0.5em;
+            font-size: 1.5em;
+            line-height: 1.15;
+            font-family: var(--font-heading, inherit);
+            @apply font-semibold tracking-tight text-balance;
+        }
+
+        & :where(h2):not(:where(.not-rich-text, .not-rich-text *)) {
+            margin-top: var(--rt-lead-major);
+            margin-bottom: 0.6em;
+            font-size: 1.25em;
+            line-height: 1.25;
+            font-family: var(--font-heading, inherit);
+            @apply scroll-mt-20 font-semibold tracking-tight text-balance;
+        }
+
+        & :where(h3):not(:where(.not-rich-text, .not-rich-text *)) {
+            margin-top: var(--rt-lead);
+            margin-bottom: 0.5em;
+            font-size: 1.125em;
+            line-height: 1.35;
+            font-family: var(--font-heading, inherit);
+            @apply scroll-mt-20 font-medium tracking-tight text-balance;
+        }
+
+        & :where(h4):not(:where(.not-rich-text, .not-rich-text *)) {
+            margin-top: var(--rt-lead);
+            margin-bottom: 0.4em;
+            font-size: 1em;
+            line-height: 1.45;
+            font-family: var(--font-heading, inherit);
+            @apply scroll-mt-20 font-semibold;
+        }
+
+        & :where(p):not(:where(.not-rich-text, .not-rich-text *)) {
+            margin-block: var(--rt-flow);
+            @apply text-pretty;
+        }
+
+        & :where(a):not(:where(.not-rich-text, .not-rich-text *)) {
+            @apply font-medium text-(--primary-text,var(--primary)) underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary;
+        }
+
+        & :where(strong):not(:where(.not-rich-text, .not-rich-text *)) {
+            @apply font-semibold text-foreground;
+        }
+
+        & :where(ul, ol):not(:where(.not-rich-text, .not-rich-text *)) {
+            margin-block: var(--rt-flow);
+            padding-left: 1.6em;
+        }
+
+        & :where(ul):not(:where(.not-rich-text, .not-rich-text *)) {
+            @apply list-disc;
+        }
+
+        & :where(ol):not(:where(.not-rich-text, .not-rich-text *)) {
+            @apply list-decimal;
+        }
+
+        & :where(li):not(:where(.not-rich-text, .not-rich-text *)) {
+            margin-block: 0.35em;
+        }
+
+        & :where(li):not(:where(.not-rich-text, .not-rich-text *))::marker {
+            @apply text-muted-foreground;
+        }
+
+        &
+            :where(ul ul, ul ol, ol ul, ol ol):not(
+                :where(.not-rich-text, .not-rich-text *)
+            ) {
+            margin-block: 0.35em;
+        }
+
+        & :where(blockquote):not(:where(.not-rich-text, .not-rich-text *)) {
+            margin-block: var(--rt-block);
+            padding-left: 1em;
+            @apply border-l-2 border-border text-muted-foreground italic;
+        }
+
+        & :where(hr):not(:where(.not-rich-text, .not-rich-text *)) {
+            margin-block: var(--rt-block);
+            @apply border-border;
+        }
+
+        &
+            :where(:not(pre) > code):not(
+                :where(.not-rich-text, .not-rich-text *)
+            ) {
+            font-size: 0.85em;
+            @apply rounded-md border bg-muted px-1.5 py-0.5 font-mono;
+        }
+
+        & :where(pre):not(:where(.not-rich-text, .not-rich-text *)) {
+            margin-block: var(--rt-block);
+            padding: 1em;
+            font-size: 0.875em;
+            line-height: 1.6;
+            @apply overflow-x-auto rounded-lg border bg-card font-mono;
+        }
+
+        & :where(pre code):not(:where(.not-rich-text, .not-rich-text *)) {
+            font-size: inherit;
+            @apply border-0 bg-transparent p-0 text-inherit;
+        }
+
+        & :where(kbd):not(:where(.not-rich-text, .not-rich-text *)) {
+            font-size: 0.8em;
+            @apply rounded border border-b-2 bg-muted px-1.5 py-0.5 font-mono;
+        }
+
+        & :where(img, video):not(:where(.not-rich-text, .not-rich-text *)) {
+            margin-block: var(--rt-block);
+            @apply rounded-lg border;
+        }
+
+        & :where(figure):not(:where(.not-rich-text, .not-rich-text *)) {
+            margin-block: var(--rt-block);
+        }
+
+        & :where(figcaption):not(:where(.not-rich-text, .not-rich-text *)) {
+            margin-top: 0.6em;
+            font-size: 0.875em;
+            @apply text-muted-foreground;
+        }
+
+        & :where(table):not(:where(.not-rich-text, .not-rich-text *)) {
+            margin-block: var(--rt-block);
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+            text-align: left;
+        }
+
+        & :where(thead):not(:where(.not-rich-text, .not-rich-text *)) {
+            @apply border-b border-border;
+        }
+
+        & :where(th):not(:where(.not-rich-text, .not-rich-text *)) {
+            padding: 0.5em 0.75em;
+            @apply font-medium;
+        }
+
+        & :where(td):not(:where(.not-rich-text, .not-rich-text *)) {
+            padding: 0.5em 0.75em;
+            @apply border-b border-border text-muted-foreground;
+        }
+
+        & > :where(:first-child):not(:where(.not-rich-text, .not-rich-text *)) {
+            margin-top: 0;
+        }
+
+        & > :where(:last-child):not(:where(.not-rich-text, .not-rich-text *)) {
+            margin-bottom: 0;
+        }
+
+        &
+            :where(h2 + *, h3 + *, h4 + *, hr + *):not(
+                :where(.not-rich-text, .not-rich-text *)
+            ) {
+            margin-top: 0;
+        }
+    }
+}
+
+@utility rich-text-sm {
+    font-size: 0.875rem;
+    --rt-flow: var(--spacing-clamp-2xs);
+    --rt-block: var(--spacing-clamp-xs);
+    --rt-lead: var(--spacing-clamp-sm);
+    --rt-lead-major: var(--spacing-clamp-md);
+}
+
+@utility rich-text-lg {
+    font-size: 1.125rem;
+    --rt-flow: var(--spacing-clamp-sm);
+    --rt-block: var(--spacing-clamp-md);
+    --rt-lead: var(--spacing-clamp-lg);
+    --rt-lead-major: var(--spacing-clamp-xl);
+}
+
+@utility rich-text-xl {
+    font-size: 1.25rem;
+    --rt-flow: var(--spacing-clamp-md);
+    --rt-block: var(--spacing-clamp-lg);
+    --rt-lead: var(--spacing-clamp-xl);
+    --rt-lead-major: var(--spacing-clamp-2xl);
+}
+
+@utility rich-text-drop-cap {
+    --rt-drop-cap-lines: 3;
+    --rt-drop-cap-color: currentColor;
+
+    & > p:first-of-type::first-letter {
+        float: inline-start;
+        margin-block-start: 0.08em;
+        margin-inline-end: 0.08em;
+        font-size: calc(var(--rt-drop-cap-lines) * 1.9em);
+        font-weight: 600;
+        line-height: 0.75;
+        color: var(--rt-drop-cap-color);
+    }
+
+    @supports (initial-letter: 3) {
+        & > p:first-of-type::first-letter {
+            float: none;
+            margin-block-start: 0;
+            font-size: inherit;
+            line-height: inherit;
+            initial-letter: var(--rt-drop-cap-lines);
+        }
+    }
+}

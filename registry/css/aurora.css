@@ -1,0 +1,79 @@
+@utility aurora-layer-a {
+    background:
+        radial-gradient(
+            ellipse 70% 60% at 20% 25%,
+            var(--aurora-1, oklch(0.72 0.16 35)),
+            transparent
+        ),
+        radial-gradient(
+            ellipse 60% 65% at 78% 18%,
+            var(--aurora-2, oklch(0.68 0.17 330)),
+            transparent
+        ),
+        radial-gradient(
+            ellipse 75% 65% at 65% 82%,
+            var(--aurora-3, oklch(0.7 0.14 265)),
+            transparent
+        ),
+        radial-gradient(
+            ellipse 62% 60% at 26% 84%,
+            var(--aurora-4, oklch(0.76 0.12 205)),
+            transparent
+        );
+    filter: blur(var(--aurora-blur, 60px));
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: aurora-a;
+        animation-duration: calc(24s / var(--aurora-speed, 1));
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+        animation-play-state: var(--aurora-play, running);
+    }
+}
+
+@utility aurora-layer-b {
+    background:
+        radial-gradient(
+            ellipse 66% 70% at 72% 38%,
+            var(--aurora-2, oklch(0.68 0.17 330)),
+            transparent
+        ),
+        radial-gradient(
+            ellipse 70% 60% at 20% 55%,
+            var(--aurora-4, oklch(0.76 0.12 205)),
+            transparent
+        ),
+        radial-gradient(
+            ellipse 60% 66% at 55% 10%,
+            var(--aurora-1, oklch(0.72 0.16 35)),
+            transparent
+        ),
+        radial-gradient(
+            ellipse 64% 60% at 46% 94%,
+            var(--aurora-3, oklch(0.7 0.14 265)),
+            transparent
+        );
+    filter: blur(var(--aurora-blur, 60px));
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: aurora-b;
+        animation-duration: calc(31s / var(--aurora-speed, 1));
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+        animation-play-state: var(--aurora-play, running);
+    }
+}
+
+@keyframes aurora-a {
+    to {
+        transform: translate(-8%, 6%) scale(1.2) rotate(8deg);
+    }
+}
+
+@keyframes aurora-b {
+    to {
+        transform: translate(9%, -7%) scale(1.25) rotate(-10deg);
+    }
+}

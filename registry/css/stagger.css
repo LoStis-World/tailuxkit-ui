@@ -1,0 +1,13 @@
+@property --stagger-delay {
+    syntax: '<time>';
+    inherits: true;
+    initial-value: 0s;
+}
+
+@utility stagger {
+    & > * {
+        --stagger-delay: calc(
+            (var(--sibling-index, sibling-index()) - 1) * var(--stagger, 60ms)
+        );
+    }
+}

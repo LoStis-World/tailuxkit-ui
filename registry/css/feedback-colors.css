@@ -1,0 +1,44 @@
+@theme inline {
+    --color-success: var(
+        --success,
+        oklch(
+            from var(--background)
+                clamp(min(0.47, l - 0.43), (0.6 - l) * 1000, max(0.8, l + 0.45))
+                0.13 152
+        )
+    );
+    --color-success-foreground: var(
+        --success-foreground,
+        oklch(
+            from var(--background) clamp(0.18, (l - 0.6) * 1000, 0.99) 0.02 152
+        )
+    );
+    --color-warning: var(
+        --warning,
+        oklch(
+            from var(--background)
+                clamp(min(0.47, l - 0.43), (0.6 - l) * 1000, max(0.8, l + 0.45))
+                0.13 70
+        )
+    );
+    --color-warning-foreground: var(
+        --warning-foreground,
+        oklch(
+            from var(--background) clamp(0.18, (l - 0.6) * 1000, 0.99) 0.02 70
+        )
+    );
+    --color-info: var(
+        --info,
+        oklch(
+            from var(--background)
+                clamp(min(0.47, l - 0.43), (0.6 - l) * 1000, max(0.8, l + 0.45))
+                0.14 250
+        )
+    );
+    --color-info-foreground: var(
+        --info-foreground,
+        oklch(
+            from var(--background) clamp(0.18, (l - 0.6) * 1000, 0.99) 0.02 250
+        )
+    );
+}

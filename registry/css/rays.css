@@ -1,0 +1,44 @@
+@utility rays {
+    background-color: var(--rays-from, oklch(0.68 0.17 40));
+    background-image:
+        repeating-linear-gradient(
+            var(--rays-angle, 93deg),
+            transparent 0,
+            var(--rays-streak, oklch(1 0 0 / 0.07))
+                calc(var(--rays-pitch, 60px) * 0.1),
+            transparent calc(var(--rays-pitch, 60px) * 0.4),
+            transparent var(--rays-pitch, 60px)
+        ),
+        repeating-linear-gradient(
+            var(--rays-angle, 93deg),
+            transparent 0,
+            transparent calc(var(--rays-pitch, 60px) * 0.55),
+            var(--rays-shade, oklch(0 0 0 / 0.05))
+                calc(var(--rays-pitch, 60px) * 0.67),
+            transparent calc(var(--rays-pitch, 60px) * 0.78),
+            transparent var(--rays-pitch, 60px)
+        ),
+        linear-gradient(
+            var(--rays-angle, 93deg),
+            var(--rays-from, oklch(0.68 0.17 40)),
+            var(--rays-via, oklch(0.58 0.25 350)),
+            var(--rays-to, oklch(0.52 0.24 300))
+        );
+    background-repeat: repeat, repeat, no-repeat;
+}
+
+@utility rays-drift {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: rays-drift var(--rays-duration, 30s) linear infinite;
+    }
+}
+
+@keyframes rays-drift {
+    from {
+        background-position-x: 0, 0, 0;
+    }
+    to {
+        background-position-x:
+            var(--rays-pitch, 60px), var(--rays-pitch, 60px), 0;
+    }
+}

@@ -1,0 +1,67 @@
+@property --tr-sweep {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 1;
+}
+
+[data-tlxk='text-reveal'] {
+    --tr-soft: 0.13;
+    --tr-dim: color-mix(in oklab, currentColor 62%, transparent);
+    --tr-fill: currentColor;
+    --tr-accent: var(--tr-fill);
+}
+
+[data-tlxk='text-reveal'] [data-tr] {
+    --tr-at: calc(var(--tr-i) / var(--tr-den));
+    --tr-lit: clamp(
+        0,
+        calc(
+            (var(--tr-sweep) * (1 + var(--tr-soft)) - var(--tr-at)) /
+                var(--tr-soft)
+        ),
+        1
+    );
+    color: color-mix(
+        in oklab,
+        var(--tr-piece, var(--tr-fill)) calc(var(--tr-lit) * 100%),
+        var(--tr-dim)
+    );
+}
+
+[data-tlxk='text-reveal'] [data-tr='accent'] {
+    --tr-piece: var(--tr-accent);
+}
+
+[data-tlxk='text-reveal'][data-flash] [data-tr] {
+    color: color-mix(
+        in oklab,
+        var(--tr-flash) calc(var(--tr-lit) * (1 - var(--tr-lit)) * 400%),
+        color-mix(
+            in oklab,
+            var(--tr-piece, var(--tr-fill)) calc(var(--tr-lit) * 100%),
+            var(--tr-dim)
+        )
+    );
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        [data-tlxk='text-reveal'] {
+            animation-name: tr-sweep;
+            animation-duration: auto;
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: view();
+            animation-range: cover 12% cover 72%;
+        }
+    }
+}
+
+@keyframes tr-sweep {
+    from {
+        --tr-sweep: 0;
+    }
+    to {
+        --tr-sweep: 1;
+    }
+}

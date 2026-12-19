@@ -1,0 +1,82 @@
+@property --coverflow-progress {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
+@property --coverflow-active {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
+[data-tlxk='coverflow'] {
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    perspective: var(--coverflow-perspective, 1200px);
+}
+
+[data-tlxk='coverflow'][data-mode='glide'] {
+    --coverflow-active: calc(
+        var(--coverflow-progress, 0) * max(1, var(--cf-count, 1))
+    );
+}
+
+[data-tlxk='coverflow'] .coverflow-track {
+    display: grid;
+    grid-template-columns: 1fr;
+    place-items: center;
+    transform-style: preserve-3d;
+}
+
+[data-tlxk='coverflow-item'] {
+    grid-area: 1 / 1;
+    --cf-offset: calc(
+        mod(
+                var(--cf-position, 0) - var(--coverflow-active, 0) +
+                    max(1, var(--cf-count, 1)) / 2,
+                max(1, var(--cf-count, 1))
+            ) -
+            max(1, var(--cf-count, 1)) / 2
+    );
+    transform: translateX(
+            calc(var(--cf-offset) * var(--coverflow-spacing, 55%))
+        )
+        translateZ(
+            calc(abs(var(--cf-offset)) * var(--coverflow-depth, 10rem) * -1)
+        )
+        rotateY(
+            calc(
+                clamp(-1, var(--cf-offset), 1) * var(--coverflow-angle, 45deg) *
+                    -1
+            )
+        );
+    opacity: clamp(
+        0,
+        var(--coverflow-visible, 2) + 1 - abs(var(--cf-offset)),
+        1
+    );
+    z-index: round(nearest, 1 - abs(var(--cf-offset)), 1);
+}
+
+@keyframes coverflow-glide {
+    from {
+        --coverflow-progress: 0;
+    }
+    to {
+        --coverflow-progress: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-tlxk='coverflow'][data-mode='glide'] {
+        animation: coverflow-glide var(--coverflow-speed, 24s) linear infinite;
+        animation-direction: var(--coverflow-direction, normal);
+        animation-play-state: var(--coverflow-play, running);
+    }
+
+    [data-tlxk='coverflow'][data-mode='step'] {
+        transition: --coverflow-active 0.5s ease;
+    }
+}

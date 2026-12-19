@@ -1,0 +1,188 @@
+@property --mask-open {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+
+@utility image-mask-panels {
+    --image-mask-edge: rgb(0 0 0 / var(--mask-open));
+    --image-mask-panel: linear-gradient(
+        var(--image-mask-edge),
+        #000 var(--mask-fade, 40%),
+        #000 calc(100% - var(--mask-fade, 40%)),
+        var(--image-mask-edge)
+    );
+    mask-image:
+        var(--image-mask-panel), var(--image-mask-panel),
+        var(--image-mask-panel), var(--image-mask-panel);
+    mask-size: calc(
+            (100% - 3 * var(--mask-gap, 1rem) * (1 - var(--mask-open))) / 4 +
+                var(--mask-open) * 1px
+        )
+        calc(
+            var(--mask-length, 60%) + (100% - var(--mask-length, 60%)) *
+                var(--mask-open)
+        );
+    mask-position:
+        0 var(--mask-y-1, 80%),
+        calc(100% / 3) var(--mask-y-2, 30%),
+        calc(100% / 3 * 2) var(--mask-y-3, 70%),
+        100% var(--mask-y-4, 10%);
+    mask-repeat: no-repeat;
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: --mask-open var(--mask-duration, 0.9s)
+            var(--mask-ease, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+}
+
+@utility image-mask-steps {
+    @apply image-mask-panels;
+    --mask-fade: 0%;
+    --mask-length: 70%;
+    --mask-y-1: 100%;
+    --mask-y-2: 66%;
+    --mask-y-3: 33%;
+    --mask-y-4: 0%;
+}
+
+@utility image-mask-slats {
+    --image-mask-shut: calc(1 - var(--mask-open));
+    mask-image: linear-gradient(
+        var(--mask-angle, 90deg),
+        #000 40%,
+        #0000 40% calc(40% + 1% * var(--image-mask-shut)),
+        #000 calc(40% + 1% * var(--image-mask-shut)) 49%,
+        #0000 49% calc(49% + 2% * var(--image-mask-shut)),
+        #000 calc(49% + 2% * var(--image-mask-shut)) 58%,
+        #0000 58% calc(58% + 3% * var(--image-mask-shut)),
+        #000 calc(58% + 3% * var(--image-mask-shut)) 67%,
+        #0000 67% calc(67% + 4.5% * var(--image-mask-shut)),
+        #000 calc(67% + 4.5% * var(--image-mask-shut)) 76%,
+        #0000 76% calc(76% + 6% * var(--image-mask-shut)),
+        #000 calc(76% + 6% * var(--image-mask-shut)) 85%,
+        #0000 85% calc(85% + 7% * var(--image-mask-shut)),
+        #000 calc(85% + 7% * var(--image-mask-shut)) 94%,
+        #0000 94% calc(94% + 5% * var(--image-mask-shut)),
+        #000 calc(94% + 5% * var(--image-mask-shut))
+    );
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: --mask-open var(--mask-duration, 0.9s)
+            var(--mask-ease, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+}
+
+@utility image-mask-panes {
+    --image-mask-gap: calc(var(--mask-gap, 0.75rem) * (1 - var(--mask-open)));
+    mask-image:
+        linear-gradient(
+            90deg,
+            #000 calc(100% - var(--image-mask-gap)),
+            #0000 0
+        ),
+        linear-gradient(#000 calc(100% - var(--image-mask-gap)), #0000 0);
+    mask-size:
+        calc((100% + var(--image-mask-gap)) / var(--mask-cols, 4)) 100%,
+        100% calc((100% + var(--image-mask-gap)) / var(--mask-rows, 3));
+    mask-composite: intersect;
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: --mask-open var(--mask-duration, 0.9s)
+            var(--mask-ease, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+}
+
+@utility image-mask-mosaic {
+    --image-mask-tile: linear-gradient(#000, #000);
+    --image-mask-tile-size: calc(100% / 8 + 1px) calc(100% / 5 + 1px);
+    mask-image:
+        var(--image-mask-tile), var(--image-mask-tile), var(--image-mask-tile),
+        var(--image-mask-tile), var(--image-mask-tile), var(--image-mask-tile),
+        var(--image-mask-tile), var(--image-mask-tile), var(--image-mask-tile),
+        var(--image-mask-tile), var(--image-mask-tile), var(--image-mask-tile);
+    mask-size:
+        calc(50% + 50% * var(--mask-open) + 1px) 100%,
+        var(--image-mask-tile-size),
+        var(--image-mask-tile-size),
+        var(--image-mask-tile-size),
+        var(--image-mask-tile-size),
+        var(--image-mask-tile-size),
+        var(--image-mask-tile-size),
+        var(--image-mask-tile-size),
+        var(--image-mask-tile-size),
+        var(--image-mask-tile-size),
+        var(--image-mask-tile-size),
+        var(--image-mask-tile-size);
+    mask-position:
+        0 0,
+        calc(100% / 7 * 4) 0,
+        calc(100% / 7 * 4) 50%,
+        calc(100% / 7 * 4) 75%,
+        calc(100% / 7 * 4) 100%,
+        calc(100% / 7 * 5) 25%,
+        calc(100% / 7 * 5) 50%,
+        calc(100% / 7 * 5) 100%,
+        calc(100% / 7 * 6) 0,
+        calc(100% / 7 * 6) 75%,
+        100% 25%,
+        100% 100%;
+    mask-repeat: no-repeat;
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: --mask-open var(--mask-duration, 0.9s)
+            var(--mask-ease, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+}
+
+@utility image-mask-circles {
+    mask-image:
+        radial-gradient(
+            circle at 24% 46%,
+            #000 calc(24% + 78% * var(--mask-open)),
+            #0000 calc(24% + 78% * var(--mask-open) + 1px)
+        ),
+        radial-gradient(
+            circle at 62% 34%,
+            #000 calc(19% + 40% * var(--mask-open)),
+            #0000 calc(19% + 40% * var(--mask-open) + 1px)
+        ),
+        radial-gradient(
+            circle at 83% 72%,
+            #000 calc(17% + 40% * var(--mask-open)),
+            #0000 calc(17% + 40% * var(--mask-open) + 1px)
+        );
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: --mask-open var(--mask-duration, 0.9s)
+            var(--mask-ease, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+}
+
+@utility image-mask-rays {
+    --image-mask-gap: rgb(0 0 0 / calc((var(--mask-open) - 0.9) * 10));
+    mask-image: repeating-conic-gradient(
+        from var(--mask-angle, -86deg) at var(--mask-origin, 50% 100%),
+        #000 0 calc(12deg + 8deg * var(--mask-open)),
+        var(--image-mask-gap) calc(12.2deg + 8deg * var(--mask-open)) 20deg
+    );
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: --mask-open var(--mask-duration, 0.9s)
+            var(--mask-ease, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+}
+
+@utility image-mask-ellipse {
+    --image-mask-reach: calc(100% * var(--mask-open));
+    mask-image: radial-gradient(
+        150% 150% at var(--mask-origin, 50% 100%),
+        #000 calc(var(--image-mask-reach) - 1px),
+        #0000 var(--image-mask-reach)
+    );
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: --mask-open var(--mask-duration, 0.75s)
+            var(--mask-ease, cubic-bezier(0.77, 0, 0.175, 1));
+    }
+}

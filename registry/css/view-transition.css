@@ -1,0 +1,1621 @@
+@property --vt-run {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+@property --vt-open {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-group(root) {
+        animation-duration: 0.25s;
+        animation-timing-function: var(
+            --ease-emphasized,
+            cubic-bezier(0.16, 1, 0.3, 1)
+        );
+    }
+
+    [data-vt='fade']::view-transition-old(root) {
+        animation: vt-fade-out 0.15s both;
+    }
+    [data-vt='fade']::view-transition-new(root) {
+        animation: vt-fade-in 0.25s both;
+    }
+
+    [data-vt='slide']::view-transition-old(root) {
+        animation:
+            vt-fade-out 0.15s both,
+            vt-slide-out-left 0.3s both;
+    }
+    [data-vt='slide']::view-transition-new(root) {
+        animation:
+            vt-fade-in 0.25s 0.03s both,
+            vt-slide-in-right 0.3s both;
+    }
+
+    [data-vt='slide-back']::view-transition-old(root) {
+        animation:
+            vt-fade-out 0.15s both,
+            vt-slide-out-right 0.3s both;
+    }
+    [data-vt='slide-back']::view-transition-new(root) {
+        animation:
+            vt-fade-in 0.25s 0.03s both,
+            vt-slide-in-left 0.3s both;
+    }
+
+    [data-vt='slide-up']::view-transition-old(root) {
+        animation: vt-fade-out 0.25s both;
+    }
+    [data-vt='slide-up']::view-transition-new(root) {
+        animation:
+            vt-fade-in 0.25s both,
+            vt-slide-in-up 0.3s
+                var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1)) both;
+    }
+
+    [data-vt='zoom']::view-transition-old(root) {
+        animation:
+            vt-fade-out 0.15s both,
+            vt-zoom-out 0.25s both;
+    }
+    [data-vt='zoom']::view-transition-new(root) {
+        animation:
+            vt-fade-in 0.25s both,
+            vt-zoom-in 0.4s
+                var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+    }
+
+    [data-vt='flip']::view-transition-old(root) {
+        animation: vt-flip-out 0.28s ease-out both;
+    }
+    [data-vt='flip']::view-transition-new(root) {
+        animation: vt-flip-in 0.28s 0.24s ease-out both;
+    }
+
+    [data-vt='blur']::view-transition-old(root) {
+        animation: vt-blur-out 0.25s both;
+    }
+    [data-vt='blur']::view-transition-new(root) {
+        animation: vt-blur-in 0.4s both;
+    }
+
+    [data-vt='curve']::view-transition-image-pair(root) {
+        isolation: auto;
+    }
+    [data-vt='curve']::view-transition-old(root) {
+        animation: vt-curve-recede 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+    [data-vt='curve']::view-transition-new(root) {
+        mix-blend-mode: normal;
+        animation: vt-curve-rise 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+
+    [data-vt='curtain']::view-transition-group(root) {
+        background: var(--vt-curtain, var(--primary, #111));
+    }
+    [data-vt='curtain']::view-transition-image-pair(root) {
+        isolation: auto;
+    }
+    [data-vt='curtain']::view-transition-old(root) {
+        mix-blend-mode: normal;
+        animation: vt-curtain-cover 1s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+    [data-vt='curtain']::view-transition-new(root) {
+        mix-blend-mode: normal;
+        animation: vt-curtain-reveal 1s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+
+    [data-vt='box']::view-transition-image-pair(root),
+    [data-vt='diagonal']::view-transition-image-pair(root),
+    [data-vt='stack']::view-transition-image-pair(root),
+    [data-vt='sweep']::view-transition-image-pair(root) {
+        isolation: auto;
+    }
+    [data-vt='box']::view-transition-old(root) {
+        mix-blend-mode: normal;
+        animation: vt-box-leave 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+    [data-vt='box']::view-transition-new(root) {
+        mix-blend-mode: normal;
+        animation: vt-box-open 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+
+    [data-vt='diagonal']::view-transition-group(root) {
+        background: var(--background, #0a0a0a);
+    }
+    [data-vt='diagonal']::view-transition-old(root) {
+        mix-blend-mode: normal;
+        animation: vt-diagonal-leave 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+    [data-vt='diagonal']::view-transition-new(root) {
+        mix-blend-mode: normal;
+        animation: vt-diagonal-open 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+
+    [data-vt='stack']::view-transition-group(root) {
+        background: var(--vt-stack, #0a0a0a);
+    }
+    [data-vt='stack']::view-transition-old(root) {
+        mix-blend-mode: normal;
+        animation: vt-stack-out 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+    [data-vt='stack']::view-transition-new(root) {
+        mix-blend-mode: normal;
+        animation: vt-stack-in 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+
+    [data-vt='sweep']::view-transition-group(root) {
+        background: var(--vt-sweep, #0a0a0a);
+    }
+    [data-vt='sweep']::view-transition-old(root),
+    [data-vt='sweep']::view-transition-new(root) {
+        mix-blend-mode: normal;
+        mask: linear-gradient(to top, #000 40%, transparent 60%) 0 0 / 100% 300%
+            no-repeat;
+    }
+    [data-vt='sweep']::view-transition-old(root) {
+        mask-image: linear-gradient(to top, transparent 40%, #000 60%);
+        animation: vt-sweep-out 1s linear both;
+    }
+    [data-vt='sweep']::view-transition-new(root) {
+        animation: vt-sweep-in 1s linear both;
+    }
+
+    [data-vt='tear']::view-transition-image-pair(root),
+    [data-vt='zip']::view-transition-image-pair(root),
+    [data-vt='glide']::view-transition-image-pair(root),
+    [data-vt='silk']::view-transition-image-pair(root),
+    [data-vt='hairline']::view-transition-image-pair(root),
+    [data-vt='arch']::view-transition-image-pair(root),
+    [data-vt='gallery']::view-transition-image-pair(root),
+    [data-vt='peel']::view-transition-image-pair(root),
+    [data-vt='poster']::view-transition-image-pair(root),
+    [data-vt='wave']::view-transition-image-pair(root),
+    [data-vt='cube']::view-transition-image-pair(root),
+    [data-vt='tv']::view-transition-image-pair(root),
+    [data-vt='columns']::view-transition-image-pair(root) {
+        isolation: auto;
+    }
+    [data-vt='tear']::view-transition-group(root) {
+        background: var(--vt-tear, #fff);
+    }
+    [data-vt='tear']::view-transition-old(root),
+    [data-vt='tear']::view-transition-new(root) {
+        --vt-edge: 0%;
+        --vt-gap:
+            calc(
+                    51% -
+                        (
+                            clamp(0, var(--vt-run) - 0, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                0%,
+            calc(
+                    48.5% -
+                        (
+                            clamp(0, var(--vt-run) - 0.1, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                10%,
+            calc(
+                    50.5% -
+                        (
+                            clamp(0, var(--vt-run) - 0.2, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                20%,
+            calc(
+                    47% -
+                        (
+                            clamp(0, var(--vt-run) - 0.3, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                30%,
+            calc(
+                    49.5% -
+                        (
+                            clamp(0, var(--vt-run) - 0.4, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                40%,
+            calc(
+                    51.5% -
+                        (
+                            clamp(0, var(--vt-run) - 0.5, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                50%,
+            calc(
+                    49% -
+                        (
+                            clamp(0, var(--vt-run) - 0.6, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                60%,
+            calc(
+                    52.5% -
+                        (
+                            clamp(0, var(--vt-run) - 0.7, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                70%,
+            calc(
+                    50% -
+                        (
+                            clamp(0, var(--vt-run) - 0.8, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                80%,
+            calc(
+                    47.5% -
+                        (
+                            clamp(0, var(--vt-run) - 0.9, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                90%,
+            calc(
+                    50% -
+                        (
+                            clamp(0, var(--vt-run) - 1, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                100%,
+            calc(
+                    50% +
+                        (
+                            clamp(0, var(--vt-run) - 1, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                100%,
+            calc(
+                    47.5% +
+                        (
+                            clamp(0, var(--vt-run) - 0.9, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                90%,
+            calc(
+                    50% +
+                        (
+                            clamp(0, var(--vt-run) - 0.8, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                80%,
+            calc(
+                    52.5% +
+                        (
+                            clamp(0, var(--vt-run) - 0.7, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                70%,
+            calc(
+                    49% +
+                        (
+                            clamp(0, var(--vt-run) - 0.6, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                60%,
+            calc(
+                    51.5% +
+                        (
+                            clamp(0, var(--vt-run) - 0.5, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                50%,
+            calc(
+                    49.5% +
+                        (
+                            clamp(0, var(--vt-run) - 0.4, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                40%,
+            calc(
+                    47% +
+                        (
+                            clamp(0, var(--vt-run) - 0.3, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                30%,
+            calc(
+                    50.5% +
+                        (
+                            clamp(0, var(--vt-run) - 0.2, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                20%,
+            calc(
+                    48.5% +
+                        (
+                            clamp(0, var(--vt-run) - 0.1, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                10%,
+            calc(
+                    51% +
+                        (
+                            clamp(0, var(--vt-run) - 0, 0.4) *
+                                (5% + var(--vt-edge)) + var(--vt-open) * 60%
+                        )
+                )
+                0%;
+        mix-blend-mode: normal;
+        clip-path: polygon(var(--vt-gap));
+        animation: vt-tear 1.1s linear both;
+    }
+    [data-vt='tear']::view-transition-old(root) {
+        --vt-edge: 3%;
+        clip-path: polygon(
+            evenodd,
+            0 0,
+            100% 0,
+            100% 100%,
+            0 100%,
+            0 0,
+            var(--vt-gap)
+        );
+    }
+
+    [data-vt='zip']::view-transition-group(root) {
+        background: var(--vt-zip, #a3a3a3);
+    }
+    [data-vt='zip']::view-transition-old(root),
+    [data-vt='zip']::view-transition-new(root) {
+        --vt-edge: 0%;
+        --vt-gap:
+            calc(
+                    48.8% -
+                        (
+                            clamp(0, var(--vt-run) - 0, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                0%,
+            calc(
+                    51.2% -
+                        (
+                            clamp(0, var(--vt-run) - 0.06, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.06) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                6.3%,
+            calc(
+                    48.8% -
+                        (
+                            clamp(0, var(--vt-run) - 0.13, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.13) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                12.5%,
+            calc(
+                    51.2% -
+                        (
+                            clamp(0, var(--vt-run) - 0.19, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.19) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                18.8%,
+            calc(
+                    48.8% -
+                        (
+                            clamp(0, var(--vt-run) - 0.25, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.25) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                25%,
+            calc(
+                    51.2% -
+                        (
+                            clamp(0, var(--vt-run) - 0.31, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.31) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                31.3%,
+            calc(
+                    48.8% -
+                        (
+                            clamp(0, var(--vt-run) - 0.38, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.38) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                37.5%,
+            calc(
+                    51.2% -
+                        (
+                            clamp(0, var(--vt-run) - 0.44, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.44) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                43.8%,
+            calc(
+                    48.8% -
+                        (
+                            clamp(0, var(--vt-run) - 0.5, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.5) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                50%,
+            calc(
+                    51.2% -
+                        (
+                            clamp(0, var(--vt-run) - 0.56, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.56) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                56.3%,
+            calc(
+                    48.8% -
+                        (
+                            clamp(0, var(--vt-run) - 0.63, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.63) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                62.5%,
+            calc(
+                    51.2% -
+                        (
+                            clamp(0, var(--vt-run) - 0.69, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.69) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                68.8%,
+            calc(
+                    48.8% -
+                        (
+                            clamp(0, var(--vt-run) - 0.75, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.75) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                75%,
+            calc(
+                    51.2% -
+                        (
+                            clamp(0, var(--vt-run) - 0.81, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.81) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                81.3%,
+            calc(
+                    48.8% -
+                        (
+                            clamp(0, var(--vt-run) - 0.88, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.88) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                87.5%,
+            calc(
+                    51.2% -
+                        (
+                            clamp(0, var(--vt-run) - 0.94, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.94) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                93.8%,
+            calc(
+                    48.8% -
+                        (
+                            clamp(0, var(--vt-run) - 1, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 1) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                100%,
+            calc(
+                    48.8% +
+                        (
+                            clamp(0, var(--vt-run) - 1, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 1) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                100%,
+            calc(
+                    51.2% +
+                        (
+                            clamp(0, var(--vt-run) - 0.94, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.94) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                93.8%,
+            calc(
+                    48.8% +
+                        (
+                            clamp(0, var(--vt-run) - 0.88, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.88) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                87.5%,
+            calc(
+                    51.2% +
+                        (
+                            clamp(0, var(--vt-run) - 0.81, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.81) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                81.3%,
+            calc(
+                    48.8% +
+                        (
+                            clamp(0, var(--vt-run) - 0.75, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.75) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                75%,
+            calc(
+                    51.2% +
+                        (
+                            clamp(0, var(--vt-run) - 0.69, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.69) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                68.8%,
+            calc(
+                    48.8% +
+                        (
+                            clamp(0, var(--vt-run) - 0.63, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.63) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                62.5%,
+            calc(
+                    51.2% +
+                        (
+                            clamp(0, var(--vt-run) - 0.56, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.56) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                56.3%,
+            calc(
+                    48.8% +
+                        (
+                            clamp(0, var(--vt-run) - 0.5, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.5) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                50%,
+            calc(
+                    51.2% +
+                        (
+                            clamp(0, var(--vt-run) - 0.44, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.44) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                43.8%,
+            calc(
+                    48.8% +
+                        (
+                            clamp(0, var(--vt-run) - 0.38, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.38) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                37.5%,
+            calc(
+                    51.2% +
+                        (
+                            clamp(0, var(--vt-run) - 0.31, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.31) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                31.3%,
+            calc(
+                    48.8% +
+                        (
+                            clamp(0, var(--vt-run) - 0.25, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.25) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                25%,
+            calc(
+                    51.2% +
+                        (
+                            clamp(0, var(--vt-run) - 0.19, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.19) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                18.8%,
+            calc(
+                    48.8% +
+                        (
+                            clamp(0, var(--vt-run) - 0.13, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.13) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                12.5%,
+            calc(
+                    51.2% +
+                        (
+                            clamp(0, var(--vt-run) - 0.06, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0.06) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                6.3%,
+            calc(
+                    48.8% +
+                        (
+                            clamp(0, var(--vt-run) - 0, 1) * 16% +
+                                min(1, max(0, var(--vt-run) - 0) * 9) *
+                                var(--vt-edge) + var(--vt-open) * 60%
+                        )
+                )
+                0%;
+        mix-blend-mode: normal;
+        clip-path: polygon(var(--vt-gap));
+        animation: vt-zip 1.1s linear both;
+    }
+    [data-vt='zip']::view-transition-old(root) {
+        --vt-edge: 1.1%;
+        clip-path: polygon(
+            evenodd,
+            0 0,
+            100% 0,
+            100% 100%,
+            0 100%,
+            0 0,
+            var(--vt-gap)
+        );
+    }
+
+    [data-vt='tv']::view-transition-group(root) {
+        background: var(--vt-tv, #050505);
+    }
+    [data-vt='tv']::view-transition-old(root) {
+        mix-blend-mode: normal;
+        animation: vt-tv-off 0.45s both;
+    }
+    [data-vt='tv']::view-transition-new(root) {
+        mix-blend-mode: normal;
+        animation: vt-tv-on 0.45s 0.5s both;
+    }
+
+    [data-vt='columns']::view-transition-group(root) {
+        background: var(--background, #0a0a0a);
+    }
+    [data-vt='columns']::view-transition-old(root) {
+        mix-blend-mode: normal;
+        animation: vt-columns-leave 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+    [data-vt='columns']::view-transition-new(root) {
+        --vt-c1: calc(
+            50% + 50% * cos(180deg * clamp(0, (var(--vt-run) - 0.1) / 0.62, 1))
+        );
+        --vt-c2: calc(
+            50% + 50% * cos(180deg * clamp(0, (var(--vt-run) - 0) / 0.45, 1))
+        );
+        --vt-c3: calc(
+            50% + 50% * cos(180deg * clamp(0, (var(--vt-run) - 0.2) / 0.8, 1))
+        );
+        --vt-c4: calc(
+            50% + 50% * cos(180deg * clamp(0, (var(--vt-run) - 0.04) / 0.56, 1))
+        );
+        --vt-c5: calc(
+            50% + 50% * cos(180deg * clamp(0, (var(--vt-run) - 0) / 0.95, 1))
+        );
+        --vt-c6: calc(
+            50% + 50% * cos(180deg * clamp(0, (var(--vt-run) - 0.26) / 0.5, 1))
+        );
+        --vt-c7: calc(
+            50% + 50% * cos(180deg * clamp(0, (var(--vt-run) - 0.06) / 0.74, 1))
+        );
+        --vt-c8: calc(
+            50% + 50% * cos(180deg * clamp(0, (var(--vt-run) - 0.16) / 0.42, 1))
+        );
+        mix-blend-mode: normal;
+        clip-path: polygon(
+            0 100%,
+            0% var(--vt-c1),
+            12.5% var(--vt-c1),
+            12.5% var(--vt-c2),
+            25% var(--vt-c2),
+            25% var(--vt-c3),
+            37.5% var(--vt-c3),
+            37.5% var(--vt-c4),
+            50% var(--vt-c4),
+            50% var(--vt-c5),
+            62.5% var(--vt-c5),
+            62.5% var(--vt-c6),
+            75% var(--vt-c6),
+            75% var(--vt-c7),
+            87.5% var(--vt-c7),
+            87.5% var(--vt-c8),
+            100% var(--vt-c8),
+            100% 100%
+        );
+        animation: vt-run 1.1s linear both;
+    }
+
+    [data-vt='peel']::view-transition-group(root) {
+        background: linear-gradient(
+            135deg,
+            color-mix(in oklab, var(--vt-peel, #fff) 80%, #000)
+                calc(100% - 200% * var(--vt-run)),
+            var(--vt-peel, #fff) calc(100% - 135% * var(--vt-run)),
+            color-mix(in oklab, var(--vt-peel, #fff) 60%, #000)
+                calc(100% - 100% * var(--vt-run))
+        );
+        animation: vt-run 1s cubic-bezier(0.45, 0, 0.55, 1) both;
+    }
+    [data-vt='peel']::view-transition-old(root),
+    [data-vt='peel']::view-transition-new(root) {
+        --vt-fold: calc(100% - var(--vt-run) * (100vw + 100vh));
+        mix-blend-mode: normal;
+        animation: vt-run 1s cubic-bezier(0.45, 0, 0.55, 1) both;
+    }
+    [data-vt='peel']::view-transition-old(root) {
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% max(0%, var(--vt-fold)),
+            max(0%, var(--vt-fold)) max(0%, var(--vt-fold)),
+            max(0%, var(--vt-fold)) 100%,
+            0 100%
+        );
+    }
+    [data-vt='peel']::view-transition-new(root) {
+        clip-path: polygon(100% var(--vt-fold), 100% 100%, var(--vt-fold) 100%);
+    }
+
+    [data-vt='poster']::view-transition-old(root) {
+        z-index: 1;
+        transform-origin: 3% 3%;
+        mix-blend-mode: normal;
+        animation: vt-poster-fall 1.1s both;
+    }
+    [data-vt='poster']::view-transition-new(root) {
+        mix-blend-mode: normal;
+        animation: vt-poster-behind 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+
+    [data-vt='wave']::view-transition-group(root) {
+        background: var(
+            --vt-wave,
+            color-mix(in oklab, var(--primary, #3b82f6) 45%, #fff)
+        );
+    }
+    [data-vt='wave']::view-transition-old(root),
+    [data-vt='wave']::view-transition-new(root) {
+        --vt-level: calc(114% - 120% * var(--vt-run));
+        mix-blend-mode: normal;
+        animation: vt-run 1.1s cubic-bezier(0.5, 0, 0.4, 1) both;
+    }
+    [data-vt='wave']::view-transition-old(root) {
+        clip-path: polygon(
+            0 0,
+            0%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 70deg)
+                ),
+            4.17%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 93deg)
+                ),
+            8.33%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 115deg)
+                ),
+            12.5%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 138deg)
+                ),
+            16.67%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 160deg)
+                ),
+            20.83%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 183deg)
+                ),
+            25%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 205deg)
+                ),
+            29.17%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 228deg)
+                ),
+            33.33%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 250deg)
+                ),
+            37.5%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 273deg)
+                ),
+            41.67%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 295deg)
+                ),
+            45.83%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 318deg)
+                ),
+            50%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 340deg)
+                ),
+            54.17%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 363deg)
+                ),
+            58.33%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 385deg)
+                ),
+            62.5%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 408deg)
+                ),
+            66.67%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 430deg)
+                ),
+            70.83%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 453deg)
+                ),
+            75%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 475deg)
+                ),
+            79.17%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 498deg)
+                ),
+            83.33%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 520deg)
+                ),
+            87.5%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 543deg)
+                ),
+            91.67%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 565deg)
+                ),
+            95.83%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 588deg)
+                ),
+            100%
+                calc(
+                    var(--vt-level) - 8% + 5% *
+                        sin(var(--vt-run) * 420deg + 610deg)
+                ),
+            100% 0
+        );
+    }
+    [data-vt='wave']::view-transition-new(root) {
+        clip-path: polygon(
+            0 100%,
+            0% calc(var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 0deg)),
+            4.17%
+                calc(var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 23deg)),
+            8.33%
+                calc(var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 45deg)),
+            12.5%
+                calc(var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 68deg)),
+            16.67%
+                calc(var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 90deg)),
+            20.83%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 113deg)
+                ),
+            25%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 135deg)
+                ),
+            29.17%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 158deg)
+                ),
+            33.33%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 180deg)
+                ),
+            37.5%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 203deg)
+                ),
+            41.67%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 225deg)
+                ),
+            45.83%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 248deg)
+                ),
+            50%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 270deg)
+                ),
+            54.17%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 293deg)
+                ),
+            58.33%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 315deg)
+                ),
+            62.5%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 338deg)
+                ),
+            66.67%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 360deg)
+                ),
+            70.83%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 383deg)
+                ),
+            75%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 405deg)
+                ),
+            79.17%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 428deg)
+                ),
+            83.33%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 450deg)
+                ),
+            87.5%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 473deg)
+                ),
+            91.67%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 495deg)
+                ),
+            95.83%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 518deg)
+                ),
+            100%
+                calc(
+                    var(--vt-level) + 5% * sin(var(--vt-run) * 420deg + 540deg)
+                ),
+            100% 100%
+        );
+    }
+
+    [data-vt='cube']::view-transition-group(root) {
+        background: var(--vt-cube, #050505);
+    }
+    [data-vt='cube']::view-transition-old(root) {
+        backface-visibility: hidden;
+        mix-blend-mode: normal;
+        animation: vt-cube-out 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+    [data-vt='cube']::view-transition-new(root) {
+        backface-visibility: hidden;
+        mix-blend-mode: normal;
+        animation: vt-cube-in 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+
+    [data-vt='glide']::view-transition-group(root) {
+        background: var(--vt-glide, #050505);
+    }
+    [data-vt='glide']::view-transition-old(root) {
+        mix-blend-mode: normal;
+        animation: vt-glide-out var(--vt-glide-time, 1.2s)
+            cubic-bezier(0.76, 0, 0.24, 1) both;
+    }
+    [data-vt='glide']::view-transition-new(root) {
+        mix-blend-mode: normal;
+        animation: vt-glide-in var(--vt-glide-time, 1.2s)
+            cubic-bezier(0.76, 0, 0.24, 1) both;
+    }
+
+    [data-vt='silk']::view-transition-old(root) {
+        mix-blend-mode: normal;
+        animation: none;
+    }
+    [data-vt='silk']::view-transition-new(root) {
+        mix-blend-mode: normal;
+        mask-image: linear-gradient(
+            115deg,
+            #000 calc(170% * var(--vt-run) - 70%),
+            transparent calc(170% * var(--vt-run))
+        );
+        animation:
+            vt-run 1.3s cubic-bezier(0.45, 0, 0.35, 1) both,
+            vt-settle 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    [data-vt='hairline']::view-transition-group(root) {
+        background: var(--vt-hairline, var(--foreground, #fff));
+    }
+    [data-vt='hairline']::view-transition-old(root) {
+        mix-blend-mode: normal;
+        clip-path: polygon(
+            evenodd,
+            0 0,
+            100% 0,
+            100% 100%,
+            0 100%,
+            0 0,
+            calc(50% - 50% * var(--vt-open) - 1px) 0,
+            calc(50% + 50% * var(--vt-open) + 1px) 0,
+            calc(50% + 50% * var(--vt-open) + 1px) calc(100% * var(--vt-run)),
+            calc(50% - 50% * var(--vt-open) - 1px) calc(100% * var(--vt-run)),
+            calc(50% - 50% * var(--vt-open) - 1px) 0
+        );
+        animation: vt-hairline 1.3s both;
+    }
+    [data-vt='hairline']::view-transition-new(root) {
+        mix-blend-mode: normal;
+        clip-path: polygon(
+            calc(50% - 50% * var(--vt-open)) 0,
+            calc(50% + 50% * var(--vt-open)) 0,
+            calc(50% + 50% * var(--vt-open)) 100%,
+            calc(50% - 50% * var(--vt-open)) 100%
+        );
+        animation: vt-hairline 1.3s both;
+    }
+
+    [data-vt='arch']::view-transition-old(root) {
+        mix-blend-mode: normal;
+        animation: vt-arch-leave 1.3s cubic-bezier(0.76, 0, 0.24, 1) both;
+    }
+    [data-vt='arch']::view-transition-new(root) {
+        mix-blend-mode: normal;
+        animation: vt-arch-open 1.3s both;
+    }
+
+    [data-vt='gallery']::view-transition-group(root) {
+        background: var(--vt-gallery, var(--muted, #1a1a1a));
+    }
+    [data-vt='gallery']::view-transition-old(root) {
+        mix-blend-mode: normal;
+        animation: vt-gallery-out 1.3s both;
+    }
+    [data-vt='gallery']::view-transition-new(root) {
+        mix-blend-mode: normal;
+        animation: vt-gallery-in 1.3s both;
+    }
+
+    [data-vt='theme']::view-transition-image-pair(root) {
+        isolation: auto;
+    }
+    [data-vt='theme']::view-transition-old(root) {
+        animation: none;
+        mix-blend-mode: normal;
+    }
+    [data-vt='theme']::view-transition-new(root) {
+        mix-blend-mode: normal;
+        animation: vt-theme-wipe 0.4s
+            var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1)) both;
+    }
+}
+
+@keyframes vt-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+@keyframes vt-fade-out {
+    to {
+        opacity: 0;
+    }
+}
+@keyframes vt-slide-in-right {
+    from {
+        transform: translateX(2rem);
+    }
+}
+@keyframes vt-slide-out-left {
+    to {
+        transform: translateX(-2rem);
+    }
+}
+@keyframes vt-slide-in-left {
+    from {
+        transform: translateX(-2rem);
+    }
+}
+@keyframes vt-slide-out-right {
+    to {
+        transform: translateX(2rem);
+    }
+}
+@keyframes vt-slide-in-up {
+    from {
+        transform: translateY(2rem);
+    }
+}
+@keyframes vt-zoom-in {
+    from {
+        transform: scale(0.96);
+    }
+}
+@keyframes vt-zoom-out {
+    to {
+        transform: scale(1.02);
+    }
+}
+@keyframes vt-flip-in {
+    from {
+        transform: perspective(1200px) rotateY(-90deg);
+        opacity: 0;
+    }
+}
+@keyframes vt-flip-out {
+    to {
+        transform: perspective(1200px) rotateY(90deg);
+        opacity: 0;
+    }
+}
+@keyframes vt-blur-in {
+    from {
+        filter: blur(12px);
+        opacity: 0;
+    }
+}
+@keyframes vt-blur-out {
+    to {
+        filter: blur(12px);
+        opacity: 0;
+    }
+}
+@keyframes vt-curve-rise {
+    from {
+        clip-path: ellipse(70% 0% at 50% 100%);
+    }
+    to {
+        clip-path: ellipse(100% 125% at 50% 100%);
+    }
+}
+@keyframes vt-curve-recede {
+    to {
+        transform: scale(0.96);
+        filter: brightness(0.7);
+    }
+}
+@keyframes vt-box-leave {
+    to {
+        transform: translateY(-12%);
+    }
+}
+@keyframes vt-box-open {
+    from {
+        clip-path: inset(50% 50% round 1.5rem);
+    }
+    35% {
+        clip-path: inset(36% 34% round 1.5rem);
+    }
+    to {
+        clip-path: inset(0 round 0);
+    }
+}
+@keyframes vt-diagonal-leave {
+    to {
+        transform: translateX(6%);
+        opacity: 0.2;
+    }
+}
+@keyframes vt-diagonal-open {
+    from {
+        clip-path: polygon(-40% 0, 0 0, -40% 100%, -40% 100%);
+    }
+    to {
+        clip-path: polygon(-40% 0, 140% 0, 100% 100%, -40% 100%);
+    }
+}
+@keyframes vt-stack-in {
+    from {
+        transform: translateY(100%);
+    }
+}
+@keyframes vt-stack-out {
+    from {
+        clip-path: inset(0);
+    }
+    to {
+        clip-path: inset(0 round 1.5rem);
+        transform: translateY(6%) scale(0.88);
+        opacity: 0.35;
+    }
+}
+@keyframes vt-sweep-out {
+    from {
+        mask-position: 0 0;
+    }
+    65%,
+    to {
+        mask-position: 0 100%;
+    }
+}
+@keyframes vt-sweep-in {
+    from,
+    35% {
+        mask-position: 0 0;
+    }
+    to {
+        mask-position: 0 100%;
+    }
+}
+@keyframes vt-tear {
+    from {
+        --vt-run: 0;
+        --vt-open: 0;
+        animation-timing-function: cubic-bezier(0.3, 0, 0.7, 1);
+    }
+    45% {
+        --vt-run: 1.4;
+        --vt-open: 0;
+        animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
+    }
+    to {
+        --vt-run: 1.4;
+        --vt-open: 1;
+    }
+}
+@keyframes vt-zip {
+    from {
+        --vt-run: 0;
+        --vt-open: 0;
+        animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.8);
+    }
+    60% {
+        --vt-run: 1.15;
+        --vt-open: 0;
+        animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+    }
+    to {
+        --vt-run: 1.15;
+        --vt-open: 1;
+    }
+}
+@keyframes vt-tv-off {
+    from {
+        filter: brightness(1) invert(0);
+        animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
+    }
+    45% {
+        transform: scale(1, 0.1);
+        filter: brightness(1.4) invert(0);
+    }
+    55% {
+        transform: scale(1, 0.006);
+        filter: brightness(0) invert(1);
+        animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1);
+    }
+    to {
+        transform: scale(0, 0.006);
+        filter: brightness(0) invert(1);
+    }
+}
+@keyframes vt-tv-on {
+    from {
+        transform: scale(0, 0.006);
+        filter: brightness(0) invert(1);
+    }
+    40% {
+        transform: scale(1, 0.006);
+        filter: brightness(0) invert(1);
+        animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    50% {
+        filter: brightness(1.4) invert(0);
+    }
+    to {
+        filter: brightness(1) invert(0);
+    }
+}
+@keyframes vt-run {
+    from {
+        --vt-run: 0;
+    }
+    to {
+        --vt-run: 1;
+    }
+}
+@keyframes vt-columns-leave {
+    to {
+        transform: translateY(-4%);
+        opacity: 0.3;
+    }
+}
+@keyframes vt-poster-fall {
+    from {
+        transform: rotate(0deg);
+        animation-timing-function: cubic-bezier(0.5, 0, 0.6, 1);
+    }
+    26% {
+        transform: rotate(17deg);
+        animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+    }
+    42% {
+        transform: rotate(10deg);
+        animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+    }
+    55% {
+        transform: rotate(14deg);
+        animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+    }
+    to {
+        transform: translateY(150vh) rotate(32deg);
+    }
+}
+@keyframes vt-poster-behind {
+    from {
+        transform: scale(1.06);
+        filter: brightness(0.6);
+    }
+    to {
+        transform: none;
+        filter: brightness(1);
+    }
+}
+@keyframes vt-cube-out {
+    from {
+        transform: perspective(160vw) translateZ(-50vw) rotateY(0deg)
+            translateZ(50vw);
+        filter: brightness(1);
+    }
+    50% {
+        transform: perspective(160vw) translateZ(-75vw) rotateY(-45deg)
+            translateZ(50vw);
+    }
+    to {
+        transform: perspective(160vw) translateZ(-50vw) rotateY(-90deg)
+            translateZ(50vw);
+        filter: brightness(0.3);
+    }
+}
+@keyframes vt-cube-in {
+    from {
+        transform: perspective(160vw) translateZ(-50vw) rotateY(90deg)
+            translateZ(50vw);
+        filter: brightness(0.3);
+    }
+    50% {
+        transform: perspective(160vw) translateZ(-75vw) rotateY(45deg)
+            translateZ(50vw);
+    }
+    to {
+        transform: perspective(160vw) translateZ(-50vw) rotateY(0deg)
+            translateZ(50vw);
+        filter: brightness(1);
+    }
+}
+@keyframes vt-settle {
+    from {
+        transform: scale(1.05);
+    }
+    to {
+        transform: none;
+    }
+}
+@keyframes vt-glide-out {
+    to {
+        transform: translateY(-28%);
+        opacity: 0.35;
+    }
+}
+@keyframes vt-glide-in {
+    from {
+        clip-path: inset(70% 0 0 0);
+        transform: translateY(30%);
+    }
+    to {
+        clip-path: inset(0);
+        transform: none;
+    }
+}
+@keyframes vt-hairline {
+    from {
+        --vt-run: 0;
+        --vt-open: 0;
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    40% {
+        --vt-run: 1;
+        --vt-open: 0;
+        animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    to {
+        --vt-run: 1;
+        --vt-open: 1.01;
+    }
+}
+@keyframes vt-arch-leave {
+    to {
+        transform: scale(1.06);
+        opacity: 0.3;
+    }
+}
+@keyframes vt-arch-open {
+    from {
+        clip-path: inset(100% 32% 0 32% round 50vw 50vw 0 0);
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    40% {
+        clip-path: inset(20% 32% 0 32% round 50vw 50vw 0 0);
+        animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    to {
+        clip-path: inset(0 0 0 0 round 0 0 0 0);
+    }
+}
+@keyframes vt-gallery-out {
+    from {
+        transform: none;
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    30% {
+        transform: scale(0.8);
+        animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    75%,
+    to {
+        transform: translateX(-92%) scale(0.8);
+    }
+}
+@keyframes vt-gallery-in {
+    from,
+    30% {
+        transform: translateX(92%) scale(0.8);
+        animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    75% {
+        transform: scale(0.8);
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    to {
+        transform: none;
+    }
+}
+@keyframes vt-theme-wipe {
+    from {
+        clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%));
+    }
+    to {
+        clip-path: circle(
+            var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%)
+        );
+    }
+}
+@keyframes vt-curtain-cover {
+    from {
+        clip-path: inset(0);
+    }
+    42%,
+    to {
+        clip-path: inset(0 0 100% 0);
+    }
+}
+@keyframes vt-curtain-reveal {
+    from,
+    55% {
+        clip-path: inset(100% 0 0 0);
+    }
+    to {
+        clip-path: inset(0);
+    }
+}
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+    @keyframes vt-curtain-cover {
+        from {
+            clip-path: shape(
+                from 0% 0%,
+                line to 100% 0%,
+                line to 100% 125%,
+                curve to 0% 125% with 50% 95%,
+                close
+            );
+        }
+        42%,
+        to {
+            clip-path: shape(
+                from 0% 0%,
+                line to 100% 0%,
+                line to 100% 0%,
+                curve to 0% 0% with 50% -30%,
+                close
+            );
+        }
+    }
+    @keyframes vt-curtain-reveal {
+        from,
+        55% {
+            clip-path: shape(
+                from 0% 100%,
+                line to 100% 100%,
+                line to 100% 125%,
+                curve to 0% 125% with 50% 95%,
+                close
+            );
+        }
+        to {
+            clip-path: shape(
+                from 0% 100%,
+                line to 100% 100%,
+                line to 100% 0%,
+                curve to 0% 0% with 50% -30%,
+                close
+            );
+        }
+    }
+}

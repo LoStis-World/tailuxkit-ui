@@ -1,0 +1,33 @@
+@utility ticket {
+    --ticket-y: 50%;
+    --ticket-radius: 0.75rem;
+    mask:
+        radial-gradient(
+                circle at 0 var(--ticket-y),
+                #0000 var(--ticket-radius),
+                #000 calc(var(--ticket-radius) + 0.5px)
+            )
+            left / 51% 100% no-repeat,
+        radial-gradient(
+                circle at 100% var(--ticket-y),
+                #0000 var(--ticket-radius),
+                #000 calc(var(--ticket-radius) + 0.5px)
+            )
+            right / 51% 100% no-repeat;
+}
+
+@utility ticket-border {
+    border: 1px solid var(--ticket-line, var(--border));
+    background-image:
+        radial-gradient(
+            circle at 0 var(--ticket-y),
+            var(--ticket-line, var(--border)) calc(var(--ticket-radius) + 1px),
+            #0000 calc(var(--ticket-radius) + 1.5px)
+        ),
+        radial-gradient(
+            circle at 100% var(--ticket-y),
+            var(--ticket-line, var(--border)) calc(var(--ticket-radius) + 1px),
+            #0000 calc(var(--ticket-radius) + 1.5px)
+        );
+    background-origin: border-box;
+}

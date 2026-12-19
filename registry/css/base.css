@@ -1,0 +1,46 @@
+@theme {
+    --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+}
+
+@layer base {
+    *,
+    *::before,
+    *::after {
+        @apply scrollbar-gutter-auto md:scrollbar-gutter-stable;
+    }
+
+    html {
+        @apply motion-safe:scroll-smooth;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply text-body min-h-dvh bg-background font-sans leading-[1.6] text-foreground antialiased;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-ring outline-solid;
+    }
+
+    ::selection {
+        @apply bg-primary text-primary-foreground;
+    }
+
+    :where(h1, h2) {
+        @apply max-w-[30ch] text-balance;
+    }
+
+    :where(p) {
+        @apply max-w-[70ch] text-pretty;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}

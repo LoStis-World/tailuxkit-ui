@@ -124,11 +124,9 @@
             <div
                 class="absolute -bottom-8 left-3 w-[min(17rem,80%)] -rotate-3 rounded-xl border bg-card p-4 text-card-foreground shadow-lg motion-safe:transition-transform motion-safe:duration-300 has-focus-visible:rotate-0 hover:rotate-0 sm:-left-6"
             >
-                <p class="flex items-center gap-2 font-semibold">
-                    <span
-                        aria-hidden="true"
-                        class="size-2 shrink-0 rounded-full bg-primary"
-                    ></span>
+                <p
+                    class="flex items-center gap-2 font-semibold before:size-2 before:shrink-0 before:rounded-full before:bg-primary"
+                >
                     {card.title}
                 </p>
                 {#if card.text}

@@ -160,11 +160,9 @@
                 {#if issue.items?.length}
                     <ul class="mt-5 flex flex-col gap-3 border-t pt-5 text-sm">
                         {#each issue.items as item (item)}
-                            <li class="flex gap-3">
-                                <span
-                                    aria-hidden="true"
-                                    class="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary"
-                                ></span>
+                            <li
+                                class="flex gap-3 before:mt-1.5 before:size-1.5 before:shrink-0 before:rounded-full before:bg-primary"
+                            >
                                 {item}
                             </li>
                         {/each}

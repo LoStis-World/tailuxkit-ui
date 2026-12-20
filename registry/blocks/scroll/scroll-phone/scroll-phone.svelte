@@ -99,7 +99,7 @@
                 {#each items as item, i (item.title)}
                     <li
                         style:--i={i}
-                        class="relative isolate flex size-full flex-col justify-end overflow-clip p-[7cqw] pb-[10cqw] motion-safe:[grid-area:1/1] motion-safe:[--show:clamp(0,(var(--t)-var(--i)+0.75)*2,1)] motion-safe:[clip-path:inset(calc((1-var(--show))*100%)_0_0_0)] motion-reduce:h-full motion-reduce:shrink-0 motion-reduce:snap-start"
+                        class="relative isolate flex size-full flex-col justify-end overflow-clip p-[7cqw] pb-[10cqw] after:absolute after:inset-x-0 after:bottom-0 after:-z-10 after:h-1/2 after:bg-linear-to-t after:from-black/70 after:to-transparent motion-safe:[grid-area:1/1] motion-safe:[--show:clamp(0,(var(--t)-var(--i)+0.75)*2,1)] motion-safe:[clip-path:inset(calc((1-var(--show))*100%)_0_0_0)] motion-reduce:h-full motion-reduce:shrink-0 motion-reduce:snap-start"
                     >
                         {#if item.image}
                             <img
@@ -117,10 +117,6 @@
                                 )}
                             ></div>
                         {/if}
-                        <div
-                            aria-hidden="true"
-                            class="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-black/70 to-transparent"
-                        ></div>
                         <p class="text-[6cqw]/tight font-semibold">
                             {item.title}
                         </p>

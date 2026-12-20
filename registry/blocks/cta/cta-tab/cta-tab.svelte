@@ -85,10 +85,8 @@
         {#if tab}
             <p
                 data-tlxk="cta-tab-label"
-                class="absolute top-0 left-1/2 flex h-(--tab-h) w-(--tab-w) -translate-x-1/2 items-center justify-center gap-2 text-sm font-medium"
+                class="absolute top-0 left-1/2 flex h-(--tab-h) w-(--tab-w) -translate-x-1/2 items-center justify-center gap-2 text-sm font-medium before:size-2 before:rounded-full before:bg-primary"
             >
-                <span aria-hidden="true" class="size-2 rounded-full bg-primary"
-                ></span>
                 {tab}
             </p>
         {/if}

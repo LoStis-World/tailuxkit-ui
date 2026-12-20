@@ -113,10 +113,8 @@
                     </span>
                 </div>
                 <div
-                    class="mt-4 h-1.5 overflow-clip rounded-full bg-foreground/10"
-                >
-                    <div class="h-full w-1/4 rounded-full bg-primary"></div>
-                </div>
+                    class="mt-4 h-1.5 overflow-clip rounded-full bg-foreground/10 before:block before:h-full before:w-1/4 before:rounded-full before:bg-primary"
+                ></div>
             </div>
         </div>
     </div>

@@ -72,7 +72,7 @@
     )}
 >
     <div
-        class="relative isolate grid h-[max(32rem,min(100dvh,56rem))] items-end overflow-clip bg-foreground text-white [clip-path:inset(calc(var(--view-progress)*clamp(0.75rem,3vw,2.5rem))_round_calc(var(--view-progress)*2rem))]"
+        class="relative isolate grid h-[max(32rem,min(100dvh,56rem))] items-end overflow-clip bg-foreground text-white [clip-path:inset(calc(var(--view-progress)*clamp(0.75rem,3vw,2.5rem))_round_calc(var(--view-progress)*2rem))] after:absolute after:inset-0 after:-z-10 after:bg-linear-to-t after:from-black/80 after:via-black/35 after:to-black/10"
     >
         <div
             class="absolute inset-0 -z-10 [scale:calc(1.08-0.08*var(--view-progress))] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
@@ -93,10 +93,6 @@
                 ></div>
             {/if}
         </div>
-        <div
-            aria-hidden="true"
-            class="absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-black/35 to-black/10"
-        ></div>
 
         <div
             class="mx-auto w-full max-w-6xl px-6 pt-24 pb-14 sm:px-12 sm:pb-20"

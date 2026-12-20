@@ -104,11 +104,9 @@
             <dd class="mt-3">
                 <ul role="list" class="grid gap-1.5">
                     {#each deliverables as item (item)}
-                        <li class="flex items-center gap-2">
-                            <span
-                                aria-hidden="true"
-                                class="size-1.5 rounded-full bg-primary"
-                            ></span>
+                        <li
+                            class="flex items-center gap-2 before:size-1.5 before:rounded-full before:bg-primary"
+                        >
                             {item}
                         </li>
                     {/each}

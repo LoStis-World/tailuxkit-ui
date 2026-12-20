@@ -162,12 +162,12 @@
         'group-has-[[data-pick=k5]:checked]/week:block',
     ];
     const marks = [
-        'bg-primary',
-        'border-2 border-foreground',
-        'bg-foreground',
-        'border-2 border-primary',
-        'bg-muted-foreground',
-        'border-2 border-muted-foreground',
+        'before:bg-primary',
+        'before:border-2 before:border-foreground',
+        'before:bg-foreground',
+        'before:border-2 before:border-primary',
+        'before:bg-muted-foreground',
+        'before:border-2 before:border-muted-foreground',
     ];
 
     const kinds = $derived(
@@ -273,17 +273,12 @@
                                     </p>
                                 {/if}
                                 <p
-                                    class="mt-2 flex items-center gap-1.5 text-xs"
+                                    class={cn(
+                                        'mt-2 flex items-center gap-1.5 text-xs before:size-2 before:rounded-full',
+                                        marks[kinds.indexOf(session.kind)] ??
+                                            marks[4],
+                                    )}
                                 >
-                                    <span
-                                        aria-hidden="true"
-                                        class={cn(
-                                            'size-2 rounded-full',
-                                            marks[
-                                                kinds.indexOf(session.kind)
-                                            ] ?? marks[4],
-                                        )}
-                                    ></span>
                                     {session.kind}
                                 </p>
                             </div>

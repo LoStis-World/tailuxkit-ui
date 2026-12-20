@@ -66,18 +66,11 @@
     {...restProps}
     class={cn(
         'relative isolate overflow-clip px-4 py-16 sm:px-6 sm:py-24',
+        'before:absolute before:inset-0 before:-z-1 before:bg-[radial-gradient(70%_60%_at_50%_0%,color-mix(in_oklab,var(--primary)_22%,transparent),transparent_70%)]',
+        'after:absolute after:inset-x-0 after:top-0 after:-z-1 after:h-80 after:[mask-image:linear-gradient(#000,transparent)] after:bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_6%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_6%,transparent)_1px,transparent_1px)] after:bg-size-[4rem_4rem] after:bg-center',
         className,
     )}
 >
-    <div
-        aria-hidden="true"
-        class="absolute inset-0 -z-1 bg-[radial-gradient(70%_60%_at_50%_0%,color-mix(in_oklab,var(--primary)_22%,transparent),transparent_70%)]"
-    ></div>
-    <div
-        aria-hidden="true"
-        class="absolute inset-x-0 top-0 -z-1 h-80 [mask-image:linear-gradient(#000,transparent)] bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_6%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_6%,transparent)_1px,transparent_1px)] bg-size-[4rem_4rem] bg-center"
-    ></div>
-
     <div class="mx-auto max-w-2xl text-center">
         <Heading as="h2" display class="mb-0 font-normal tracking-tight">
             {title}

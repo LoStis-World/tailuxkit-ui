@@ -78,13 +78,9 @@
     )}
 >
     <div
-        class="absolute inset-0 -z-10 bg-[oklch(0.32_0_0)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+        class="absolute inset-0 -z-10 bg-[oklch(0.32_0_0)] after:absolute after:inset-0 after:bg-linear-to-b after:from-black/55 after:via-black/15 after:to-black/65 [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
     >
         {@render media?.()}
-        <div
-            aria-hidden="true"
-            class="absolute inset-0 bg-linear-to-b from-black/55 via-black/15 to-black/65"
-        ></div>
     </div>
 
     <div
@@ -135,16 +131,12 @@
                     {#if stat.progress !== undefined}
                         <div
                             aria-hidden="true"
-                            class="mt-4 h-1.5 overflow-clip rounded-full bg-white/20"
-                        >
-                            <div
-                                style:width="{Math.min(
-                                    Math.max(stat.progress, 0),
-                                    100,
-                                )}%"
-                                class="h-full rounded-full bg-primary"
-                            ></div>
-                        </div>
+                            style:--progress="{Math.min(
+                                Math.max(stat.progress, 0),
+                                100,
+                            )}%"
+                            class="mt-4 h-1.5 overflow-clip rounded-full bg-white/20 before:block before:h-full before:w-(--progress) before:rounded-full before:bg-primary"
+                        ></div>
                     {/if}
                 </aside>
             {/if}

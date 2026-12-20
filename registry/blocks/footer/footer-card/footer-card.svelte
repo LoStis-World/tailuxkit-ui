@@ -124,12 +124,8 @@
 >
     {#if cta}
         <div
-            class="relative isolate mx-auto max-w-6xl overflow-clip rounded-3xl bg-foreground px-6 py-16 text-center text-background sm:py-20"
+            class="relative isolate mx-auto max-w-6xl overflow-clip rounded-3xl bg-foreground px-6 py-16 text-center text-background before:absolute before:inset-0 before:-z-1 before:bg-[radial-gradient(60%_70%_at_50%_0%,color-mix(in_oklab,var(--background)_28%,transparent),transparent)] sm:py-20"
         >
-            <div
-                aria-hidden="true"
-                class="absolute inset-x-0 top-0 -z-1 h-full bg-[radial-gradient(60%_70%_at_50%_0%,color-mix(in_oklab,var(--background)_28%,transparent),transparent)]"
-            ></div>
             <p
                 class="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-3xl"
             >

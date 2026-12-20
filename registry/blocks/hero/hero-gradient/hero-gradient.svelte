@@ -36,13 +36,8 @@
     class={cn('px-3 pt-3 sm:px-4 sm:pt-4', className)}
 >
     <div
-        class="relative isolate flex min-h-[min(46rem,85svh)] flex-col justify-between overflow-clip rounded-[2rem] bg-card p-6 text-card-foreground sm:p-10 lg:p-14"
+        class="relative isolate flex min-h-[min(46rem,85svh)] flex-col justify-between overflow-clip rounded-[2rem] bg-card p-6 text-card-foreground before:absolute before:inset-0 before:-z-1 before:bg-[radial-gradient(55%_60%_at_85%_15%,color-mix(in_oklab,var(--primary)_55%,transparent),transparent_70%),radial-gradient(50%_55%_at_15%_95%,color-mix(in_oklab,oklch(from_var(--primary)_l_c_calc(h+70))_45%,transparent),transparent_70%),radial-gradient(40%_45%_at_70%_85%,color-mix(in_oklab,oklch(from_var(--primary)_calc(l+0.15)_c_calc(h-50))_40%,transparent),transparent_70%)] before:blur-2xl sm:p-10 lg:p-14"
     >
-        <div
-            aria-hidden="true"
-            class="absolute inset-0 -z-1 bg-[radial-gradient(55%_60%_at_85%_15%,color-mix(in_oklab,var(--primary)_55%,transparent),transparent_70%),radial-gradient(50%_55%_at_15%_95%,color-mix(in_oklab,oklch(from_var(--primary)_l_c_calc(h+70))_45%,transparent),transparent_70%),radial-gradient(40%_45%_at_70%_85%,color-mix(in_oklab,oklch(from_var(--primary)_calc(l+0.15)_c_calc(h-50))_40%,transparent),transparent_70%)] blur-2xl"
-        ></div>
-
         <div>
             {#if eyebrow}
                 <p class="mb-6 text-sm font-medium text-muted-foreground">

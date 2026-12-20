@@ -55,7 +55,7 @@
     data-tlxk="hero-zoom"
     {...restProps}
     class={cn(
-        'relative isolate grid min-h-[max(34rem,min(100dvh,56rem))] items-end overflow-clip bg-[oklch(0.16_0_0)] text-white',
+        'relative isolate grid min-h-[max(34rem,min(100dvh,56rem))] items-end overflow-clip bg-[oklch(0.16_0_0)] text-white after:absolute after:inset-0 after:-z-10 after:bg-linear-to-t after:from-black/85 after:via-black/60 after:via-65% after:to-black/20',
         className,
     )}
 >
@@ -93,10 +93,6 @@
             </div>
         {/each}
     </div>
-    <div
-        aria-hidden="true"
-        class="absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/60 via-65% to-black/20"
-    ></div>
 
     <div class="mx-auto w-full max-w-7xl px-6 pt-32 pb-14 sm:px-10 sm:pb-20">
         {#if eyebrow}

@@ -98,12 +98,8 @@
                             type="button"
                             aria-pressed={i === active}
                             onclick={() => (active = i)}
-                            class="group/pick flex w-full cursor-pointer items-center gap-4 rounded-sm py-4 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                            class="group/pick flex w-full cursor-pointer items-center gap-4 rounded-sm py-4 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 before:size-2.5 before:shrink-0 before:rounded-full before:border before:border-muted-foreground before:transition-colors aria-pressed:before:border-primary aria-pressed:before:bg-primary"
                         >
-                            <span
-                                aria-hidden="true"
-                                class="size-2.5 shrink-0 rounded-full border border-muted-foreground transition-colors group-aria-pressed/pick:border-primary group-aria-pressed/pick:bg-primary"
-                            ></span>
                             <span>
                                 <span
                                     class="block font-heading text-lg font-medium text-muted-foreground transition-colors group-hover/pick:text-foreground group-aria-pressed/pick:text-foreground"

@@ -223,7 +223,11 @@
         >
             {#if hasMedia}
                 <div
-                    class="absolute inset-0 -z-10 [&_img]:size-full [&_img]:object-cover [&_picture]:contents [&_video]:size-full [&_video]:object-cover"
+                    class={cn(
+                        'absolute inset-0 -z-10 [&_img]:size-full [&_img]:object-cover [&_picture]:contents [&_video]:size-full [&_video]:object-cover',
+                        quote &&
+                            'after:absolute after:inset-0 after:bg-linear-to-t after:from-black/75 after:via-black/25 after:to-transparent',
+                    )}
                 >
                     {#if media}
                         {@render media()}
@@ -231,12 +235,6 @@
                         <img src={image} alt={imageAlt} />
                     {/if}
                 </div>
-                {#if quote}
-                    <div
-                        aria-hidden="true"
-                        class="absolute inset-0 -z-10 bg-linear-to-t from-black/75 via-black/25 to-transparent"
-                    ></div>
-                {/if}
             {:else}
                 <div
                     aria-hidden="true"

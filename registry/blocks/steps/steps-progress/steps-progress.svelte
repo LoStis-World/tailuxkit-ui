@@ -93,14 +93,10 @@
         <div class="flex items-center gap-4 px-4 pt-4 pb-5">
             <div
                 aria-hidden="true"
-                class="h-2 flex-1 overflow-clip rounded-full bg-foreground/10"
-            >
-                <div
-                    style:width="{(finished / Math.max(1, steps.length)) *
-                        100}%"
-                    class="h-full rounded-full bg-primary"
-                ></div>
-            </div>
+                style:--progress="{(finished / Math.max(1, steps.length)) *
+                    100}%"
+                class="h-2 flex-1 overflow-clip rounded-full bg-foreground/10 before:block before:h-full before:w-(--progress) before:rounded-full before:bg-primary"
+            ></div>
             <p class="text-sm font-medium tabular-nums">
                 {finished} / {steps.length}
                 {doneLabel}

@@ -62,14 +62,10 @@
     {...restProps}
     class={cn(
         'relative isolate overflow-clip px-4 pt-20 sm:px-6 sm:pt-28',
+        'before:absolute before:inset-x-0 before:top-0 before:-z-1 before:h-[36rem] before:bg-[radial-gradient(50%_60%_at_50%_0%,color-mix(in_oklab,var(--primary)_18%,transparent),transparent)]',
         className,
     )}
 >
-    <div
-        aria-hidden="true"
-        class="absolute inset-x-0 top-0 -z-1 h-[36rem] bg-[radial-gradient(50%_60%_at_50%_0%,color-mix(in_oklab,var(--primary)_18%,transparent),transparent)]"
-    ></div>
-
     <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
         {#if eyebrow}
             <p
@@ -122,15 +118,9 @@
         {/if}
     </div>
 
-    <div class="relative mx-auto mt-16 max-w-5xl">
-        <div
-            aria-hidden="true"
-            class="absolute inset-x-[-20%] top-0 -z-1 h-40 -translate-y-1/2 rounded-[50%] bg-primary/40 blur-3xl"
-        ></div>
-        <div
-            aria-hidden="true"
-            class="absolute inset-x-[10%] top-0 h-px bg-linear-to-r from-transparent via-primary to-transparent"
-        ></div>
+    <div
+        class="relative mx-auto mt-16 max-w-5xl before:absolute before:inset-x-[10%] before:top-0 before:h-px before:bg-linear-to-r before:from-transparent before:via-primary before:to-transparent after:absolute after:inset-x-[-20%] after:top-0 after:-z-1 after:h-40 after:-translate-y-1/2 after:rounded-[50%] after:bg-primary/40 after:blur-3xl"
+    >
         <div
             class="overflow-clip rounded-t-2xl border border-b-0 bg-card shadow-2xl [mask-image:linear-gradient(to_bottom,#000_65%,transparent)]"
         >

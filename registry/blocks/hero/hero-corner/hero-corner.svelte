@@ -61,17 +61,13 @@
     )}
 >
     <div
-        class="absolute inset-0 -z-10 [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+        class="absolute inset-0 -z-10 after:absolute after:inset-0 after:bg-linear-to-t after:from-black/75 after:via-black/25 after:to-transparent [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
     >
         {#if media}
             {@render media()}
         {:else}
             <div aria-hidden="true" class="size-full bg-[oklch(0.3_0_0)]"></div>
         {/if}
-        <div
-            aria-hidden="true"
-            class="absolute inset-0 bg-linear-to-t from-black/75 via-black/25 to-transparent"
-        ></div>
     </div>
 
     <div

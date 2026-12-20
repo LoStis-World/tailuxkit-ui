@@ -88,6 +88,8 @@
                     i === 0 &&
                         'lg:group-not-has-[li:hover]/list:group-not-has-[:focus-visible]/list:grow-[3]',
                     tints[i % tints.length],
+                    item.image &&
+                        'after:absolute after:inset-0 after:-z-1 after:bg-linear-to-t after:from-black/70 after:to-transparent',
                 )}
             >
                 {#if item.image}
@@ -97,10 +99,6 @@
                         loading="lazy"
                         class="absolute inset-0 -z-1 size-full object-cover"
                     />
-                    <div
-                        aria-hidden="true"
-                        class="absolute inset-0 -z-1 bg-linear-to-t from-black/70 to-transparent"
-                    ></div>
                 {/if}
                 <div
                     class={cn(

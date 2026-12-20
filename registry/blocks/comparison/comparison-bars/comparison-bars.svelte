@@ -101,18 +101,14 @@
                     </div>
                     <div
                         aria-hidden="true"
-                        class="h-3 overflow-clip rounded-full bg-muted"
-                    >
-                        <div
-                            class={cn(
-                                'h-full rounded-full',
-                                bar.highlight
-                                    ? 'bg-primary'
-                                    : 'bg-[color-mix(in_oklab,var(--foreground)_25%,var(--muted))]',
-                            )}
-                            style:width="{(bar.value / max) * 100}%"
-                        ></div>
-                    </div>
+                        style:--bar="{(bar.value / max) * 100}%"
+                        class={cn(
+                            'h-3 overflow-clip rounded-full bg-muted before:block before:h-full before:w-(--bar) before:rounded-full',
+                            bar.highlight
+                                ? 'before:bg-primary'
+                                : 'before:bg-[color-mix(in_oklab,var(--foreground)_25%,var(--muted))]',
+                        )}
+                    ></div>
                 </li>
             {/each}
         </ul>

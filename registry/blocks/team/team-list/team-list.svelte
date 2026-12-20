@@ -80,12 +80,8 @@
         {#if link}
             <a
                 href={link.href}
-                class="mt-8 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                class="mt-8 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 before:size-2 before:rounded-full before:bg-primary motion-safe:before:animate-pulse"
             >
-                <span
-                    aria-hidden="true"
-                    class="size-2 rounded-full bg-primary motion-safe:animate-pulse"
-                ></span>
                 {link.label}
             </a>
         {/if}

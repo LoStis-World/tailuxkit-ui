@@ -55,11 +55,9 @@
             class="flex flex-1 flex-wrap gap-x-5 gap-y-1 text-muted-foreground"
         >
             {#each highlights as highlight (highlight)}
-                <li class="flex items-center gap-2">
-                    <span
-                        aria-hidden="true"
-                        class="size-1.5 shrink-0 rounded-full bg-primary"
-                    ></span>
+                <li
+                    class="flex items-center gap-2 before:size-1.5 before:shrink-0 before:rounded-full before:bg-primary"
+                >
                     {highlight}
                 </li>
             {/each}

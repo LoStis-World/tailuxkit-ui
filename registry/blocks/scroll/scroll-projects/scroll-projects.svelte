@@ -99,7 +99,7 @@
                 class="group/project view-progress [--view-progress-range:cover_0%_cover_100%] motion-safe:h-[250dvh] motion-safe:not-first:-mt-[100dvh] motion-safe:last:h-[200dvh]"
             >
                 <article
-                    class="sticky top-0 isolate flex h-dvh flex-col overflow-clip bg-neutral-950 text-white motion-reduce:static"
+                    class="sticky top-0 isolate flex h-dvh flex-col overflow-clip bg-neutral-950 text-white after:absolute after:inset-0 after:-z-10 after:bg-linear-to-b after:from-black/50 after:via-black/20 after:to-black/70 motion-reduce:static"
                 >
                     {#if item.image}
                         <img
@@ -118,10 +118,6 @@
                             )}
                         ></div>
                     {/if}
-                    <div
-                        aria-hidden="true"
-                        class="absolute inset-0 -z-10 bg-linear-to-b from-black/50 via-black/20 to-black/70"
-                    ></div>
 
                     <div
                         class="flex items-center justify-between px-4 pt-6 text-xs font-medium tracking-widest uppercase sm:px-8"

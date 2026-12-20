@@ -80,9 +80,8 @@
     <div class="max-w-2xl">
         {#if eyebrow}
             <p
-                class="mb-4 flex items-center gap-3 text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase"
+                class="mb-4 flex items-center gap-3 text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase before:h-px before:w-8 before:bg-primary"
             >
-                <span aria-hidden="true" class="h-px w-8 bg-primary"></span>
                 {eyebrow}
             </p>
         {/if}

@@ -61,13 +61,9 @@
         <div class="flex items-center gap-3 md:w-72">
             <div
                 aria-hidden="true"
-                class="h-1.5 flex-1 overflow-clip rounded-full bg-background/20"
-            >
-                <div
-                    style:--share={share}
-                    class="h-full w-[calc(var(--share)*100%)] rounded-full bg-background"
-                ></div>
-            </div>
+                style:--share={share}
+                class="h-1.5 flex-1 overflow-clip rounded-full bg-background/20 before:block before:h-full before:w-[calc(var(--share)*100%)] before:rounded-full before:bg-background"
+            ></div>
             <span class="shrink-0 text-xs tabular-nums opacity-80">
                 {format.format(value)} of {format.format(max)}
                 <span class="sr-only">{unit}</span>

@@ -133,16 +133,9 @@
                         </span>
                         <span
                             aria-hidden="true"
-                            class="h-2 overflow-clip rounded-full bg-foreground/10"
-                        >
-                            <span
-                                class="block h-full rounded-full bg-amber-500"
-                                style:width="{Math.min(
-                                    100,
-                                    Math.max(0, share),
-                                )}%"
-                            ></span>
-                        </span>
+                            style:--share="{Math.min(100, Math.max(0, share))}%"
+                            class="h-2 overflow-clip rounded-full bg-foreground/10 before:block before:h-full before:w-(--share) before:rounded-full before:bg-amber-500"
+                        ></span>
                         <span class="text-right tabular-nums">{share}%</span>
                     </li>
                 {/each}

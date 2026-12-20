@@ -104,6 +104,9 @@
                     i === 0
                         ? 'min-h-96 justify-end bg-foreground/10 sm:col-span-2 lg:row-span-2'
                         : surfaces[(i - 1) % surfaces.length],
+                    i === 0 &&
+                        post.image &&
+                        'after:absolute after:inset-0 after:-z-1 after:bg-linear-to-t after:from-black/70 after:to-transparent',
                 )}
             >
                 {#if i === 0 && post.image}
@@ -113,10 +116,6 @@
                         loading="lazy"
                         class="absolute inset-0 -z-1 size-full object-cover"
                     />
-                    <div
-                        aria-hidden="true"
-                        class="absolute inset-0 -z-1 bg-linear-to-t from-black/70 to-transparent"
-                    ></div>
                 {/if}
                 <div
                     class={cn('mt-auto', i === 0 && post.image && 'text-white')}

@@ -81,11 +81,9 @@
             </Heading>
             <ul role="list" class="flex flex-col gap-2.5 text-sm">
                 {#each checks as check (check)}
-                    <li class="flex items-start gap-3">
-                        <span
-                            aria-hidden="true"
-                            class="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary"
-                        ></span>
+                    <li
+                        class="flex items-start gap-3 before:mt-1.5 before:size-1.5 before:shrink-0 before:rounded-full before:bg-primary"
+                    >
                         {check}
                     </li>
                 {/each}

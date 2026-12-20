@@ -99,14 +99,8 @@
                             </span>
                             <span
                                 aria-hidden="true"
-                                class="relative grid size-7 place-items-center rounded-full border"
-                            >
-                                <span class="absolute h-px w-3 bg-current"
-                                ></span>
-                                <span
-                                    class="absolute h-3 w-px bg-current group-open:scale-y-0 motion-safe:transition-transform"
-                                ></span>
-                            </span>
+                                class="relative grid size-7 place-items-center rounded-full border before:absolute before:h-px before:w-3 before:bg-current after:absolute after:h-3 after:w-px after:bg-current group-open:after:scale-y-0 motion-safe:after:transition-transform"
+                            ></span>
                         </span>
                         <span class="text-lg font-medium text-pretty">
                             {item.question}

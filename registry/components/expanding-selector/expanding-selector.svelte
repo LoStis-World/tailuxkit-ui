@@ -66,7 +66,7 @@
     {#each items as item, i (i)}
         <label
             data-tlxk="expanding-selector-item"
-            class="relative isolate flex min-h-14 basis-0 cursor-pointer overflow-clip rounded-[calc(var(--radius)*1.5)] text-white [--open:0] grow-[calc(1+4*var(--open))] transition-[flex-grow] duration-700 ease-[cubic-bezier(0.34,1.4,0.64,1)] has-checked:[--open:1] has-focus-visible:ring-[3px] has-focus-visible:ring-ring/60 has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background sm:group-data-[orientation=horizontal]/selector:min-h-0 sm:group-data-[orientation=horizontal]/selector:min-w-14 motion-reduce:transition-none"
+            class="relative isolate flex min-h-14 after:absolute after:inset-0 after:-z-10 after:bg-linear-to-t after:from-black/70 after:via-black/10 after:to-transparent basis-0 cursor-pointer overflow-clip rounded-[calc(var(--radius)*1.5)] text-white [--open:0] grow-[calc(1+4*var(--open))] transition-[flex-grow] duration-700 ease-[cubic-bezier(0.34,1.4,0.64,1)] has-checked:[--open:1] has-focus-visible:ring-[3px] has-focus-visible:ring-ring/60 has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background sm:group-data-[orientation=horizontal]/selector:min-h-0 sm:group-data-[orientation=horizontal]/selector:min-w-14 motion-reduce:transition-none"
         >
             <input
                 type="radio"
@@ -88,10 +88,6 @@
                     <img src={item.image} alt="" loading="lazy" />
                 {/if}
             </span>
-            <span
-                aria-hidden="true"
-                class="absolute inset-0 -z-10 bg-linear-to-t from-black/70 via-black/10 to-transparent"
-            ></span>
             <span class="mt-auto flex min-w-0 flex-col gap-1 p-4 sm:p-5">
                 <span
                     class="truncate font-medium whitespace-nowrap transition-opacity [transition-duration:calc(150ms+350ms*var(--open))] [transition-delay:calc(200ms*var(--open))] sm:text-lg sm:group-data-[orientation=horizontal]/selector:opacity-(--open) motion-reduce:transition-none"

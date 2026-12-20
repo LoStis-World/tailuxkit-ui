@@ -60,14 +60,10 @@
     {:else if kind !== 'none'}
         <span data-tlxk="accordion-indicator" class={styles.indicator()}>
             {#if kind === 'plus'}
-                <span class="relative size-4" aria-hidden="true">
-                    <span
-                        class="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-current"
-                    ></span>
-                    <span
-                        class="absolute inset-y-0 left-1/2 w-0.5 origin-center -translate-x-1/2 rounded-full bg-current group-open:scale-y-0 motion-safe:transition-transform motion-safe:duration-(--accordion-duration) motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
-                    ></span>
-                </span>
+                <span
+                    aria-hidden="true"
+                    class="relative size-4 before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:rounded-full before:bg-current after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:origin-center after:-translate-x-1/2 after:rounded-full after:bg-current group-open:after:scale-y-0 motion-safe:after:transition-transform motion-safe:after:duration-(--accordion-duration) motion-safe:after:ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:after:transition-none"
+                ></span>
             {:else}
                 <svg
                     viewBox="0 0 24 24"

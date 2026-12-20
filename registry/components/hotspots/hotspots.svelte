@@ -62,7 +62,7 @@
         {#each points as point, i (point.label)}
             <li
                 data-side={point.side ?? (point.x < 50 ? 'left' : 'right')}
-                class="group/spot flex items-center gap-3 text-sm md:absolute md:top-(--spot-y) md:-translate-y-1/2 md:gap-0 data-[side=left]:md:right-[calc(100%-var(--spot-x))] data-[side=left]:md:left-0 data-[side=right]:md:right-0 data-[side=right]:md:left-(--spot-x) data-[side=right]:md:flex-row-reverse"
+                class="flex items-center gap-3 text-sm md:absolute md:top-(--spot-y) md:-translate-y-1/2 md:gap-0 data-[side=left]:md:right-[calc(100%-var(--spot-x))] data-[side=left]:md:left-0 data-[side=right]:md:right-0 data-[side=right]:md:left-(--spot-x) data-[side=right]:md:flex-row-reverse md:after:block md:after:size-3 md:after:shrink-0 md:after:rounded-full md:after:border-2 md:after:border-background md:after:bg-primary md:after:ring-4 md:after:ring-primary/25 data-[side=left]:md:after:translate-x-1/2 data-[side=right]:md:after:-translate-x-1/2"
                 style:--spot-x="{point.x}%"
                 style:--spot-y="{point.y}%"
             >
@@ -73,21 +73,13 @@
                     {i + 1}
                 </span>
                 <span
-                    class="md:flex md:items-center md:gap-2 md:rounded-full md:border md:bg-background/80 md:px-3 md:py-1.5 md:whitespace-nowrap md:shadow-sm md:backdrop-blur-md"
+                    class="md:flex md:items-center md:gap-2 md:rounded-full md:border md:bg-background/80 md:px-3 md:py-1.5 md:whitespace-nowrap md:shadow-sm md:backdrop-blur-md md:before:block md:before:size-1.5 md:before:rounded-full md:before:bg-primary"
                 >
-                    <span
-                        aria-hidden="true"
-                        class="hidden size-1.5 rounded-full bg-primary md:block"
-                    ></span>
                     {point.label}
                 </span>
                 <span
                     aria-hidden="true"
                     class="hidden h-px min-w-6 flex-1 bg-foreground/30 md:block"
-                ></span>
-                <span
-                    aria-hidden="true"
-                    class="hidden size-3 shrink-0 rounded-full border-2 border-background bg-primary ring-4 ring-primary/25 group-data-[side=left]/spot:translate-x-1/2 group-data-[side=right]/spot:-translate-x-1/2 md:block"
                 ></span>
             </li>
         {/each}

@@ -24,13 +24,10 @@
 >
     <span
         aria-hidden="true"
-        class="absolute top-0 left-0 z-10 grid size-(--marker) place-items-center rounded-full border-2 border-primary bg-background text-primary md:group-data-[align=alternate]/timeline:group-odd/timeline-item:left-auto md:group-data-[align=alternate]/timeline:group-odd/timeline-item:-right-[calc(var(--marker)/2)] md:group-data-[align=alternate]/timeline:group-even/timeline-item:-left-[calc(var(--marker)/2)] [&_svg]:size-[55%]"
+        data-dot={icon ? undefined : ''}
+        class="absolute top-0 left-0 z-10 grid size-(--marker) place-items-center rounded-full border-2 border-primary bg-background text-primary md:group-data-[align=alternate]/timeline:group-odd/timeline-item:left-auto md:group-data-[align=alternate]/timeline:group-odd/timeline-item:-right-[calc(var(--marker)/2)] md:group-data-[align=alternate]/timeline:group-even/timeline-item:-left-[calc(var(--marker)/2)] [&_svg]:size-[55%] data-dot:before:size-1.5 data-dot:before:rounded-full data-dot:before:bg-current"
     >
-        {#if icon}
-            {@render icon()}
-        {:else}
-            <span class="size-1.5 rounded-full bg-current"></span>
-        {/if}
+        {@render icon?.()}
     </span>
     {#if date}
         {#if datetime}

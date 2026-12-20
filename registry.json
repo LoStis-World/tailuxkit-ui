@@ -234,7 +234,7 @@
             "name": "spacing",
             "type": "registry:block",
             "title": "Spacing scale",
-            "description": "A fluid clamp()-based spacing scale in a --space-* namespace, the shared base every layout primitive builds on.",
+            "description": "A fluid clamp()-based spacing scale from --spacing-clamp-3xs to --spacing-clamp-3xl, used as utilities such as py-clamp-xl and gap-clamp-md.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
             "registryDependencies": [],

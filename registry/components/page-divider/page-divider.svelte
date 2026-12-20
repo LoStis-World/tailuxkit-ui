@@ -92,13 +92,10 @@
     {#if variant === 'notch'}
         <div
             style:--pos="{Math.max(100, horizontalPosition)}%"
-            class="absolute inset-x-0 -top-px flex h-[calc(100%+1px)] justify-center"
+            class="absolute inset-x-0 -top-px flex h-[calc(100%+1px)] justify-center before:flex-1 before:bg-current after:flex-1 after:bg-current"
         >
-            <div class="flex-1 bg-current"></div>
-            {@render shoulder('-ml-px')}
-            <div class="w-[calc(var(--pos)*0.25)] shrink-0"></div>
+            {@render shoulder('-ml-px mr-[calc(var(--pos)*0.25)]')}
             {@render shoulder('-mr-px -scale-x-100')}
-            <div class="flex-1 bg-current"></div>
         </div>
     {:else}
         <svg

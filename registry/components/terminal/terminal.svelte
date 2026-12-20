@@ -41,11 +41,10 @@
     <figcaption
         class="flex items-center gap-3 border-b px-4 py-2.5 text-xs text-muted-foreground"
     >
-        <span aria-hidden="true" class="flex gap-1.5">
-            <span class="size-2.5 rounded-full bg-foreground/20"></span>
-            <span class="size-2.5 rounded-full bg-foreground/20"></span>
-            <span class="size-2.5 rounded-full bg-foreground/20"></span>
-        </span>
+        <span
+            aria-hidden="true"
+            class="relative mr-8 size-2.5 shrink-0 rounded-full bg-foreground/20 before:absolute before:left-4 before:size-full before:rounded-full before:bg-inherit after:absolute after:left-8 after:size-full after:rounded-full after:bg-inherit"
+        ></span>
         <span class="flex-1 truncate">{title}</span>
         <button
             type="button"
@@ -74,7 +73,7 @@
             role="region"
             aria-label={title}
             tabindex="0"
-            class="overflow-x-auto p-4 font-mono text-[0.8125rem]/6 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+            class="overflow-x-auto p-4 font-mono text-[0.8125rem]/6 outline-none after:inline-block after:h-[1.1em] after:w-[0.6ch] after:translate-y-[0.15em] after:bg-foreground/70 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset motion-safe:after:animate-pulse motion-safe:after:[animation-iteration-count:2]"
         >
             {#each timed as line, i (i)}
                 <div
@@ -102,10 +101,6 @@
                     {/if}
                 </div>
             {/each}
-            <span
-                aria-hidden="true"
-                class="inline-block h-[1.1em] w-[0.6ch] translate-y-[0.15em] bg-foreground/70 motion-safe:animate-pulse motion-safe:[animation-iteration-count:2]"
-            ></span>
         </div>
     {/key}
 </figure>

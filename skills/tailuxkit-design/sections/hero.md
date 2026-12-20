@@ -1,0 +1,292 @@
+# Hero sections
+
+The first section of a landing page: centered or split, with a screenshot, a sign-up field, huge type, a phone, a ticket, pictures that move or a panel with a carousel.
+
+The hero holds the page heading, so it carries the one idea of the page. For a calm product page use Centered or Split; to show the product itself use Mockup, Monitor or Signup. Studios and portfolios lean on type (Statement, Wordmark, Poster, Corner, Bold) or on pictures (Shrink, Mask, Zoom, Strips, Trio).
+
+All variants with live previews: https://tailuxkit.com/blocks/hero
+
+## Calm
+
+### Centered (`hero-centered`)
+
+A centered hero: eyebrow, display heading, description and two shadcn Buttons, with an optional media slot below. Texts and links are props; actions and media are snippets.
+
+- intro adds an entrance to the media below the buttons: circle, expand, wipe or wipe-up. It is none by default.
+- The media snippet is optional. Without it the hero ends after the buttons.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-centered.json`
+
+### Split (`hero-split`)
+
+A two-column hero: copy on one side, media on the other, stacked on small screens. reverse swaps the sides, and an optional card sits tilted over the corner of the picture. Texts and links are props; actions and media are snippets.
+
+- reverse swaps the text and media sides on wide screens. On phones they always stack with the text first.
+- shape cuts the media into an arch or a blob. card adds a tilted card over the lower corner that straightens on hover and focus.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-split.json`
+
+### Signup (`hero-signup`)
+
+A centered headline with the sign-up field right in the hero, a native form, and a product screenshot rising out of a soft glow below.
+
+- The field sits in a native form. Set action, method and name to match your sign-up endpoint; the field is required.
+- The label is visually hidden but read by screen readers, so keep it meaningful.
+- error shows a message under the field and marks it invalid; processing disables the button. With onsubmit you can send the form yourself, for example with Inertia router.post.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-signup.json`
+
+### Search bar (`hero-search`)
+
+A full picture with a headline whose last words sit on a highlight in your primary color, a small card with a figure and a progress bar in the top right, and a native search form across the bottom with one labelled field per entry. The picture comes from the media snippet.
+
+- The bar is a native form with role="search". Set action and method, and give every field a name.
+- The highlight behind the last words of the heading uses your primary color with its own text color, so it stays readable on any picture.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-search.json`
+
+### Gradient (`hero-gradient`)
+
+A rounded panel filled with a soft gradient mixed from your primary color, the headline top left and the description and button at the bottom.
+
+- The gradient is mixed from your primary color and two shifted hues of it, so it follows any theme.
+- The color layer is blurred and sits behind the text, so the copy stays sharp.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-gradient.json`
+
+## Bold
+
+### Panel (`hero-panel`)
+
+Two panels side by side: a dark one with the headline, a muted second line, buttons and a row of small figure cards, and a picture carousel with a tag, a caption, a link at the top and arrow buttons. Pictures come from the media snippet.
+
+- The picture side is the Carousel component. The media snippet gets each slide and its index, so render one image per slide.
+- The left panel swaps the foreground and background colors, so it turns light in dark mode.
+
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-panel.json`
+
+### Phone (`hero-phone`)
+
+A headline in two very large uppercase parts, one on each side of a phone in the middle, with a curved line running behind them. The description and buttons sit in a row below. Put your app screen in the screen snippet.
+
+- Keep both halves of the heading short. On wide screens the phone sits between them and covers long words.
+- The built-in phone screen is decoration and hidden from screen readers. Pass your own screen snippet with real alt text.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-phone.json`
+
+### Wiper (`hero-wiper`)
+
+A full-width hero of slides with their own background and headline. A button or the pointer wipes the next slide in along an edge that swings from the top like a windscreen wiper. Use HeroWiper.Item children for your own slides, or the slides prop. Built on Wiper Panels.
+
+- Put HeroWiper.Item children inside for your own slides, each with its own background. Without children the slides prop is used.
+- With hover on, the pointer wipes in the next slide. The button stays for keyboard users and appears when it has focus.
+
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-wiper.json`
+
+### Statement (`hero-statement`)
+
+A headline in huge capitals across the page, then a short description, a few key figures and a round arrow link. For studios and portfolios.
+
+- The headline is set in uppercase with a size that scales with the window. Keep it short, about four to six words.
+- meta holds the figures under the description.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-statement.json`
+
+### Wordmark (`hero-wordmark`)
+
+The name set across the full width, an optional picture that overlaps its lower part, a description and two buttons in a row below, and a ticker of services with a pause button.
+
+- The name fills the full width without JavaScript; its size comes from the container width and the number of letters.
+- The ticker of services has a pause button that works with CSS alone. With reduced motion it does not move.
+- In browsers with text-fit (Chrome 150+) the name fills the width exactly; elsewhere a width estimate per character sizes it.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-wordmark.json`
+
+### Corner (`hero-corner`)
+
+A full-height picture with a very large headline in the bottom left corner and a small card in the bottom right. An optional bar of figures runs along the bottom edge in your primary color. The picture comes from your media snippet.
+
+- The picture comes from your media snippet and fills the full height. Choose one with a calm lower left corner for the headline.
+- Pass stats to add the bar of figures along the bottom edge. Without them the bar is not rendered.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-corner.json`
+
+### Cut-out (`hero-cutout`)
+
+A colored card with a cut-out in the top right corner for the navigation and one in the bottom right for the button. The cut-outs fit their content, and the curves around them work on any page background.
+
+- The cut-outs are not a mask: the card is built from parts in the card color, so the curves work on any page background.
+- The cut-outs grow with the navigation and the button inside them. On phones the links scroll sideways.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-cutout.json`
+
+### Shrink (`hero-shrink`)
+
+A full-width picture with the headline and buttons on top. As you scroll past, the picture pulls in from the edges and becomes a card with rounded corners. Pass an image, your own media, or keep the placeholder.
+
+- The picture turns into a rounded card through clip-path, so the layout does not shift while you scroll.
+- Without scroll support and with reduced motion the picture stays full width. The image loads with high priority because it is usually the largest element.
+
+JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-shrink.json`
+
+### Mask (`hero-mask`)
+
+A large picture seen through four staggered panels, with the headline in the free space beside them. On wide screens the picture stays in place while you scroll and the panels open up to the whole of it.
+
+- Without scroll-driven animations or with reduced motion the panels stay as they are and the section is one screen tall.
+- On wide screens the headline has the left half above the panels, so keep the text short.
+- The picture stays in place with position: sticky, which stops working inside a parent with overflow: hidden.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-mask.json`
+
+### Zoom (`hero-zoom`)
+
+A full-width hero that opens with a wall of pictures. The wall rises on load, then the view moves into the middle picture until it fills the hero. The headline sits in front from the first frame.
+
+- The wall has eight places around the middle picture. Pass fewer pictures and they repeat.
+- The pictures around the middle leave the view after the zoom, but the browser still loads them. Use small files.
+- With reduced motion, or in a browser without @starting-style, the hero starts with the middle picture.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-zoom.json`
+
+### Bold (`hero-bold`)
+
+A headline in heavy uppercase lines where every second line is only outlined, a picture on the right and a row of numbers under a thick rule.
+
+- Every second line is drawn as an outline only. The lines are separate spans with spaces between, so screen readers read them as words.
+- The numbers below the rule are not uppercased, so units such as m keep their case.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-bold.json`
+
+### Poster (`hero-poster`)
+
+One huge word across the top like a poster, with a picture card standing in front of it. The headline and button sit bottom left, the description bottom right. The word is decoration and hidden from screen readers.
+
+- The large word is decoration and hidden from screen readers. Its size fits about seven letters; for longer words override the class.
+- The picture card stands in front of the word and overlaps it.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-poster.json`
+
+### Invert (`hero-invert`)
+
+A very large headline with a round cursor that grows over it and inverts the letters underneath. Description and two buttons below.
+
+- The circle uses mix-blend-difference, so it works on light and dark pages without extra colors.
+- Below 1024 px, on touch screens and with reduced motion there is only the normal pointer.
+- size sets the width of the circle over the headline in px.
+
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-invert.json`
+
+## Playful
+
+### Particles (`hero-particles`)
+
+The title drawn large as small dots that swirl away from the pointer and settle back into the letters, with a short text and two buttons centered below.
+
+- The title stays real text under the canvas, so search engines, screen readers and copying work as usual.
+- One or two short words work best. The size follows the longest word.
+- One gust passes through the word when it first comes into view. After that the dots only move with the pointer. With reduced motion the title is plain text.
+
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-particles.json`
+
+### Morph (`hero-morph`)
+
+A hero that stays on screen while you scroll. Above the title a cloud of dots forms one word or number after the next, for example three distances or three steps.
+
+- The section is about 80svh of scroll per word tall, so each word gets room. With reduced motion it is as tall as its content and shows the first word.
+
+JavaScript: required. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-morph.json`
+
+### Gallery (`hero-gallery`)
+
+A centered headline above a strip of portrait cards that scrolls past on the Marquee, with a pause switch that needs no JavaScript.
+
+- The strip runs on the Marquee and pauses on hover. The pause switch is a checkbox that works without JavaScript.
+- With reduced motion the strip stands still and you can scroll it sideways.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-gallery.json`
+
+### Ticket (`hero-ticket`)
+
+An event hero shaped like a ticket: headline and buttons on the main part, details as a description list on the stub, round notches at the tear line. The notches are a CSS mask, so the shadow follows them. The stub moves from below to the right on wide screens.
+
+- The notches are a CSS mask, so the shadow follows them. Main part and stub have their own mask each.
+- The stub sits below the main part on small screens and moves to the right from the lg breakpoint.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-ticket.json`
+
+### Strips (`hero-strips`)
+
+An eyebrow, a large headline, a description and two buttons on the left. On the right, picture strips stand side by side across the full width: the first is open, and pointing at or tabbing to another one widens it and shows its caption. Pure CSS.
+
+- The strips open with CSS alone: pointing at or tabbing to one widens it and closes the first.
+- On phones the strips stay in one row, so keep the captions short.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-strips.json`
+
+### Trio (`hero-trio`)
+
+A centred headline with two buttons over three pictures side by side. The middle one sits lower, or all three stand level, with round arches if you like. The pictures open one after the other on load.
+
+- It shows three pictures; further entries are ignored.
+- On phones the first picture takes the full width and the other two share a row.
+- The headline is there at once, only the pictures open with an animation.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-trio.json`
+
+### Floating (`hero-floating`)
+
+A centered headline and buttons above a picture shaped like an arch, with up to four small cards that hang over its edges at a slight angle. Each card holds a value and a label.
+
+- Up to four cards hang over the picture edges at fixed spots. Further cards are not shown.
+- The cards do not move, so the block needs no pause button.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-floating.json`
+
+### Reel (`hero-reel`)
+
+A centred headline whose last word changes a few times and then stays, above a band of pictures on a concave arc that fans out as you scroll past. The word change runs once, so nothing loops.
+
+- The words change once in a row and stop on the last one. Screen readers only hear the last word.
+- slides sets how many pictures the band shows; slide(i) renders each one.
+
+JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-reel.json`
+
+## Technical
+
+### Mockup (`hero-mockup`)
+
+A centered hero above a large browser mockup that fades out at the bottom. Put a screenshot or live UI in the media snippet. Texts and links are props.
+
+- The browser frame fades out at the bottom through a mask, so the next section can start right under it.
+- url sets the text in the address bar; the media snippet fills the browser window.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-mockup.json`
+
+### Monitor (`hero-monitor`)
+
+A centered hero above a desktop monitor. On its screen a Glide Menu switches between views: pointing at a row previews it, a click keeps it. Texts, views and the screen content are props.
+
+- The screen follows the row you point at, not only the one you clicked, so hovering previews a view.
+- On phones the screen grows with its content; from the sm breakpoint it keeps a 16:9 shape.
+
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-monitor.json`
+
+### Contour (`hero-contour`)
+
+The headline stands on a map of contour lines that follow the letters and rise under the pointer, with a short text and two buttons in one row below.
+
+- The headline is real text in front of the lines.
+- The lines rise once and then only move with the pointer. With reduced motion the finished map stands still.
+- Lines take the primary color of your kit.
+
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-contour.json`
+
+### Grid (`hero-grid`)
+
+A headline and two buttons beside a grid of number tiles tinted by value, with a card that holds one key figure on top.
+
+- Each tile is tinted by its own value, mixed from your primary color, so higher numbers look stronger.
+- The tiles fade in one after another with CSS only. The grid is decoration and hidden from screen readers; the card with the main figure is real text.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-grid.json`

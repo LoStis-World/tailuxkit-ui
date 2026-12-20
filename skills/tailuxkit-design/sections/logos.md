@@ -1,0 +1,101 @@
+# Logo cloud sections
+
+Customer and partner logos: a row, a loop, a wall, groups with labels, a featured customer, case cards and pills.
+
+Grid, Wall and Marquee show many logos; Tiers groups them into customers, integrations and investors. Featured and Cases put one customer first. Show only real customers.
+
+All variants with live previews: https://tailuxkit.com/blocks/logos
+
+## Calm
+
+### Grid (`logos-grid`)
+
+Customer or partner logos in a centered, wrapping row. Takes an image per logo or falls back to a wordmark, with optional links.
+
+- Each logo takes an image or falls back to a wordmark. The name becomes the image's alt text.
+- Give a logo an href to make it a link.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/logos-grid.json`
+
+### Marquee (`logos-marquee`)
+
+Logos scrolling in a loop on the Marquee, faded at the edges, with a checkbox switch that pauses them without JavaScript.
+
+- The row pauses with a checkbox switch that needs no JavaScript. With reduced motion it stands still, scrolls sideways by hand and the switch is hidden.
+- The edges fade out through a mask, so logos slide in and out softly.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/logos-marquee.json`
+
+### Wall (`logos-wall`)
+
+Customer logos in a grid of equal cells with fine dividers between them. No JavaScript.
+
+- The dividers are the grid gap showing the border color through, so they stay one pixel at any size.
+- Each logo's name becomes the image's alt text.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/logos-wall.json`
+
+### Split (`logos-split`)
+
+Heading, a sentence and a link on one side, the logos in soft tiles on the other. Three tiles across on wide screens, two on phones. No JavaScript.
+
+- Without src each logo shows its name next to a simple shape, so the block works before you have real logo files.
+- The link is optional; leave it out and only the heading and text stay on the left.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/logos-split.json`
+
+### Tiers (`logos-tiers`)
+
+Logos sorted into labelled rows, such as customers, integrations and investors. The label sits to the left on wide screens and above the row on phones. No JavaScript.
+
+- Each group label is a small h3, so screen reader users can jump between the rows.
+- The rows wrap, so a group can hold any number of logos.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/logos-tiers.json`
+
+### Featured (`logos-featured`)
+
+One customer in a large dark card with its logo, a quote and who said it, beside a grid of the other logos. No JavaScript.
+
+- The featured card is a figure with a blockquote and a figcaption for the person who said it.
+- The card uses the foreground color as its background, so it turns light in dark mode.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/logos-featured.json`
+
+### Cases (`logos-cases`)
+
+Each customer as a card with its logo, one large number and what it measures, linking to the full story. No JavaScript.
+
+- The whole card is one stretched link. Its text adds the customer name for screen readers, so three "Read the story" links stay distinct.
+- Each card needs an href; the block has no plain variant without links.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/logos-cases.json`
+
+## Playful
+
+### Scatter (`logos-scatter`)
+
+A heading in the middle with up to ten logo tiles scattered around it, each tilted a little. A tile straightens and lifts on hover or focus. No JavaScript.
+
+- Up to ten logos are placed; further items are left out. Below the lg breakpoint the tiles wrap in rows under the heading.
+- Pass src for an image or leave it out to show the name with a simple mark. With href the whole tile is the link.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/logos-scatter.json`
+
+### Reveal (`logos-reveal`)
+
+A grid of logo tiles where each one moves up on hover or focus to show a short result for that customer. On touch screens the result is always visible. No JavaScript.
+
+- The result text is always in the page, so screen readers read it with the name. It is only hidden visually on devices that can hover.
+- With href the result becomes a link that covers the whole tile.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/logos-reveal.json`
+
+### Pills (`logos-pills`)
+
+Customer names as pills with a small round mark, centered and wrapping, with a dashed pill at the end for the rest. No JavaScript.
+
+- A pill becomes a link when you pass href; the dashed last pill can link too, or be left out.
+- With src the image fills the round mark, so square icons work best.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/logos-pills.json`

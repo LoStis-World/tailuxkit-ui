@@ -171,6 +171,8 @@
                         'group/step relative',
                         variant === 'numbers' &&
                             'flex min-w-0 flex-1 items-center gap-3 last:flex-none group-data-[orientation=vertical]/stepper:flex-none group-data-[orientation=vertical]/stepper:pb-8 group-data-[orientation=vertical]/stepper:last:pb-0',
+                        variant === 'numbers' &&
+                            'not-last:after:h-px not-last:after:min-w-4 not-last:after:flex-1 not-last:after:bg-border not-last:after:transition-colors data-[state=complete]:not-last:after:bg-primary group-data-[orientation=vertical]/stepper:not-last:after:absolute group-data-[orientation=vertical]/stepper:not-last:after:top-10 group-data-[orientation=vertical]/stepper:not-last:after:bottom-2 group-data-[orientation=vertical]/stepper:not-last:after:left-4 group-data-[orientation=vertical]/stepper:not-last:after:h-auto group-data-[orientation=vertical]/stepper:not-last:after:w-px group-data-[orientation=vertical]/stepper:not-last:after:min-w-0',
                         variant === 'progress' &&
                             'flex-1 group-data-[orientation=vertical]/stepper:flex-none',
                     )}
@@ -215,12 +217,6 @@
                                 {/if}
                             </span>
                         </button>
-                        {#if i < count - 1}
-                            <span
-                                aria-hidden="true"
-                                class="h-px min-w-4 flex-1 bg-border transition-colors group-data-[state=complete]/step:bg-primary group-data-[orientation=vertical]/stepper:absolute group-data-[orientation=vertical]/stepper:top-10 group-data-[orientation=vertical]/stepper:bottom-2 group-data-[orientation=vertical]/stepper:left-4 group-data-[orientation=vertical]/stepper:h-auto group-data-[orientation=vertical]/stepper:w-px group-data-[orientation=vertical]/stepper:min-w-0"
-                            ></span>
-                        {/if}
                     {:else}
                         <button
                             type="button"

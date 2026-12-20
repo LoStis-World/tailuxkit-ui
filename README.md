@@ -25,10 +25,18 @@ component source through the MCP server at `https://tailuxkit.com/mcp`. It is
 public and read-only, and needs no account. Setup:
 [tailuxkit.com/docs/mcp](https://tailuxkit.com/docs/mcp).
 
+Two agent skills cover the work around the items: `skills/tailuxkit/SKILL.md`
+holds the Svelte 5 and Tailwind 4 code style tailuxkit follows, and
+`skills/tailuxkit-design/SKILL.md` the design rules. Copy them to
+`.claude/skills/` in your project, or let the MCP server hand them out with
+the `get-code-style` and `get-design-rules` tools. Details:
+[tailuxkit.com/docs/agent-skills](https://tailuxkit.com/docs/agent-skills).
+
 ## What is in this repository
 
 - `registry/`: the source of every item, the same files the CLI installs
 - `registry.json`: the manifest the shadcn-svelte CLI reads
+- `skills/`: the code style and the design rules as agent skills
 
 This repository is a copy of the registry folder from the tailuxkit website
 project and is updated automatically. Issues are welcome here. Pull requests

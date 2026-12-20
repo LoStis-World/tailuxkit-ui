@@ -53,26 +53,19 @@
         <div
             class={cn(
                 'relative flex size-full flex-col overflow-clip rounded-[11.4cqw] bg-background text-foreground @container',
+                cutout !== 'none' &&
+                    'before:absolute before:left-1/2 before:z-10 before:-translate-x-1/2 before:bg-black',
+                cutout === 'island' &&
+                    'before:top-[3cqw] before:h-[9cqw] before:w-[31cqw] before:rounded-full',
+                cutout === 'notch' &&
+                    'before:top-0 before:h-[7.5cqw] before:w-[44cqw] before:rounded-b-[5cqw]',
+                cutout === 'punch' &&
+                    'before:top-[4cqw] before:size-[3.6cqw] before:rounded-full',
+                homeIndicator &&
+                    'after:absolute after:bottom-[2.2cqw] after:left-1/2 after:z-10 after:h-[1.4cqw] after:w-[36cqw] after:-translate-x-1/2 after:rounded-full after:bg-current after:opacity-60',
                 screenClass,
             )}
         >
-            {#if cutout === 'island'}
-                <span
-                    aria-hidden="true"
-                    class="absolute top-[3cqw] left-1/2 z-10 h-[9cqw] w-[31cqw] -translate-x-1/2 rounded-full bg-black"
-                ></span>
-            {:else if cutout === 'notch'}
-                <span
-                    aria-hidden="true"
-                    class="absolute top-0 left-1/2 z-10 h-[7.5cqw] w-[44cqw] -translate-x-1/2 rounded-b-[5cqw] bg-black"
-                ></span>
-            {:else if cutout === 'punch'}
-                <span
-                    aria-hidden="true"
-                    class="absolute top-[4cqw] left-1/2 z-10 size-[3.6cqw] -translate-x-1/2 rounded-full bg-black"
-                ></span>
-            {/if}
-
             {#if statusBar}
                 <div
                     aria-hidden="true"
@@ -144,13 +137,6 @@
             >
                 {@render children()}
             </div>
-
-            {#if homeIndicator}
-                <span
-                    aria-hidden="true"
-                    class="absolute bottom-[2.2cqw] left-1/2 z-10 h-[1.4cqw] w-[36cqw] -translate-x-1/2 rounded-full bg-current opacity-60"
-                ></span>
-            {/if}
         </div>
     </div>
 </div>

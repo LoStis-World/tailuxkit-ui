@@ -127,16 +127,9 @@
     style:--pull="{pull.current}px"
     style:rotate="{angle.current}deg"
     class={cn(
-        'group/cord relative h-36 w-11 origin-top cursor-grab touch-none text-foreground outline-none select-none active:cursor-grabbing disabled:pointer-events-none disabled:opacity-50',
+        'relative h-36 w-11 origin-top cursor-grab touch-none text-foreground outline-none select-none active:cursor-grabbing disabled:pointer-events-none disabled:opacity-50',
+        'before:absolute before:top-0 before:left-1/2 before:h-[calc(100%-2.25rem+var(--pull))] before:w-0.5 before:-translate-x-1/2 before:bg-[repeating-linear-gradient(currentColor_0_3px,transparent_3px_5px)] before:opacity-60',
+        'after:absolute after:bottom-0 after:left-1/2 after:h-9 after:w-5 after:-translate-x-1/2 after:translate-y-(--pull) after:rounded-t-md after:rounded-b-full after:border after:border-foreground/50 after:bg-muted after:shadow-sm after:ring-ring/50 focus-visible:after:ring-[3px] data-checked:after:border-primary data-checked:after:bg-primary',
         className,
     )}
->
-    <span
-        aria-hidden="true"
-        class="absolute top-0 left-1/2 h-[calc(100%-2.25rem+var(--pull))] w-0.5 -translate-x-1/2 bg-[repeating-linear-gradient(currentColor_0_3px,transparent_3px_5px)] opacity-60"
-    ></span>
-    <span
-        aria-hidden="true"
-        class="absolute bottom-0 left-1/2 h-9 w-5 -translate-x-1/2 translate-y-(--pull) rounded-t-md rounded-b-full border border-foreground/50 bg-muted shadow-sm ring-ring/50 group-focus-visible/cord:ring-[3px] group-data-checked/cord:border-primary group-data-checked/cord:bg-primary"
-    ></span>
-</button>
+></button>

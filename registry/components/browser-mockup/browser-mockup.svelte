@@ -48,17 +48,10 @@
         class="flex items-center gap-3 border-b border-black/10 bg-muted/60 px-3.5 py-2.5 dark:border-white/10"
     >
         {#if traffic}
-            <div class="flex shrink-0 items-center gap-2" aria-hidden="true">
-                <span
-                    class="size-3 rounded-full bg-[#ff5f56] shadow-[inset_0_0_0_0.5px_rgb(0_0_0/0.12)]"
-                ></span>
-                <span
-                    class="size-3 rounded-full bg-[#ffbd2e] shadow-[inset_0_0_0_0.5px_rgb(0_0_0/0.12)]"
-                ></span>
-                <span
-                    class="size-3 rounded-full bg-[#27c93f] shadow-[inset_0_0_0_0.5px_rgb(0_0_0/0.12)]"
-                ></span>
-            </div>
+            <span
+                aria-hidden="true"
+                class="relative mr-10 size-3 shrink-0 rounded-full bg-[#ff5f56] shadow-[inset_0_0_0_0.5px_rgb(0_0_0/0.12)] before:absolute before:left-5 before:size-full before:rounded-full before:bg-[#ffbd2e] before:shadow-[inset_0_0_0_0.5px_rgb(0_0_0/0.12)] after:absolute after:left-10 after:size-full after:rounded-full after:bg-[#27c93f] after:shadow-[inset_0_0_0_0.5px_rgb(0_0_0/0.12)]"
+            ></span>
         {/if}
 
         <div

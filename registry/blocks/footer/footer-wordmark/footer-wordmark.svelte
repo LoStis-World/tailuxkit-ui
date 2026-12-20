@@ -136,7 +136,10 @@
     class={cn('group/footer overflow-clip border-t', className)}
 >
     <div class="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
-        <div class="grid gap-10 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
+        <div
+            style:--columns={Math.max(columns.length, 1)}
+            class="grid gap-10 lg:grid-cols-[1.5fr_repeat(var(--columns),1fr)]"
+        >
             <div class="max-w-xs">
                 <a href="/" class="text-lg font-semibold">
                     {#if brand}

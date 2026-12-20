@@ -1859,6 +1859,32 @@
             }
         },
         {
+            "name": "error-fallback",
+            "type": "registry:block",
+            "title": "Error Fallback",
+            "description": "A ready failed snippet for svelte:boundary: an alert with a title, a short text and a Try again button that calls reset. The error message stays hidden unless you turn on details.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "alert", "button"],
+            "files": [
+                {
+                    "path": "registry/components/error-fallback/error-fallback.svelte",
+                    "type": "registry:component",
+                    "target": "error-fallback/error-fallback.svelte"
+                },
+                {
+                    "path": "registry/components/error-fallback/index.ts",
+                    "type": "registry:component",
+                    "target": "error-fallback/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Renders as plain HTML. Only the Try again button needs JavaScript.",
+                "added": "2026-12-20"
+            }
+        },
+        {
             "name": "cookie-notice",
             "type": "registry:block",
             "title": "Cookie Notice",
@@ -2363,6 +2389,24 @@
             }
         },
         {
+            "name": "image-color",
+            "type": "registry:lib",
+            "title": "imageColor",
+            "description": "Reads the main color of an image on a small canvas and hands it to CSS as --image-color, with a readable --image-color-foreground. For cards, borders and tints that match their picture. Colorful pixels count more than grey ones.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["./canvas-image.json"],
+            "files": [
+                {
+                    "path": "registry/utils/image-color.ts",
+                    "type": "registry:lib"
+                }
+            ],
+            "meta": {
+                "added": "2026-12-20"
+            }
+        },
+        {
             "name": "copy-to-clipboard",
             "type": "registry:lib",
             "title": "copyToClipboard",
@@ -2378,6 +2422,24 @@
             ],
             "meta": {
                 "added": "2026-09-02"
+            }
+        },
+        {
+            "name": "announce",
+            "type": "registry:lib",
+            "title": "announce",
+            "description": "Tell screen reader users about a change that has no visible text of its own, such as a saved draft or a failed upload. One shared, visually hidden live region per politeness level, created on first use.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "registry/utils/announce.ts",
+                    "type": "registry:lib"
+                }
+            ],
+            "meta": {
+                "added": "2026-12-20"
             }
         },
         {
@@ -3033,6 +3095,32 @@
                 "js": "enhance",
                 "jsNote": "Without JavaScript it is a plain #top link. JavaScript keeps the URL clean, and scrolls a panel instead of the page when scroller=\"nearest\".",
                 "added": "2026-09-05"
+            }
+        },
+        {
+            "name": "skip-link",
+            "type": "registry:block",
+            "title": "Skip Link",
+            "description": "The first link on the page, hidden until it gets keyboard focus. It jumps past the header and menu to the main content and moves focus there, so the next Tab starts inside it.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "button"],
+            "files": [
+                {
+                    "path": "registry/components/skip-link/skip-link.svelte",
+                    "type": "registry:component",
+                    "target": "skip-link/skip-link.svelte"
+                },
+                {
+                    "path": "registry/components/skip-link/index.ts",
+                    "type": "registry:component",
+                    "target": "skip-link/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "A plain #main link without JavaScript. JavaScript gives the target tabindex=\"-1\" so focus lands on it in every browser.",
+                "added": "2026-12-20"
             }
         },
         {
@@ -3929,6 +4017,32 @@
                 "added": "2026-09-07",
                 "updated": "2026-12-07",
                 "updateNote": "interactive hover card"
+            }
+        },
+        {
+            "name": "truncate",
+            "type": "registry:block",
+            "title": "Truncate",
+            "description": "Cuts text after a set number of lines with an ellipsis. Only when the text really is cut does it show the full text in a tooltip on hover and keyboard focus. Screen readers always get the whole text.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./tooltip.json"],
+            "files": [
+                {
+                    "path": "registry/components/truncate/truncate.svelte",
+                    "type": "registry:component",
+                    "target": "truncate/truncate.svelte"
+                },
+                {
+                    "path": "registry/components/truncate/index.ts",
+                    "type": "registry:component",
+                    "target": "truncate/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "The text is cut by CSS. JavaScript checks whether it was cut and only then adds the tooltip.",
+                "added": "2026-12-20"
             }
         },
         {
@@ -8689,7 +8803,11 @@
             "description": "Projects as name badges hanging from a strap, each with a picture and a small label. A badge swings a little when you point at it or reach it by keyboard. Each card is one link.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./image-color.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/portfolio/portfolio-badges/portfolio-badges.svelte",
@@ -8703,12 +8821,15 @@
                 }
             ],
             "meta": {
-                "js": "none",
+                "js": "enhance",
                 "added": "2026-12-15",
                 "notes": [
-                    "Set --strap on the block to change the strap color. It uses your primary color by default.",
+                    "Each strap takes the main color of its image. Set --strap on the block to use one color for all; without both it is your primary color.",
                     "With reduced motion the badges hang still."
-                ]
+                ],
+                "jsNote": "Without JavaScript the straps use --strap or your primary color. JavaScript gives each strap the main color of its image.",
+                "updated": "2026-12-20",
+                "updateNote": "straps take the image color"
             }
         },
         {
@@ -14011,6 +14132,147 @@
                     "This page does not redirect. Send a real 301 from the server where you can and use this for cases where you cannot, or as the body of the redirect response.",
                     "from and to are shown in a description list; the button links to to."
                 ]
+            }
+        },
+        {
+            "name": "error-particles",
+            "type": "registry:block",
+            "title": "Error page — Particles",
+            "description": "The status code as a large cloud of dots that scatters under the pointer and settles again, with the headline, description and buttons below it. Texts and links are props; actions is a snippet.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "button",
+                "./heading.json",
+                "./particle-text.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/error/error-particles/error-particles.svelte",
+                    "type": "registry:component",
+                    "target": "error-particles/error-particles.svelte"
+                },
+                {
+                    "path": "registry/blocks/error/error-particles/index.ts",
+                    "type": "registry:component",
+                    "target": "error-particles/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "JavaScript draws the dots. Without it the status code shows as normal text.",
+                "notes": [
+                    "The status code stays real text under the canvas but is hidden from screen readers, so the title has to say what went wrong.",
+                    "One gust passes through the numbers when they first come into view. After that the dots only move with the pointer. With reduced motion the code is plain text."
+                ],
+                "added": "2026-12-20"
+            }
+        },
+        {
+            "name": "error-contour",
+            "type": "registry:block",
+            "title": "Error page — Contour",
+            "description": "The status code drawn as a contour map beside the headline, description and buttons. Texts and links are props; actions is a snippet.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "button",
+                "./heading.json",
+                "./contour-text.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/error/error-contour/error-contour.svelte",
+                    "type": "registry:component",
+                    "target": "error-contour/error-contour.svelte"
+                },
+                {
+                    "path": "registry/blocks/error/error-contour/index.ts",
+                    "type": "registry:component",
+                    "target": "error-contour/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "The lines are drawn on a canvas. Without JavaScript the status code stands alone.",
+                "notes": [
+                    "The status code is real text in front of the lines and hidden from screen readers, so the title has to say what went wrong.",
+                    "The lines rise once and then only move with the pointer. With reduced motion the finished map stands still. They take the primary color of your kit."
+                ],
+                "added": "2026-12-20"
+            }
+        },
+        {
+            "name": "error-morph",
+            "type": "registry:block",
+            "title": "Error page — Morph",
+            "description": "The status code as a cloud of dots that turns into a house while the pointer rests on the home button or the button has focus. Texts and links are props; actions is a snippet.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "button",
+                "./heading.json",
+                "./dot-morph.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/error/error-morph/error-morph.svelte",
+                    "type": "registry:component",
+                    "target": "error-morph/error-morph.svelte"
+                },
+                {
+                    "path": "registry/blocks/error/error-morph/index.ts",
+                    "type": "registry:component",
+                    "target": "error-morph/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "The dots are drawn on a canvas. Without JavaScript the headline, text and buttons show as usual and the dot area stays empty.",
+                "notes": [
+                    "The morph follows hover and keyboard focus on the primary button. Touch screens have no hover, so there the numbers stay.",
+                    "When you pass actions, nothing triggers the morph and the numbers stay.",
+                    "With reduced motion the dots switch to the house without flying."
+                ],
+                "added": "2026-12-20"
+            }
+        },
+        {
+            "name": "error-scratch",
+            "type": "registry:block",
+            "title": "Error page — Scratch",
+            "description": "A scratch card with the way home under it, below the headline and description. A plain link under the card leads home without the game. Texts and links are props; prizeContent replaces what is under the card.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "button",
+                "./heading.json",
+                "./scratch-card.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/error/error-scratch/error-scratch.svelte",
+                    "type": "registry:component",
+                    "target": "error-scratch/error-scratch.svelte"
+                },
+                {
+                    "path": "registry/blocks/error/error-scratch/index.ts",
+                    "type": "registry:component",
+                    "target": "error-scratch/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "The cover is a canvas. Without JavaScript the card stays covered, and the link under it still leads home.",
+                "notes": [
+                    "Keep the fallback link: it is the way home without JavaScript, and the quick one for anyone who does not want to play.",
+                    "The card has its own button to reveal it without scratching, so it works with the keyboard (WCAG 2.5.7)."
+                ],
+                "added": "2026-12-20"
             }
         },
         {

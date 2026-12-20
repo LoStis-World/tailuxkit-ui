@@ -95,7 +95,7 @@
                 {#each { length: 9 }, i (i)}
                     {#if i === 5}
                         <div
-                            class="grid place-items-center rounded-2xl border-2 border-dashed border-primary/40 text-lg font-semibold text-primary"
+                            class="grid cursor-default place-items-center rounded-2xl border-2 border-dashed border-primary/40 text-lg font-semibold text-primary"
                         >
                             {status}
                         </div>

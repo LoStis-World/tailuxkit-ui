@@ -45,7 +45,7 @@
         <p
             aria-hidden="true"
             style="--chars: {Math.max(String(status).length, 3)}"
-            class="text-[length:min(calc(100cqi/(var(--chars)*0.62)),48rem)] leading-[0.8] font-bold tracking-tighter text-primary tabular-nums select-none"
+            class="text-[length:min(calc(100cqi/(var(--chars)*0.62)),48rem)] leading-[0.8] font-bold tracking-tighter text-primary tabular-nums select-none cursor-default"
         >
             {status}
         </p>

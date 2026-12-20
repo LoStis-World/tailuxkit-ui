@@ -1,8 +1,8 @@
 # Error page sections
 
-What visitors see when something goes wrong: a centered message, text beside a picture, huge status codes, popular pages, maintenance, a single line, technical details and an offline page.
+What visitors see when something goes wrong: a centered message, text beside a picture, huge status codes, popular pages, maintenance, a single line, technical details, an offline page and four playful canvas variants.
 
-Centered is the default. Links and Search help on a 404, Maintenance covers a 503, Log a 500 with details for support, Offline a lost connection and Moved an old address. Minimal fits inside an app layout.
+Centered is the default. Links and Search help on a 404, Maintenance covers a 503, Log a 500 with details for support, Offline a lost connection and Moved an old address. Minimal fits inside an app layout. Particles, Contour, Morph and Scratch are for brands with a playful voice; they draw on a canvas and stay readable without JavaScript.
 
 All variants with live previews: https://tailuxkit.com/blocks/error
 
@@ -77,6 +77,15 @@ A page for an address that has moved: the old and the new path side by side and 
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/error-moved.json`
 
+### Contour (`error-contour`)
+
+The status code drawn as a contour map beside the headline, description and buttons. Texts and links are props; actions is a snippet.
+
+- The status code is real text in front of the lines and hidden from screen readers, so the title has to say what went wrong.
+- The lines rise once and then only move with the pointer. With reduced motion the finished map stands still. They take the primary color of your kit.
+
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/error-contour.json`
+
 ## Bold
 
 ### Wordmark (`error-wordmark`)
@@ -87,6 +96,36 @@ The status code as huge type across the full width, with the headline, descripti
 - The block renders the page's only h1.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/error-wordmark.json`
+
+### Particles (`error-particles`)
+
+The status code as a large cloud of dots that scatters under the pointer and settles again, with the headline, description and buttons below it. Texts and links are props; actions is a snippet.
+
+- The status code stays real text under the canvas but is hidden from screen readers, so the title has to say what went wrong.
+- One gust passes through the numbers when they first come into view. After that the dots only move with the pointer. With reduced motion the code is plain text.
+
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/error-particles.json`
+
+## Playful
+
+### Morph (`error-morph`)
+
+The status code as a cloud of dots that turns into a house while the pointer rests on the home button or the button has focus. Texts and links are props; actions is a snippet.
+
+- The morph follows hover and keyboard focus on the primary button. Touch screens have no hover, so there the numbers stay.
+- When you pass actions, nothing triggers the morph and the numbers stay.
+- With reduced motion the dots switch to the house without flying.
+
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/error-morph.json`
+
+### Scratch (`error-scratch`)
+
+A scratch card with the way home under it, below the headline and description. A plain link under the card leads home without the game. Texts and links are props; prizeContent replaces what is under the card.
+
+- Keep the fallback link: it is the way home without JavaScript, and the quick one for anyone who does not want to play.
+- The card has its own button to reveal it without scratching, so it works with the keyboard (WCAG 2.5.7).
+
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/error-scratch.json`
 
 ## Technical
 

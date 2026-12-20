@@ -134,10 +134,10 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 Projects as name badges hanging from a strap, each with a picture and a small label. A badge swings a little when you point at it or reach it by keyboard. Each card is one link.
 
-- Set --strap on the block to change the strap color. It uses your primary color by default.
+- Each strap takes the main color of its image. Set --strap on the block to use one color for all; without both it is your primary color.
 - With reduced motion the badges hang still.
 
-JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/portfolio-badges.json`
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/portfolio-badges.json`
 
 ### Dial (`portfolio-dial`)
 

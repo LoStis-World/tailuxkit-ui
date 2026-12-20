@@ -29,6 +29,7 @@
 >
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { imageColor } from '@/lib/image-color.js';
 
     let {
         ref = $bindable(null),
@@ -114,11 +115,12 @@
         {#each items as item, i (i)}
             <li
                 data-tlxk="portfolio-badges-item"
+                {@attach imageColor}
                 class="mx-auto w-full max-w-80 origin-top [--swing:2.5deg] even:[--swing:-2.5deg] motion-safe:transition-[rotate] motion-safe:duration-1000 motion-safe:ease-[linear(0,0.35_8%,1.12_22%,1.28_29%,0.92_46%,0.88_52%,1.03_70%,1)] motion-safe:has-focus-visible:rotate-(--swing) [@media(hover:hover)]:motion-safe:hover:rotate-(--swing)"
             >
                 <div
                     aria-hidden="true"
-                    class="relative z-10 mx-auto h-16 w-7 bg-(--strap,var(--primary)) after:absolute after:top-full after:left-1/2 after:h-7 after:w-4 after:-translate-x-1/2 after:-translate-y-2 after:rounded-sm after:border after:border-foreground/25 after:bg-muted"
+                    class="relative z-10 mx-auto h-16 w-7 bg-(--strap,var(--image-color,var(--primary))) after:absolute after:top-full after:left-1/2 after:h-7 after:w-4 after:-translate-x-1/2 after:-translate-y-2 after:rounded-sm after:border after:border-foreground/25 after:bg-muted"
                 ></div>
                 <div
                     class="relative grid rounded-[calc(var(--radius)*2.25)] border bg-card p-3 pt-9 shadow-sm has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50"

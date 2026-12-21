@@ -102,6 +102,16 @@ A heading and a full-width picture that starts as a rounded window in the middle
 
 JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/scroll-window.json`
 
+### Carousel (`scroll-carousel`)
+
+A pinned carousel for services: the names slide sideways through one picture and turn white inside it, while the picture and the text below change with them.
+
+- Every item rests for a moment before the next one moves in, so there is time to read it.
+- The longest name sets the size of all names, so long words make the whole row smaller.
+- The links stay reachable by keyboard: focusing one scrolls to its item. With reduced motion the items stand in a plain grid.
+
+JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/scroll-carousel.json`
+
 ### Text showcase (`scroll-text`)
 
 Very large lines of text that drift sideways in opposite directions while the section scrolls past, every second line in the accent color. One real heading, readable without motion.
@@ -176,6 +186,16 @@ Numbered steps as large cards that pin and stack up while you scroll; the covere
 - shrink sets how far a covered card steps back; 0 keeps every card the same size.
 
 JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/scroll-stack.json`
+
+### Travel (`scroll-travel`)
+
+One picture that travels with the reader: it swings from side to side between the stops of a story, tilts on the way and rests next to each text.
+
+- The path is a cosine of the scroll position, so the picture slows down at every stop, however many you pass.
+- On small screens the picture stays in the upper part of the screen and the texts scroll by below it.
+- With reduced motion the picture stays on the right and all texts stand on the left. Pass media for a video or your own markup and give it size-full.
+
+JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/scroll-travel.json`
 
 ### Parallax gallery (`scroll-parallax`)
 

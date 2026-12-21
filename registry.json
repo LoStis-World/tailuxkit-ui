@@ -2821,6 +2821,31 @@
             }
         },
         {
+            "name": "like-button",
+            "type": "registry:block",
+            "title": "Like Button",
+            "description": "A heart that springs back when you press it, throws a few dots and rolls the number up by one. A native checkbox, CSS only.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils"],
+            "files": [
+                {
+                    "path": "registry/components/like-button/like-button.svelte",
+                    "type": "registry:component",
+                    "target": "like-button/like-button.svelte"
+                },
+                {
+                    "path": "registry/components/like-button/index.ts",
+                    "type": "registry:component",
+                    "target": "like-button/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-21"
+            }
+        },
+        {
             "name": "swipe-row",
             "type": "registry:block",
             "title": "Swipe Row",
@@ -9702,6 +9727,68 @@
             }
         },
         {
+            "name": "footer-stretch",
+            "type": "registry:block",
+            "title": "Footer — Stretch",
+            "description": "Brand, link columns and a legal row. Below them the name hangs from a line across the full width, and each letter grows down to its own length as the footer scrolls into view.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./view-progress.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/footer/footer-stretch/footer-stretch.svelte",
+                    "type": "registry:component",
+                    "target": "footer-stretch/footer-stretch.svelte"
+                },
+                {
+                    "path": "registry/blocks/footer/footer-stretch/index.ts",
+                    "type": "registry:component",
+                    "target": "footer-stretch/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "fallback",
+                "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
+                "added": "2026-12-21",
+                "notes": [
+                    "shape sets which letters grow longest: wave for the middle, stairs for the end, mixed for an uneven row.",
+                    "stretch is how much longer the longest letter can get, in letter heights. The space is reserved from the start, so nothing moves around it.",
+                    "The name is set in capitals, is decoration and is hidden from screen readers. With reduced motion the letters stand at their full length."
+                ]
+            }
+        },
+        {
+            "name": "footer-letters",
+            "type": "registry:block",
+            "title": "Footer — Photo letters",
+            "description": "Brand, link columns and a legal row above the name in large letters. Each letter turns into a photo under the pointer and comes back a moment later.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./view-progress.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/footer/footer-letters/footer-letters.svelte",
+                    "type": "registry:component",
+                    "target": "footer-letters/footer-letters.svelte"
+                },
+                {
+                    "path": "registry/blocks/footer/footer-letters/index.ts",
+                    "type": "registry:component",
+                    "target": "footer-letters/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "fallback",
+                "jsNote": "Hover runs on CSS. On touch screens the band arrives as photos and turns into letters once it is fully on screen. That uses CSS animation-timeline, and browsers without it load a small scroll script.",
+                "added": "2026-12-21",
+                "notes": [
+                    "Letters return after a short delay, so a quick move across the name leaves a trail of photos.",
+                    "Touch screens have no hover. There the name arrives as photos, and the letters roll in one by one once it is fully on screen.",
+                    "images repeat when the name has more letters than pictures. Without images each letter gets a color. The name and its photos are decoration and hidden from screen readers."
+                ]
+            }
+        },
+        {
             "name": "footer-scene",
             "type": "registry:block",
             "title": "Footer — Scene",
@@ -11290,6 +11377,76 @@
             }
         },
         {
+            "name": "scroll-travel",
+            "type": "registry:block",
+            "title": "Scroll — Travel",
+            "description": "One picture that travels with the reader: it swings from side to side between the stops of a story, tilts on the way and rests next to each text.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./view-progress.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/scroll/scroll-travel/scroll-travel.svelte",
+                    "type": "registry:component",
+                    "target": "scroll-travel/scroll-travel.svelte"
+                },
+                {
+                    "path": "registry/blocks/scroll/scroll-travel/index.ts",
+                    "type": "registry:component",
+                    "target": "scroll-travel/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "fallback",
+                "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
+                "added": "2026-12-21",
+                "notes": [
+                    "The path is a cosine of the scroll position, so the picture slows down at every stop, however many you pass.",
+                    "On small screens the picture stays in the upper part of the screen and the texts scroll by below it.",
+                    "With reduced motion the picture stays on the right and all texts stand on the left. Pass media for a video or your own markup and give it size-full."
+                ]
+            }
+        },
+        {
+            "name": "scroll-carousel",
+            "type": "registry:block",
+            "title": "Scroll — Carousel",
+            "description": "A pinned carousel for services: the names slide sideways through one picture and turn white inside it, while the picture and the text below change with them.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./view-progress.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/scroll/scroll-carousel/scroll-carousel.svelte",
+                    "type": "registry:component",
+                    "target": "scroll-carousel/scroll-carousel.svelte"
+                },
+                {
+                    "path": "registry/blocks/scroll/scroll-carousel/index.ts",
+                    "type": "registry:component",
+                    "target": "scroll-carousel/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "fallback",
+                "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
+                "added": "2026-12-21",
+                "notes": [
+                    "Every item rests for a moment before the next one moves in, so there is time to read it.",
+                    "The longest name sets the size of all names, so long words make the whole row smaller.",
+                    "The links stay reachable by keyboard: focusing one scrolls to its item. With reduced motion the items stand in a plain grid."
+                ]
+            }
+        },
+        {
             "name": "scroll-text",
             "type": "registry:block",
             "title": "Scroll — Text showcase",
@@ -12618,8 +12775,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-29",
-                "updated": "2026-12-19",
-                "updateNote": "cleaner bezel material"
+                "updated": "2026-12-21",
+                "updateNote": "softer neumorph material"
             }
         },
         {

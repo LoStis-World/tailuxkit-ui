@@ -94,6 +94,26 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ## Playful
 
+### Stretch (`footer-stretch`)
+
+Brand, link columns and a legal row. Below them the name hangs from a line across the full width, and each letter grows down to its own length as the footer scrolls into view.
+
+- shape sets which letters grow longest: wave for the middle, stairs for the end, mixed for an uneven row.
+- stretch is how much longer the longest letter can get, in letter heights. The space is reserved from the start, so nothing moves around it.
+- The name is set in capitals, is decoration and is hidden from screen readers. With reduced motion the letters stand at their full length.
+
+JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/footer-stretch.json`
+
+### Photo letters (`footer-letters`)
+
+Brand, link columns and a legal row above the name in large letters. Each letter turns into a photo under the pointer and comes back a moment later.
+
+- Letters return after a short delay, so a quick move across the name leaves a trail of photos.
+- Touch screens have no hover. There the name arrives as photos, and the letters roll in one by one once it is fully on screen.
+- images repeat when the name has more letters than pictures. Without images each letter gets a color. The name and its photos are decoration and hidden from screen readers.
+
+JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/footer-letters.json`
+
 ### Tab (`footer-tab`)
 
 A dark footer panel with a tab cut into its top right corner, where a back-to-top link sits on the page background. Brand, link columns and a legal row inside. Built on the Section Tab utility, no JavaScript.

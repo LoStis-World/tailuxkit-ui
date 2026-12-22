@@ -183,16 +183,16 @@
                 data-active={selected ? '' : undefined}
                 class="group/sw relative flex min-w-44 shrink-0 flex-col items-start gap-1 overflow-hidden rounded-xl border bg-card px-4 py-3 text-left transition-colors data-active:border-primary/40 data-active:bg-accent has-[>button:focus-visible]:ring-2 has-[>button:focus-visible]:ring-ring lg:min-w-0 lg:flex-1"
             >
-                <div id={`sw-${uid}-label-${entry.id}`} class="min-w-0">
+                <div id="sw-{uid}-label-{entry.id}" class="min-w-0">
                     {@render entry.trigger?.()}
                 </div>
 
                 <button
                     type="button"
                     role="tab"
-                    id={`sw-${uid}-tab-${entry.id}`}
+                    id="sw-{uid}-tab-{entry.id}"
                     aria-selected={selected}
-                    aria-controls={`sw-${uid}-panel-${entry.id}`}
+                    aria-controls="sw-{uid}-panel-{entry.id}"
                     aria-label={entry.label}
                     aria-labelledby={entry.label
                         ? undefined
@@ -215,8 +215,8 @@
             {@const selected = entry.id === activeId}
             <div
                 role="tabpanel"
-                id={`sw-${uid}-panel-${entry.id}`}
-                aria-labelledby={`sw-${uid}-tab-${entry.id}`}
+                id="sw-{uid}-panel-{entry.id}"
+                aria-labelledby="sw-{uid}-tab-{entry.id}"
                 aria-hidden={!selected}
                 inert={!selected}
                 data-tlxk="showcase-switcher-panel"

@@ -109,7 +109,7 @@
         'relative overflow-visible transform-3d ease-[cubic-bezier(0.16,1,0.3,1)] transition-transform',
         className,
     )}
-    style={userStyle ? `${userStyle}; ${transformStyle}` : transformStyle}
+    style="{userStyle}; {transformStyle}"
     onpointermove={handlePointerMove}
     onpointerleave={reset}
 >

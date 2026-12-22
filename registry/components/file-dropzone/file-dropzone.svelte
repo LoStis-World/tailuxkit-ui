@@ -3,6 +3,13 @@
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type FileDropzoneRejection = 'type' | 'size' | 'count';
+    export type FileDropzoneStatus = number | 'done' | 'error';
+    export type FileDropzoneEdit = {
+        files: File[];
+        index: number;
+        replace: (next: File[]) => void;
+        cancel: () => void;
+    };
 
     export type FileDropzoneProps = WithElementRef<
         Omit<
@@ -19,6 +26,16 @@
         removeLabel?: (file: File) => string;
         rejectMessage?: (file: File, reason: FileDropzoneRejection) => string;
         changeMessage?: (files: File[]) => string;
+        status?: (file: File) => FileDropzoneStatus | undefined;
+        statusLabel?: (status: FileDropzoneStatus) => string;
+        statusMessage?: (done: number, failed: number, total: number) => string;
+        retryLabel?: string;
+        onretry?: (file: File) => void;
+        onremove?: (file: File) => void;
+        onedit?: (edit: FileDropzoneEdit) => void;
+        editOnAdd?: boolean;
+        editable?: (file: File) => boolean;
+        editLabel?: (file: File) => string;
     };
 </script>
 
@@ -53,6 +70,23 @@
             files.length === 1
                 ? '1 file chosen'
                 : `${files.length} files chosen`,
+        status,
+        statusLabel = (status) =>
+            status === 'done'
+                ? 'Uploaded'
+                : status === 'error'
+                  ? 'Upload failed'
+                  : `${Math.round(status)}%`,
+        statusMessage = (done, failed, total) =>
+            `${done} of ${total} uploaded${failed ? `, ${failed} failed` : ''}`,
+        retryLabel = 'Try again',
+        onretry,
+        onremove,
+        onedit,
+        editOnAdd = false,
+        editable = (file) =>
+            file.type.startsWith('image/') && file.type !== 'image/gif',
+        editLabel = (file) => `Edit ${file.name}`,
         onchange,
         'aria-describedby': describedBy,
         class: className,
@@ -60,6 +94,9 @@
     }: FileDropzoneProps = $props();
 
     const limit = $derived(multiple ? maxFiles : 1);
+    const states = $derived(files.map((file) => status?.(file)));
+    const done = $derived(states.filter((state) => state === 'done').length);
+    const failed = $derived(states.filter((state) => state === 'error').length);
 
     let dragging = $state(false);
     let errors = $state<string[]>([]);
@@ -104,6 +141,7 @@
 
     function addFiles(added: File[]) {
         const next = multiple ? [...files] : [];
+        const known = [...files];
         const rejected: string[] = [];
 
         for (const file of added) {
@@ -126,6 +164,14 @@
         errors = rejected;
         message = changeMessage(files);
         submitFiles();
+
+        const fresh = files.filter(
+            (file) => !known.includes(file) && canEdit(file),
+        );
+
+        if (editOnAdd && fresh.length) {
+            editFiles(fresh, 0, known);
+        }
     }
 
     function removeFile(file: File) {
@@ -134,6 +180,31 @@
         message = changeMessage(files);
         submitFiles();
         ref?.focus();
+        onremove?.(file);
+    }
+
+    function canEdit(file: File) {
+        const state = status?.(file);
+
+        return editable(file) && (state === undefined || state === 'error');
+    }
+
+    function editFiles(chosen: File[], index = 0, before = files) {
+        onedit?.({
+            files: chosen,
+            index,
+            replace(next) {
+                files = files.map(
+                    (known) => next[chosen.indexOf(known)] ?? known,
+                );
+                submitFiles();
+            },
+            cancel() {
+                files = before;
+                message = changeMessage(files);
+                submitFiles();
+            },
+        });
     }
 
     function handleChange(
@@ -247,10 +318,19 @@
 
     {#if files.length}
         <ul role="list" class="flex flex-col gap-2">
-            {#each files as file (file)}
+            {#each files as file, index (file)}
+                {@const state = states[index]}
                 <li
                     data-tlxk="file-dropzone-file"
-                    class="flex items-center gap-3 rounded-xl border p-2 motion-safe:transition-[opacity,translate] motion-safe:duration-300 motion-safe:starting:-translate-y-1 motion-safe:starting:opacity-0"
+                    data-status={typeof state === 'number'
+                        ? 'uploading'
+                        : state}
+                    style:--progress="{state === 'done'
+                        ? 100
+                        : typeof state === 'number'
+                          ? Math.min(100, Math.max(0, state))
+                          : 0}%"
+                    class="group/file relative isolate flex items-center gap-3 overflow-clip rounded-xl border p-2 before:absolute before:inset-0 before:-z-1 before:bg-primary/15 before:transition-[clip-path,opacity] before:duration-300 before:ease-out before:[clip-path:inset(0_calc(100%-var(--progress))_0_0)] data-[status=done]:before:opacity-0 data-[status=done]:before:delay-300 data-[status=error]:border-destructive/60 motion-safe:transition-[opacity,translate] motion-safe:duration-300 motion-safe:starting:-translate-y-1 motion-safe:starting:opacity-0"
                 >
                     <span
                         aria-hidden="true"
@@ -272,8 +352,69 @@
                         <span class="truncate font-medium">{file.name}</span>
                         <span class="text-muted-foreground tabular-nums">
                             {formatFileSize(file.size)}
+                            {#if state !== undefined}
+                                <span aria-hidden="true">·</span>
+                                {#if typeof state === 'number'}
+                                    <span
+                                        role="progressbar"
+                                        aria-label={file.name}
+                                        aria-valuenow={Math.round(state)}
+                                        aria-valuemin="0"
+                                        aria-valuemax="100"
+                                        class="text-foreground"
+                                    >
+                                        {statusLabel(state)}
+                                    </span>
+                                {:else}
+                                    <span
+                                        class="text-foreground group-data-[status=error]/file:text-destructive"
+                                    >
+                                        {statusLabel(state)}
+                                    </span>
+                                {/if}
+                            {/if}
                         </span>
                     </span>
+                    {#if state === 'error' && onretry}
+                        <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            {disabled}
+                            onclick={() => onretry(file)}
+                        >
+                            {retryLabel}
+                            <span class="sr-only">{file.name}</span>
+                        </Button>
+                    {/if}
+                    {#if onedit && canEdit(file)}
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            {disabled}
+                            aria-label={editLabel(file)}
+                            onclick={() => {
+                                const chosen = files.filter(canEdit);
+
+                                editFiles(chosen, chosen.indexOf(file));
+                            }}
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="m13.5 6.5 4 4M4 20h4L18.5 9.5a2.8 2.8 0 0 0-4-4L4 16z"
+                                />
+                            </svg>
+                        </Button>
+                    {/if}
                     <Button
                         type="button"
                         variant="ghost"
@@ -299,4 +440,7 @@
         </ul>
     {/if}
     <span aria-live="polite" class="sr-only">{message}</span>
+    <span aria-live="polite" class="sr-only">
+        {done || failed ? statusMessage(done, failed, files.length) : ''}
+    </span>
 </div>

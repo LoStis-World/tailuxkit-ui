@@ -874,6 +874,159 @@
             }
         },
         {
+            "name": "image-editor",
+            "type": "registry:block",
+            "title": "Image Editor",
+            "description": "Crop one or several pictures and put a filter on them in the browser, before they are uploaded. Ten filters with adjustable strength, for all pictures at once or one by one, without a library.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "button",
+                "./range-slider.json",
+                "./segmented-control.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/components/image-editor/image-editor.svelte",
+                    "type": "registry:component",
+                    "target": "image-editor/image-editor.svelte"
+                },
+                {
+                    "path": "registry/components/image-editor/crop.ts",
+                    "type": "registry:component",
+                    "target": "image-editor/crop.ts"
+                },
+                {
+                    "path": "registry/components/image-editor/load-picture.ts",
+                    "type": "registry:component",
+                    "target": "image-editor/load-picture.ts"
+                },
+                {
+                    "path": "registry/components/image-editor/filters.ts",
+                    "type": "registry:component",
+                    "target": "image-editor/filters.ts"
+                },
+                {
+                    "path": "registry/components/image-editor/color-matrix.ts",
+                    "type": "registry:component",
+                    "target": "image-editor/color-matrix.ts"
+                },
+                {
+                    "path": "registry/components/image-editor/index.ts",
+                    "type": "registry:component",
+                    "target": "image-editor/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "required",
+                "jsNote": "Pictures are drawn and saved with canvas, so nothing works without JavaScript.",
+                "added": "2026-12-21"
+            }
+        },
+        {
+            "name": "editor-attachments",
+            "type": "registry:block",
+            "title": "Editor Attachments",
+            "description": "A Tiptap plugin for attachments under the editor. Files upload as soon as they are added, pictures get a small preview, a smaller copy for the text and stay downloadable as the original. Works with plain Tiptap and with Edra.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": ["@tiptap/core", "@tiptap/pm"],
+            "registryDependencies": [
+                "utils",
+                "button",
+                "./tooltip.json",
+                "./file-dropzone.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/components/editor-attachments/editor-attachments.svelte",
+                    "type": "registry:component",
+                    "target": "editor-attachments/editor-attachments.svelte"
+                },
+                {
+                    "path": "registry/components/editor-attachments/editor-attachments-button.svelte",
+                    "type": "registry:component",
+                    "target": "editor-attachments/editor-attachments-button.svelte"
+                },
+                {
+                    "path": "registry/components/editor-attachments/attachments.svelte.ts",
+                    "type": "registry:component",
+                    "target": "editor-attachments/attachments.svelte.ts"
+                },
+                {
+                    "path": "registry/components/editor-attachments/extension.ts",
+                    "type": "registry:component",
+                    "target": "editor-attachments/extension.ts"
+                },
+                {
+                    "path": "registry/components/editor-attachments/optimize-image.ts",
+                    "type": "registry:component",
+                    "target": "editor-attachments/optimize-image.ts"
+                },
+                {
+                    "path": "registry/components/editor-attachments/file-kind.ts",
+                    "type": "registry:component",
+                    "target": "editor-attachments/file-kind.ts"
+                },
+                {
+                    "path": "registry/components/editor-attachments/index.ts",
+                    "type": "registry:component",
+                    "target": "editor-attachments/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "required",
+                "jsNote": "Uploads, previews and the editor itself run in the browser.",
+                "added": "2026-12-22"
+            }
+        },
+        {
+            "name": "editor-footer",
+            "type": "registry:block",
+            "title": "Editor Footer",
+            "description": "A tab bar under an editor for extras such as attachments, emojis or a poll. Clicking the open tab closes it again, and arrows appear when the tabs do not fit. Works with any editor.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "tabs", "./create-context.json"],
+            "files": [
+                {
+                    "path": "registry/components/editor-footer/editor-footer.svelte",
+                    "type": "registry:component",
+                    "target": "editor-footer/editor-footer.svelte"
+                },
+                {
+                    "path": "registry/components/editor-footer/editor-footer-bar.svelte",
+                    "type": "registry:component",
+                    "target": "editor-footer/editor-footer-bar.svelte"
+                },
+                {
+                    "path": "registry/components/editor-footer/editor-footer-tab.svelte",
+                    "type": "registry:component",
+                    "target": "editor-footer/editor-footer-tab.svelte"
+                },
+                {
+                    "path": "registry/components/editor-footer/editor-footer-panel.svelte",
+                    "type": "registry:component",
+                    "target": "editor-footer/editor-footer-panel.svelte"
+                },
+                {
+                    "path": "registry/components/editor-footer/context.ts",
+                    "type": "registry:component",
+                    "target": "editor-footer/context.ts"
+                },
+                {
+                    "path": "registry/components/editor-footer/index.ts",
+                    "type": "registry:component",
+                    "target": "editor-footer/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "required",
+                "jsNote": "Switching tabs and the scroll arrows need JavaScript.",
+                "added": "2026-12-22"
+            }
+        },
+        {
             "name": "file-dropzone",
             "type": "registry:block",
             "title": "File Dropzone",
@@ -893,6 +1046,11 @@
                     "target": "file-dropzone/format-file-size.ts"
                 },
                 {
+                    "path": "registry/components/file-dropzone/upload-file.ts",
+                    "type": "registry:component",
+                    "target": "file-dropzone/upload-file.ts"
+                },
+                {
                     "path": "registry/components/file-dropzone/index.ts",
                     "type": "registry:component",
                     "target": "file-dropzone/index.ts"
@@ -901,7 +1059,9 @@
             "meta": {
                 "js": "required",
                 "jsNote": "The list, the checks and the remove buttons need JavaScript. Choosing and dropping files works without it.",
-                "added": "2026-12-13"
+                "added": "2026-12-13",
+                "updated": "2026-12-21",
+                "updateNote": "upload progress per file"
             }
         },
         {
@@ -1341,6 +1501,34 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-10"
+            }
+        },
+        {
+            "name": "range-slider",
+            "type": "registry:block",
+            "title": "Range Slider",
+            "description": "A native range input as a filled bar with its label and value inside. The text changes color where the fill passes over it.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils"
+            ],
+            "files": [
+                {
+                    "path": "registry/components/range-slider/range-slider.svelte",
+                    "type": "registry:component",
+                    "target": "range-slider/range-slider.svelte"
+                },
+                {
+                    "path": "registry/components/range-slider/index.ts",
+                    "type": "registry:component",
+                    "target": "range-slider/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "The slider and its fill work without JavaScript; the number and the text colors need it.",
+                "added": "2026-12-21"
             }
         },
         {

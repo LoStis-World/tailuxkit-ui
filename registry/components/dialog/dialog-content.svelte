@@ -62,7 +62,7 @@
         }
     }}
     {...restProps}
-    class="m-auto overscroll-contain bg-transparent p-0 not-open:scale-96 not-open:opacity-0 backdrop:bg-black/45 backdrop:backdrop-blur-sm not-open:backdrop:opacity-0 motion-safe:transition-[opacity,scale,overlay,display] motion-safe:transition-discrete motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:backdrop:transition-[opacity,overlay,display] motion-safe:backdrop:transition-discrete motion-safe:backdrop:duration-200 starting:open:scale-96 starting:open:opacity-0 starting:open:backdrop:opacity-0"
+    class="m-auto max-w-none overscroll-contain bg-transparent p-0 not-open:scale-96 not-open:opacity-0 backdrop:bg-black/45 backdrop:backdrop-blur-sm not-open:backdrop:opacity-0 motion-safe:transition-[opacity,scale,overlay,display] motion-safe:transition-discrete motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:backdrop:transition-[opacity,overlay,display] motion-safe:backdrop:transition-discrete motion-safe:backdrop:duration-200 starting:open:scale-96 starting:open:opacity-0 starting:open:backdrop:opacity-0"
 >
     <div class={cn(dialogContent(), className)}>
         {@render children()}

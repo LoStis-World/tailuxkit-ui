@@ -177,7 +177,7 @@
         )}
     >
         {#each entries as entry (entry.id)}
-            {@const selected = entry.id === activeId}
+            {const selected = $derived(entry.id === activeId)}
             <div
                 data-tlxk="showcase-switcher-trigger"
                 data-active={selected ? '' : undefined}
@@ -212,7 +212,7 @@
         )}
     >
         {#each entries as entry (entry.id)}
-            {@const selected = entry.id === activeId}
+            {const selected = $derived(entry.id === activeId)}
             <div
                 role="tabpanel"
                 id="sw-{uid}-panel-{entry.id}"

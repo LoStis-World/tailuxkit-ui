@@ -32,6 +32,7 @@
 <Tabs.Root
     bind:ref
     bind:value
+    activationMode="manual"
     data-tlxk="editor-footer"
     class={cn(
         'gap-0 overflow-clip border-t border-border bg-muted/30',

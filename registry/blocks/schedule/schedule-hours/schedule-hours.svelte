@@ -180,7 +180,7 @@
 
     <dl class="self-center">
         {#each days as { day, hours }, i (i)}
-            {@const today = status?.today === i}
+            {const today = $derived(status?.today === i)}
             <div
                 data-tlxk="schedule-hours-day"
                 aria-current={today ? 'date' : undefined}
@@ -211,7 +211,7 @@
                     class="relative col-span-2 h-2 rounded-full bg-muted"
                 >
                     {#each today && status?.exception ? [] : hours as span, k (k)}
-                        {@const [start, end] = spanMinutes(span)}
+                        {const [start, end] = $derived(spanMinutes(span))}
                         {#if end > start}
                             <span
                                 style:left={percent(start)}

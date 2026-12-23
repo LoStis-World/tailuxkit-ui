@@ -981,6 +981,70 @@
             }
         },
         {
+            "name": "editor-emoji",
+            "type": "registry:block",
+            "title": "Editor Emoji",
+            "description": "A Tiptap plugin for emoji: a picker for the editor footer or a toolbar button, a suggestion menu while typing :name and your own emoji next to the Unicode set. Emoji the device cannot show are left out.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": ["@tiptap/core", "@tiptap/pm"],
+            "registryDependencies": [
+                "utils",
+                "button",
+                "input",
+                "popover",
+                "tabs",
+                "./storage.json",
+                "./tooltip.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/components/editor-emoji/editor-emoji.svelte",
+                    "type": "registry:component",
+                    "target": "editor-emoji/editor-emoji.svelte"
+                },
+                {
+                    "path": "registry/components/editor-emoji/editor-emoji-suggestions.svelte",
+                    "type": "registry:component",
+                    "target": "editor-emoji/editor-emoji-suggestions.svelte"
+                },
+                {
+                    "path": "registry/components/editor-emoji/editor-emoji-button.svelte",
+                    "type": "registry:component",
+                    "target": "editor-emoji/editor-emoji-button.svelte"
+                },
+                {
+                    "path": "registry/components/editor-emoji/emoji.svelte.ts",
+                    "type": "registry:component",
+                    "target": "editor-emoji/emoji.svelte.ts"
+                },
+                {
+                    "path": "registry/components/editor-emoji/extension.ts",
+                    "type": "registry:component",
+                    "target": "editor-emoji/extension.ts"
+                },
+                {
+                    "path": "registry/components/editor-emoji/emoji-support.ts",
+                    "type": "registry:component",
+                    "target": "editor-emoji/emoji-support.ts"
+                },
+                {
+                    "path": "registry/components/editor-emoji/emoji-data.ts",
+                    "type": "registry:component",
+                    "target": "editor-emoji/emoji-data.ts"
+                },
+                {
+                    "path": "registry/components/editor-emoji/index.ts",
+                    "type": "registry:component",
+                    "target": "editor-emoji/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "required",
+                "jsNote": "The picker, the suggestion menu and the editor itself run in the browser.",
+                "added": "2026-12-23"
+            }
+        },
+        {
             "name": "editor-footer",
             "type": "registry:block",
             "title": "Editor Footer",
@@ -1510,9 +1574,7 @@
             "description": "A native range input as a filled bar with its label and value inside. The text changes color where the fill passes over it.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": [
-                "utils"
-            ],
+            "registryDependencies": ["utils"],
             "files": [
                 {
                     "path": "registry/components/range-slider/range-slider.svelte",

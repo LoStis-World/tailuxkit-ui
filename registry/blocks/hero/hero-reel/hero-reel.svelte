@@ -133,7 +133,7 @@
             class="grid justify-items-center perspective-[1000px] [--card:9rem] [--step:calc(14deg*(1+var(--spread)*0.5))] sm:[--card:12rem] [--arc:calc((var(--card)+1.25rem)/0.2443)]"
         >
             {#each { length: slides }, i (i)}
-                {@const pos = i - (slides - 1) / 2}
+                {const pos = $derived(i - (slides - 1) / 2)}
                 <div
                     style:--pos={pos}
                     style:z-index={Math.round(Math.abs(pos))}

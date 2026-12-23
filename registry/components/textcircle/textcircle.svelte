@@ -109,7 +109,7 @@
             },
         });
 
-        return { destroy: () => disconnect?.() };
+        return () => disconnect?.();
     }
 </script>
 
@@ -123,7 +123,7 @@
         'group relative grid size-(--tc-size) place-content-center overflow-hidden',
         classes,
     ]}
-    use:observeTextcircle
+    {@attach observeTextcircle}
 >
     {#snippet char(rot: string, content: string, isDivider: boolean)}
         <span
@@ -164,7 +164,7 @@
     >
         <span class="sr-only">{text.join(' ')}</span>
         {#each textArray as c, idx (idx)}
-            {@const rot = `${(1 / textArray.length) * idx}turn`}
+            {const rot = $derived(`${(1 / textArray.length) * idx}turn`)}
             {#if c === ' '}
                 {@render char(rot, ' ', false)}
             {:else}

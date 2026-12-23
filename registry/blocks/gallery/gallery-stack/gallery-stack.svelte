@@ -77,7 +77,7 @@
                     class="grid w-[min(62vw,14rem)] [&>*]:[grid-area:1/1]"
                 >
                     {#each cards as card, i (i)}
-                        {@const src = collection.images?.[i]}
+                        {const src = $derived(collection.images?.[i])}
                         <div
                             class={cn(
                                 'aspect-[4/5] origin-bottom bg-card p-2 shadow-[0_2px_4px_oklch(0_0_0/0.06),0_18px_36px_-18px_oklch(0_0_0/0.4)] ring-1 ring-foreground/5 transition-[rotate,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none',

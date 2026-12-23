@@ -141,7 +141,7 @@
     >
         <ul class="flex flex-col gap-5">
             {#each items as item, i (item.name)}
-                {@const bubble = i === items.length - 1}
+                {const bubble = $derived(i === items.length - 1)}
                 <li>
                     <figure
                         class={cn(

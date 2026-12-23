@@ -79,10 +79,10 @@
         class="flex flex-wrap items-start justify-center gap-x-6 gap-y-10 sm:gap-x-8"
     >
         {#each { length: images.length || placeholders.length } as _, i (i)}
-            {@const image = images[i]}
-            {@const caption = image
-                ? image.caption
-                : placeholders[i % placeholders.length]}
+            {const image = $derived(images[i])}
+            {const caption = $derived(
+                image ? image.caption : placeholders[i % placeholders.length],
+            )}
             <li
                 class={cn(
                     'w-[min(72vw,15rem)] sm:w-60',

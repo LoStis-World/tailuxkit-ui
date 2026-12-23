@@ -319,7 +319,7 @@
     {#if files.length}
         <ul role="list" class="flex flex-col gap-2">
             {#each files as file, index (file)}
-                {@const state = states[index]}
+                {const state = $derived(states[index])}
                 <li
                     data-tlxk="file-dropzone-file"
                     data-status={typeof state === 'number'

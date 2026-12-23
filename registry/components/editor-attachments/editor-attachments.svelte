@@ -193,7 +193,7 @@
                             </span>
                         </button>
                     {:else}
-                        {@const kind = fileKind(attachment.file)}
+                        {const kind = $derived(fileKind(attachment.file))}
                         <span
                             aria-hidden="true"
                             class="relative flex h-24 w-36 flex-col items-center justify-center gap-1 overflow-hidden text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-(--progress) after:bg-primary after:transition-transform group-data-[status=done]/item:after:hidden group-data-[status=error]/item:after:bg-destructive"

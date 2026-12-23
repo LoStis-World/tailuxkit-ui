@@ -101,7 +101,7 @@
 
     <ul role="list" class="grid gap-x-4 gap-y-8 md:grid-cols-6">
         {#each images as image, i (i)}
-            {@const tile = tiles[i % tiles.length]}
+            {const tile = $derived(tiles[i % tiles.length])}
             <li class={tile.span}>
                 <figure class="flex flex-col gap-3">
                     <div

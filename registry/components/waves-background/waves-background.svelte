@@ -68,7 +68,7 @@
     <g clip-path="url(#waves-clip-{id})">
         <g class={cn(animate && 'animate-waves-drift motion-reduce:paused')}>
             {#each Array.from({ length: rows }) as _, i (i)}
-                {@const y = ((i + 1) * 100) / (rows + 1)}
+                {const y = $derived(((i + 1) * 100) / (rows + 1))}
                 <path
                     d={wavePath}
                     transform="translate(0 {y})"

@@ -157,7 +157,7 @@
         {/each}
         <ol class="max-md:border-t md:contents">
             {#each sessions.toSorted( (a, b) => a.from.localeCompare(b.from) ) as session, i (i)}
-                {@const column = rooms.indexOf(session.room ?? '')}
+                {const column = $derived(rooms.indexOf(session.room ?? ''))}
                 <li
                     data-tlxk="schedule-program-session"
                     data-shared={column < 0 ? '' : undefined}

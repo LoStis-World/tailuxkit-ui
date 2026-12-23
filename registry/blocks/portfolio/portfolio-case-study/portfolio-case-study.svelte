@@ -74,9 +74,9 @@
 </script>
 
 {#snippet picture(index: number, className?: string)}
-    {@const image = images[index]}
-    {@const placeholder = placeholders[index % placeholders.length]}
-    {@const caption = image ? image.caption : placeholder.caption}
+    {const image = $derived(images[index])}
+    {const placeholder = $derived(placeholders[index % placeholders.length])}
+    {const caption = $derived(image ? image.caption : placeholder.caption)}
     <figure class={className}>
         {#if image && media}
             <div

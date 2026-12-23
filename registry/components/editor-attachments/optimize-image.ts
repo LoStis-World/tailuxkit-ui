@@ -10,10 +10,16 @@ async function encode(
         maxEdge = 2000,
         type = ['image/avif', 'image/webp'],
         quality = 0.82,
-    }: OptimizeImageOptions,
+        cover,
+    }: OptimizeImageOptions & { cover?: [number, number] },
 ) {
     const bitmap = await createImageBitmap(file);
-    const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
+    const scale = Math.min(
+        1,
+        cover
+            ? Math.max(cover[0] / bitmap.width, cover[1] / bitmap.height)
+            : maxEdge / Math.max(bitmap.width, bitmap.height),
+    );
     const canvas = document.createElement('canvas');
 
     canvas.width = Math.max(1, Math.round(bitmap.width * scale));
@@ -62,7 +68,11 @@ export async function createThumbnail(
     file: File,
     options: OptimizeImageOptions = {},
 ): Promise<string | undefined> {
-    const blob = await encode(file, { maxEdge: 150, quality: 0.7, ...options });
+    const blob = await encode(file, {
+        quality: 0.7,
+        ...options,
+        cover: [150, 100],
+    });
 
     return blob && URL.createObjectURL(blob);
 }

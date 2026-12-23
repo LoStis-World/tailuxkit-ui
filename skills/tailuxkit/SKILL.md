@@ -20,6 +20,7 @@ When a project has its own conventions, they win. Read nearby components first a
 7. **Share one listener per page.** When many instances react to scroll, pointer or resize, register callbacks with one module-level listener and one `requestAnimationFrame` loop instead of adding a listener per instance.
 8. **No reactivity only for a demo.** If a playground needs to switch a prop at runtime, solve it in the demo (for example with `{#key}`), not in the component.
 9. **Mix text and values in a quoted attribute, not in a template literal.** Svelte fills `{…}` inside a quoted attribute value, on elements and on component props: `style="{props.style}; color: {currentColor};"` and `id="tab-{uid}-{item.id}"` instead of `style={`${props.style}; color: ${currentColor};`}`. It reads like the HTML it produces. For one CSS property use `style:color={currentColor}` on an element. The same holds for `class` and any other attribute. Svelte prints `undefined` and `null` inside a quoted value as nothing, so no guard is needed. Keep a template literal only when the value contains a literal `{` or `}` (a regex in `pattern`), or when the attribute must be absent in some case (`aria-describedby={error ? … : undefined}`).
+10. **Declaration tags instead of `{@const}`.** Svelte 5.63 deprecates `{@const x = y}`. Write `{const x = $derived(y)}`, which needs Svelte 5.56 or newer. In a project on an older Svelte 5, keep `{@const}`. Rule 2 still applies: a value read once stays inline.
 
 ## CSS before JavaScript
 

@@ -163,8 +163,8 @@
             )}
         >
             {#each steps as step, i (i)}
-                {@const state = stateOf(i)}
-                {@const enabled = !linear || i <= furthest}
+                {const state = $derived(stateOf(i))}
+                {const enabled = $derived(!linear || i <= furthest)}
                 <li
                     data-state={state}
                     class={cn(

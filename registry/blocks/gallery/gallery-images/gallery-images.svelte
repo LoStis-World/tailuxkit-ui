@@ -72,9 +72,13 @@
         class="group/gallery grid auto-rows-[10rem] grid-cols-2 gap-3 data-[layout=columns]:block data-[layout=columns]:columns-2 sm:auto-rows-[13rem] sm:gap-4 md:grid-cols-4 md:data-[layout=columns]:columns-3"
     >
         {#each { length: images.length || (layout === 'grid' ? 5 : placeholders.length) } as _, i (i)}
-            {@const image = images[i]}
-            {@const placeholder = placeholders[i % placeholders.length]}
-            {@const caption = image ? image.caption : placeholder.caption}
+            {const image = $derived(images[i])}
+            {const placeholder = $derived(
+                placeholders[i % placeholders.length],
+            )}
+            {const caption = $derived(
+                image ? image.caption : placeholder.caption,
+            )}
             <li
                 class="relative overflow-clip rounded-[calc(var(--radius)*1.5)] group-data-[layout=columns]/gallery:mb-3 group-data-[layout=columns]/gallery:break-inside-avoid group-data-[layout=grid]/gallery:first:col-span-2 group-data-[layout=grid]/gallery:first:row-span-2 sm:group-data-[layout=columns]/gallery:mb-4"
             >

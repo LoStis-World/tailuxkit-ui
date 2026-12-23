@@ -19,6 +19,7 @@
         children,
         onclick,
         onpointerdowncapture,
+        onkeydown,
         ...restProps
     }: EditorFooterTabProps = $props();
 
@@ -39,6 +40,17 @@
     onpointerdowncapture={(event) => {
         onpointerdowncapture?.(event);
         wasOpen = footer.value === value;
+    }}
+    onkeydown={(event) => {
+        onkeydown?.(event);
+
+        if (
+            (event.key === 'Enter' || event.key === ' ') &&
+            footer.value === value
+        ) {
+            event.preventDefault();
+            footer.toggle(value);
+        }
     }}
     onclick={(event) => {
         onclick?.(event);

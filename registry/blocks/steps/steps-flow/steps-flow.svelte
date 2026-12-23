@@ -54,7 +54,7 @@
     </div>
     <ol class="flex flex-col gap-10 md:flex-row md:gap-12">
         {#each [...steps, ...(result ? [result] : [])] as step, i (step.title)}
-            {@const last = result && i === steps.length}
+            {const last = $derived(result && i === steps.length)}
             <li
                 data-tlxk="steps-flow-step"
                 class={cn(

@@ -15,7 +15,8 @@ you can read and change it:
 npx shadcn-svelte@latest add https://tailuxkit.com/r/accordion.json
 ```
 
-Swap `accordion` for any item name from the docs. The
+Swap `accordion` for any item name from the docs. Your project needs Svelte
+5.56 or newer. The
 [installation guide](https://tailuxkit.com/docs/installation) covers the setup.
 
 ## Use it from your coding agent

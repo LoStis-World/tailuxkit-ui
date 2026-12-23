@@ -197,7 +197,7 @@
 
         <div data-tlxk="services-shuffle-stack" class="grid pt-8">
             {#each items as item, i (i)}
-                {@const depth = stack.indexOf(i)}
+                {const depth = $derived(stack.indexOf(i))}
                 <article
                     bind:this={cards[i]}
                     data-tlxk="services-shuffle-card"

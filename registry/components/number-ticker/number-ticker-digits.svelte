@@ -42,7 +42,7 @@
 <span dir="ltr" class="inline-flex whitespace-pre">
     {#if value < 0}<span>−</span>{/if}
     {#each places as place (place)}
-        {@const separator = separatorAfter(place)}
+        {const separator = $derived(separatorAfter(place))}
         <span
             data-empty={(place > decimals && scaled < 10 ** place) || undefined}
             data-added={place >= initialPlaces || undefined}

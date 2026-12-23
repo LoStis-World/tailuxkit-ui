@@ -74,7 +74,7 @@
     </div>
     <div class="flex flex-col gap-16 sm:gap-24">
         {#each entries as entry, i (entry.title)}
-            {@const wide = i % 3 === 0}
+            {const wide = $derived(i % 3 === 0)}
             <article
                 data-tlxk="gallery-story-entry"
                 class={cn(

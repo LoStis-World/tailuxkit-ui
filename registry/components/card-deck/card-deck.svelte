@@ -125,7 +125,7 @@
 >
     <div bind:this={deck} data-tlxk="card-deck-cards" class="grid w-full pt-8">
         {#each items as item, i (i)}
-            {@const depth = (i - index + items.length) % items.length}
+            {const depth = $derived((i - index + items.length) % items.length)}
             <div
                 {@attach depth === 0 &&
                     items.length > 1 &&

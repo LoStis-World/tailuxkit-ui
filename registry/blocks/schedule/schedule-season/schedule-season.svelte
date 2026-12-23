@@ -141,10 +141,12 @@
         </ol>
         <ul role="list" class="col-span-full grid md:grid-cols-subgrid">
             {#each items as item, i (i)}
-                {@const from = month(item.from)}
-                {@const to = month(item.to)}
-                {@const on = spans(from, to).some(
-                    ([start, end]) => current >= start && current <= end,
+                {const from = $derived(month(item.from))}
+                {const to = $derived(month(item.to))}
+                {const on = $derived(
+                    spans(from, to).some(
+                        ([start, end]) => current >= start && current <= end,
+                    ),
                 )}
                 <li
                     data-tlxk="schedule-season-item"

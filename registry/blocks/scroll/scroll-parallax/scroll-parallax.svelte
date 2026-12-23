@@ -109,7 +109,7 @@
                 )}
             >
                 {#each column as index (index)}
-                    {@const image = images[index]}
+                    {const image = $derived(images[index])}
                     {#if image && media}
                         <div
                             class="w-full overflow-clip rounded-[calc(var(--radius)*1.5)] [&_img]:h-auto [&_img]:w-full [&_picture]:contents"

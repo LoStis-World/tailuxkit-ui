@@ -78,7 +78,7 @@
             class="grid gap-1.5 text-muted-foreground"
         >
             {#each rules as rule (rule.label)}
-                {@const met = rule.test(value)}
+                {const met = $derived(rule.test(value))}
                 <li
                     data-met={met ? '' : undefined}
                     class="group/rule flex items-start gap-2 data-met:text-foreground"

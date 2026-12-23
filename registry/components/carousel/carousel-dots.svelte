@@ -29,7 +29,7 @@
     class={cn('flex items-center justify-center gap-2', className)}
 >
     {#each Array.from({ length: ctx.count() }) as _, i (i)}
-        {@const current = ctx.active() === i}
+        {const current = $derived(ctx.active() === i)}
         <button
             type="button"
             aria-label="Go to slide {i + 1}"

@@ -165,7 +165,7 @@
                                 {row.feature}
                             </th>
                             {#each plans as plan, p (plan.name)}
-                                {@const value = row.values[p]}
+                                {const value = $derived(row.values[p])}
                                 <td
                                     class={cn(
                                         'p-4 text-center',

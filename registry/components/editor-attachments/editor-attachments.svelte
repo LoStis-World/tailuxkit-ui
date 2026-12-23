@@ -23,6 +23,11 @@
         retryLabel?: string;
         statusLabel?: (attachment: Attachment) => string;
         rejectMessage?: (file: File, reason: AttachmentRejection) => string;
+        /** What screen readers hear when a file starts uploading, is done or fails. */
+        statusMessage?: (
+            attachment: Attachment,
+            phase: 'uploading' | 'done' | 'error',
+        ) => string;
         fileIcon?: Snippet<[Attachment, FileKind]>;
     };
 </script>
@@ -38,16 +43,20 @@
         attachments,
         editor,
         insertText = 'Insert',
-        insertLabel = (attachment) => `Insert ${attachment.file.name}`,
-        removeLabel = (attachment) => `Remove ${attachment.file.name}`,
-        downloadLabel = (attachment) => `Download ${attachment.file.name}`,
+        insertLabel = (attachment) => `Insert ${attachment.name}`,
+        removeLabel = (attachment) => `Remove ${attachment.name}`,
+        downloadLabel = (attachment) => `Download ${attachment.name}`,
         retryLabel = 'Retry',
         statusLabel = (attachment) =>
             attachment.status === 'done'
-                ? formatFileSize(attachment.file.size)
+                ? attachment.size
+                    ? formatFileSize(attachment.size)
+                    : ''
                 : attachment.status === 'error'
                   ? 'Upload failed'
-                  : `${Math.round(attachment.status)}%`,
+                  : attachment.optimizing
+                    ? 'Optimizing…'
+                    : `${Math.round(attachment.status)}%`,
         rejectMessage = (file, reason) =>
             ({
                 type: `${file.name} is not an accepted file type.`,
@@ -55,12 +64,55 @@
                 count: `${file.name} was left out. The limit is ${attachments.options.maxFiles} files.`,
                 total: `${file.name} was left out. All files together may not exceed ${formatFileSize(attachments.options.maxTotalSize)}.`,
             })[reason],
+        statusMessage = (attachment, phase) =>
+            ({
+                uploading: `Uploading ${attachment.name}…`,
+                done: `${attachment.name} uploaded.`,
+                error: `${attachment.name} failed to upload.`,
+            })[phase],
         fileIcon,
         class: className,
         ...restProps
     }: EditorAttachmentsProps = $props();
 
     let dragging = $state(false);
+    let announcement = $state('');
+
+    // Plain values on purpose: they only remember what was announced last time.
+    let phases: Record<string, 'uploading' | 'done' | 'error'> = {};
+    let lastAnnouncement = '';
+    let padded = false;
+
+    $effect(() => {
+        const next: typeof phases = {};
+        const messages: string[] = [];
+
+        for (const attachment of attachments.items) {
+            const phase =
+                typeof attachment.status === 'number'
+                    ? 'uploading'
+                    : attachment.status;
+            const before = phases[attachment.id];
+
+            next[attachment.id] = phase;
+
+            // Restored files arrive as done and stay quiet.
+            if (phase !== before && (before || phase === 'uploading')) {
+                messages.push(statusMessage(attachment, phase));
+            }
+        }
+
+        phases = next;
+
+        if (messages.length) {
+            const text = messages.join(' ');
+
+            // The same words twice in a row would not be read again.
+            padded = text === lastAnnouncement && !padded;
+            announcement = padded ? `${text}\u00a0` : text;
+            lastAnnouncement = text;
+        }
+    });
 
     function escapeAttribute(value: string) {
         return value
@@ -78,7 +130,7 @@
         event.dataTransfer.setData('text/uri-list', attachment.source);
         event.dataTransfer.setData(
             'text/html',
-            `<img src="${escapeAttribute(attachment.source)}" alt="${escapeAttribute(attachment.file.name)}">`,
+            `<img src="${escapeAttribute(attachment.source)}" alt="${escapeAttribute(attachment.name)}">`,
         );
     }
 
@@ -91,6 +143,10 @@
         }
     }
 </script>
+
+<span role="status" data-tlxk="editor-attachments-status" class="sr-only">
+    {announcement}
+</span>
 
 {#if attachments.items.length || attachments.rejected.length}
     <div
@@ -122,9 +178,11 @@
             {#each attachments.items as attachment (attachment.id)}
                 <li
                     data-tlxk="editor-attachments-item"
-                    data-status={typeof attachment.status === 'number'
-                        ? 'uploading'
-                        : attachment.status}
+                    data-status={attachment.optimizing
+                        ? 'optimizing'
+                        : typeof attachment.status === 'number'
+                          ? 'uploading'
+                          : attachment.status}
                     style:--progress={typeof attachment.status === 'number'
                         ? attachment.status / 100
                         : 1}
@@ -137,7 +195,7 @@
                             disabled={!editor}
                             aria-label={insertLabel(attachment)}
                             title={insertText}
-                            class="group/tile relative h-24 w-36 overflow-hidden bg-muted outline-none after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-(--progress) after:bg-primary after:transition-transform group-data-[status=done]/item:after:hidden group-data-[status=error]/item:after:bg-destructive focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset enabled:cursor-copy"
+                            class="group/tile relative h-24 w-36 overflow-hidden bg-muted outline-none after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-(--progress) after:bg-primary after:transition-transform group-data-[status=done]/item:after:hidden group-data-[status=optimizing]/item:after:scale-x-100 motion-safe:group-data-[status=optimizing]/item:after:animate-pulse group-data-[status=error]/item:after:bg-destructive focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset enabled:cursor-copy"
                             ondragstart={(event) =>
                                 startDrag(event, attachment)}
                             onclick={() =>
@@ -193,10 +251,10 @@
                             </span>
                         </button>
                     {:else}
-                        {const kind = $derived(fileKind(attachment.file))}
+                        {const kind = $derived(fileKind(attachment))}
                         <span
                             aria-hidden="true"
-                            class="relative flex h-24 w-36 flex-col items-center justify-center gap-1 overflow-hidden text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-(--progress) after:bg-primary after:transition-transform group-data-[status=done]/item:after:hidden group-data-[status=error]/item:after:bg-destructive"
+                            class="relative flex h-24 w-36 flex-col items-center justify-center gap-1 overflow-hidden text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-(--progress) after:bg-primary after:transition-transform group-data-[status=done]/item:after:hidden group-data-[status=optimizing]/item:after:scale-x-100 motion-safe:group-data-[status=optimizing]/item:after:animate-pulse group-data-[status=error]/item:after:bg-destructive"
                         >
                             {#if fileIcon}
                                 {@render fileIcon(attachment, kind)}
@@ -217,7 +275,7 @@
                                 </svg>
                             {/if}
                             <span class="font-medium uppercase">
-                                {fileExtension(attachment.file).slice(0, 4)}
+                                {fileExtension(attachment).slice(0, 4)}
                             </span>
                         </span>
                     {/if}
@@ -248,14 +306,14 @@
                         <span class="flex items-center gap-1">
                             <span
                                 class="min-w-0 flex-1 truncate font-medium"
-                                title={attachment.file.name}
+                                title={attachment.name}
                             >
-                                {attachment.file.name}
+                                {attachment.name}
                             </span>
                             {#if attachment.status === 'done' && attachment.url}
                                 <Button
                                     href={attachment.url}
-                                    download={attachment.file.name}
+                                    download={attachment.name}
                                     variant="ghost"
                                     size="icon-xs"
                                     aria-label={downloadLabel(attachment)}

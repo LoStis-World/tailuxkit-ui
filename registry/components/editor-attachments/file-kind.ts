@@ -57,13 +57,37 @@ const types: [RegExp, FileKind][] = [
     [/^image\//, 'image'],
 ];
 
-export function fileExtension(file: File) {
+/** Anything with a file name, such as a File or a saved attachment. */
+export type NamedFile = { name: string; type?: string };
+
+export function fileExtension(file: NamedFile) {
     const dot = file.name.lastIndexOf('.');
 
     return dot > 0 ? file.name.slice(dot + 1).toLowerCase() : '';
 }
 
-export function fileKind(file: File): FileKind {
+const pictureTypes = [
+    'image/jpeg',
+    'image/png',
+    'image/webp',
+    'image/avif',
+    'image/gif',
+    'image/bmp',
+];
+const pictureExtensions = ['jpg', 'jpeg', 'png', 'webp', 'avif', 'gif', 'bmp'];
+
+/**
+ * Whether the file shows as a picture. The type decides when there is one;
+ * saved attachments often have none, then the ending does. SVG never counts,
+ * because it can carry scripts.
+ */
+export function isPicture(file: NamedFile) {
+    return file.type
+        ? pictureTypes.includes(file.type)
+        : pictureExtensions.includes(fileExtension(file));
+}
+
+export function fileKind(file: NamedFile): FileKind {
     const extension = fileExtension(file);
 
     for (const [kind, list] of Object.entries(extensions)) {
@@ -73,7 +97,7 @@ export function fileKind(file: File): FileKind {
     }
 
     for (const [pattern, kind] of types) {
-        if (pattern.test(file.type)) {
+        if (pattern.test(file.type ?? '')) {
             return kind;
         }
     }

@@ -7,6 +7,10 @@
         HTMLInputElement
     > & {
         length?: number;
+        /** Sends the surrounding form once the last digit is in. On by default. */
+        autosubmit?: boolean;
+        /** Runs once each time the last digit is typed or a full code is pasted. */
+        oncomplete?: (code: string, input: HTMLInputElement) => void;
     };
 </script>
 
@@ -17,19 +21,46 @@
         ref = $bindable(null),
         value = $bindable(),
         length = 6,
+        autosubmit = true,
+        oncomplete,
+        oninput,
+        onpaste,
         class: className,
         ...restProps
     }: OtpInputProps = $props();
 
+    let completed = '';
+
+    function check(input: HTMLInputElement) {
+        const code = input.value;
+        // The field's own pattern decides, so codes with letters work too.
+        const full = code.length === length && !input.validity.patternMismatch;
+
+        if (full && code !== completed) {
+            oncomplete?.(code, input);
+
+            if (autosubmit) {
+                input.form?.requestSubmit();
+            }
+        }
+
+        completed = full ? code : '';
+    }
+
     function paste(
         event: ClipboardEvent & { currentTarget: HTMLInputElement },
     ) {
+        onpaste?.(event);
+
+        const input = event.currentTarget;
         const text = event.clipboardData?.getData('text') ?? '';
         const code = text.replace(/[\s-]/g, '').slice(0, length);
 
         if (code !== text) {
             event.preventDefault();
             value = code;
+            input.value = code;
+            check(input);
         }
     }
 </script>
@@ -64,6 +95,10 @@
         {...restProps}
         maxlength={length}
         onpaste={paste}
+        oninput={(event) => {
+            oninput?.(event);
+            check(event.currentTarget);
+        }}
         class="absolute inset-y-0 left-0 w-[calc(var(--otp-length)*(var(--otp-cell)+var(--otp-gap))+var(--otp-cell))] bg-transparent ps-[calc((var(--otp-cell)-1ch)/2)] text-[length:inherit] font-mono font-medium tracking-[calc(var(--otp-cell)+var(--otp-gap)-1ch)] caret-primary outline-none disabled:cursor-not-allowed"
     />
 </div>

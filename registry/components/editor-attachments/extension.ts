@@ -72,7 +72,7 @@ export const Attachments = Extension.create<
                         .filter((item) => item.image && item.source)
                         .map((item) => ({
                             type: this.options.imageType,
-                            attrs: { src: item.source, alt: item.file.name },
+                            attrs: { src: item.source, alt: item.name },
                         }));
 
                     if (!content.length) {
@@ -89,21 +89,20 @@ export const Attachments = Extension.create<
     onCreate() {
         this.storage.stop = this.options.attachments?.listen(
             (attachment, change) => {
-                if (!attachment.preview) {
-                    return;
-                }
-
-                if (change === 'done') {
+                if (change === 'done' && attachment.preview) {
                     rewriteSource(
                         this.editor,
                         attachment.preview,
                         attachment.inlineUrl,
                     );
                 } else if (change === 'removed') {
-                    rewriteSource(this.editor, attachment.preview);
-
-                    if (attachment.inlineUrl) {
-                        rewriteSource(this.editor, attachment.inlineUrl);
+                    for (const src of [
+                        attachment.preview,
+                        attachment.inlineUrl,
+                    ]) {
+                        if (src) {
+                            rewriteSource(this.editor, src);
+                        }
                     }
                 }
             },

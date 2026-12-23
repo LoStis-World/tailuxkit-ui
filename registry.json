@@ -794,7 +794,7 @@
             "name": "otp-input",
             "type": "registry:block",
             "title": "OTP Input",
-            "description": "One native text field for one-time codes that looks like a row of boxes. Autofill from SMS and email, pasting and screen readers work as with any input; pasted spaces and dashes are dropped.",
+            "description": "One native text field for one-time codes that looks like a row of boxes. Autofill from SMS and email, pasting and screen readers work as with any input; pasted spaces and dashes are dropped. The form is sent once the last character is in, unless autosubmit is off.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
             "registryDependencies": ["utils"],
@@ -928,7 +928,7 @@
             "name": "editor-attachments",
             "type": "registry:block",
             "title": "Editor Attachments",
-            "description": "A Tiptap plugin for attachments under the editor. Files upload as soon as they are added, pictures get a small preview, a smaller copy for the text and stay downloadable as the original. Works with plain Tiptap and with Edra.",
+            "description": "A Tiptap plugin for attachments under the editor. Files upload as soon as they are added, pictures get a small preview, a smaller copy for the text and stay downloadable as the original. A read-only list shows the files of a saved post. Works with plain Tiptap and with Edra.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": ["@tiptap/core", "@tiptap/pm"],
             "registryDependencies": [
@@ -947,6 +947,11 @@
                     "path": "registry/components/editor-attachments/editor-attachments-button.svelte",
                     "type": "registry:component",
                     "target": "editor-attachments/editor-attachments-button.svelte"
+                },
+                {
+                    "path": "registry/components/editor-attachments/editor-attachments-view.svelte",
+                    "type": "registry:component",
+                    "target": "editor-attachments/editor-attachments-view.svelte"
                 },
                 {
                     "path": "registry/components/editor-attachments/attachments.svelte.ts",

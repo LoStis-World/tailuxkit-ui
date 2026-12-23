@@ -3,6 +3,7 @@ import {
     optimizeImage,
     type OptimizeImageOptions,
 } from './optimize-image.js';
+import { isPicture } from './file-kind.js';
 
 export type AttachmentStatus = number | 'done' | 'error';
 export type AttachmentRejection = 'type' | 'size' | 'count' | 'total';
@@ -17,6 +18,31 @@ export type AttachmentUpload = (
     },
 ) => Promise<string>;
 
+/**
+ * An attachment of a saved post, as your backend stores it. inline is the
+ * smaller copy of a picture used in the text, when there is one.
+ */
+export type SavedAttachment = {
+    name: string;
+    url: string;
+    size?: number;
+    type?: string;
+    inline?: string;
+    thumbnail?: string;
+};
+
+/**
+ * Only same-site paths and http(s) addresses pass, so a stored
+ * "javascript:" or "data:" address never becomes a link or a picture.
+ */
+export function safeUrl(url: string | undefined) {
+    const trimmed = url?.trim();
+
+    return trimmed && /^(https?:\/\/|\/(?![/\\]))/i.test(trimmed)
+        ? trimmed
+        : undefined;
+}
+
 export type EditorAttachmentsOptions = {
     upload: AttachmentUpload;
     accept?: string;
@@ -29,32 +55,50 @@ export type EditorAttachmentsOptions = {
     onremove?: (attachment: Attachment) => void;
 };
 
-const pictureTypes = [
-    'image/jpeg',
-    'image/png',
-    'image/webp',
-    'image/avif',
-    'image/gif',
-    'image/bmp',
-];
-
 let counter = 0;
 
 export class Attachment {
     readonly id = `attachment-${++counter}`;
-    readonly file: File;
+    readonly file: File | undefined;
+    readonly name: string;
+    readonly size: number;
+    readonly type: string;
     readonly image: boolean;
     readonly preview: string | undefined;
     thumbnail = $state<string>();
     status = $state<AttachmentStatus>(0);
+    /** True while a picture is being made smaller before the upload starts. */
+    optimizing = $state(false);
     url = $state<string>();
     inlineUrl = $state<string>();
     controller = new AbortController();
 
-    constructor(file: File) {
-        this.file = file;
-        this.image = pictureTypes.includes(file.type);
-        this.preview = this.image ? URL.createObjectURL(file) : undefined;
+    /**
+     * A File the visitor just picked, or an attachment of a saved post that is
+     * already on the server.
+     */
+    constructor(source: File | SavedAttachment) {
+        this.name = source.name;
+        this.type = source.type ?? '';
+        this.image = isPicture(source);
+
+        if ('url' in source) {
+            this.file = undefined;
+            this.size = source.size ?? 0;
+            this.preview = undefined;
+            this.status = 'done';
+            this.url = source.url;
+            this.inlineUrl = this.image
+                ? (safeUrl(source.inline) ?? source.url)
+                : undefined;
+            this.thumbnail = this.image
+                ? (safeUrl(source.thumbnail) ?? this.inlineUrl)
+                : undefined;
+        } else {
+            this.file = source;
+            this.size = source.size;
+            this.preview = this.image ? URL.createObjectURL(source) : undefined;
+        }
     }
 
     get source() {
@@ -101,10 +145,7 @@ export class EditorAttachments {
     }
 
     get totalSize() {
-        return this.items.reduce(
-            (sum, attachment) => sum + attachment.file.size,
-            0,
-        );
+        return this.items.reduce((sum, attachment) => sum + attachment.size, 0);
     }
 
     accepts(file: File) {
@@ -167,6 +208,50 @@ export class EditorAttachments {
         return added;
     }
 
+    /**
+     * Puts the attachments of a saved post back into the list, for editing it.
+     * They count as uploaded and do not call onadd. Entries whose address is not
+     * a same-site path or http(s) are left out.
+     */
+    restore(files: SavedAttachment[]) {
+        const restored = files
+            .filter((file) => safeUrl(file.url))
+            .map(
+                (file) =>
+                    new Attachment({ ...file, url: safeUrl(file.url) ?? '' }),
+            );
+
+        this.items = [...this.items, ...restored];
+
+        return restored;
+    }
+
+    /**
+     * The uploaded attachments in the shape to store with the post. Pictures
+     * picked in this session have only a local preview, so they get no
+     * thumbnail; restored ones keep theirs.
+     */
+    saved(): SavedAttachment[] {
+        return this.items
+            .filter(
+                (attachment) => attachment.status === 'done' && attachment.url,
+            )
+            .map((attachment) => ({
+                name: attachment.name,
+                url: attachment.url ?? '',
+                size: attachment.size,
+                ...(attachment.type && { type: attachment.type }),
+                ...(attachment.image &&
+                    attachment.inlineUrl !== attachment.url && {
+                        inline: attachment.inlineUrl,
+                    }),
+                ...(!attachment.file &&
+                    attachment.thumbnail && {
+                        thumbnail: attachment.thumbnail,
+                    }),
+            }));
+    }
+
     pick() {
         const input = document.createElement('input');
 
@@ -203,6 +288,10 @@ export class EditorAttachments {
         });
 
     retry(attachment: Attachment) {
+        if (!attachment.file) {
+            return;
+        }
+
         attachment.controller = new AbortController();
         this.#send(attachment);
     }
@@ -240,7 +329,7 @@ export class EditorAttachments {
 
     #release(attachment: Attachment) {
         for (const url of [attachment.preview, attachment.thumbnail]) {
-            if (url) {
+            if (url?.startsWith('blob:')) {
                 URL.revokeObjectURL(url);
             }
         }
@@ -249,7 +338,7 @@ export class EditorAttachments {
     async #preview(attachment: Attachment) {
         const { optimize } = this.options;
 
-        if (!attachment.image) {
+        if (!attachment.image || !attachment.file) {
             return;
         }
 
@@ -274,21 +363,26 @@ export class EditorAttachments {
     async #send(attachment: Attachment) {
         const { upload, optimize, original } = this.options;
         const { signal } = attachment.controller;
+        const { file } = attachment;
+
+        if (!file) {
+            return;
+        }
 
         attachment.status = 0;
 
         try {
-            const small =
-                attachment.image && optimize !== false
-                    ? await optimizeImage(attachment.file, optimize).catch(
-                          () => undefined,
-                      )
-                    : undefined;
+            attachment.optimizing = attachment.image && optimize !== false;
+
+            const small = attachment.optimizing
+                ? await optimizeImage(file, optimize || {}).catch(
+                      () => undefined,
+                  )
+                : undefined;
+
+            attachment.optimizing = false;
             const keepOriginal = original || !small;
-            const sizes = [
-                keepOriginal ? attachment.file.size : 0,
-                small?.size ?? 0,
-            ];
+            const sizes = [keepOriginal ? file.size : 0, small?.size ?? 0];
             const sent = [0, 0];
             const total = sizes[0] + sizes[1];
             const report = (index: number) => (percent: number) => {
@@ -301,7 +395,7 @@ export class EditorAttachments {
 
             const [url, inlineUrl] = await Promise.all([
                 keepOriginal
-                    ? upload(attachment.file, {
+                    ? upload(file, {
                           variant: 'original',
                           signal,
                           onprogress: report(0),

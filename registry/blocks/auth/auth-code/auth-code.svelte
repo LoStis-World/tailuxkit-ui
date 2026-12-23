@@ -12,6 +12,8 @@
         description?: string;
         email?: string;
         length?: number;
+        /** Sends the form once the last digit is in. On by default. */
+        autosubmit?: boolean;
         codeLabel?: string;
         action?: string;
         method?: 'get' | 'post';
@@ -41,6 +43,7 @@
         description = 'We sent a code to',
         email = 'ada@example.com',
         length = 6,
+        autosubmit = true,
         codeLabel = 'Code from the email',
         action = '#',
         method = 'post',
@@ -114,6 +117,7 @@
                     id="{uid}-code"
                     name="code"
                     {length}
+                    autosubmit={autosubmit && !processing}
                     required
                     aria-invalid={error ? 'true' : undefined}
                     aria-describedby={error ? `${uid}-code-error` : undefined}

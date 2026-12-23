@@ -3096,6 +3096,58 @@
             }
         },
         {
+            "name": "vote-buttons",
+            "type": "registry:block",
+            "title": "Vote Buttons",
+            "description": "Upvote and downvote with a score, or thumbs up and down with two counts. Pressing the same button again takes the vote back.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils"],
+            "files": [
+                {
+                    "path": "registry/components/vote-buttons/vote-buttons.svelte",
+                    "type": "registry:component",
+                    "target": "vote-buttons/vote-buttons.svelte"
+                },
+                {
+                    "path": "registry/components/vote-buttons/index.ts",
+                    "type": "registry:component",
+                    "target": "vote-buttons/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "required",
+                "jsNote": "The buttons switch the vote in the browser and report it through onvote.",
+                "added": "2026-12-23"
+            }
+        },
+        {
+            "name": "reaction-bar",
+            "type": "registry:block",
+            "title": "Reaction Bar",
+            "description": "Emoji reactions with a count under a post or comment, plus a button that offers the reactions you allow. Unicode emoji and your own pictures both work.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "popover", "./tooltip.json"],
+            "files": [
+                {
+                    "path": "registry/components/reaction-bar/reaction-bar.svelte",
+                    "type": "registry:component",
+                    "target": "reaction-bar/reaction-bar.svelte"
+                },
+                {
+                    "path": "registry/components/reaction-bar/index.ts",
+                    "type": "registry:component",
+                    "target": "reaction-bar/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "required",
+                "jsNote": "The reactions switch in the browser and report through onreact.",
+                "added": "2026-12-23"
+            }
+        },
+        {
             "name": "swipe-row",
             "type": "registry:block",
             "title": "Swipe Row",

@@ -87,6 +87,11 @@
     <Popover.Content
         align="start"
         class="w-[min(24rem,calc(100vw-1rem))] gap-0 p-3"
+        onOpenAutoFocus={(event) => {
+            if (matchMedia('(pointer: coarse)').matches) {
+                event.preventDefault();
+            }
+        }}
         onCloseAutoFocus={(event) => {
             if (backToText) {
                 event.preventDefault();

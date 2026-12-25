@@ -29,6 +29,10 @@
         ...restProps
     }: OtpInputProps = $props();
 
+    const invalid = $derived(
+        ['true', true].includes(restProps['aria-invalid'] ?? false),
+    );
+
     let completed = '';
 
     function check(input: HTMLInputElement) {
@@ -45,6 +49,31 @@
         }
 
         completed = full ? code : '';
+    }
+
+    function reject(field: HTMLElement) {
+        if (!invalid) {
+            return;
+        }
+
+        const rejected = completed;
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const shake = field.animate(
+            still
+                ? null
+                : { translate: ['0', '-8px', '7px', '-5px', '3px', '0'] },
+            { duration: 400, easing: 'ease-out' },
+        );
+
+        shake.onfinish = () => {
+            if (rejected && rejected === completed) {
+                value = '';
+                completed = '';
+                ref?.focus();
+            }
+        };
+
+        return () => shake.cancel();
     }
 
     function paste(
@@ -66,10 +95,11 @@
 </script>
 
 <div
+    {@attach reject}
     data-tlxk="otp-input"
     style:--otp-length={length}
     class={cn(
-        'group/otp relative h-[1.9em] w-[calc(var(--otp-length)*var(--otp-cell)+(var(--otp-length)-1)*var(--otp-gap))] max-w-full overflow-clip text-2xl [overflow-clip-margin:4px] [--otp-cell:1.75em] [--otp-gap:0.35em]',
+        'group/otp @container relative h-[1.9em] w-(--otp-width) max-w-[min(100%,var(--otp-width))] overflow-clip text-2xl [overflow-clip-margin:4px] [--otp-cell:1.75em] [--otp-gap:0.35em] [--otp-width:calc(var(--otp-length)*var(--otp-cell)+(var(--otp-length)-1)*var(--otp-gap))] [--otp-fit:calc((100cqi-(var(--otp-length)-1)*var(--otp-gap))/var(--otp-length))]',
         className,
     )}
 >
@@ -80,7 +110,7 @@
         {#each { length }, cell (cell)}
             <span
                 data-tlxk="otp-input-cell"
-                class="h-full w-(--otp-cell) shrink-0 rounded-xl border border-input bg-input/30 transition-[border-color,box-shadow] group-has-focus-visible/otp:border-ring group-has-focus-visible/otp:ring-[3px] group-has-focus-visible/otp:ring-ring/50 group-has-aria-invalid/otp:border-destructive group-has-aria-invalid/otp:ring-destructive/20 group-has-disabled/otp:opacity-50"
+                class="h-full w-(--otp-fit) shrink-0 rounded-xl border border-input bg-input/30 transition-[border-color,box-shadow] group-has-focus-visible/otp:border-ring group-has-focus-visible/otp:ring-[3px] group-has-focus-visible/otp:ring-ring/50 group-has-aria-invalid/otp:border-destructive group-has-aria-invalid/otp:ring-destructive/20 group-has-disabled/otp:opacity-50"
             ></span>
         {/each}
     </span>
@@ -99,6 +129,6 @@
             oninput?.(event);
             check(event.currentTarget);
         }}
-        class="absolute inset-y-0 left-0 w-[calc(var(--otp-length)*(var(--otp-cell)+var(--otp-gap))+var(--otp-cell))] bg-transparent ps-[calc((var(--otp-cell)-1ch)/2)] text-[length:inherit] font-mono font-medium tracking-[calc(var(--otp-cell)+var(--otp-gap)-1ch)] caret-primary outline-none disabled:cursor-not-allowed"
+        class="absolute inset-y-0 left-0 w-[calc(var(--otp-length)*(var(--otp-fit)+var(--otp-gap))+var(--otp-fit))] bg-transparent ps-[calc((var(--otp-fit)-1ch)/2)] text-[length:inherit] font-mono font-medium tracking-[calc(var(--otp-fit)+var(--otp-gap)-1ch)] caret-primary outline-none disabled:cursor-not-allowed"
     />
 </div>

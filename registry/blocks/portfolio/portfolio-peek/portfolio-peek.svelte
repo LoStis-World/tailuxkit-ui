@@ -115,12 +115,12 @@
             <li
                 data-interactive-cursor="project"
                 onpointerenter={() => remember(i)}
-                class="relative flex items-center gap-4 border-b py-5 motion-safe:transition-opacity motion-safe:duration-300 lg:gap-8 lg:py-7 lg:group-has-[a:hover]/list:not-has-[a:hover]:opacity-40"
+                class="relative flex items-center gap-4 max-[22.5rem]:gap-3 border-b py-5 motion-safe:transition-opacity motion-safe:duration-300 lg:gap-8 lg:py-7 lg:group-has-[a:hover]/list:not-has-[a:hover]:opacity-40"
             >
                 {@render picture(
                     project,
                     i,
-                    'aspect-4/3 w-20 shrink-0 overflow-hidden rounded-lg lg:motion-safe:pointer-fine:hidden',
+                    'aspect-4/3 w-20 max-[22.5rem]:w-16 shrink-0 overflow-hidden rounded-lg lg:motion-safe:pointer-fine:hidden',
                 )}
                 <Heading
                     as="h3"

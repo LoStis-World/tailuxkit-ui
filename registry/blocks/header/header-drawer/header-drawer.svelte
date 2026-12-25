@@ -170,12 +170,12 @@
                     <p class="text-muted-foreground">{note}</p>
                 {/if}
                 {#if secondaryLinks.length > 0}
-                    <ul role="list" class="flex flex-wrap gap-x-5 gap-y-2">
+                    <ul role="list" class="flex flex-wrap gap-x-5 gap-y-1">
                         {#each secondaryLinks as link (link.href + link.label)}
                             <li>
                                 <a
                                     href={link.href}
-                                    class="rounded-sm underline-offset-4 hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                                    class="inline-block rounded-sm py-1 underline-offset-4 hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
                                 >
                                     {link.label}
                                 </a>

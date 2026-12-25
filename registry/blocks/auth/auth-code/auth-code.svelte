@@ -20,6 +20,10 @@
         onsubmit?: HTMLFormAttributes['onsubmit'];
         error?: string;
         processing?: boolean;
+        processingLabel?: string;
+        verified?: boolean;
+        verifiedTitle?: string;
+        verifiedDescription?: string;
         submitLabel?: string;
         resendText?: string;
         resendLabel?: string;
@@ -50,6 +54,10 @@
         onsubmit,
         error,
         processing = false,
+        processingLabel = 'Checking…',
+        verified = false,
+        verifiedTitle = "You're verified",
+        verifiedDescription = 'Taking you to your account.',
         submitLabel = 'Confirm',
         resendText = 'No email after a minute?',
         resendLabel = 'Send a new code',
@@ -62,6 +70,7 @@
     }: AuthCodeProps = $props();
 
     const uid = $props.id();
+    const invalid = $derived(!!error && !processing);
 </script>
 
 <section
@@ -71,11 +80,14 @@
     class={cn('grid place-items-center px-4 py-16 sm:py-24', className)}
 >
     <div
-        class="grid w-full max-w-sm justify-items-center rounded-3xl border bg-card p-6 text-center text-card-foreground shadow-xs sm:p-8"
+        data-tlxk="auth-code-card"
+        data-processing={processing ? '' : undefined}
+        data-verified={verified ? '' : undefined}
+        class="group/code relative grid w-full max-w-sm justify-items-center rounded-3xl border bg-card p-6 text-center text-card-foreground shadow-xs data-verified:*:not-data-[tlxk=auth-code-status]:invisible sm:p-8"
     >
         <span
             aria-hidden="true"
-            class="mb-4 grid size-14 place-items-center rounded-2xl bg-muted text-foreground"
+            class="relative mb-4 grid size-14 place-items-center rounded-[1rem] bg-muted text-foreground transition-[border-radius] duration-200 group-data-processing/code:rounded-[50%] before:absolute before:-inset-1.5 before:rounded-full before:border-2 before:border-primary/20 before:border-t-primary before:opacity-0 before:transition-opacity group-data-processing/code:before:opacity-100 group-data-processing/code:before:delay-150 motion-safe:group-data-processing/code:before:animate-spin"
         >
             <svg
                 viewBox="0 0 24 24"
@@ -107,7 +119,7 @@
             class="mt-8 grid w-full justify-items-center gap-4"
         >
             <Field.Field
-                data-invalid={error ? true : undefined}
+                data-invalid={invalid ? true : undefined}
                 class="items-center gap-3"
             >
                 <Field.Label for="{uid}-code" class="justify-center">
@@ -119,12 +131,13 @@
                     {length}
                     autosubmit={autosubmit && !processing}
                     required
-                    aria-invalid={error ? 'true' : undefined}
-                    aria-describedby={error ? `${uid}-code-error` : undefined}
+                    aria-invalid={invalid ? 'true' : undefined}
+                    aria-describedby={invalid ? `${uid}-code-error` : undefined}
                 />
                 <Field.Error
                     id="{uid}-code-error"
                     errors={error ? [{ message: error }] : undefined}
+                    class={processing ? 'invisible' : undefined}
                 />
             </Field.Field>
             <Button
@@ -133,7 +146,7 @@
                 disabled={processing}
                 class="w-full"
             >
-                {submitLabel}
+                {processing ? processingLabel : submitLabel}
             </Button>
         </form>
 
@@ -165,5 +178,38 @@
                 {change.label}
             </a>
         {/if}
+
+        <div role="status" data-tlxk="auth-code-status">
+            {#if verified}
+                <div
+                    class="absolute inset-0 grid place-content-center justify-items-center gap-1.5 p-6 transition-opacity duration-300 starting:opacity-0"
+                >
+                    <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="mb-2.5 size-16 rounded-full bg-success p-4 text-success-foreground transition-[scale] duration-300 ease-out motion-safe:starting:scale-90"
+                    >
+                        <path
+                            d="m5 12.5 4.5 4.5L19 7.5"
+                            pathLength="1"
+                            class="transition-[stroke-dashoffset] delay-150 duration-300 ease-out [stroke-dasharray:1] [stroke-dashoffset:0] motion-safe:starting:[stroke-dashoffset:1]"
+                        />
+                    </svg>
+                    <p class="font-heading text-2xl font-semibold">
+                        {verifiedTitle}
+                    </p>
+                    <p class="text-sm text-pretty text-muted-foreground">
+                        {verifiedDescription}
+                    </p>
+                </div>
+            {:else if processing}
+                <span class="sr-only">{processingLabel}</span>
+            {/if}
+        </div>
     </div>
 </section>

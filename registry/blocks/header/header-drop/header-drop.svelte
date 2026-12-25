@@ -126,7 +126,7 @@
             class="sticky top-0 z-40 data-[position=static]:relative bg-background/80 backdrop-blur-md"
         >
             <div
-                class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-4 sm:px-6"
+                class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6"
             >
                 <a
                     href="/"
@@ -146,9 +146,9 @@
                                 '--drop-top',
                                 `${-page.getBoundingClientRect().top}px`,
                             )}
-                        class="flex h-10 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                        class="flex h-10 items-center gap-2 rounded-full bg-foreground px-4 max-[24rem]:px-3 text-sm font-medium text-background transition-opacity hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
                     >
-                        {menuLabel}
+                        <span class="max-[24rem]:sr-only">{menuLabel}</span>
                         <svg
                             viewBox="0 0 24 24"
                             fill="none"
@@ -210,7 +210,7 @@
                     type="button"
                     commandfor={menuId}
                     command="close"
-                    class="flex h-10 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                    class="flex h-10 items-center gap-2 rounded-full bg-foreground px-4 max-[24rem]:px-3 text-sm font-medium text-background transition-opacity hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
                 >
                     Close
                     <svg

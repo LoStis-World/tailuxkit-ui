@@ -119,7 +119,7 @@
 
                 <nav
                     aria-label="Primary"
-                    class="absolute inset-x-0 top-full flex flex-col gap-1 bg-foreground px-4 pt-2 pb-4 text-sm font-semibold shadow-lg sm:px-6"
+                    class="absolute inset-x-0 top-full flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain gap-1 bg-foreground px-4 pt-2 pb-4 text-sm font-semibold shadow-lg sm:px-6"
                 >
                     {#each links as link (link.href + link.label)}
                         <a

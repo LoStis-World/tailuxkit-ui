@@ -116,7 +116,7 @@
             />
             <label
                 for="{uid}-{t}"
-                class="row-start-1 cursor-pointer rounded-full px-4 py-2 text-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground [:checked+&]:bg-foreground [:checked+&]:text-background [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
+                class="row-start-1 cursor-pointer rounded-full px-4 py-2 max-[22.5rem]:px-2 text-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground [:checked+&]:bg-foreground [:checked+&]:text-background [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
             >
                 {topic.label}
             </label>

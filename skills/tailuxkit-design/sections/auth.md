@@ -70,9 +70,10 @@ JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.co
 
 ### Code (`auth-code`)
 
-A confirmation card that asks for the code from an email, with the otp-input component, a button to send a new code and a link to use another email. Two native forms; texts, length and both targets are props.
+A confirmation card that asks for the code from an email, with the otp-input component, a button to send a new code and a link to use another email. A ring turns around the icon while the code is checked, and a check mark confirms it. Two native forms; texts, length and both targets are props.
 
 - The block renders the page's only h1. The code form posts code to action; error shows under the field and processing disables the button.
+- Set processing while the server checks the code: it also hides the last error, so a second wrong code shakes the field again. Set verified before you redirect to show the check mark.
 - The resend button is a second form that posts to resendAction. Set resendAction to null to hide it, and pass resendStatus to announce the result in a polite live region.
 - The code field has autocomplete="one-time-code" and inputmode="numeric", so phones offer the code from a text message.
 

@@ -321,7 +321,7 @@
 
                 <nav
                     aria-label="Primary"
-                    class="absolute inset-x-4 top-full mt-3 flex flex-col gap-1 rounded-3xl bg-foreground p-2 text-sm font-medium shadow-lg"
+                    class="absolute inset-x-4 top-full mt-3 flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain gap-1 rounded-3xl bg-foreground p-2 text-sm font-medium shadow-lg"
                 >
                     {#each links as link (link.href + link.label)}
                         <a

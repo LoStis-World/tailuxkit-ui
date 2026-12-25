@@ -93,7 +93,7 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Sizes (`product-sizes`)
 
-Pick a size and the drawn product grows or shrinks beside the buttons, with the measurements and price for that size below. Radio buttons in a form and CSS, no JavaScript.
+Pick a size and the product grows or shrinks beside the buttons, with the measurements and price for that size below. A drawn lamp stands in until you pass your own picture as `media`. Radio buttons in a form and CSS, no JavaScript.
 
 - Up to four sizes; the middle one is picked at the start. scale sets how big the drawing is for each size, from 0 to 1.
 - The sizes are a radio group in a form that posts name (size) to action, so the choice reaches your cart without JavaScript.

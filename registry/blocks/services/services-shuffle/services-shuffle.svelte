@@ -87,7 +87,7 @@
             ...items.keys(),
         ]),
     ]);
-    let cards: HTMLElement[] = [];
+    const cards = $state<(HTMLElement | null)[]>([]);
 
     function choose(index: number) {
         const card = cards[index];

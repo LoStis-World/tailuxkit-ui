@@ -61,7 +61,7 @@
     )}
 >
     <div
-        class="mx-auto grid h-18 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 sm:px-6"
+        class="mx-auto grid h-18 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 max-[24rem]:gap-2 px-4 sm:px-6"
     >
         <nav
             aria-label="Primary"
@@ -96,7 +96,7 @@
 
             <nav
                 aria-label="Primary"
-                class="absolute inset-x-4 top-full flex flex-col gap-1 rounded-[calc(var(--radius)*2)] border bg-background p-2 text-sm font-medium shadow-lg"
+                class="absolute inset-x-4 top-full flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain gap-1 rounded-[calc(var(--radius)*2)] border bg-background p-2 text-sm font-medium shadow-lg"
             >
                 {#each links as item (item.href + item.label)}
                     <a
@@ -119,7 +119,7 @@
 
         <a
             href="/"
-            class="rounded-sm text-xl font-bold tracking-tight uppercase outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            class="rounded-sm text-xl max-[22.5rem]:text-base font-bold tracking-tight uppercase outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
             {#if brand}
                 {@render brand()}
@@ -150,7 +150,9 @@
             >
                 {cta.label}
                 {#if !cta.effect || cta.effect === 'none'}
-                    <span aria-hidden="true">→</span>
+                    <span aria-hidden="true" class="max-[22.5rem]:hidden">
+                        →
+                    </span>
                 {/if}
             </ActionButton>
         </div>

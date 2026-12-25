@@ -189,13 +189,13 @@
                     {#if secondaryLinks.length}
                         <ul
                             role="list"
-                            class="flex flex-wrap gap-x-5 gap-y-2 text-sm md:flex-col"
+                            class="flex flex-wrap gap-x-5 gap-y-1 text-sm md:flex-col"
                         >
                             {#each secondaryLinks as link (link.href + link.label)}
                                 <li>
                                     <a
                                         href={link.href}
-                                        class="rounded-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                                        class="inline-block rounded-sm py-1 text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
                                     >
                                         {link.label}
                                     </a>

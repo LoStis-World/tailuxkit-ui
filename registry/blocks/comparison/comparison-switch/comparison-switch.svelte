@@ -108,7 +108,7 @@
                 for="{uid}-{i}"
                 data-tlxk="comparison-switch-tab"
                 style:grid-column={i + 2}
-                class="relative z-1 row-start-1 m-1 cursor-pointer rounded-full px-3 py-1.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground sm:px-4 [:checked+&]:bg-background [:checked+&]:text-foreground [:checked+&]:shadow-xs [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
+                class="relative z-1 row-start-1 m-1 flex cursor-pointer items-center justify-center rounded-full px-3 py-1.5 max-[22.5rem]:px-2 text-sm text-center font-medium sm:whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground sm:px-4 [:checked+&]:bg-background [:checked+&]:text-foreground [:checked+&]:shadow-xs [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
             >
                 {option.label}
             </label>

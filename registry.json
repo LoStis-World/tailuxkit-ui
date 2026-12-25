@@ -794,7 +794,7 @@
             "name": "otp-input",
             "type": "registry:block",
             "title": "OTP Input",
-            "description": "One native text field for one-time codes that looks like a row of boxes. Autofill from SMS and email, pasting and screen readers work as with any input; pasted spaces and dashes are dropped. The form is sent once the last character is in, unless autosubmit is off.",
+            "description": "One native text field for one-time codes that looks like a row of boxes. Autofill from SMS and email, pasting and screen readers work as with any input; pasted spaces and dashes are dropped. The form is sent once the last character is in, unless autosubmit is off. A wrong code shakes the field and is cleared.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
             "registryDependencies": ["utils"],
@@ -812,8 +812,10 @@
             ],
             "meta": {
                 "js": "enhance",
-                "jsNote": "The field, its boxes and autofill work without JavaScript; removing spaces and dashes from a pasted code needs it.",
-                "added": "2026-12-18"
+                "jsNote": "The field, its boxes and autofill work without JavaScript; removing spaces and dashes from a pasted code, sending the form after the last character and the shake need it.",
+                "added": "2026-12-18",
+                "updated": "2026-12-25",
+                "updateNote": "shakes on a wrong code"
             }
         },
         {
@@ -15039,13 +15041,14 @@
             "name": "auth-code",
             "type": "registry:block",
             "title": "Sign in — Code",
-            "description": "A confirmation card that asks for the code from an email, with the otp-input component, a button to send a new code and a link to use another email. Two native forms; texts, length and both targets are props.",
+            "description": "A confirmation card that asks for the code from an email, with the otp-input component, a button to send a new code and a link to use another email. A ring turns around the icon while the code is checked, and a check mark confirms it. Two native forms; texts, length and both targets are props.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
             "registryDependencies": [
                 "utils",
                 "button",
                 "field",
+                "./feedback-colors.json",
                 "./heading.json",
                 "./otp-input.json"
             ],
@@ -15063,10 +15066,13 @@
             ],
             "meta": {
                 "js": "enhance",
-                "jsNote": "Entering and sending the code and asking for a new one work without JavaScript; pasting a code with spaces or dashes cleans it up with JavaScript.",
+                "jsNote": "Entering and sending the code and asking for a new one work without JavaScript; the clean-up of a pasted code, the shake and the checking and verified states need JavaScript.",
                 "added": "2026-12-18",
+                "updated": "2026-12-25",
+                "updateNote": "checking and verified states",
                 "notes": [
                     "The block renders the page's only h1. The code form posts code to action; error shows under the field and processing disables the button.",
+                    "Set processing while the server checks the code: it also hides the last error, so a second wrong code shakes the field again. Set verified before you redirect to show the check mark.",
                     "The resend button is a second form that posts to resendAction. Set resendAction to null to hide it, and pass resendStatus to announce the result in a polite live region.",
                     "The code field has autocomplete=\"one-time-code\" and inputmode=\"numeric\", so phones offer the code from a text message."
                 ]

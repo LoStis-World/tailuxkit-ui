@@ -146,7 +146,7 @@
 
                 <nav
                     aria-label="Primary"
-                    class="absolute inset-x-0 top-full mt-2 flex flex-col gap-1 rounded-[calc(var(--radius)*2)] border bg-background p-2 text-sm font-medium shadow-lg"
+                    class="absolute inset-x-0 top-full mt-2 flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain gap-1 rounded-[calc(var(--radius)*2)] border bg-background p-2 text-sm font-medium shadow-lg"
                 >
                     {#each links as link (link.href + link.label)}
                         <a

@@ -207,7 +207,7 @@
             {#each variants as variant, i (variant.name)}
                 <div
                     class={cn(
-                        'absolute inset-0 grid place-items-center opacity-0 motion-safe:transition-opacity motion-safe:duration-500',
+                        'absolute inset-0 grid grid-rows-1 place-items-center opacity-0 motion-safe:transition-opacity motion-safe:duration-500',
                         showVariant[i],
                     )}
                 >

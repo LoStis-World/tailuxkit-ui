@@ -4054,6 +4054,66 @@
             }
         },
         {
+            "name": "lens-reel",
+            "type": "registry:block",
+            "title": "Lens Reel",
+            "description": "Cards that run behind curved glass: flat and sharp in the middle, bent, blurred and split into colours towards the rim by an SVG displacement filter. Cards keep their size, with a `gap` between them; `bulge`, `edge`, `blur` and `fringe` tune the glass. `mode=\"glide\"` (default) runs endlessly in CSS. `mode=\"step\"` moves one card at a time with `Previous`/`Next`, a click on a card and an optional autoplay. Horizontal or vertical; `play` always/hover/in-view, an optional pause button and reduced motion work as in Coverflow. Without the CSS math functions it falls back to a plain scrolling row.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": ["tailwind-variants"],
+            "registryDependencies": [
+                "utils",
+                "./create-context.json",
+                "./interval.json",
+                "./observer.json",
+                "./use-reduced-motion.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/components/lens-reel/lens-reel.svelte",
+                    "type": "registry:component",
+                    "target": "lens-reel/lens-reel.svelte"
+                },
+                {
+                    "path": "registry/components/lens-reel/lens-reel-item.svelte",
+                    "type": "registry:component",
+                    "target": "lens-reel/lens-reel-item.svelte"
+                },
+                {
+                    "path": "registry/components/lens-reel/lens-reel-previous.svelte",
+                    "type": "registry:component",
+                    "target": "lens-reel/lens-reel-previous.svelte"
+                },
+                {
+                    "path": "registry/components/lens-reel/lens-reel-next.svelte",
+                    "type": "registry:component",
+                    "target": "lens-reel/lens-reel-next.svelte"
+                },
+                {
+                    "path": "registry/components/lens-reel/context.ts",
+                    "type": "registry:component",
+                    "target": "lens-reel/context.ts"
+                },
+                {
+                    "path": "registry/components/lens-reel/index.ts",
+                    "type": "registry:component",
+                    "target": "lens-reel/index.ts"
+                },
+                {
+                    "path": "registry/css/lens-reel.css",
+                    "type": "registry:file",
+                    "target": "~/resources/css/tailuxkit/lens-reel.css"
+                }
+            ],
+            "css": {
+                "@import \"./tailuxkit/lens-reel.css\"": {}
+            },
+            "meta": {
+                "js": "enhance",
+                "jsNote": "The glide mode and its pause button are pure CSS. Step mode, its autoplay and play=\"in-view\" need JavaScript.",
+                "added": "2026-12-25"
+            }
+        },
+        {
             "name": "wheel",
             "type": "registry:block",
             "title": "Wheel",
@@ -12977,7 +13037,7 @@
             "name": "product-sizes",
             "type": "registry:block",
             "title": "Product — Sizes",
-            "description": "Pick a size and the drawn product grows or shrinks beside the buttons, with the measurements and price for that size below. Radio buttons in a form and CSS, no JavaScript.",
+            "description": "Pick a size and the product grows or shrinks beside the buttons, with the measurements and price for that size below. A drawn lamp stands in until you pass your own picture as `media`. Radio buttons in a form and CSS, no JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
             "registryDependencies": ["utils", "./heading.json", "button"],

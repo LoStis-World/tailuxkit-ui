@@ -121,6 +121,7 @@
                             <img
                                 src={slide.image.full ?? slide.image.src}
                                 alt={slide.image.alt}
+                                loading="lazy"
                                 class="max-h-[80vh] w-full rounded-[calc(var(--radius)*2)] object-contain"
                             />
                         {:else}

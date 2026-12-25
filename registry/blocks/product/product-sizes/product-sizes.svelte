@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -17,6 +18,7 @@
         title?: string;
         description?: string;
         sizes?: ProductSize[];
+        media?: Snippet<[item: ProductSize, index: number]>;
         legend?: string;
         name?: string;
         action?: string;
@@ -69,6 +71,7 @@
                 ],
             },
         ],
+        media,
         legend = 'Size',
         name = 'size',
         action = '#',
@@ -113,11 +116,16 @@
                     )}
                     style:scale={size.scale ?? 1}
                 >
-                    <span
-                        class="h-24 w-48 rounded-t-full bg-foreground/80 [clip-path:polygon(18%_0,82%_0,100%_100%,0_100%)]"
-                    ></span>
-                    <span class="h-48 w-2 bg-foreground/60"></span>
-                    <span class="h-3 w-28 rounded-full bg-foreground/70"></span>
+                    {#if media}
+                        {@render media(size, i)}
+                    {:else}
+                        <span
+                            class="h-24 w-48 rounded-t-full bg-foreground/80 [clip-path:polygon(18%_0,82%_0,100%_100%,0_100%)]"
+                        ></span>
+                        <span class="h-48 w-2 bg-foreground/60"></span>
+                        <span class="h-3 w-28 rounded-full bg-foreground/70"
+                        ></span>
+                    {/if}
                 </div>
             {/each}
         </div>

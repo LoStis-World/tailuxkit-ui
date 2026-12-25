@@ -1,8 +1,8 @@
 # Pricing sections
 
-What it costs: tiers, a single plan, a price by quantity, volume bands and two ways to buy, most with a monthly and yearly switch.
+What it costs: tiers, a single plan, a price by quantity, volume bands, a calculator, tickets and two ways to buy, some with a monthly and yearly switch.
 
-Three plans fit Tiers, Sections, Divider or Raised; one plan fits Single. Prices that depend on quantity use Amount or Volume, once versus subscription uses Duo, and plans that build on each other use Ladder. The monthly and yearly switches work with CSS alone.
+Three plans fit Tiers, Sections, Divider or Raised; one plan fits Single. Prices that depend on quantity use Amount or Volume, once versus subscription uses Duo, and plans that build on each other use Ladder. Poster suits a single offer, Columns a loud page, and Ticket events and entry fees. Slider works out a usage price, and Breakdown shows what a price is made of. The monthly and yearly switches work with CSS alone.
 
 All variants with live previews: https://tailuxkit.com/blocks/pricing
 
@@ -73,6 +73,23 @@ Three plans where the highlighted one sits in the accent color and reaches above
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/pricing-raised.json`
 
+### Poster (`pricing-poster`)
+
+One price set as large as the section allows, on a slab of the primary color, with a short list and a button below. No JavaScript.
+
+- The price scales with the number of characters, so €29 and €1,290 both fit on one line.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/pricing-poster.json`
+
+### Columns (`pricing-columns`)
+
+Plans as columns of color from edge to edge, each one taller than the last, with the heading in the space above them. No JavaScript.
+
+- Order the plans from small to large; the last one is the tallest.
+- The section runs to the edges of the page, so place it outside a container with a maximum width.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/pricing-columns.json`
+
 ## Playful
 
 ### Ladder (`pricing-ladder`)
@@ -83,6 +100,15 @@ Plans as steps of a ladder, each card set in a little further. Every step lists 
 - The last plan gets the filled button. The heading column is sticky from lg.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/pricing-ladder.json`
+
+### Ticket (`pricing-ticket`)
+
+Prices as admission tickets with a perforated stub. The stub is the link and starts to tear off when you point at it. No JavaScript.
+
+- The whole stub is one link, so give every ticket its own link text.
+- With reduced motion the stub stays in place.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/pricing-ticket.json`
 
 ## Technical
 
@@ -103,3 +129,22 @@ Volume pricing as a table of bands, each with its range, a small rising bar, the
 - The small bars in each row are decoration; they fill up one step per band.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/pricing-volume.json`
+
+### Slider (`pricing-slider`)
+
+A price calculator: a slider sets the amount, and a table shows how much falls into each price band and what it adds up to.
+
+- Each band has its own price, and only the units inside that band pay it. Going up a band never makes the total smaller.
+- The last band is open-ended, so it needs no upTo.
+- The total is only shown. Work out the real price on the server.
+
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/pricing-slider.json`
+
+### Breakdown (`pricing-breakdown`)
+
+One price taken apart: a stack of layers, each as tall as its share, with what it pays for beside it. No JavaScript.
+
+- The total is added up from the parts.
+- Very small parts grow to fit their text, so their layer is taller than their share.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/pricing-breakdown.json`

@@ -1291,6 +1291,71 @@
             }
         },
         {
+            "name": "soft-image",
+            "type": "registry:block",
+            "title": "Soft Image",
+            "description": "An image that shows a blurred preview or a color while it loads and then fades, sharpens or wipes into the real picture. Images from the cache show right away.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils"],
+            "files": [
+                {
+                    "path": "registry/components/soft-image/soft-image.svelte",
+                    "type": "registry:component",
+                    "target": "soft-image/soft-image.svelte"
+                },
+                {
+                    "path": "registry/components/soft-image/when-loaded.ts",
+                    "type": "registry:component",
+                    "target": "soft-image/when-loaded.ts"
+                },
+                {
+                    "path": "registry/components/soft-image/index.ts",
+                    "type": "registry:component",
+                    "target": "soft-image/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Notices when the image has loaded. Without JavaScript the image simply covers the placeholder.",
+                "added": "2026-12-25"
+            }
+        },
+        {
+            "name": "auto-skeleton",
+            "type": "registry:block",
+            "title": "Auto Skeleton",
+            "description": "Turns your own markup into a skeleton while the data loads and fades it into the real content. The bars take their size from sample texts, so you write the layout once.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils"],
+            "files": [
+                {
+                    "path": "registry/components/auto-skeleton/auto-skeleton.svelte",
+                    "type": "registry:component",
+                    "target": "auto-skeleton/auto-skeleton.svelte"
+                },
+                {
+                    "path": "registry/components/auto-skeleton/index.ts",
+                    "type": "registry:component",
+                    "target": "auto-skeleton/index.ts"
+                },
+                {
+                    "path": "registry/css/auto-skeleton.css",
+                    "type": "registry:file",
+                    "target": "~/resources/css/tailuxkit/auto-skeleton.css"
+                }
+            ],
+            "css": {
+                "@import \"./tailuxkit/auto-skeleton.css\"": {}
+            },
+            "meta": {
+                "js": "required",
+                "jsNote": "The skeleton itself is CSS. Loading the data and the change to the content need JavaScript.",
+                "added": "2026-12-25"
+            }
+        },
+        {
             "name": "particle-text",
             "type": "registry:block",
             "title": "Particle Text",
@@ -2661,6 +2726,24 @@
             ],
             "meta": {
                 "added": "2026-12-20"
+            }
+        },
+        {
+            "name": "image-preview",
+            "type": "registry:lib",
+            "title": "imagePreview",
+            "description": "Shrinks a picture to 16 pixels in the browser and returns it as a short data URL, to show while the real picture loads.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "registry/utils/image-preview.ts",
+                    "type": "registry:lib"
+                }
+            ],
+            "meta": {
+                "added": "2026-12-25"
             }
         },
         {
@@ -4755,7 +4838,7 @@
             "name": "intro",
             "type": "registry:block",
             "title": "Intro",
-            "description": "Classes that reveal a picture once when the page loads: a growing circle, a frame that opens out, a wipe from the side or the bottom, a tilted strip that straightens, or a drop from the top with round corners. Only the picture moves, so text next to it is readable from the first frame.",
+            "description": "Classes that reveal a picture once when the page loads: a growing circle, a frame that opens out, a wipe from the side or the bottom, a tilted strip that straightens, or a drop from the top with round corners. An intro-all class on a container brings in its children one after another, in seven looks or the one of the Design Kit around it, and can play on the first visit only.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
             "registryDependencies": [],
@@ -4771,9 +4854,10 @@
             },
             "meta": {
                 "js": "none",
+                "jsNote": "Every entrance runs in CSS. Only intro-once needs a short script in the head that remembers the first visit.",
                 "added": "2026-12-05",
-                "updated": "2026-12-14",
-                "updateNote": "new tilt and drop reveals"
+                "updated": "2026-12-25",
+                "updateNote": "entrances for a whole container"
             }
         },
         {
@@ -8127,6 +8211,139 @@
             }
         },
         {
+            "name": "cta-countdown",
+            "type": "registry:block",
+            "title": "CTA — Countdown",
+            "description": "Days, hours and minutes until an offer ends in huge numbers, with the end date written out and a button. When the time is up, the block says so and hides the button.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./action-button.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/cta/cta-countdown/cta-countdown.svelte",
+                    "type": "registry:component",
+                    "target": "cta-countdown/cta-countdown.svelte"
+                },
+                {
+                    "path": "registry/blocks/cta/cta-countdown/index.ts",
+                    "type": "registry:component",
+                    "target": "cta-countdown/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript the numbers stay as they were when the page was rendered.",
+                "added": "2026-12-25",
+                "notes": [
+                    "Set until to the real end as an ISO date with a time zone. Do not restart it for every visitor.",
+                    "The numbers change once a minute; there are no seconds, so nothing ticks while people read.",
+                    "Once the time is up, endedTitle and endedDescription take over and the button is gone."
+                ]
+            }
+        },
+        {
+            "name": "cta-giant",
+            "type": "registry:block",
+            "title": "CTA — Giant",
+            "description": "One button as wide as the page, with its label in huge type. The circle around the arrow grows and fills the button when you point at it. No JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/cta/cta-giant/cta-giant.svelte",
+                    "type": "registry:component",
+                    "target": "cta-giant/cta-giant.svelte"
+                },
+                {
+                    "path": "registry/blocks/cta/cta-giant/index.ts",
+                    "type": "registry:component",
+                    "target": "cta-giant/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "Keep the label to two to four words. It is the heading of the section and the link text at once."
+                ]
+            }
+        },
+        {
+            "name": "cta-lamp",
+            "type": "registry:block",
+            "title": "CTA — Lamp",
+            "description": "A dark panel with a lamp and a cord. Pulling the cord turns the light on and changes the heading. The button works either way.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./action-button.json",
+                "./pull-cord.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/cta/cta-lamp/cta-lamp.svelte",
+                    "type": "registry:component",
+                    "target": "cta-lamp/cta-lamp.svelte"
+                },
+                {
+                    "path": "registry/blocks/cta/cta-lamp/index.ts",
+                    "type": "registry:component",
+                    "target": "cta-lamp/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript the light stays off. All texts and the button still work.",
+                "added": "2026-12-25",
+                "notes": [
+                    "The button and the description are readable with the light off, so nobody has to pull the cord.",
+                    "The room keeps its own colors in every kit. lit is bindable, so you can start with the light on."
+                ]
+            }
+        },
+        {
+            "name": "cta-prompt",
+            "type": "registry:block",
+            "title": "CTA — Prompt",
+            "description": "A question with a large text field below it, and a few example requests as links. A native form, no JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "button",
+                "./heading.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/cta/cta-prompt/cta-prompt.svelte",
+                    "type": "registry:component",
+                    "target": "cta-prompt/cta-prompt.svelte"
+                },
+                {
+                    "path": "registry/blocks/cta/cta-prompt/index.ts",
+                    "type": "registry:component",
+                    "target": "cta-prompt/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "The form is native: set action, method and name to fit your server, or pass onsubmit and processing.",
+                    "Point each example at a page that starts with that request filled in."
+                ]
+            }
+        },
+        {
             "name": "pricing-tiers",
             "type": "registry:block",
             "title": "Pricing — Tiers",
@@ -8485,6 +8702,173 @@
             }
         },
         {
+            "name": "pricing-poster",
+            "type": "registry:block",
+            "title": "Pricing — Poster",
+            "description": "One price set as large as the section allows, on a slab of the primary color, with a short list and a button below. No JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./action-button.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/pricing/pricing-poster/pricing-poster.svelte",
+                    "type": "registry:component",
+                    "target": "pricing-poster/pricing-poster.svelte"
+                },
+                {
+                    "path": "registry/blocks/pricing/pricing-poster/index.ts",
+                    "type": "registry:component",
+                    "target": "pricing-poster/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "The price scales with the number of characters, so €29 and €1,290 both fit on one line."
+                ]
+            }
+        },
+        {
+            "name": "pricing-columns",
+            "type": "registry:block",
+            "title": "Pricing — Columns",
+            "description": "Plans as columns of color from edge to edge, each one taller than the last, with the heading in the space above them. No JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./action-button.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/pricing/pricing-columns/pricing-columns.svelte",
+                    "type": "registry:component",
+                    "target": "pricing-columns/pricing-columns.svelte"
+                },
+                {
+                    "path": "registry/blocks/pricing/pricing-columns/index.ts",
+                    "type": "registry:component",
+                    "target": "pricing-columns/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "Order the plans from small to large; the last one is the tallest.",
+                    "The section runs to the edges of the page, so place it outside a container with a maximum width."
+                ]
+            }
+        },
+        {
+            "name": "pricing-ticket",
+            "type": "registry:block",
+            "title": "Pricing — Ticket",
+            "description": "Prices as admission tickets with a perforated stub. The stub is the link and starts to tear off when you point at it. No JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./ticket.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/pricing/pricing-ticket/pricing-ticket.svelte",
+                    "type": "registry:component",
+                    "target": "pricing-ticket/pricing-ticket.svelte"
+                },
+                {
+                    "path": "registry/blocks/pricing/pricing-ticket/index.ts",
+                    "type": "registry:component",
+                    "target": "pricing-ticket/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "The whole stub is one link, so give every ticket its own link text.",
+                    "With reduced motion the stub stays in place."
+                ]
+            }
+        },
+        {
+            "name": "pricing-slider",
+            "type": "registry:block",
+            "title": "Pricing — Slider",
+            "description": "A price calculator: a slider sets the amount, and a table shows how much falls into each price band and what it adds up to.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./action-button.json",
+                "./range-slider.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/pricing/pricing-slider/pricing-slider.svelte",
+                    "type": "registry:component",
+                    "target": "pricing-slider/pricing-slider.svelte"
+                },
+                {
+                    "path": "registry/blocks/pricing/pricing-slider/index.ts",
+                    "type": "registry:component",
+                    "target": "pricing-slider/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript the block shows the price for the starting amount.",
+                "added": "2026-12-25",
+                "notes": [
+                    "Each band has its own price, and only the units inside that band pay it. Going up a band never makes the total smaller.",
+                    "The last band is open-ended, so it needs no upTo.",
+                    "The total is only shown. Work out the real price on the server."
+                ]
+            }
+        },
+        {
+            "name": "pricing-breakdown",
+            "type": "registry:block",
+            "title": "Pricing — Breakdown",
+            "description": "One price taken apart: a stack of layers, each as tall as its share, with what it pays for beside it. No JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./action-button.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/pricing/pricing-breakdown/pricing-breakdown.svelte",
+                    "type": "registry:component",
+                    "target": "pricing-breakdown/pricing-breakdown.svelte"
+                },
+                {
+                    "path": "registry/blocks/pricing/pricing-breakdown/index.ts",
+                    "type": "registry:component",
+                    "target": "pricing-breakdown/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "The total is added up from the parts.",
+                    "Very small parts grow to fit their text, so their layer is taller than their share."
+                ]
+            }
+        },
+        {
             "name": "faq-centered",
             "type": "registry:block",
             "title": "FAQ — Centered",
@@ -8781,6 +9165,40 @@
                 "notes": [
                     "Pass the terms in any order; the block sorts them and builds the letters from the first character of each term. Only letters that have terms get a link.",
                     "Each group is a description list under an h3 with the letter. The letter row is a nav named by lettersLabel and sticks to the top of the screen while the section scrolls."
+                ]
+            }
+        },
+        {
+            "name": "faq-search",
+            "type": "registry:block",
+            "title": "FAQ — Search",
+            "description": "Questions with a large search field above them. The list narrows as you type, in questions and answers.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./accordion.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/faq/faq-search/faq-search.svelte",
+                    "type": "registry:component",
+                    "target": "faq-search/faq-search.svelte"
+                },
+                {
+                    "path": "registry/blocks/faq/faq-search/index.ts",
+                    "type": "registry:component",
+                    "target": "faq-search/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript the search field is hidden and every question is listed.",
+                "added": "2026-12-25",
+                "notes": [
+                    "The search looks at questions and answers and wants every word to match. It runs in the browser on the items you pass.",
+                    "query is bindable, so you can fill the field from a link. The number of matches is announced to screen readers."
                 ]
             }
         },
@@ -10912,6 +11330,214 @@
             }
         },
         {
+            "name": "testimonials-marker",
+            "type": "registry:block",
+            "title": "Testimonials — Marker",
+            "description": "One quote across the full width in very large type, with the important words marked as if with a highlighter. No JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./text-marker.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/testimonials/testimonials-marker/testimonials-marker.svelte",
+                    "type": "registry:component",
+                    "target": "testimonials-marker/testimonials-marker.svelte"
+                },
+                {
+                    "path": "registry/blocks/testimonials/testimonials-marker/index.ts",
+                    "type": "registry:component",
+                    "target": "testimonials-marker/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "Put == before and after the words to mark, such as \"It ==just works== for us\".",
+                    "The marker is drawn on scroll where the browser supports animation-timeline. Everywhere else, and with reduced motion, it is there from the start."
+                ]
+            }
+        },
+        {
+            "name": "testimonials-words",
+            "type": "registry:block",
+            "title": "Testimonials — Words",
+            "description": "One word per customer in huge type. Opening a word shows the full quote below it, one at a time. Native details elements, no JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./heading.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/testimonials/testimonials-words/testimonials-words.svelte",
+                    "type": "registry:component",
+                    "target": "testimonials-words/testimonials-words.svelte"
+                },
+                {
+                    "path": "registry/blocks/testimonials/testimonials-words/index.ts",
+                    "type": "registry:component",
+                    "target": "testimonials-words/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "Only one word is open at a time. Browsers without support for details groups keep the others open.",
+                    "Use short words. Long ones wrap on phones."
+                ]
+            }
+        },
+        {
+            "name": "testimonials-slabs",
+            "type": "registry:block",
+            "title": "Testimonials — Slabs",
+            "description": "Large quotes on full-width slabs of color that slide over each other as you scroll. CSS position: sticky, no JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./heading.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/testimonials/testimonials-slabs/testimonials-slabs.svelte",
+                    "type": "registry:component",
+                    "target": "testimonials-slabs/testimonials-slabs.svelte"
+                },
+                {
+                    "path": "registry/blocks/testimonials/testimonials-slabs/index.ts",
+                    "type": "registry:component",
+                    "target": "testimonials-slabs/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "Slabs stay in place 5rem below the top. Set --slabs-top if your header is higher or lower.",
+                    "On screens lower than 44rem the slabs scroll normally, so no text is covered before it can be read.",
+                    "An ancestor with overflow: hidden stops the slabs from sticking."
+                ]
+            }
+        },
+        {
+            "name": "testimonials-pins",
+            "type": "registry:block",
+            "title": "Testimonials — Pins",
+            "description": "A picture with numbered pins, and beside it what customers say about each spot. Pointing at a comment lights up its pin. No JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./heading.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/testimonials/testimonials-pins/testimonials-pins.svelte",
+                    "type": "registry:component",
+                    "target": "testimonials-pins/testimonials-pins.svelte"
+                },
+                {
+                    "path": "registry/blocks/testimonials/testimonials-pins/index.ts",
+                    "type": "registry:component",
+                    "target": "testimonials-pins/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "x and y place a pin in percent from the left and the top of the picture.",
+                    "The picture is cropped to 4:5, so set the pins on the cropped version.",
+                    "The numbers are decoration for the eye. Screen readers get an ordered list of quotes."
+                ]
+            }
+        },
+        {
+            "name": "testimonials-diary",
+            "type": "registry:block",
+            "title": "Testimonials — Diary",
+            "description": "One customer over time: short notes from the first day to a year later on a line, with the person beside it. No JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./heading.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/testimonials/testimonials-diary/testimonials-diary.svelte",
+                    "type": "registry:component",
+                    "target": "testimonials-diary/testimonials-diary.svelte"
+                },
+                {
+                    "path": "registry/blocks/testimonials/testimonials-diary/index.ts",
+                    "type": "registry:component",
+                    "target": "testimonials-diary/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "The person and heading stay in view on wide screens while the notes scroll past.",
+                    "All notes belong to one person. For several people, use Before or Grid."
+                ]
+            }
+        },
+        {
+            "name": "testimonials-before",
+            "type": "registry:block",
+            "title": "Testimonials — Before",
+            "description": "Each customer quoted twice: what they said before, and what they say now, side by side with the second one in the primary color. No JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./heading.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/testimonials/testimonials-before/testimonials-before.svelte",
+                    "type": "registry:component",
+                    "target": "testimonials-before/testimonials-before.svelte"
+                },
+                {
+                    "path": "registry/blocks/testimonials/testimonials-before/index.ts",
+                    "type": "registry:component",
+                    "target": "testimonials-before/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "Ask the same question both times, so the two answers can be compared."
+                ]
+            }
+        },
+        {
+            "name": "testimonials-notes",
+            "type": "registry:block",
+            "title": "Testimonials — Notes",
+            "description": "Short quotes on colored paper notes, taped up at slight angles. A note straightens and its corner folds over when you point at it. No JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./corner-peel.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/testimonials/testimonials-notes/testimonials-notes.svelte",
+                    "type": "registry:component",
+                    "target": "testimonials-notes/testimonials-notes.svelte"
+                },
+                {
+                    "path": "registry/blocks/testimonials/testimonials-notes/index.ts",
+                    "type": "registry:component",
+                    "target": "testimonials-notes/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "The paper keeps its colors in every kit and in dark mode, with dark text on it.",
+                    "Keep quotes to about 80 characters, so all notes stay the same size."
+                ]
+            }
+        },
+        {
             "name": "logos-grid",
             "type": "registry:block",
             "title": "Logo cloud — Grid",
@@ -11198,6 +11824,68 @@
                 "notes": [
                     "A pill becomes a link when you pass href; the dashed last pill can link too, or be left out.",
                     "With src the image fills the round mark, so square icons work best."
+                ]
+            }
+        },
+        {
+            "name": "logos-sentence",
+            "type": "registry:block",
+            "title": "Logos — Sentence",
+            "description": "Customer names as one large sentence, with the names standing out from the words around them. Names can be links. No JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/logos/logos-sentence/logos-sentence.svelte",
+                    "type": "registry:component",
+                    "target": "logos-sentence/logos-sentence.svelte"
+                },
+                {
+                    "path": "registry/blocks/logos/logos-sentence/index.ts",
+                    "type": "registry:component",
+                    "target": "logos-sentence/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "Commas and the joining word are set for you. Change joiner for other languages."
+                ]
+            }
+        },
+        {
+            "name": "logos-table",
+            "type": "registry:block",
+            "title": "Logos — Table",
+            "description": "Customers in a table with what they use the product for and since when. A name can be a logo and a link. No JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/logos/logos-table/logos-table.svelte",
+                    "type": "registry:component",
+                    "target": "logos-table/logos-table.svelte"
+                },
+                {
+                    "path": "registry/blocks/logos/logos-table/index.ts",
+                    "type": "registry:component",
+                    "target": "logos-table/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "A real table with column and row headers.",
+                    "Give an item a src to show its logo in place of the name."
                 ]
             }
         },
@@ -13152,7 +13840,7 @@
             "name": "design-kits",
             "type": "registry:block",
             "title": "Design Kits",
-            "description": "Fifty-three page styles as Tailwind utilities (kit-midnight, kit-paper, kit-moss, kit-concrete, kit-terminal, kit-newsprint, kit-velvet, kit-seventies, kit-candy, kit-ember, kit-sprint, kit-harbor, kit-capri, kit-studio, kit-laser, kit-arcade, kit-linen, kit-espresso, kit-racing, kit-lumen, kit-quiet, kit-walnut, kit-frost, kit-console, kit-silver, kit-graphite, kit-neon, kit-grove, kit-tide, kit-porcelain, kit-dusk, kit-blush, kit-riviera, kit-hush, kit-brass, kit-dune, kit-roast, kit-lilac, kit-ignite, kit-aurora, kit-galaxy, kit-cobalt, kit-volt, kit-pitlane, kit-charge, kit-editorial, kit-luxury, kit-retro, kit-playful, kit-fern, kit-cocoa, kit-iris, kit-plum), plus `kitSurface`, the Surface material that suits each kit. Each kit sets the shadcn color tokens and `--radius` for everything inside it. Kits with a heading web font fall back to a similar system font.",
+            "description": "Fifty-three page styles as Tailwind utilities (kit-midnight, kit-paper, kit-moss, kit-concrete, kit-terminal, kit-newsprint, kit-velvet, kit-seventies, kit-candy, kit-ember, kit-sprint, kit-harbor, kit-capri, kit-studio, kit-laser, kit-arcade, kit-linen, kit-espresso, kit-racing, kit-lumen, kit-quiet, kit-walnut, kit-frost, kit-console, kit-silver, kit-graphite, kit-neon, kit-grove, kit-tide, kit-porcelain, kit-dusk, kit-blush, kit-riviera, kit-hush, kit-brass, kit-dune, kit-roast, kit-lilac, kit-ignite, kit-aurora, kit-galaxy, kit-cobalt, kit-volt, kit-pitlane, kit-charge, kit-editorial, kit-luxury, kit-retro, kit-playful, kit-fern, kit-cocoa, kit-iris, kit-plum), plus `kitSurface`, the Surface material that suits each kit. Each kit sets the shadcn color tokens and `--radius` for everything inside it, and names an entrance for the intro-all-kit class of Intro. Kits with a heading web font fall back to a similar system font.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": ["tailwind-variants"],
             "registryDependencies": ["./surface.json"],
@@ -13173,8 +13861,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-25",
-                "updated": "2026-12-19",
-                "updateNote": "four new kits: fern, cocoa, iris and plum"
+                "updated": "2026-12-25",
+                "updateNote": "an entrance for each kit"
             }
         },
         {
@@ -14072,6 +14760,103 @@
             }
         },
         {
+            "name": "steps-slabs",
+            "type": "registry:block",
+            "title": "Steps — Slabs",
+            "description": "Steps as full-width bands of color with huge numbers that are cut off at the lower edge. The number changes sides from step to step. No JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/steps/steps-slabs/steps-slabs.svelte",
+                    "type": "registry:component",
+                    "target": "steps-slabs/steps-slabs.svelte"
+                },
+                {
+                    "path": "registry/blocks/steps/steps-slabs/index.ts",
+                    "type": "registry:component",
+                    "target": "steps-slabs/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "The numbers are decoration. The steps are an ordered list, so screen readers count them.",
+                    "The section runs to the edges of the page, so place it outside a container with a maximum width."
+                ]
+            }
+        },
+        {
+            "name": "steps-terminal",
+            "type": "registry:block",
+            "title": "Steps — Terminal",
+            "description": "Numbered steps beside a terminal that types the command for each one and shows its output.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./terminal.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/steps/steps-terminal/steps-terminal.svelte",
+                    "type": "registry:component",
+                    "target": "steps-terminal/steps-terminal.svelte"
+                },
+                {
+                    "path": "registry/blocks/steps/steps-terminal/index.ts",
+                    "type": "registry:component",
+                    "target": "steps-terminal/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript the commands are there from the start, without the replay button.",
+                "added": "2026-12-25",
+                "notes": [
+                    "The terminal lines come from the steps, so both sides stay in the same order."
+                ]
+            }
+        },
+        {
+            "name": "steps-weeks",
+            "type": "registry:block",
+            "title": "Steps — Weeks",
+            "description": "Steps as bars on a row of weeks, so you see how long each one takes and where they overlap. No JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/steps/steps-weeks/steps-weeks.svelte",
+                    "type": "registry:component",
+                    "target": "steps-weeks/steps-weeks.svelte"
+                },
+                {
+                    "path": "registry/blocks/steps/steps-weeks/index.ts",
+                    "type": "registry:component",
+                    "target": "steps-weeks/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "from and to count from 1. The row is as long as the last step needs.",
+                    "when is the time written next to the title. The bars are decoration. Set unit to Day or Month for other time spans."
+                ]
+            }
+        },
+        {
             "name": "comparison-table",
             "type": "registry:block",
             "title": "Comparison — Table",
@@ -14357,6 +15142,70 @@
                 "notes": [
                     "Strengths and weaknesses are two lists under their own small headings, so the meaning does not depend on the check and cross icons.",
                     "The highlighted card uses the foreground color as its background and turns light in dark mode."
+                ]
+            }
+        },
+        {
+            "name": "comparison-scale",
+            "type": "registry:block",
+            "title": "Comparison — Scale",
+            "description": "Two options on a pair of scales. The points of each one lie in its pan, and the side with more of them sinks. No JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/comparison/comparison-scale/comparison-scale.svelte",
+                    "type": "registry:component",
+                    "target": "comparison-scale/comparison-scale.svelte"
+                },
+                {
+                    "path": "registry/blocks/comparison/comparison-scale/index.ts",
+                    "type": "registry:component",
+                    "target": "comparison-scale/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "The side with more points sinks. Set tilt from -9 to 9 to decide it yourself; a negative number lowers the left pan.",
+                    "Keep the points to a few words, and to six or fewer per side."
+                ]
+            }
+        },
+        {
+            "name": "comparison-figures",
+            "type": "registry:block",
+            "title": "Comparison — Figures",
+            "description": "Two huge figures side by side on blocks of color that fill the page, each with a label and a sentence. No JavaScript.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/comparison/comparison-figures/comparison-figures.svelte",
+                    "type": "registry:component",
+                    "target": "comparison-figures/comparison-figures.svelte"
+                },
+                {
+                    "path": "registry/blocks/comparison/comparison-figures/index.ts",
+                    "type": "registry:component",
+                    "target": "comparison-figures/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-25",
+                "notes": [
+                    "Use the same unit on both sides, so the figures can be compared.",
+                    "The section runs to the edges of the page, so place it outside a container with a maximum width."
                 ]
             }
         },

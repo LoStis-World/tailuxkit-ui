@@ -14,7 +14,7 @@
         transparent 0
     );
     background-position: right bottom;
-    background-size: var(--corner-peel) var(--corner-peel);
+    background-size: max(0px, var(--corner-peel)) max(0px, var(--corner-peel));
     background-repeat: no-repeat;
 
     &:hover,

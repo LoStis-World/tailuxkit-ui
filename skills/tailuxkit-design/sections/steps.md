@@ -1,8 +1,8 @@
 # Steps sections
 
-A process in numbered steps: a row, a list beside a heading, tabs, cards, stairs, a checklist, a flow and an accordion.
+A process in numbered steps: a row, a list beside a heading, tabs, cards, stairs, a checklist, a flow, a terminal and bars on a calendar.
 
-Row fits three or four short steps, Split and Cards steps with more text, Tabs and Accordion steps with a picture each. Progress is a setup checklist and Flow ends in a result.
+Row fits three or four short steps, Split and Cards steps with more text, Tabs and Accordion steps with a picture each. Progress is a setup checklist and Flow ends in a result. Slabs are loud, Terminal suits developer tools, and Weeks shows how long steps take and where they overlap.
 
 All variants with live previews: https://tailuxkit.com/blocks/steps
 
@@ -48,6 +48,17 @@ Numbered steps as an accordion: one open at a time with its description and a pi
 - Without image each open step shows a flat grey picture field.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/steps-accordion.json`
+
+## Bold
+
+### Slabs (`steps-slabs`)
+
+Steps as full-width bands of color with huge numbers that are cut off at the lower edge. The number changes sides from step to step. No JavaScript.
+
+- The numbers are decoration. The steps are an ordered list, so screen readers count them.
+- The section runs to the edges of the page, so place it outside a container with a maximum width.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/steps-slabs.json`
 
 ## Playful
 
@@ -97,3 +108,20 @@ Steps as cards joined by arrows, ending in a colored result card. Side by side o
 - The arrows turn from pointing right to pointing down below the md breakpoint and are hidden from screen readers.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/steps-flow.json`
+
+### Terminal (`steps-terminal`)
+
+Numbered steps beside a terminal that types the command for each one and shows its output.
+
+- The terminal lines come from the steps, so both sides stay in the same order.
+
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/steps-terminal.json`
+
+### Weeks (`steps-weeks`)
+
+Steps as bars on a row of weeks, so you see how long each one takes and where they overlap. No JavaScript.
+
+- from and to count from 1. The row is as long as the last step needs.
+- when is the time written next to the title. The bars are decoration. Set unit to Day or Month for other time spans.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/steps-weeks.json`

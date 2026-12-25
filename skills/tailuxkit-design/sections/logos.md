@@ -1,8 +1,8 @@
 # Logo cloud sections
 
-Customer and partner logos: a row, a loop, a wall, groups with labels, a featured customer, case cards and pills.
+Customer and partner logos: a row, a loop, a wall, groups with labels, a featured customer, case cards, a table and one large sentence.
 
-Grid, Wall and Marquee show many logos; Tiers groups them into customers, integrations and investors. Featured and Cases put one customer first. Show only real customers.
+Grid, Wall and Marquee show many logos; Tiers groups them into customers, integrations and investors. Featured and Cases put one customer first. Sentence works without logo files, and Table says what each customer uses the product for. Show only real customers.
 
 All variants with live previews: https://tailuxkit.com/blocks/logos
 
@@ -71,6 +71,16 @@ Each customer as a card with its logo, one large number and what it measures, li
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/logos-cases.json`
 
+## Bold
+
+### Sentence (`logos-sentence`)
+
+Customer names as one large sentence, with the names standing out from the words around them. Names can be links. No JavaScript.
+
+- Commas and the joining word are set for you. Change joiner for other languages.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/logos-sentence.json`
+
 ## Playful
 
 ### Scatter (`logos-scatter`)
@@ -99,3 +109,14 @@ Customer names as pills with a small round mark, centered and wrapping, with a d
 - With src the image fills the round mark, so square icons work best.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/logos-pills.json`
+
+## Technical
+
+### Table (`logos-table`)
+
+Customers in a table with what they use the product for and since when. A name can be a logo and a link. No JavaScript.
+
+- A real table with column and row headers.
+- Give an item a src to show its logo in place of the name.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/logos-table.json`

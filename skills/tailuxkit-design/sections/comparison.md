@@ -1,8 +1,8 @@
 # Comparison sections
 
-Ways to compare: a feature table, without-and-with cards, bars, head to head, a switch, a price stack, lanes and option cards.
+Ways to compare: a feature table, without-and-with cards, bars, head to head, a switch, a price stack, lanes, option cards and a pair of scales.
 
-Table compares many features across plans. Without and with sets the problem against your product, Versus puts two options face to face, and Stack adds up the tools your product replaces. Bars, Score, Lanes and Matrix compare numbers.
+Table compares many features across plans. Without and with sets the problem against your product, Versus puts two options face to face, and Stack adds up the tools your product replaces. Bars, Score, Lanes and Matrix compare numbers. Figures sets one huge number against another, and Scale weighs short points.
 
 All variants with live previews: https://tailuxkit.com/blocks/comparison
 
@@ -33,6 +33,28 @@ Three options as cards, each with what it is good at and where it falls short. T
 - The highlighted card uses the foreground color as its background and turns light in dark mode.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/comparison-cards.json`
+
+## Bold
+
+### Figures (`comparison-figures`)
+
+Two huge figures side by side on blocks of color that fill the page, each with a label and a sentence. No JavaScript.
+
+- Use the same unit on both sides, so the figures can be compared.
+- The section runs to the edges of the page, so place it outside a container with a maximum width.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/comparison-figures.json`
+
+## Playful
+
+### Scale (`comparison-scale`)
+
+Two options on a pair of scales. The points of each one lie in its pan, and the side with more of them sinks. No JavaScript.
+
+- The side with more points sinks. Set tilt from -9 to 9 to decide it yourself; a negative number lowers the left pan.
+- Keep the points to a few words, and to six or fewer per side.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/comparison-scale.json`
 
 ## Technical
 

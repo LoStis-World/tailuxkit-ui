@@ -1,0 +1,119 @@
+@utility auto-skeleton {
+    --skeleton-ink: var(
+        --skeleton-color,
+        color-mix(in oklab, var(--foreground) 16%, var(--background))
+    );
+
+    &[data-loading] {
+        -webkit-text-fill-color: transparent;
+
+        & * {
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            text-shadow: none;
+        }
+
+        &:not(:has(> :not(:is(a, abbr, b, br, cite, code, em, i, mark, q, small, span, strong, sub, sup, time)))),
+        & :not(:has(> :not(:is(a, abbr, b, br, cite, code, em, i, mark, q, small, span, strong, sub, sup, time)))):not(:is(a, abbr, b, br, cite, code, em, i, mark, q, small, span, strong, sub, sup, time)),
+        & :has(> :not(:is(a, abbr, b, br, cite, code, em, i, mark, q, small, span, strong, sub, sup, time))) > :is(a, abbr, b, br, cite, code, em, i, mark, q, small, span, strong, sub, sup, time) {
+            text-decoration: line-through 0.65em var(--skeleton-ink);
+        }
+
+        & ::placeholder,
+        & ::marker {
+            color: transparent;
+        }
+
+        & :is(img, video) {
+            object-position: -100vmax;
+        }
+
+        & svg > * {
+            visibility: hidden;
+        }
+
+        & :is(img, video, svg, button, input, select, textarea, [data-slot='avatar'], [data-slot='badge'], [data-slot='button'], [data-skeleton]) {
+            background: var(--skeleton-ink);
+            border-color: transparent;
+            box-shadow: none;
+
+            &,
+            & * {
+                text-decoration-color: transparent;
+            }
+        }
+
+        & :is([data-slot='avatar'], [data-skeleton]) * {
+            visibility: hidden;
+        }
+    }
+
+    &[data-loading][data-pulse] {
+        @media (prefers-reduced-motion: no-preference) {
+            animation: auto-skeleton-pulse 2s ease-in-out infinite;
+        }
+    }
+
+    &[data-revealing] {
+        &,
+        & * {
+            animation: auto-skeleton-text var(--skeleton-duration, 500ms)
+                ease-out;
+        }
+
+        &:not(:has(> :not(:is(a, abbr, b, br, cite, code, em, i, mark, q, small, span, strong, sub, sup, time)))),
+        & :not(:has(> :not(:is(a, abbr, b, br, cite, code, em, i, mark, q, small, span, strong, sub, sup, time)))):not(:is(a, abbr, b, br, cite, code, em, i, mark, q, small, span, strong, sub, sup, time)),
+        & :has(> :not(:is(a, abbr, b, br, cite, code, em, i, mark, q, small, span, strong, sub, sup, time))) > :is(a, abbr, b, br, cite, code, em, i, mark, q, small, span, strong, sub, sup, time) {
+            animation-name: auto-skeleton-text, auto-skeleton-bar;
+        }
+
+        & :is(img, video, svg, button, input, select, textarea, [data-slot='avatar'], [data-slot='badge'], [data-slot='button'], [data-skeleton]) {
+            animation-name: auto-skeleton-text, auto-skeleton-shape;
+
+            & * {
+                animation-name: auto-skeleton-text;
+            }
+        }
+
+        & [data-skeleton] :is(img, video) {
+            animation-name: auto-skeleton-media;
+        }
+    }
+}
+
+@keyframes auto-skeleton-text {
+    from {
+        -webkit-text-fill-color: transparent;
+    }
+    to {
+        -webkit-text-fill-color: currentcolor;
+    }
+}
+
+@keyframes auto-skeleton-bar {
+    from {
+        text-decoration: line-through 0.65em var(--skeleton-ink);
+    }
+    to {
+        text-decoration: line-through 0.65em transparent;
+    }
+}
+
+@keyframes auto-skeleton-shape {
+    from {
+        background-color: var(--skeleton-ink);
+        border-color: transparent;
+    }
+}
+
+@keyframes auto-skeleton-media {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes auto-skeleton-pulse {
+    50% {
+        opacity: 0.5;
+    }
+}

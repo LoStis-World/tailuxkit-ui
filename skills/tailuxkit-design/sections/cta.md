@@ -1,8 +1,8 @@
 # Call to action sections
 
-The section that asks for the click: banners, a newsletter sign-up, key figures, a typed headline, an app download, a customer quote and a checklist.
+The section that asks for the click: banners, a newsletter sign-up, key figures, a typed headline, an app download, a customer quote, a countdown and one giant button.
 
-Banner is the strongest close, Split the quietest. Quote lets a customer make the case, Checklist lists what is included, and Cards offer several ways to start.
+Banner is the strongest close, Split the quietest. Quote lets a customer make the case, Checklist lists what is included, and Cards offer several ways to start. Giant is one huge button, Countdown needs a real end date, Prompt asks for a request in the visitor's words, and Lamp is a playful extra.
 
 All variants with live previews: https://tailuxkit.com/blocks/cta
 
@@ -82,6 +82,24 @@ A dark card with a small avatar badge, a headline whose last words are typed out
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/cta-type.json`
 
+### Countdown (`cta-countdown`)
+
+Days, hours and minutes until an offer ends in huge numbers, with the end date written out and a button. When the time is up, the block says so and hides the button.
+
+- Set until to the real end as an ISO date with a time zone. Do not restart it for every visitor.
+- The numbers change once a minute; there are no seconds, so nothing ticks while people read.
+- Once the time is up, endedTitle and endedDescription take over and the button is gone.
+
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/cta-countdown.json`
+
+### Giant (`cta-giant`)
+
+One button as wide as the page, with its label in huge type. The circle around the arrow grows and fills the button when you point at it. No JavaScript.
+
+- Keep the label to two to four words. It is the heading of the section and the link text at once.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/cta-giant.json`
+
 ## Playful
 
 ### Tab (`cta-tab`)
@@ -93,6 +111,15 @@ A dark panel with a tab cut into its top edge, where a short label sits on the p
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/cta-tab.json`
 
+### Lamp (`cta-lamp`)
+
+A dark panel with a lamp and a cord. Pulling the cord turns the light on and changes the heading. The button works either way.
+
+- The button and the description are readable with the light off, so nobody has to pull the cord.
+- The room keeps its own colors in every kit. lit is bindable, so you can start with the light on.
+
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/cta-lamp.json`
+
 ## Technical
 
 ### App (`cta-app`)
@@ -103,3 +130,12 @@ A dark panel that asks people to get the app: heading, store buttons and a ratin
 - store picks the icon on each button, apple or google. The stars are decoration, the rating text is read out.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/cta-app.json`
+
+### Prompt (`cta-prompt`)
+
+A question with a large text field below it, and a few example requests as links. A native form, no JavaScript.
+
+- The form is native: set action, method and name to fit your server, or pass onsubmit and processing.
+- Point each example at a page that starts with that request filled in.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/cta-prompt.json`

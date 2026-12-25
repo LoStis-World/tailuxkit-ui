@@ -1,8 +1,8 @@
 # FAQ sections
 
-Questions and answers: an accordion, columns, topics, chat bubbles, an index beside the answers, cards and large rows.
+Questions and answers: an accordion, columns, topics, chat bubbles, an index beside the answers, cards, large rows and a search field.
 
-An accordion (Centered or Split) is the default. When there are few questions, Columns or Rows show every answer at once. Many questions need Topics or Tabs, long answers an Index, and terms a Glossary.
+An accordion (Centered or Split) is the default. When there are few questions, Columns or Rows show every answer at once. Many questions need Topics or Tabs, long answers an Index, and terms a Glossary. Search filters a long list as you type.
 
 All variants with live previews: https://tailuxkit.com/blocks/faq
 
@@ -99,3 +99,14 @@ Questions as chat bubbles: tap one and the answer appears below it as a reply fr
 - Screen readers hear the agent name before each answer; the initials in the avatar are hidden from them.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/faq-chat.json`
+
+## Technical
+
+### Search (`faq-search`)
+
+Questions with a large search field above them. The list narrows as you type, in questions and answers.
+
+- The search looks at questions and answers and wants every word to match. It runs in the browser on the items you pass.
+- query is bindable, so you can fill the field from a link. The number of matches is announced to screen readers.
+
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/faq-search.json`

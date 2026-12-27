@@ -62,7 +62,7 @@
             {#if kind === 'plus'}
                 <span
                     aria-hidden="true"
-                    class="relative size-4 before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:rounded-full before:bg-current after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:origin-center after:-translate-x-1/2 after:rounded-full after:bg-current group-open:after:scale-y-0 motion-safe:after:transition-transform motion-safe:after:duration-(--accordion-duration) motion-safe:after:ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:after:transition-none"
+                    class="relative size-4 before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:rounded-full before:bg-current after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:origin-center after:-translate-x-1/2 after:rounded-full after:bg-current group-open:after:scale-y-0 motion-safe:after:transition-transform motion-safe:after:duration-(--accordion-duration) motion-safe:after:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-reduce:after:transition-none"
                 ></span>
             {:else}
                 <svg
@@ -73,7 +73,7 @@
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
-                    class="size-4 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-(--accordion-duration) motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+                    class="size-4 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-(--accordion-duration) motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none"
                 >
                     <path d="m6 9 6 6 6-6" />
                 </svg>
@@ -85,6 +85,7 @@
 <details
     bind:this={ref}
     bind:open
+    {@attach (item) => item.setAttribute('data-ready', '')}
     name={ctx.name}
     data-tlxk="accordion-item"
     {...restProps}

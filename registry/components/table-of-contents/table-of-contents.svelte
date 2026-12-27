@@ -129,7 +129,7 @@
     </p>
     <ul
         role="list"
-        class="relative border-l [anchor-scope:--toc] before:pointer-events-none before:absolute before:-left-px before:w-0.5 before:bg-foreground before:[position-anchor:--toc] supports-[anchor-scope:--a]:before:top-[anchor(top)] supports-[anchor-scope:--a]:before:bottom-[anchor(bottom)] supports-[anchor-scope:--a]:before:content-[''] motion-safe:before:transition-[top,bottom] motion-safe:before:duration-300 motion-safe:before:ease-[cubic-bezier(0.16,1,0.3,1)]"
+        class="relative border-l [anchor-scope:--toc] before:pointer-events-none before:absolute before:-left-px before:w-0.5 before:bg-foreground before:[position-anchor:--toc] supports-[anchor-scope:--a]:before:top-[anchor(top)] supports-[anchor-scope:--a]:before:bottom-[anchor(bottom)] supports-[anchor-scope:--a]:before:content-[''] motion-safe:before:transition-[top,bottom] motion-safe:before:duration-[calc(300ms*var(--motion-tempo,1))] motion-safe:before:ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))]"
     >
         {#each entries as entry (entry.id)}
             <li>

@@ -30,6 +30,7 @@
     }: AnnouncementDismissProps = $props();
 
     let dismissed = $state(false);
+    let closing = $state(false);
 
     const remembered: Attachment = () => {
         if (storageKey && getStorageItem(storageKey) === 'dismissed') {
@@ -38,6 +39,7 @@
     };
 
     function dismiss(): void {
+        closing = true;
         dismissed = true;
 
         if (storageKey) {
@@ -52,9 +54,10 @@
     data-tlxk="announcement-dismiss"
     aria-label={label}
     hidden={dismissed}
+    data-closing={closing || undefined}
     {...restProps}
     class={cn(
-        'border-b bg-muted px-4 py-2 text-sm sm:px-6 [&[hidden]]:hidden',
+        'border-b bg-muted px-4 py-2 text-sm sm:px-6 [interpolate-size:allow-keywords] [&[hidden]]:hidden motion-safe:data-closing:h-0 motion-safe:data-closing:overflow-clip motion-safe:data-closing:border-b-0 motion-safe:data-closing:py-0 motion-safe:data-closing:opacity-0 motion-safe:data-closing:transition-[height,padding,border-width,opacity,display] motion-safe:data-closing:transition-discrete motion-safe:data-closing:duration-[calc(200ms*var(--motion-tempo,1))] motion-safe:data-closing:ease-out',
         className,
     )}
 >

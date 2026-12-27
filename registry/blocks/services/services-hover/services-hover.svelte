@@ -135,7 +135,7 @@
 
                     <div
                         class={cn(
-                            'col-span-2 col-start-2 grid grid-rows-[1fr] motion-safe:transition-[grid-template-rows] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] md:col-span-3',
+                            'col-span-2 col-start-2 grid grid-rows-[1fr] motion-safe:transition-[grid-template-rows] motion-safe:duration-500 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] md:col-span-3',
                             item.href &&
                                 'pointer-fine:grid-rows-[0fr] pointer-fine:group-hover/row:grid-rows-[1fr] pointer-fine:group-has-[a:focus-visible]/row:grid-rows-[1fr]',
                         )}

@@ -68,7 +68,7 @@
                 class="group/logo relative grid h-36 overflow-clip bg-background text-muted-foreground"
             >
                 <span
-                    class="grid place-items-center px-4 transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] [grid-area:1/1] group-focus-within/logo:-translate-y-6 group-hover/logo:-translate-y-6 motion-reduce:transition-none"
+                    class="grid place-items-center px-4 transition-[translate,opacity] duration-[calc(500ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] [grid-area:1/1] group-focus-within/logo:-translate-y-6 group-hover/logo:-translate-y-6 motion-reduce:transition-none"
                 >
                     {#if item.src}
                         <img
@@ -95,7 +95,7 @@
                     {/if}
                 </span>
                 <span
-                    class="self-end px-4 pb-4 text-center text-sm text-pretty transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] [grid-area:1/1] group-focus-within/logo:translate-y-0 group-focus-within/logo:opacity-100 group-hover/logo:translate-y-0 group-hover/logo:opacity-100 motion-reduce:transition-none [@media(hover:hover)]:translate-y-3 [@media(hover:hover)]:opacity-0"
+                    class="self-end px-4 pb-4 text-center text-sm text-pretty transition-[translate,opacity] duration-[calc(500ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] [grid-area:1/1] group-focus-within/logo:translate-y-0 group-focus-within/logo:opacity-100 group-hover/logo:translate-y-0 group-hover/logo:opacity-100 motion-reduce:transition-none [@media(hover:hover)]:translate-y-3 [@media(hover:hover)]:opacity-0"
                 >
                     {#if item.href}
                         <a

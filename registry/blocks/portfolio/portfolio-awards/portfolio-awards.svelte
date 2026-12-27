@@ -131,7 +131,7 @@
             {#each items as item (item.project)}
                 <tr
                     data-tlxk="portfolio-awards-row"
-                    class="group/row relative border-b bg-[linear-gradient(var(--primary),var(--primary))] bg-size-[0%_100%] bg-no-repeat transition-[background-size,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-size-[100%_100%] hover:text-primary-foreground has-focus-visible:bg-size-[100%_100%] has-focus-visible:text-primary-foreground motion-reduce:transition-none"
+                    class="group/row relative border-b bg-[linear-gradient(var(--primary),var(--primary))] bg-size-[0%_100%] bg-no-repeat transition-[background-size,color] duration-500 ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] hover:bg-size-[100%_100%] hover:text-primary-foreground has-focus-visible:bg-size-[100%_100%] has-focus-visible:text-primary-foreground motion-reduce:transition-none"
                 >
                     <td
                         class="hidden py-6 pr-4 pl-0 font-heading text-lg font-semibold tracking-tight sm:table-cell sm:w-1/4"

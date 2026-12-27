@@ -72,7 +72,7 @@
             stroke-width="3.5"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="size-[70%] scale-50 opacity-0 transition-[scale,opacity] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-has-checked/choice:scale-100 group-has-checked/choice:opacity-100 motion-reduce:transition-none"
+            class="size-[70%] scale-50 opacity-0 transition-[scale,opacity] duration-[calc(200ms*var(--motion-tempo,1))] ease-[var(--ease-spring,cubic-bezier(0.34,1.56,0.64,1))] group-has-checked/choice:scale-100 group-has-checked/choice:opacity-100 motion-reduce:transition-none"
         >
             <path d="M5 12.5l4.5 4.5L19 7.5" />
         </svg>

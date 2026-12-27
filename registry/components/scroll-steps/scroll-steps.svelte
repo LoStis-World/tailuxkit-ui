@@ -119,7 +119,7 @@
                     {#each railFill as fill, i (i)}
                         <span
                             style:--fill={fill}
-                            class="h-9 w-0.75 overflow-hidden rounded-full bg-foreground/15 before:block before:h-[calc(var(--fill)*100%)] before:w-full before:rounded-full before:bg-primary motion-safe:before:transition-[height] motion-safe:before:duration-250 motion-safe:before:ease-[cubic-bezier(0.16,1,0.3,1)]"
+                            class="h-9 w-0.75 overflow-hidden rounded-full bg-foreground/15 before:block before:h-[calc(var(--fill)*100%)] before:w-full before:rounded-full before:bg-primary motion-safe:before:transition-[height] motion-safe:before:duration-250 motion-safe:before:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))]"
                         ></span>
                     {/each}
                 </div>

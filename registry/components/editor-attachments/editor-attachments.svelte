@@ -33,8 +33,10 @@
 </script>
 
 <script lang="ts">
+    import { tick } from 'svelte';
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { collapseOut } from '@/lib/collapse-out.js';
     import { formatFileSize } from '../file-dropzone/format-file-size.js';
     import { fileExtension, fileKind, fileKindPaths } from './file-kind.js';
 
@@ -114,6 +116,32 @@
         }
     });
 
+    async function remove(
+        event: MouseEvent & { currentTarget: HTMLElement },
+        attachment: Attachment,
+    ) {
+        const list = event.currentTarget.closest('ul');
+        const index = attachments.items.indexOf(attachment);
+
+        attachments.remove(attachment);
+
+        if (event.detail > 0) {
+            return;
+        }
+
+        await tick();
+
+        const buttons = list?.querySelectorAll<HTMLElement>(
+            'li:not([inert]) [data-attachment-remove]',
+        );
+
+        if (buttons?.length) {
+            buttons[Math.min(index, buttons.length - 1)].focus();
+        } else {
+            editor?.commands.focus();
+        }
+    }
+
     function escapeAttribute(value: string) {
         return value
             .replaceAll('&', '&amp;')
@@ -148,76 +176,181 @@
     {announcement}
 </span>
 
-{#if attachments.items.length || attachments.rejected.length}
-    <div
-        bind:this={ref}
-        data-tlxk="editor-attachments"
-        data-dragging={dragging || undefined}
-        class={cn(
-            'flex flex-col gap-3 outline-2 -outline-offset-2 outline-transparent transition-[outline-color] data-dragging:outline-ring',
-            className,
-        )}
-        ondragover={(event) => {
-            if (event.dataTransfer?.types.includes('Files')) {
-                event.preventDefault();
-                dragging = true;
-            }
-        }}
-        ondragleave={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget as Node)) {
-                dragging = false;
-            }
-        }}
-        ondrop={dropFiles}
-        {...restProps}
+<div
+    bind:this={ref}
+    data-tlxk="editor-attachments"
+    data-dragging={dragging || undefined}
+    class={cn(
+        'flex flex-col gap-3 not-has-[li]:hidden outline-2 -outline-offset-2 outline-transparent transition-[outline-color] data-dragging:outline-ring',
+        className,
+    )}
+    ondragover={(event) => {
+        if (event.dataTransfer?.types.includes('Files')) {
+            event.preventDefault();
+            dragging = true;
+        }
+    }}
+    ondragleave={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+            dragging = false;
+        }
+    }}
+    ondrop={dropFiles}
+    {...restProps}
+>
+    <ul
+        data-tlxk="editor-attachments-list"
+        role={attachments.items.length ? undefined : 'presentation'}
+        class="flex flex-wrap items-start gap-3 not-has-[li]:hidden"
     >
-        <ul
-            data-tlxk="editor-attachments-list"
-            class="flex flex-wrap items-start gap-3"
-        >
-            {#each attachments.items as attachment (attachment.id)}
-                <li
-                    data-tlxk="editor-attachments-item"
-                    data-status={attachment.optimizing
-                        ? 'optimizing'
-                        : typeof attachment.status === 'number'
-                          ? 'uploading'
-                          : attachment.status}
-                    style:--progress={typeof attachment.status === 'number'
-                        ? attachment.status / 100
-                        : 1}
-                    class="group/item relative flex w-36 flex-col overflow-hidden rounded-xl bg-background text-xs shadow-xs ring-1 ring-foreground/10"
-                >
-                    {#if attachment.image}
-                        <button
-                            type="button"
-                            draggable="true"
-                            disabled={!editor}
-                            aria-label={insertLabel(attachment)}
-                            title={insertText}
-                            class="group/tile relative h-24 w-36 overflow-hidden bg-muted outline-none after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-(--progress) after:bg-primary after:transition-transform group-data-[status=done]/item:after:hidden group-data-[status=optimizing]/item:after:scale-x-100 motion-safe:group-data-[status=optimizing]/item:after:animate-pulse group-data-[status=error]/item:after:bg-destructive focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset enabled:cursor-copy"
-                            ondragstart={(event) =>
-                                startDrag(event, attachment)}
-                            onclick={() =>
-                                editor
-                                    ?.chain()
-                                    .focus()
-                                    .insertAttachment(attachment)
-                                    .run()}
+        {#each attachments.items as attachment (attachment.id)}
+            <li
+                out:collapseOut={{
+                    axis: attachments.items.length ? 'x' : 'y',
+                }}
+                data-tlxk="editor-attachments-item"
+                data-status={attachment.optimizing
+                    ? 'optimizing'
+                    : typeof attachment.status === 'number'
+                      ? 'uploading'
+                      : attachment.status}
+                style:--progress={typeof attachment.status === 'number'
+                    ? attachment.status / 100
+                    : 1}
+                class="group/item relative flex w-36 flex-col overflow-hidden rounded-xl bg-background text-xs shadow-xs ring-1 ring-foreground/10"
+            >
+                {#if attachment.image}
+                    <button
+                        type="button"
+                        draggable="true"
+                        disabled={!editor}
+                        aria-label={insertLabel(attachment)}
+                        title={insertText}
+                        class="group/tile relative h-24 w-36 overflow-hidden bg-muted outline-none after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-(--progress) after:bg-primary after:transition-transform group-data-[status=done]/item:after:hidden group-data-[status=optimizing]/item:after:scale-x-100 motion-safe:group-data-[status=optimizing]/item:after:animate-pulse group-data-[status=error]/item:after:bg-destructive focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset enabled:cursor-copy"
+                        ondragstart={(event) => startDrag(event, attachment)}
+                        onclick={() =>
+                            editor
+                                ?.chain()
+                                .focus()
+                                .insertAttachment(attachment)
+                                .run()}
+                    >
+                        {#if attachment.thumbnail}
+                            <img
+                                src={attachment.thumbnail}
+                                alt=""
+                                width="144"
+                                height="96"
+                                class="size-full object-cover"
+                                draggable="false"
+                            />
+                        {/if}
+                        <span
+                            aria-hidden="true"
+                            class="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-black/55 font-medium text-white opacity-0 transition-opacity group-hover/tile:opacity-100 group-focus-visible/tile:opacity-100 group-disabled/tile:hidden"
                         >
-                            {#if attachment.thumbnail}
-                                <img
-                                    src={attachment.thumbnail}
-                                    alt=""
-                                    width="144"
-                                    height="96"
-                                    class="size-full object-cover"
-                                    draggable="false"
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="size-5"
+                            >
+                                <path
+                                    d="M4 6h16M4 12h7M4 18h7M17 11v8m-4-4h8"
                                 />
-                            {/if}
-                            <span
-                                aria-hidden="true"
-                                class="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-black/55 font-medium text-white opacity-0 transition-opacity group-hover/tile:opacity-100 group-focus-visible/tile:opacity-100 group-disabled/tile:hidden"
+                            </svg>
+                            {insertText}
+                        </span>
+                        <span
+                            aria-hidden="true"
+                            class="absolute bottom-1.5 left-1.5 grid size-5 place-items-center rounded-full bg-background/90 text-foreground shadow-sm ring-1 ring-foreground/10 transition-opacity group-hover/tile:opacity-0 group-focus-visible/tile:opacity-0 group-disabled/tile:hidden"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.5"
+                                stroke-linecap="round"
+                                class="size-3"
+                            >
+                                <path d="M12 5v14M5 12h14" />
+                            </svg>
+                        </span>
+                    </button>
+                {:else}
+                    {const kind = $derived(fileKind(attachment))}
+                    <span
+                        aria-hidden="true"
+                        class="relative flex h-24 w-36 flex-col items-center justify-center gap-1 overflow-hidden text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-(--progress) after:bg-primary after:transition-transform group-data-[status=done]/item:after:hidden group-data-[status=optimizing]/item:after:scale-x-100 motion-safe:group-data-[status=optimizing]/item:after:animate-pulse group-data-[status=error]/item:after:bg-destructive"
+                    >
+                        {#if fileIcon}
+                            {@render fileIcon(attachment, kind)}
+                        {:else}
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                data-kind={kind}
+                                class="size-7"
+                            >
+                                {#each fileKindPaths[kind] as path (path)}
+                                    <path d={path} />
+                                {/each}
+                            </svg>
+                        {/if}
+                        <span class="font-medium uppercase">
+                            {fileExtension(attachment).slice(0, 4)}
+                        </span>
+                    </span>
+                {/if}
+
+                <Button
+                    variant="outline"
+                    size="icon-xs"
+                    data-attachment-remove
+                    aria-label={removeLabel(attachment)}
+                    class="absolute top-1.5 right-1.5 rounded-full bg-background/90 shadow-sm"
+                    onclick={(
+                        event: MouseEvent & { currentTarget: HTMLElement },
+                    ) => remove(event, attachment)}
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                </Button>
+
+                <span
+                    data-tlxk="editor-attachments-caption"
+                    class="flex flex-1 flex-col gap-0.5 bg-muted px-2.5 py-2"
+                >
+                    <span class="flex items-center gap-1">
+                        <span
+                            class="min-w-0 flex-1 truncate font-medium"
+                            title={attachment.name}
+                        >
+                            {attachment.name}
+                        </span>
+                        {#if attachment.status === 'done' && attachment.url}
+                            <Button
+                                href={attachment.url}
+                                download={attachment.name}
+                                variant="ghost"
+                                size="icon-xs"
+                                aria-label={downloadLabel(attachment)}
+                                class="-me-1"
                             >
                                 <svg
                                     viewBox="0 0 24 24"
@@ -226,146 +359,42 @@
                                     stroke-width="2"
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
-                                    class="size-5"
+                                    aria-hidden="true"
                                 >
-                                    <path
-                                        d="M4 6h16M4 12h7M4 18h7M17 11v8m-4-4h8"
-                                    />
+                                    <path d="M12 4v12m-5-5 5 5 5-5M5 20h14" />
                                 </svg>
-                                {insertText}
-                            </span>
-                            <span
-                                aria-hidden="true"
-                                class="absolute bottom-1.5 left-1.5 grid size-5 place-items-center rounded-full bg-background/90 text-foreground shadow-sm ring-1 ring-foreground/10 transition-opacity group-hover/tile:opacity-0 group-focus-visible/tile:opacity-0 group-disabled/tile:hidden"
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2.5"
-                                    stroke-linecap="round"
-                                    class="size-3"
-                                >
-                                    <path d="M12 5v14M5 12h14" />
-                                </svg>
-                            </span>
-                        </button>
-                    {:else}
-                        {const kind = $derived(fileKind(attachment))}
-                        <span
-                            aria-hidden="true"
-                            class="relative flex h-24 w-36 flex-col items-center justify-center gap-1 overflow-hidden text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-(--progress) after:bg-primary after:transition-transform group-data-[status=done]/item:after:hidden group-data-[status=optimizing]/item:after:scale-x-100 motion-safe:group-data-[status=optimizing]/item:after:animate-pulse group-data-[status=error]/item:after:bg-destructive"
-                        >
-                            {#if fileIcon}
-                                {@render fileIcon(attachment, kind)}
-                            {:else}
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.5"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    data-kind={kind}
-                                    class="size-7"
-                                >
-                                    {#each fileKindPaths[kind] as path (path)}
-                                        <path d={path} />
-                                    {/each}
-                                </svg>
-                            {/if}
-                            <span class="font-medium uppercase">
-                                {fileExtension(attachment).slice(0, 4)}
-                            </span>
-                        </span>
-                    {/if}
-
-                    <Button
-                        variant="outline"
-                        size="icon-xs"
-                        aria-label={removeLabel(attachment)}
-                        class="absolute top-1.5 right-1.5 rounded-full bg-background/90 shadow-sm"
-                        onclick={() => attachments.remove(attachment)}
-                    >
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            aria-hidden="true"
-                        >
-                            <path d="M18 6 6 18M6 6l12 12" />
-                        </svg>
-                    </Button>
-
-                    <span
-                        data-tlxk="editor-attachments-caption"
-                        class="flex flex-1 flex-col gap-0.5 bg-muted px-2.5 py-2"
-                    >
-                        <span class="flex items-center gap-1">
-                            <span
-                                class="min-w-0 flex-1 truncate font-medium"
-                                title={attachment.name}
-                            >
-                                {attachment.name}
-                            </span>
-                            {#if attachment.status === 'done' && attachment.url}
-                                <Button
-                                    href={attachment.url}
-                                    download={attachment.name}
-                                    variant="ghost"
-                                    size="icon-xs"
-                                    aria-label={downloadLabel(attachment)}
-                                    class="-me-1"
-                                >
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            d="M12 4v12m-5-5 5 5 5-5M5 20h14"
-                                        />
-                                    </svg>
-                                </Button>
-                            {/if}
-                        </span>
-                        <span
-                            class="flex items-center gap-1 text-muted-foreground tabular-nums group-data-[status=error]/item:text-destructive"
-                        >
-                            {statusLabel(attachment)}
-                            {#if attachment.status === 'error'}
-                                <Button
-                                    variant="link"
-                                    size="xs"
-                                    class="h-auto px-0"
-                                    onclick={() =>
-                                        attachments.retry(attachment)}
-                                >
-                                    {retryLabel}
-                                </Button>
-                            {/if}
-                        </span>
+                            </Button>
+                        {/if}
                     </span>
-                </li>
+                    <span
+                        class="flex items-center gap-1 text-muted-foreground tabular-nums group-data-[status=error]/item:text-destructive"
+                    >
+                        {statusLabel(attachment)}
+                        {#if attachment.status === 'error'}
+                            <Button
+                                variant="link"
+                                size="xs"
+                                class="h-auto px-0"
+                                onclick={() => attachments.retry(attachment)}
+                            >
+                                {retryLabel}
+                            </Button>
+                        {/if}
+                    </span>
+                </span>
+            </li>
+        {/each}
+    </ul>
+
+    {#if attachments.rejected.length}
+        <ul
+            role="alert"
+            data-tlxk="editor-attachments-errors"
+            class="flex flex-col gap-1 text-sm text-destructive"
+        >
+            {#each attachments.rejected as { file, reason }, index (index)}
+                <li>{rejectMessage(file, reason)}</li>
             {/each}
         </ul>
-
-        {#if attachments.rejected.length}
-            <ul
-                role="alert"
-                data-tlxk="editor-attachments-errors"
-                class="flex flex-col gap-1 text-sm text-destructive"
-            >
-                {#each attachments.rejected as { file, reason }, index (index)}
-                    <li>{rejectMessage(file, reason)}</li>
-                {/each}
-            </ul>
-        {/if}
-    </div>
-{/if}
+    {/if}
+</div>

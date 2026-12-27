@@ -47,7 +47,7 @@
     )}
 >
     <div
-        class="absolute inset-0 transform-[rotateX(calc(var(--dio-my,0)*var(--dio-tilt,8)*1deg))_rotateY(calc(var(--dio-mx,0)*var(--dio-tilt,8)*-1deg))] transform-3d motion-safe:transition-transform motion-safe:duration-400 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none"
+        class="absolute inset-0 transform-[rotateX(calc(var(--dio-my,0)*var(--dio-tilt,8)*1deg))_rotateY(calc(var(--dio-mx,0)*var(--dio-tilt,8)*-1deg))] transform-3d motion-safe:transition-transform motion-safe:duration-400 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transform-none"
     >
         {@render children()}
     </div>

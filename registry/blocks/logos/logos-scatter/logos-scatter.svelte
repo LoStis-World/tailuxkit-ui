@@ -131,7 +131,7 @@
                 style="--x: {spots[i][0]}%; --y: {spots[i][1]}%; --r: {spots[
                     i
                 ][2]}deg"
-                class="group/logo relative flex rotate-(--r) rounded-[calc(var(--radius)*1.6)] border bg-card px-4 py-3 text-muted-foreground shadow-sm transition-[rotate,scale,color,box-shadow] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:z-1 hover:scale-110 hover:rotate-0 hover:text-foreground hover:shadow-md has-focus-visible:z-1 has-focus-visible:rotate-0 lg:absolute lg:top-(--y) lg:left-(--x) lg:-translate-1/2 motion-reduce:transition-none"
+                class="group/logo relative flex rotate-(--r) rounded-[calc(var(--radius)*1.6)] border bg-card px-4 py-3 text-muted-foreground shadow-sm transition-[rotate,scale,color,box-shadow] duration-[calc(300ms*var(--motion-tempo,1))] ease-[var(--ease-spring,cubic-bezier(0.34,1.56,0.64,1))] hover:z-1 hover:scale-110 hover:rotate-0 hover:text-foreground hover:shadow-md has-focus-visible:z-1 has-focus-visible:rotate-0 lg:absolute lg:top-(--y) lg:left-(--x) lg:-translate-1/2 motion-reduce:transition-none"
             >
                 {#if logo.href}
                     <a

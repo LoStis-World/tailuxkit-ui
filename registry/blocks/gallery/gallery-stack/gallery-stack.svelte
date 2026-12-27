@@ -80,7 +80,7 @@
                         {const src = $derived(collection.images?.[i])}
                         <div
                             class={cn(
-                                'aspect-[4/5] origin-bottom bg-card p-2 shadow-[0_2px_4px_oklch(0_0_0/0.06),0_18px_36px_-18px_oklch(0_0_0/0.4)] ring-1 ring-foreground/5 transition-[rotate,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none',
+                                'aspect-[4/5] origin-bottom bg-card p-2 shadow-[0_2px_4px_oklch(0_0_0/0.06),0_18px_36px_-18px_oklch(0_0_0/0.4)] ring-1 ring-foreground/5 transition-[rotate,translate] duration-[calc(500ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none',
                                 card,
                             )}
                         >

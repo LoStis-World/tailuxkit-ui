@@ -15,7 +15,7 @@
             label: 'flex-1 leading-snug',
             indicator:
                 'grid size-5 shrink-0 place-items-center text-muted-foreground',
-            panel: 'grid grid-rows-[0fr] group-open:grid-rows-[1fr] motion-safe:transition-[grid-template-rows] motion-safe:duration-(--accordion-duration) motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none',
+            panel: 'grid grid-rows-[0fr] group-open:grid-rows-[1fr] motion-safe:group-data-ready:group-open:starting:grid-rows-[0fr] motion-safe:transition-[grid-template-rows] motion-safe:duration-(--accordion-duration) motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none',
             panelInner: 'overflow-hidden',
             content: 'pb-4 text-pretty text-muted-foreground [&>*+*]:mt-3',
         },

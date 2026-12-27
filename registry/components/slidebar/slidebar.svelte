@@ -7,8 +7,8 @@
 
     export const slidebar = tv({
         slots: {
-            root: 'fixed z-50 flex min-h-0 flex-col bg-primary text-primary-foreground motion-safe:transition-transform motion-safe:duration-250 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none',
-            tab: 'absolute inline-flex bg-primary text-primary-foreground rounded-2xl motion-safe:transition-[translate] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none before:pointer-events-none before:absolute before:-mr-px before:aspect-square before:h-1/2 before:bg-inherit after:pointer-events-none after:absolute after:aspect-square after:h-1/2 after:bg-inherit after:-ml-px',
+            root: 'fixed z-50 flex min-h-0 flex-col bg-primary text-primary-foreground motion-safe:transition-transform motion-safe:duration-250 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none',
+            tab: 'absolute inline-flex bg-primary text-primary-foreground rounded-2xl motion-safe:transition-[translate] motion-safe:duration-300 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none before:pointer-events-none before:absolute before:-mr-px before:aspect-square before:h-1/2 before:bg-inherit after:pointer-events-none after:absolute after:aspect-square after:h-1/2 after:bg-inherit after:-ml-px',
             control:
                 'inline-flex cursor-pointer items-center justify-center p-3.5 rounded-[inherit] outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         },

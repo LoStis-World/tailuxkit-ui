@@ -13,7 +13,7 @@
         slots: {
             root: 'group/segment relative inline-grid min-w-0 auto-cols-fr grid-flow-col rounded-full bg-muted p-1 text-muted-foreground [&:has(>label:nth-of-type(2)>input:checked)]:[--segment-index:1] [&:has(>label:nth-of-type(3)>input:checked)]:[--segment-index:2] [&:has(>label:nth-of-type(4)>input:checked)]:[--segment-index:3] [&:has(>label:nth-of-type(5)>input:checked)]:[--segment-index:4]',
             indicator:
-                'pointer-events-none absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/var(--segment-count))] translate-x-[calc(100%*var(--segment-index,0))] rounded-full bg-background opacity-0 shadow-sm ring-1 ring-foreground/5 group-has-checked/segment:opacity-100 motion-safe:transition-[translate,opacity] motion-safe:duration-250 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]',
+                'pointer-events-none absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/var(--segment-count))] translate-x-[calc(100%*var(--segment-index,0))] rounded-full bg-background opacity-0 shadow-sm ring-1 ring-foreground/5 group-has-checked/segment:opacity-100 motion-safe:transition-[translate,opacity] motion-safe:duration-[calc(250ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))]',
             option: 'relative z-1 flex cursor-pointer items-center justify-center rounded-full font-medium whitespace-nowrap transition-colors select-none hover:text-foreground has-checked:text-foreground has-disabled:cursor-not-allowed has-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring',
         },
         variants: {

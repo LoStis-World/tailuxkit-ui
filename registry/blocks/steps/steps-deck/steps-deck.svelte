@@ -120,7 +120,7 @@
             />
             <div
                 data-tlxk="steps-deck-panel"
-                class="invisible relative z-1 flex min-h-72 translate-y-3 flex-col rounded-[calc(var(--radius)*3)] border bg-card p-7 text-card-foreground opacity-0 shadow-sm transition-[opacity,translate,visibility] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] [grid-area:1/1] motion-reduce:transition-none sm:p-9 [:checked+&]:visible [:checked+&]:translate-y-0 [:checked+&]:opacity-100 [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
+                class="invisible relative z-1 flex min-h-72 translate-y-3 flex-col rounded-[calc(var(--radius)*3)] border bg-card p-7 text-card-foreground opacity-0 shadow-sm transition-[opacity,translate,visibility] duration-[calc(500ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] [grid-area:1/1] motion-reduce:transition-none sm:p-9 [:checked+&]:visible [:checked+&]:translate-y-0 [:checked+&]:opacity-100 [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
             >
                 <div class="flex items-center justify-between gap-4">
                     <p class="text-sm text-muted-foreground tabular-nums">

@@ -114,7 +114,7 @@
                     id="{uid}-{i}"
                     popover
                     data-tlxk="gallery-lightbox-popover"
-                    class="m-auto w-[min(92vw,64rem)] overflow-visible border-0 bg-transparent p-0 text-white backdrop:bg-black/85"
+                    class="m-auto w-[min(92vw,64rem)] overflow-visible border-0 bg-transparent p-0 text-white not-open:scale-96 not-open:opacity-0 backdrop:bg-black/85 not-open:backdrop:opacity-0 motion-safe:transition-[opacity,scale,overlay,display] motion-safe:transition-discrete motion-safe:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-safe:open:duration-[calc(250ms*var(--motion-tempo,1))] motion-safe:backdrop:transition-[opacity,overlay,display] motion-safe:backdrop:transition-discrete motion-safe:backdrop:duration-[calc(150ms*var(--motion-tempo,1))] starting:open:scale-96 starting:open:opacity-0 starting:open:backdrop:opacity-0"
                 >
                     <figure>
                         {#if slide.image}

@@ -93,7 +93,7 @@
                     {:else}
                         <div
                             aria-hidden="true"
-                            class="relative aspect-[3/4] w-1/2 rounded-md bg-(--swatch) shadow-[inset_0_1px_0_oklch(1_0_0/0.25),0_24px_40px_-18px_oklch(0_0_0/0.5)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 motion-reduce:transition-none"
+                            class="relative aspect-[3/4] w-1/2 rounded-md bg-(--swatch) shadow-[inset_0_1px_0_oklch(1_0_0/0.25),0_24px_40px_-18px_oklch(0_0_0/0.5)] transition-transform duration-500 ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] group-hover:-translate-y-1 motion-reduce:transition-none"
                         >
                             <span
                                 class="absolute top-1/2 left-1/2 size-[38%] -translate-1/2 rounded-full bg-(--swatch) shadow-[inset_0_2px_3px_oklch(1_0_0/0.3),0_6px_10px_oklch(0_0_0/0.35)]"

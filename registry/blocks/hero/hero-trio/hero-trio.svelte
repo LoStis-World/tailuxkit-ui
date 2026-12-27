@@ -108,7 +108,7 @@
                     class="aspect-[4/5] overflow-clip rounded-2xl bg-muted intro-wipe-up group-has-[a:focus-visible]/picture:ring-[3px] group-has-[a:focus-visible]/picture:ring-ring/50 group-data-[variant=arch]/trio:rounded-t-[50%_40%] max-sm:group-first/picture:aspect-[4/3] max-sm:group-first/picture:rounded-t-2xl! [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                 >
                     <div
-                        class="size-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:group-has-[a:hover]/picture:scale-105"
+                        class="size-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-safe:group-has-[a:hover]/picture:scale-105"
                     >
                         {#if media}
                             {@render media(picture, i)}

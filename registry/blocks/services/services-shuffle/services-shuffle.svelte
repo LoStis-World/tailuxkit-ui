@@ -206,7 +206,7 @@
                     aria-hidden={depth > 0 ? 'true' : undefined}
                     style:--depth={Math.min(depth, 3)}
                     style:z-index={items.length - depth}
-                    class="flex origin-top flex-col overflow-hidden rounded-[calc(var(--radius)*2)] border bg-card text-card-foreground shadow-sm [grid-area:1/1] [scale:calc(1-var(--depth)*0.05)] [translate:0_calc(var(--depth)*-0.9rem)] motion-safe:transition-[translate,scale,opacity] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] {depth >
+                    class="flex origin-top flex-col overflow-hidden rounded-[calc(var(--radius)*2)] border bg-card text-card-foreground shadow-sm [grid-area:1/1] [scale:calc(1-var(--depth)*0.05)] [translate:0_calc(var(--depth)*-0.9rem)] motion-safe:transition-[translate,scale,opacity] motion-safe:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] {depth >
                     2
                         ? 'opacity-0'
                         : ''}"

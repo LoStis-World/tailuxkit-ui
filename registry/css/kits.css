@@ -25,6 +25,10 @@
     --kit-intro: intro-all-focus;
     --kit-intro-duration: 0.8s;
     --kit-intro-gap: 90ms;
+    --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --motion-tempo: 1.5;
+    --ease-spring: cubic-bezier(0.33, 1, 0.68, 1);
+    --ease-spring-soft: cubic-bezier(0.33, 1, 0.68, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -57,6 +61,10 @@
     --kit-intro: intro-all-unfold;
     --kit-intro-duration: 0.7s;
     --kit-intro-gap: 90ms;
+    --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --motion-tempo: 1.5;
+    --ease-spring: cubic-bezier(0.33, 1, 0.68, 1);
+    --ease-spring-soft: cubic-bezier(0.33, 1, 0.68, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: ui-serif, Georgia, 'Times New Roman', serif;
@@ -93,6 +101,10 @@
     --kit-intro: intro-all-rise;
     --kit-intro-duration: 0.8s;
     --kit-intro-gap: 90ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -125,6 +137,10 @@
     --kit-intro: intro-all-snap;
     --kit-intro-duration: 0.5s;
     --kit-intro-gap: 60ms;
+    --motion-ease: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --motion-tempo: 0.65;
+    --ease-spring: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --ease-spring-soft: cubic-bezier(0.1, 0.9, 0.2, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -157,6 +173,10 @@
     --kit-intro: intro-all-snap;
     --kit-intro-duration: 0.35s;
     --kit-intro-gap: 110ms;
+    --motion-ease: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --motion-tempo: 0.65;
+    --ease-spring: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --ease-spring-soft: cubic-bezier(0.1, 0.9, 0.2, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
@@ -194,6 +214,10 @@
     --kit-intro: intro-all-unfold;
     --kit-intro-duration: 0.5s;
     --kit-intro-gap: 60ms;
+    --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --motion-tempo: 1.5;
+    --ease-spring: cubic-bezier(0.33, 1, 0.68, 1);
+    --ease-spring-soft: cubic-bezier(0.33, 1, 0.68, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: ui-serif, Georgia, 'Times New Roman', serif;
@@ -230,6 +254,10 @@
     --kit-intro: intro-all-focus;
     --kit-intro-duration: 1.1s;
     --kit-intro-gap: 120ms;
+    --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --motion-tempo: 1.5;
+    --ease-spring: cubic-bezier(0.33, 1, 0.68, 1);
+    --ease-spring-soft: cubic-bezier(0.33, 1, 0.68, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: ui-serif, Georgia, 'Times New Roman', serif;
@@ -266,6 +294,10 @@
     --kit-intro: intro-all-deal;
     --kit-intro-duration: 0.8s;
     --kit-intro-gap: 90ms;
+    --motion-ease: linear( 0, 0.066 4.5%, 0.221 9.1%, 0.413 13.6%, 0.604 18.2%, 0.771 22.7%, 0.904 27.3%, 0.998 31.8%, 1.057 36.4%, 1.087 40.9%, 1.095 45.5%, 1.088 50%, 1.073 54.5%, 1.055 59.1%, 1.037 63.6%, 1.021 68.2%, 1.009 72.7%, 1 77.3%, 0.994 81.8%, 0.992 86.4%, 0.991 90.9%, 0.992 95.5%, 1 );
+    --motion-tempo: 1.6;
+    --ease-spring: linear( 0, 0.094 4.5%, 0.311 9.1%, 0.567 13.6%, 0.802 18.2%, 0.983 22.7%, 1.099 27.3%, 1.154 31.8%, 1.161 36.4%, 1.138 40.9%, 1.099 45.5%, 1.057 50%, 1.022 54.5%, 0.995 59.1%, 0.98 63.6%, 0.974 68.2%, 0.975 72.7%, 0.979 77.3%, 0.986 81.8%, 0.993 86.4%, 0.998 90.9%, 1.002 95.5%, 1 );
+    --ease-spring-soft: linear( 0, 0.049 4.5%, 0.164 9.1%, 0.312 13.6%, 0.466 18.2%, 0.61 22.7%, 0.735 27.3%, 0.836 31.8%, 0.914 36.4%, 0.971 40.9%, 1.009 45.5%, 1.031 50%, 1.043 54.5%, 1.046 59.1%, 1.044 63.6%, 1.039 68.2%, 1.032 72.7%, 1.025 77.3%, 1.018 81.8%, 1.012 86.4%, 1.008 90.9%, 1.004 95.5%, 1 );
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -302,6 +334,10 @@
     --kit-intro: intro-all-pop;
     --kit-intro-duration: 0.7s;
     --kit-intro-gap: 70ms;
+    --motion-ease: linear( 0, 0.066 4.5%, 0.221 9.1%, 0.413 13.6%, 0.604 18.2%, 0.771 22.7%, 0.904 27.3%, 0.998 31.8%, 1.057 36.4%, 1.087 40.9%, 1.095 45.5%, 1.088 50%, 1.073 54.5%, 1.055 59.1%, 1.037 63.6%, 1.021 68.2%, 1.009 72.7%, 1 77.3%, 0.994 81.8%, 0.992 86.4%, 0.991 90.9%, 0.992 95.5%, 1 );
+    --motion-tempo: 1.6;
+    --ease-spring: linear( 0, 0.094 4.5%, 0.311 9.1%, 0.567 13.6%, 0.802 18.2%, 0.983 22.7%, 1.099 27.3%, 1.154 31.8%, 1.161 36.4%, 1.138 40.9%, 1.099 45.5%, 1.057 50%, 1.022 54.5%, 0.995 59.1%, 0.98 63.6%, 0.974 68.2%, 0.975 72.7%, 0.979 77.3%, 0.986 81.8%, 0.993 86.4%, 0.998 90.9%, 1.002 95.5%, 1 );
+    --ease-spring-soft: linear( 0, 0.049 4.5%, 0.164 9.1%, 0.312 13.6%, 0.466 18.2%, 0.61 22.7%, 0.735 27.3%, 0.836 31.8%, 0.914 36.4%, 0.971 40.9%, 1.009 45.5%, 1.031 50%, 1.043 54.5%, 1.046 59.1%, 1.044 63.6%, 1.039 68.2%, 1.032 72.7%, 1.025 77.3%, 1.018 81.8%, 1.012 86.4%, 1.008 90.9%, 1.004 95.5%, 1 );
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -334,6 +370,10 @@
     --kit-intro: intro-all-rise;
     --kit-intro-duration: 0.7s;
     --kit-intro-gap: 70ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -371,6 +411,10 @@
     --kit-intro: intro-all-snap;
     --kit-intro-duration: 0.4s;
     --kit-intro-gap: 40ms;
+    --motion-ease: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --motion-tempo: 0.65;
+    --ease-spring: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --ease-spring-soft: cubic-bezier(0.1, 0.9, 0.2, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -410,6 +454,10 @@
     --kit-intro: intro-all-sides;
     --kit-intro-duration: 0.7s;
     --kit-intro-gap: 80ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Space Grotesk Variable', 'Avenir Next', Avenir, Montserrat, Corbel, 'URW Gothic', sans-serif;
@@ -446,6 +494,10 @@
     --kit-intro: intro-all-pop;
     --kit-intro-duration: 0.8s;
     --kit-intro-gap: 90ms;
+    --motion-ease: linear( 0, 0.066 4.5%, 0.221 9.1%, 0.413 13.6%, 0.604 18.2%, 0.771 22.7%, 0.904 27.3%, 0.998 31.8%, 1.057 36.4%, 1.087 40.9%, 1.095 45.5%, 1.088 50%, 1.073 54.5%, 1.055 59.1%, 1.037 63.6%, 1.021 68.2%, 1.009 72.7%, 1 77.3%, 0.994 81.8%, 0.992 86.4%, 0.991 90.9%, 0.992 95.5%, 1 );
+    --motion-tempo: 1.6;
+    --ease-spring: linear( 0, 0.094 4.5%, 0.311 9.1%, 0.567 13.6%, 0.802 18.2%, 0.983 22.7%, 1.099 27.3%, 1.154 31.8%, 1.161 36.4%, 1.138 40.9%, 1.099 45.5%, 1.057 50%, 1.022 54.5%, 0.995 59.1%, 0.98 63.6%, 0.974 68.2%, 0.975 72.7%, 0.979 77.3%, 0.986 81.8%, 0.993 86.4%, 0.998 90.9%, 1.002 95.5%, 1 );
+    --ease-spring-soft: linear( 0, 0.049 4.5%, 0.164 9.1%, 0.312 13.6%, 0.466 18.2%, 0.61 22.7%, 0.735 27.3%, 0.836 31.8%, 0.914 36.4%, 0.971 40.9%, 1.009 45.5%, 1.031 50%, 1.043 54.5%, 1.046 59.1%, 1.044 63.6%, 1.039 68.2%, 1.032 72.7%, 1.025 77.3%, 1.018 81.8%, 1.012 86.4%, 1.008 90.9%, 1.004 95.5%, 1 );
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Bricolage Grotesque Variable', 'Avenir Next', Avenir, 'Segoe UI', system-ui, sans-serif;
@@ -495,6 +547,10 @@
     --kit-intro: intro-all-focus;
     --kit-intro-duration: 0.7s;
     --kit-intro-gap: 70ms;
+    --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --motion-tempo: 1.5;
+    --ease-spring: cubic-bezier(0.33, 1, 0.68, 1);
+    --ease-spring-soft: cubic-bezier(0.33, 1, 0.68, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Unbounded Variable', 'Arial Black', 'Avenir Next Heavy', system-ui, sans-serif;
@@ -536,6 +592,10 @@
     --kit-intro: intro-all-snap;
     --kit-intro-duration: 0.4s;
     --kit-intro-gap: 60ms;
+    --motion-ease: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --motion-tempo: 0.65;
+    --ease-spring: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --ease-spring-soft: cubic-bezier(0.1, 0.9, 0.2, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Unbounded Variable', 'Arial Black', 'Avenir Next Heavy', system-ui, sans-serif;
@@ -573,6 +633,10 @@
     --kit-intro: intro-all-pop;
     --kit-intro-duration: 0.5s;
     --kit-intro-gap: 60ms;
+    --motion-ease: linear( 0, 0.066 4.5%, 0.221 9.1%, 0.413 13.6%, 0.604 18.2%, 0.771 22.7%, 0.904 27.3%, 0.998 31.8%, 1.057 36.4%, 1.087 40.9%, 1.095 45.5%, 1.088 50%, 1.073 54.5%, 1.055 59.1%, 1.037 63.6%, 1.021 68.2%, 1.009 72.7%, 1 77.3%, 0.994 81.8%, 0.992 86.4%, 0.991 90.9%, 0.992 95.5%, 1 );
+    --motion-tempo: 1.6;
+    --ease-spring: linear( 0, 0.094 4.5%, 0.311 9.1%, 0.567 13.6%, 0.802 18.2%, 0.983 22.7%, 1.099 27.3%, 1.154 31.8%, 1.161 36.4%, 1.138 40.9%, 1.099 45.5%, 1.057 50%, 1.022 54.5%, 0.995 59.1%, 0.98 63.6%, 0.974 68.2%, 0.975 72.7%, 0.979 77.3%, 0.986 81.8%, 0.993 86.4%, 0.998 90.9%, 1.002 95.5%, 1 );
+    --ease-spring-soft: linear( 0, 0.049 4.5%, 0.164 9.1%, 0.312 13.6%, 0.466 18.2%, 0.61 22.7%, 0.735 27.3%, 0.836 31.8%, 0.914 36.4%, 0.971 40.9%, 1.009 45.5%, 1.031 50%, 1.043 54.5%, 1.046 59.1%, 1.044 63.6%, 1.039 68.2%, 1.032 72.7%, 1.025 77.3%, 1.018 81.8%, 1.012 86.4%, 1.008 90.9%, 1.004 95.5%, 1 );
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Bricolage Grotesque Variable', 'Avenir Next', Avenir, 'Segoe UI', system-ui, sans-serif;
@@ -613,6 +677,10 @@
     --kit-intro: intro-all-rise;
     --kit-intro-duration: 0.9s;
     --kit-intro-gap: 110ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, ui-serif, Georgia, serif;
@@ -653,6 +721,10 @@
     --kit-intro: intro-all-rise;
     --kit-intro-duration: 0.75s;
     --kit-intro-gap: 90ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Bricolage Grotesque Variable', 'Avenir Next', Avenir, 'Segoe UI', system-ui, sans-serif;
@@ -693,6 +765,10 @@
     --kit-intro: intro-all-snap;
     --kit-intro-duration: 0.35s;
     --kit-intro-gap: 40ms;
+    --motion-ease: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --motion-tempo: 0.65;
+    --ease-spring: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --ease-spring-soft: cubic-bezier(0.1, 0.9, 0.2, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Unbounded Variable', 'Arial Black', 'Avenir Next Heavy', system-ui, sans-serif;
@@ -734,6 +810,10 @@
     --kit-intro: intro-all-sides;
     --kit-intro-duration: 0.6s;
     --kit-intro-gap: 70ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -770,6 +850,10 @@
     --kit-intro: intro-all-rise;
     --kit-intro-duration: 0.6s;
     --kit-intro-gap: 60ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Space Grotesk Variable', 'Avenir Next', Avenir, Montserrat, Corbel, 'URW Gothic', sans-serif;
@@ -806,6 +890,10 @@
     --kit-intro: intro-all-unfold;
     --kit-intro-duration: 0.9s;
     --kit-intro-gap: 110ms;
+    --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --motion-tempo: 1.5;
+    --ease-spring: cubic-bezier(0.33, 1, 0.68, 1);
+    --ease-spring-soft: cubic-bezier(0.33, 1, 0.68, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, ui-serif, Georgia, serif;
@@ -842,6 +930,10 @@
     --kit-intro: intro-all-focus;
     --kit-intro-duration: 0.9s;
     --kit-intro-gap: 100ms;
+    --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --motion-tempo: 1.5;
+    --ease-spring: cubic-bezier(0.33, 1, 0.68, 1);
+    --ease-spring-soft: cubic-bezier(0.33, 1, 0.68, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -878,6 +970,10 @@
     --kit-intro: intro-all-snap;
     --kit-intro-duration: 0.45s;
     --kit-intro-gap: 80ms;
+    --motion-ease: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --motion-tempo: 0.65;
+    --ease-spring: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --ease-spring-soft: cubic-bezier(0.1, 0.9, 0.2, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -914,6 +1010,10 @@
     --kit-intro: intro-all-sides;
     --kit-intro-duration: 0.8s;
     --kit-intro-gap: 100ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -950,6 +1050,10 @@
     --kit-intro: intro-all-sides;
     --kit-intro-duration: 0.9s;
     --kit-intro-gap: 110ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -986,6 +1090,10 @@
     --kit-intro: intro-all-focus;
     --kit-intro-duration: 0.6s;
     --kit-intro-gap: 60ms;
+    --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --motion-tempo: 1.5;
+    --ease-spring: cubic-bezier(0.33, 1, 0.68, 1);
+    --ease-spring-soft: cubic-bezier(0.33, 1, 0.68, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Space Grotesk Variable', 'Avenir Next', Avenir, Montserrat, Corbel, 'URW Gothic', sans-serif;
@@ -1026,6 +1134,10 @@
     --kit-intro: intro-all-rise;
     --kit-intro-duration: 0.85s;
     --kit-intro-gap: 100ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, ui-serif, Georgia, serif;
@@ -1066,6 +1178,10 @@
     --kit-intro: intro-all-sides;
     --kit-intro-duration: 0.75s;
     --kit-intro-gap: 90ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Bricolage Grotesque Variable', 'Avenir Next', Avenir, 'Segoe UI', system-ui, sans-serif;
@@ -1102,6 +1218,10 @@
     --kit-intro: intro-all-focus;
     --kit-intro-duration: 1s;
     --kit-intro-gap: 110ms;
+    --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --motion-tempo: 1.5;
+    --ease-spring: cubic-bezier(0.33, 1, 0.68, 1);
+    --ease-spring-soft: cubic-bezier(0.33, 1, 0.68, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -1138,6 +1258,10 @@
     --kit-intro: intro-all-focus;
     --kit-intro-duration: 0.95s;
     --kit-intro-gap: 110ms;
+    --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --motion-tempo: 1.5;
+    --ease-spring: cubic-bezier(0.33, 1, 0.68, 1);
+    --ease-spring-soft: cubic-bezier(0.33, 1, 0.68, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Unbounded Variable', 'Arial Black', 'Avenir Next Heavy', system-ui, sans-serif;
@@ -1175,6 +1299,10 @@
     --kit-intro: intro-all-rise;
     --kit-intro-duration: 1s;
     --kit-intro-gap: 110ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, ui-serif, Georgia, serif;
@@ -1215,6 +1343,10 @@
     --kit-intro: intro-all-sides;
     --kit-intro-duration: 0.85s;
     --kit-intro-gap: 100ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Space Grotesk Variable', 'Avenir Next', Avenir, Montserrat, Corbel, 'URW Gothic', sans-serif;
@@ -1255,6 +1387,10 @@
     --kit-intro: intro-all-rise;
     --kit-intro-duration: 1.1s;
     --kit-intro-gap: 120ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -1291,6 +1427,10 @@
     --kit-intro: intro-all-unfold;
     --kit-intro-duration: 0.8s;
     --kit-intro-gap: 100ms;
+    --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --motion-tempo: 1.5;
+    --ease-spring: cubic-bezier(0.33, 1, 0.68, 1);
+    --ease-spring-soft: cubic-bezier(0.33, 1, 0.68, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Bricolage Grotesque Variable', 'Avenir Next', Avenir, 'Segoe UI', system-ui, sans-serif;
@@ -1331,6 +1471,10 @@
     --kit-intro: intro-all-sides;
     --kit-intro-duration: 1s;
     --kit-intro-gap: 120ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -1367,6 +1511,10 @@
     --kit-intro: intro-all-deal;
     --kit-intro-duration: 0.7s;
     --kit-intro-gap: 80ms;
+    --motion-ease: linear( 0, 0.066 4.5%, 0.221 9.1%, 0.413 13.6%, 0.604 18.2%, 0.771 22.7%, 0.904 27.3%, 0.998 31.8%, 1.057 36.4%, 1.087 40.9%, 1.095 45.5%, 1.088 50%, 1.073 54.5%, 1.055 59.1%, 1.037 63.6%, 1.021 68.2%, 1.009 72.7%, 1 77.3%, 0.994 81.8%, 0.992 86.4%, 0.991 90.9%, 0.992 95.5%, 1 );
+    --motion-tempo: 1.6;
+    --ease-spring: linear( 0, 0.094 4.5%, 0.311 9.1%, 0.567 13.6%, 0.802 18.2%, 0.983 22.7%, 1.099 27.3%, 1.154 31.8%, 1.161 36.4%, 1.138 40.9%, 1.099 45.5%, 1.057 50%, 1.022 54.5%, 0.995 59.1%, 0.98 63.6%, 0.974 68.2%, 0.975 72.7%, 0.979 77.3%, 0.986 81.8%, 0.993 86.4%, 0.998 90.9%, 1.002 95.5%, 1 );
+    --ease-spring-soft: linear( 0, 0.049 4.5%, 0.164 9.1%, 0.312 13.6%, 0.466 18.2%, 0.61 22.7%, 0.735 27.3%, 0.836 31.8%, 0.914 36.4%, 0.971 40.9%, 1.009 45.5%, 1.031 50%, 1.043 54.5%, 1.046 59.1%, 1.044 63.6%, 1.039 68.2%, 1.032 72.7%, 1.025 77.3%, 1.018 81.8%, 1.012 86.4%, 1.008 90.9%, 1.004 95.5%, 1 );
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -1403,6 +1551,10 @@
     --kit-intro: intro-all-pop;
     --kit-intro-duration: 0.8s;
     --kit-intro-gap: 100ms;
+    --motion-ease: linear( 0, 0.066 4.5%, 0.221 9.1%, 0.413 13.6%, 0.604 18.2%, 0.771 22.7%, 0.904 27.3%, 0.998 31.8%, 1.057 36.4%, 1.087 40.9%, 1.095 45.5%, 1.088 50%, 1.073 54.5%, 1.055 59.1%, 1.037 63.6%, 1.021 68.2%, 1.009 72.7%, 1 77.3%, 0.994 81.8%, 0.992 86.4%, 0.991 90.9%, 0.992 95.5%, 1 );
+    --motion-tempo: 1.6;
+    --ease-spring: linear( 0, 0.094 4.5%, 0.311 9.1%, 0.567 13.6%, 0.802 18.2%, 0.983 22.7%, 1.099 27.3%, 1.154 31.8%, 1.161 36.4%, 1.138 40.9%, 1.099 45.5%, 1.057 50%, 1.022 54.5%, 0.995 59.1%, 0.98 63.6%, 0.974 68.2%, 0.975 72.7%, 0.979 77.3%, 0.986 81.8%, 0.993 86.4%, 0.998 90.9%, 1.002 95.5%, 1 );
+    --ease-spring-soft: linear( 0, 0.049 4.5%, 0.164 9.1%, 0.312 13.6%, 0.466 18.2%, 0.61 22.7%, 0.735 27.3%, 0.836 31.8%, 0.914 36.4%, 0.971 40.9%, 1.009 45.5%, 1.031 50%, 1.043 54.5%, 1.046 59.1%, 1.044 63.6%, 1.039 68.2%, 1.032 72.7%, 1.025 77.3%, 1.018 81.8%, 1.012 86.4%, 1.008 90.9%, 1.004 95.5%, 1 );
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, ui-serif, Georgia, serif;
@@ -1443,6 +1595,10 @@
     --kit-intro: intro-all-snap;
     --kit-intro-duration: 0.5s;
     --kit-intro-gap: 50ms;
+    --motion-ease: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --motion-tempo: 0.65;
+    --ease-spring: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --ease-spring-soft: cubic-bezier(0.1, 0.9, 0.2, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Space Grotesk Variable', 'Avenir Next', Avenir, Montserrat, Corbel, 'URW Gothic', sans-serif;
@@ -1483,6 +1639,10 @@
     --kit-intro: intro-all-focus;
     --kit-intro-duration: 1s;
     --kit-intro-gap: 120ms;
+    --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --motion-tempo: 1.5;
+    --ease-spring: cubic-bezier(0.33, 1, 0.68, 1);
+    --ease-spring-soft: cubic-bezier(0.33, 1, 0.68, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: initial;
@@ -1519,6 +1679,10 @@
     --kit-intro: intro-all-pop;
     --kit-intro-duration: 0.9s;
     --kit-intro-gap: 100ms;
+    --motion-ease: linear( 0, 0.066 4.5%, 0.221 9.1%, 0.413 13.6%, 0.604 18.2%, 0.771 22.7%, 0.904 27.3%, 0.998 31.8%, 1.057 36.4%, 1.087 40.9%, 1.095 45.5%, 1.088 50%, 1.073 54.5%, 1.055 59.1%, 1.037 63.6%, 1.021 68.2%, 1.009 72.7%, 1 77.3%, 0.994 81.8%, 0.992 86.4%, 0.991 90.9%, 0.992 95.5%, 1 );
+    --motion-tempo: 1.6;
+    --ease-spring: linear( 0, 0.094 4.5%, 0.311 9.1%, 0.567 13.6%, 0.802 18.2%, 0.983 22.7%, 1.099 27.3%, 1.154 31.8%, 1.161 36.4%, 1.138 40.9%, 1.099 45.5%, 1.057 50%, 1.022 54.5%, 0.995 59.1%, 0.98 63.6%, 0.974 68.2%, 0.975 72.7%, 0.979 77.3%, 0.986 81.8%, 0.993 86.4%, 0.998 90.9%, 1.002 95.5%, 1 );
+    --ease-spring-soft: linear( 0, 0.049 4.5%, 0.164 9.1%, 0.312 13.6%, 0.466 18.2%, 0.61 22.7%, 0.735 27.3%, 0.836 31.8%, 0.914 36.4%, 0.971 40.9%, 1.009 45.5%, 1.031 50%, 1.043 54.5%, 1.046 59.1%, 1.044 63.6%, 1.039 68.2%, 1.032 72.7%, 1.025 77.3%, 1.018 81.8%, 1.012 86.4%, 1.008 90.9%, 1.004 95.5%, 1 );
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Bricolage Grotesque Variable', 'Avenir Next', Avenir, 'Segoe UI', system-ui, sans-serif;
@@ -1559,6 +1723,10 @@
     --kit-intro: intro-all-sides;
     --kit-intro-duration: 0.5s;
     --kit-intro-gap: 60ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Space Grotesk Variable', 'Avenir Next', Avenir, Montserrat, Corbel, 'URW Gothic', sans-serif;
@@ -1599,6 +1767,10 @@
     --kit-intro: intro-all-deal;
     --kit-intro-duration: 0.6s;
     --kit-intro-gap: 70ms;
+    --motion-ease: linear( 0, 0.066 4.5%, 0.221 9.1%, 0.413 13.6%, 0.604 18.2%, 0.771 22.7%, 0.904 27.3%, 0.998 31.8%, 1.057 36.4%, 1.087 40.9%, 1.095 45.5%, 1.088 50%, 1.073 54.5%, 1.055 59.1%, 1.037 63.6%, 1.021 68.2%, 1.009 72.7%, 1 77.3%, 0.994 81.8%, 0.992 86.4%, 0.991 90.9%, 0.992 95.5%, 1 );
+    --motion-tempo: 1.6;
+    --ease-spring: linear( 0, 0.094 4.5%, 0.311 9.1%, 0.567 13.6%, 0.802 18.2%, 0.983 22.7%, 1.099 27.3%, 1.154 31.8%, 1.161 36.4%, 1.138 40.9%, 1.099 45.5%, 1.057 50%, 1.022 54.5%, 0.995 59.1%, 0.98 63.6%, 0.974 68.2%, 0.975 72.7%, 0.979 77.3%, 0.986 81.8%, 0.993 86.4%, 0.998 90.9%, 1.002 95.5%, 1 );
+    --ease-spring-soft: linear( 0, 0.049 4.5%, 0.164 9.1%, 0.312 13.6%, 0.466 18.2%, 0.61 22.7%, 0.735 27.3%, 0.836 31.8%, 0.914 36.4%, 0.971 40.9%, 1.009 45.5%, 1.031 50%, 1.043 54.5%, 1.046 59.1%, 1.044 63.6%, 1.039 68.2%, 1.032 72.7%, 1.025 77.3%, 1.018 81.8%, 1.012 86.4%, 1.008 90.9%, 1.004 95.5%, 1 );
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, ui-serif, Georgia, serif;
@@ -1635,6 +1807,10 @@
     --kit-intro: intro-all-snap;
     --kit-intro-duration: 0.4s;
     --kit-intro-gap: 50ms;
+    --motion-ease: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --motion-tempo: 0.65;
+    --ease-spring: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --ease-spring-soft: cubic-bezier(0.1, 0.9, 0.2, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Space Grotesk Variable', 'Avenir Next', Avenir, Montserrat, Corbel, 'URW Gothic', sans-serif;
@@ -1675,6 +1851,10 @@
     --kit-intro: intro-all-pop;
     --kit-intro-duration: 0.6s;
     --kit-intro-gap: 60ms;
+    --motion-ease: linear( 0, 0.066 4.5%, 0.221 9.1%, 0.413 13.6%, 0.604 18.2%, 0.771 22.7%, 0.904 27.3%, 0.998 31.8%, 1.057 36.4%, 1.087 40.9%, 1.095 45.5%, 1.088 50%, 1.073 54.5%, 1.055 59.1%, 1.037 63.6%, 1.021 68.2%, 1.009 72.7%, 1 77.3%, 0.994 81.8%, 0.992 86.4%, 0.991 90.9%, 0.992 95.5%, 1 );
+    --motion-tempo: 1.6;
+    --ease-spring: linear( 0, 0.094 4.5%, 0.311 9.1%, 0.567 13.6%, 0.802 18.2%, 0.983 22.7%, 1.099 27.3%, 1.154 31.8%, 1.161 36.4%, 1.138 40.9%, 1.099 45.5%, 1.057 50%, 1.022 54.5%, 0.995 59.1%, 0.98 63.6%, 0.974 68.2%, 0.975 72.7%, 0.979 77.3%, 0.986 81.8%, 0.993 86.4%, 0.998 90.9%, 1.002 95.5%, 1 );
+    --ease-spring-soft: linear( 0, 0.049 4.5%, 0.164 9.1%, 0.312 13.6%, 0.466 18.2%, 0.61 22.7%, 0.735 27.3%, 0.836 31.8%, 0.914 36.4%, 0.971 40.9%, 1.009 45.5%, 1.031 50%, 1.043 54.5%, 1.046 59.1%, 1.044 63.6%, 1.039 68.2%, 1.032 72.7%, 1.025 77.3%, 1.018 81.8%, 1.012 86.4%, 1.008 90.9%, 1.004 95.5%, 1 );
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Unbounded Variable', 'Arial Black', 'Avenir Next Heavy', system-ui, sans-serif;
@@ -1712,6 +1892,10 @@
     --kit-intro: intro-all-unfold;
     --kit-intro-duration: 0.8s;
     --kit-intro-gap: 90ms;
+    --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --motion-tempo: 1.5;
+    --ease-spring: cubic-bezier(0.33, 1, 0.68, 1);
+    --ease-spring-soft: cubic-bezier(0.33, 1, 0.68, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, ui-serif, Georgia, serif;
@@ -1748,6 +1932,10 @@
     --kit-intro: intro-all-focus;
     --kit-intro-duration: 1.2s;
     --kit-intro-gap: 130ms;
+    --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --motion-tempo: 1.5;
+    --ease-spring: cubic-bezier(0.33, 1, 0.68, 1);
+    --ease-spring-soft: cubic-bezier(0.33, 1, 0.68, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, ui-serif, Georgia, serif;
@@ -1784,6 +1972,10 @@
     --kit-intro: intro-all-deal;
     --kit-intro-duration: 0.5s;
     --kit-intro-gap: 60ms;
+    --motion-ease: linear( 0, 0.066 4.5%, 0.221 9.1%, 0.413 13.6%, 0.604 18.2%, 0.771 22.7%, 0.904 27.3%, 0.998 31.8%, 1.057 36.4%, 1.087 40.9%, 1.095 45.5%, 1.088 50%, 1.073 54.5%, 1.055 59.1%, 1.037 63.6%, 1.021 68.2%, 1.009 72.7%, 1 77.3%, 0.994 81.8%, 0.992 86.4%, 0.991 90.9%, 0.992 95.5%, 1 );
+    --motion-tempo: 1.6;
+    --ease-spring: linear( 0, 0.094 4.5%, 0.311 9.1%, 0.567 13.6%, 0.802 18.2%, 0.983 22.7%, 1.099 27.3%, 1.154 31.8%, 1.161 36.4%, 1.138 40.9%, 1.099 45.5%, 1.057 50%, 1.022 54.5%, 0.995 59.1%, 0.98 63.6%, 0.974 68.2%, 0.975 72.7%, 0.979 77.3%, 0.986 81.8%, 0.993 86.4%, 0.998 90.9%, 1.002 95.5%, 1 );
+    --ease-spring-soft: linear( 0, 0.049 4.5%, 0.164 9.1%, 0.312 13.6%, 0.466 18.2%, 0.61 22.7%, 0.735 27.3%, 0.836 31.8%, 0.914 36.4%, 0.971 40.9%, 1.009 45.5%, 1.031 50%, 1.043 54.5%, 1.046 59.1%, 1.044 63.6%, 1.039 68.2%, 1.032 72.7%, 1.025 77.3%, 1.018 81.8%, 1.012 86.4%, 1.008 90.9%, 1.004 95.5%, 1 );
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: Tahoma, Verdana, 'DejaVu Sans', sans-serif;
@@ -1821,6 +2013,10 @@
     --kit-intro: intro-all-pop;
     --kit-intro-duration: 0.7s;
     --kit-intro-gap: 90ms;
+    --motion-ease: linear( 0, 0.066 4.5%, 0.221 9.1%, 0.413 13.6%, 0.604 18.2%, 0.771 22.7%, 0.904 27.3%, 0.998 31.8%, 1.057 36.4%, 1.087 40.9%, 1.095 45.5%, 1.088 50%, 1.073 54.5%, 1.055 59.1%, 1.037 63.6%, 1.021 68.2%, 1.009 72.7%, 1 77.3%, 0.994 81.8%, 0.992 86.4%, 0.991 90.9%, 0.992 95.5%, 1 );
+    --motion-tempo: 1.6;
+    --ease-spring: linear( 0, 0.094 4.5%, 0.311 9.1%, 0.567 13.6%, 0.802 18.2%, 0.983 22.7%, 1.099 27.3%, 1.154 31.8%, 1.161 36.4%, 1.138 40.9%, 1.099 45.5%, 1.057 50%, 1.022 54.5%, 0.995 59.1%, 0.98 63.6%, 0.974 68.2%, 0.975 72.7%, 0.979 77.3%, 0.986 81.8%, 0.993 86.4%, 0.998 90.9%, 1.002 95.5%, 1 );
+    --ease-spring-soft: linear( 0, 0.049 4.5%, 0.164 9.1%, 0.312 13.6%, 0.466 18.2%, 0.61 22.7%, 0.735 27.3%, 0.836 31.8%, 0.914 36.4%, 0.971 40.9%, 1.009 45.5%, 1.031 50%, 1.043 54.5%, 1.046 59.1%, 1.044 63.6%, 1.039 68.2%, 1.032 72.7%, 1.025 77.3%, 1.018 81.8%, 1.012 86.4%, 1.008 90.9%, 1.004 95.5%, 1 );
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Bricolage Grotesque Variable', 'Avenir Next', Avenir, 'Segoe UI', system-ui, sans-serif;
@@ -1857,6 +2053,10 @@
     --kit-intro: intro-all-rise;
     --kit-intro-duration: 0.7s;
     --kit-intro-gap: 80ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Bricolage Grotesque Variable', 'Avenir Next', Avenir, 'Segoe UI', system-ui, sans-serif;
@@ -1893,6 +2093,10 @@
     --kit-intro: intro-all-deal;
     --kit-intro-duration: 0.8s;
     --kit-intro-gap: 100ms;
+    --motion-ease: linear( 0, 0.066 4.5%, 0.221 9.1%, 0.413 13.6%, 0.604 18.2%, 0.771 22.7%, 0.904 27.3%, 0.998 31.8%, 1.057 36.4%, 1.087 40.9%, 1.095 45.5%, 1.088 50%, 1.073 54.5%, 1.055 59.1%, 1.037 63.6%, 1.021 68.2%, 1.009 72.7%, 1 77.3%, 0.994 81.8%, 0.992 86.4%, 0.991 90.9%, 0.992 95.5%, 1 );
+    --motion-tempo: 1.6;
+    --ease-spring: linear( 0, 0.094 4.5%, 0.311 9.1%, 0.567 13.6%, 0.802 18.2%, 0.983 22.7%, 1.099 27.3%, 1.154 31.8%, 1.161 36.4%, 1.138 40.9%, 1.099 45.5%, 1.057 50%, 1.022 54.5%, 0.995 59.1%, 0.98 63.6%, 0.974 68.2%, 0.975 72.7%, 0.979 77.3%, 0.986 81.8%, 0.993 86.4%, 0.998 90.9%, 1.002 95.5%, 1 );
+    --ease-spring-soft: linear( 0, 0.049 4.5%, 0.164 9.1%, 0.312 13.6%, 0.466 18.2%, 0.61 22.7%, 0.735 27.3%, 0.836 31.8%, 0.914 36.4%, 0.971 40.9%, 1.009 45.5%, 1.031 50%, 1.043 54.5%, 1.046 59.1%, 1.044 63.6%, 1.039 68.2%, 1.032 72.7%, 1.025 77.3%, 1.018 81.8%, 1.012 86.4%, 1.008 90.9%, 1.004 95.5%, 1 );
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, ui-serif, Georgia, serif;
@@ -1929,6 +2133,10 @@
     --kit-intro: intro-all-pop;
     --kit-intro-duration: 0.75s;
     --kit-intro-gap: 80ms;
+    --motion-ease: linear( 0, 0.066 4.5%, 0.221 9.1%, 0.413 13.6%, 0.604 18.2%, 0.771 22.7%, 0.904 27.3%, 0.998 31.8%, 1.057 36.4%, 1.087 40.9%, 1.095 45.5%, 1.088 50%, 1.073 54.5%, 1.055 59.1%, 1.037 63.6%, 1.021 68.2%, 1.009 72.7%, 1 77.3%, 0.994 81.8%, 0.992 86.4%, 0.991 90.9%, 0.992 95.5%, 1 );
+    --motion-tempo: 1.6;
+    --ease-spring: linear( 0, 0.094 4.5%, 0.311 9.1%, 0.567 13.6%, 0.802 18.2%, 0.983 22.7%, 1.099 27.3%, 1.154 31.8%, 1.161 36.4%, 1.138 40.9%, 1.099 45.5%, 1.057 50%, 1.022 54.5%, 0.995 59.1%, 0.98 63.6%, 0.974 68.2%, 0.975 72.7%, 0.979 77.3%, 0.986 81.8%, 0.993 86.4%, 0.998 90.9%, 1.002 95.5%, 1 );
+    --ease-spring-soft: linear( 0, 0.049 4.5%, 0.164 9.1%, 0.312 13.6%, 0.466 18.2%, 0.61 22.7%, 0.735 27.3%, 0.836 31.8%, 0.914 36.4%, 0.971 40.9%, 1.009 45.5%, 1.031 50%, 1.043 54.5%, 1.046 59.1%, 1.044 63.6%, 1.039 68.2%, 1.032 72.7%, 1.025 77.3%, 1.018 81.8%, 1.012 86.4%, 1.008 90.9%, 1.004 95.5%, 1 );
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Bricolage Grotesque Variable', 'Avenir Next', Avenir, 'Segoe UI', system-ui, sans-serif;
@@ -1965,11 +2173,108 @@
     --kit-intro: intro-all-sides;
     --kit-intro-duration: 0.65s;
     --kit-intro-gap: 70ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
     background-color: var(--background);
     color: var(--foreground);
     --kit-heading: 'Space Grotesk Variable', 'Avenir Next', Avenir, Montserrat, Corbel, 'URW Gothic', sans-serif;
 
     & .font-heading {
         font-family: var(--kit-heading, var(--font-heading));
+    }
+}
+
+@utility kit-gantry {
+    --background: oklch(0.200 0.002 106.6);
+    --foreground: oklch(0.911 0.007 80.7);
+    --card: oklch(0.256 0.002 106.5);
+    --card-foreground: oklch(0.911 0.007 80.7);
+    --popover: oklch(0.256 0.002 106.5);
+    --popover-foreground: oklch(0.911 0.007 80.7);
+    --primary: oklch(0.776 0.158 58.6);
+    --primary-foreground: oklch(0.200 0.002 106.6);
+    --primary-text: oklch(0.776 0.158 58.6);
+    --action: oklch(0.776 0.158 58.6);
+    --action-foreground: oklch(0.200 0.002 106.6);
+    --secondary: oklch(0.892 0.009 84.6);
+    --secondary-foreground: oklch(0.200 0.002 106.6);
+    --muted: oklch(0.300 0.004 106.6);
+    --muted-foreground: oklch(0.739 0.011 81.8);
+    --accent: oklch(0.892 0.009 84.6);
+    --accent-foreground: oklch(0.200 0.002 106.6);
+    --destructive: oklch(0.72 0.19 25);
+    --destructive-foreground: oklch(0.15 0 0);
+    --border: oklch(1 0 0 / 0.14);
+    --input: oklch(0.536 0.004 67.7);
+    --ring: oklch(0.776 0.158 58.6);
+    --radius: 0rem;
+    --kit-intro: intro-all-snap;
+    --kit-intro-duration: 0.5s;
+    --kit-intro-gap: 70ms;
+    --motion-ease: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --motion-tempo: 0.65;
+    --ease-spring: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --ease-spring-soft: cubic-bezier(0.1, 0.9, 0.2, 1);
+    background-color: var(--background);
+    color: var(--foreground);
+    --kit-heading: 'Oxanium Variable', Eurostile, 'Bank Gothic', Bahnschrift, ui-sans-serif, system-ui, sans-serif;
+
+    & .font-heading {
+        font-family: var(--kit-heading, var(--font-heading));
+    }
+}
+
+@utility kit-plaster {
+    --background: oklch(0.892 0.009 84.6);
+    --foreground: oklch(0.200 0.002 106.6);
+    --card: oklch(0.239 0.002 106.5);
+    --card-foreground: oklch(0.926 0.007 80.7);
+    --popover: oklch(0.239 0.002 106.5);
+    --popover-foreground: oklch(0.926 0.007 80.7);
+    --primary: oklch(0.776 0.158 58.6);
+    --primary-foreground: oklch(0.200 0.002 106.6);
+    --primary-text: oklch(0.463 0.118 52.8);
+    --action: oklch(0.776 0.158 58.6);
+    --action-foreground: oklch(0.200 0.002 106.6);
+    --secondary: oklch(0.844 0.012 79.8);
+    --secondary-foreground: oklch(0.200 0.002 106.6);
+    --muted: oklch(0.844 0.012 79.8);
+    --muted-foreground: oklch(0.429 0.009 80.7);
+    --accent: oklch(0.844 0.012 79.8);
+    --accent-foreground: oklch(0.200 0.002 106.6);
+    --destructive: oklch(0.70 0.19 25);
+    --destructive-foreground: oklch(0.15 0 0);
+    --border: oklch(0.771 0.014 82.4);
+    --input: oklch(0.577 0.013 84.6);
+    --ring: oklch(0.776 0.158 58.6);
+    --radius: 0rem;
+    --kit-intro: intro-all-sides;
+    --kit-intro-duration: 0.6s;
+    --kit-intro-gap: 70ms;
+    --motion-ease: var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+    --motion-tempo: 1;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.45, 1.15, 0.55, 1);
+    background-color: var(--background);
+    color: var(--foreground);
+    --kit-heading: 'Oxanium Variable', Eurostile, 'Bank Gothic', Bahnschrift, ui-sans-serif, system-ui, sans-serif;
+
+    & .font-heading {
+        font-family: var(--kit-heading, var(--font-heading));
+    }
+
+    & .text-primary {
+        color: var(--primary-text);
+    }
+
+    & :where(.bg-card, [data-slot='card']) {
+        --foreground: oklch(0.926 0.007 80.7);
+        --muted-foreground: oklch(0.746 0.011 81.8);
+        --primary-text: oklch(0.776 0.158 58.6);
+        --muted: oklch(0.308 0.004 106.6);
+        --border: oklch(0.528 0.005 91.5);
+        --input: oklch(0.528 0.005 91.5);
     }
 }

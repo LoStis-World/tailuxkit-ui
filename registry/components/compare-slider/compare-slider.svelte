@@ -8,6 +8,7 @@
     > & {
         value?: number;
         orientation?: 'horizontal' | 'vertical';
+        edge?: 'straight' | 'wave';
         label?: string;
         beforeLabel?: string;
         afterLabel?: string;
@@ -23,6 +24,7 @@
         ref = $bindable(null),
         value = $bindable(50),
         orientation = 'horizontal',
+        edge = 'straight',
         label = 'Compare before and after',
         beforeLabel = 'Before',
         afterLabel = 'After',
@@ -37,6 +39,7 @@
     bind:this={ref}
     data-tlxk="compare-slider"
     data-orientation={orientation}
+    data-edge={edge}
     style:--compare="{value}%"
     {...restProps}
     class={cn(
@@ -50,6 +53,7 @@
         {@render after()}
     </div>
     <div
+        data-tlxk="compare-slider-before"
         class="absolute inset-0 [clip-path:inset(0_calc(100%-var(--compare))_0_0)] *:size-full *:object-cover group-data-[orientation=vertical]/compare:[clip-path:inset(0_0_calc(100%-var(--compare))_0)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
     >
         {@render before()}
@@ -69,6 +73,7 @@
     />
 
     <div
+        data-tlxk="compare-slider-handle"
         aria-hidden="true"
         class="pointer-events-none absolute inset-y-0 left-(--compare) z-20 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_0_1px_oklch(0_0_0/0.15)] peer-focus-visible:*:ring-4 group-data-[orientation=vertical]/compare:inset-x-0 group-data-[orientation=vertical]/compare:top-(--compare) group-data-[orientation=vertical]/compare:bottom-auto group-data-[orientation=vertical]/compare:h-0.5 group-data-[orientation=vertical]/compare:w-auto group-data-[orientation=vertical]/compare:translate-x-0 group-data-[orientation=vertical]/compare:-translate-y-1/2"
     >

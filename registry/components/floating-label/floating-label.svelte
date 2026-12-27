@@ -47,7 +47,7 @@
     />
     <label
         for={inputId}
-        class="pointer-events-none absolute start-4 top-4 text-sm leading-6 text-muted-foreground transition-[top,font-size,line-height] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] peer-focus:top-2 peer-focus:text-xs peer-focus:leading-4 peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:leading-4 peer-user-invalid:text-destructive motion-reduce:transition-none"
+        class="pointer-events-none absolute start-4 top-4 text-sm leading-6 text-muted-foreground transition-[top,font-size,line-height] duration-[calc(200ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] peer-focus:top-2 peer-focus:text-xs peer-focus:leading-4 peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:leading-4 peer-user-invalid:text-destructive motion-reduce:transition-none"
     >
         {label}
     </label>

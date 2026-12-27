@@ -79,7 +79,7 @@
             <span
                 aria-hidden="true"
                 data-tlxk="header-notch-cut"
-                class="pointer-events-none absolute top-0 left-[anchor(--header-notch_left,50%)] hidden h-3.5 w-[anchor-size(--header-notch_width,0px)] rounded-b-[0.375rem] bg-background opacity-0 group-has-[a:is(:hover,:focus-visible,[aria-current=page])]/nav:opacity-100 before:absolute before:top-0 before:right-[calc(100%-0.5px)] before:size-2 before:bg-[radial-gradient(circle_0.5rem_at_0_100%,transparent_calc(100%-0.5px),var(--background))] after:absolute after:top-0 after:left-[calc(100%-0.5px)] after:size-2 after:bg-[radial-gradient(circle_0.5rem_at_100%_100%,transparent_calc(100%-0.5px),var(--background))] supports-[left:anchor(--a_left)]:block motion-safe:transition-[left,width,opacity] motion-safe:duration-400 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]"
+                class="pointer-events-none absolute top-0 left-[anchor(--header-notch_left,50%)] hidden h-3.5 w-[anchor-size(--header-notch_width,0px)] rounded-b-[0.375rem] bg-background opacity-0 group-has-[a:is(:hover,:focus-visible,[aria-current=page])]/nav:opacity-100 before:absolute before:top-0 before:right-[calc(100%-0.5px)] before:size-2 before:bg-[radial-gradient(circle_0.5rem_at_0_100%,transparent_calc(100%-0.5px),var(--background))] after:absolute after:top-0 after:left-[calc(100%-0.5px)] after:size-2 after:bg-[radial-gradient(circle_0.5rem_at_100%_100%,transparent_calc(100%-0.5px),var(--background))] supports-[left:anchor(--a_left)]:block motion-safe:transition-[left,width,opacity] motion-safe:duration-[calc(400ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))]"
             ></span>
             {#each links as link (link.href + link.label)}
                 <a
@@ -91,13 +91,13 @@
                         class="block h-[1lh] overflow-clip rounded-sm outline-offset-4 outline-ring group-focus-visible/link:outline-2"
                     >
                         <span
-                            class="block motion-safe:duration-400 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:transition-[translate] motion-safe:group-hover/link:-translate-y-full motion-safe:group-focus-visible/link:-translate-y-full"
+                            class="block motion-safe:duration-[calc(400ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-safe:transition-[translate] motion-safe:group-hover/link:-translate-y-full motion-safe:group-focus-visible/link:-translate-y-full"
                         >
                             {link.label}
                         </span>
                         <span
                             aria-hidden="true"
-                            class="block motion-safe:duration-400 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:transition-[translate] motion-safe:group-hover/link:-translate-y-full motion-safe:group-focus-visible/link:-translate-y-full"
+                            class="block motion-safe:duration-[calc(400ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-safe:transition-[translate] motion-safe:group-hover/link:-translate-y-full motion-safe:group-focus-visible/link:-translate-y-full"
                         >
                             {link.label}
                         </span>
@@ -123,7 +123,7 @@
             </div>
 
             <details
-                class="details-content:overflow-clip motion-safe:details-content:transition-[content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-250 md:hidden"
+                class="group/menu motion-safe:details-content:transition-[content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-[calc(150ms*var(--motion-tempo,1))] md:hidden"
             >
                 <summary
                     class="grid size-10 list-none place-items-center rounded-xl bg-background outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
@@ -146,7 +146,7 @@
 
                 <nav
                     aria-label="Primary"
-                    class="absolute inset-x-0 top-full mt-2 flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain gap-1 rounded-[calc(var(--radius)*2)] border bg-background p-2 text-sm font-medium shadow-lg"
+                    class="absolute inset-x-0 top-full mt-2 flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain gap-1 rounded-[calc(var(--radius)*2)] border bg-background p-2 text-sm font-medium shadow-lg group-not-open/menu:-translate-y-1 group-not-open/menu:opacity-0 motion-safe:transition-[translate,opacity] motion-safe:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-safe:group-open/menu:duration-[calc(250ms*var(--motion-tempo,1))] motion-safe:group-open/menu:starting:-translate-y-1 motion-safe:group-open/menu:starting:opacity-0"
                 >
                     {#each links as link (link.href + link.label)}
                         <a

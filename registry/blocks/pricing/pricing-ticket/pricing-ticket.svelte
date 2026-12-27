@@ -122,7 +122,7 @@
                     data-tlxk="pricing-ticket-stub"
                     href={ticket.href}
                     class={cn(
-                        'ticket flex origin-top-left items-center justify-between gap-4 rounded-b-[calc(var(--radius)*2)] border-t-2 border-dashed border-current/40 p-6 font-semibold underline-offset-4 outline-none [--ticket-y:0%] focus-visible:underline focus-visible:decoration-2 sm:px-8 motion-safe:transition-[translate,rotate] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:focus-visible:translate-y-2 motion-safe:focus-visible:rotate-3 motion-safe:hover:translate-y-2 motion-safe:hover:rotate-3',
+                        'ticket flex origin-top-left items-center justify-between gap-4 rounded-b-[calc(var(--radius)*2)] border-t-2 border-dashed border-current/40 p-6 font-semibold underline-offset-4 outline-none [--ticket-y:0%] focus-visible:underline focus-visible:decoration-2 sm:px-8 motion-safe:transition-[translate,rotate] motion-safe:duration-[calc(300ms*var(--motion-tempo,1))] motion-safe:ease-[var(--ease-spring,cubic-bezier(0.34,1.56,0.64,1))] motion-safe:focus-visible:translate-y-2 motion-safe:focus-visible:rotate-3 motion-safe:hover:translate-y-2 motion-safe:hover:rotate-3',
                         tones[i % tones.length],
                     )}
                 >

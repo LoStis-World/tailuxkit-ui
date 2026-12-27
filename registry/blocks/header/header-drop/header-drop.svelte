@@ -119,7 +119,7 @@
 >
     <div
         bind:this={page}
-        class="min-h-dvh origin-[50%_calc(var(--drop-top,0px)+50dvh)] bg-background [clip-path:inset(0_round_0)] motion-safe:transition-[scale,translate,clip-path] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-has-[dialog[open]]/drop:translate-y-[45dvh] motion-safe:group-has-[dialog[open]]/drop:scale-[0.6] motion-safe:group-has-[dialog[open]]/drop:[clip-path:inset(var(--drop-top,0px)_0_calc(100%-var(--drop-top,0px)-100dvh)_0_round_2.5rem)] sm:motion-safe:group-has-[dialog[open]]/drop:translate-y-[36dvh]"
+        class="min-h-dvh origin-[50%_calc(var(--drop-top,0px)+50dvh)] bg-background [clip-path:inset(0_round_0)] motion-safe:transition-[scale,translate,clip-path] motion-safe:duration-700 motion-safe:ease-[var(--ease-snap,cubic-bezier(0.22,1,0.36,1))] motion-safe:group-has-[dialog[open]]/drop:translate-y-[45dvh] motion-safe:group-has-[dialog[open]]/drop:scale-[0.6] motion-safe:group-has-[dialog[open]]/drop:[clip-path:inset(var(--drop-top,0px)_0_calc(100%-var(--drop-top,0px)-100dvh)_0_round_2.5rem)] sm:motion-safe:group-has-[dialog[open]]/drop:translate-y-[36dvh]"
     >
         <header
             data-position={position}
@@ -237,7 +237,7 @@
                             style:--r={items.length - 1 - i}
                             class={cn(
                                 'relative flex items-center justify-between gap-4 rounded-[1rem] p-4 text-white focus-within:ring-[3px] focus-within:ring-ring/60 sm:aspect-4/5 sm:flex-col-reverse sm:items-start sm:p-5',
-                                'motion-safe:transition-[translate] motion-safe:delay-[calc(var(--r)*70ms)] sm:motion-safe:delay-[calc(var(--i)*70ms)] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:starting:-translate-y-[110dvh] motion-safe:group-not-open/sheet:-translate-y-[110dvh] motion-safe:group-not-open/sheet:delay-0 motion-safe:group-not-open/sheet:duration-500',
+                                'motion-safe:transition-[translate] motion-safe:delay-[calc(var(--r)*70ms)] sm:motion-safe:delay-[calc(var(--i)*70ms)] motion-safe:duration-700 motion-safe:ease-[var(--ease-snap,cubic-bezier(0.22,1,0.36,1))] motion-safe:starting:-translate-y-[110dvh] motion-safe:group-not-open/sheet:-translate-y-[110dvh] motion-safe:group-not-open/sheet:delay-0 motion-safe:group-not-open/sheet:duration-500',
                                 tones[i % tones.length],
                             )}
                         >

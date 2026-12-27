@@ -150,7 +150,7 @@
     <div class="relative isolate flex flex-col text-foreground">
         <div
             aria-hidden="true"
-            class="absolute inset-x-0 top-0 bottom-0 -z-10 bg-background motion-safe:transition-[inset,border-radius] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] group-has-[summary:hover]/reveal:inset-x-4 group-has-[summary:hover]/reveal:top-4 group-has-[summary:hover]/reveal:rounded-t-[calc(var(--radius)*2)] sm:group-has-[summary:hover]/reveal:inset-x-8"
+            class="absolute inset-x-0 top-0 bottom-0 -z-10 bg-background motion-safe:transition-[inset,border-radius] motion-safe:duration-500 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] group-has-[summary:hover]/reveal:inset-x-4 group-has-[summary:hover]/reveal:top-4 group-has-[summary:hover]/reveal:rounded-t-[calc(var(--radius)*2)] sm:group-has-[summary:hover]/reveal:inset-x-8"
         ></div>
         {#if children}
             {@render children()}

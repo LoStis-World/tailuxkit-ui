@@ -132,7 +132,7 @@
 
     <details
         {@attach dismiss}
-        class="group/push details-content:grid details-content:grid-rows-[0fr] open:details-content:grid-rows-[1fr] motion-safe:details-content:transition-[grid-template-rows,content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-500 motion-safe:details-content:ease-[cubic-bezier(0.22,1,0.36,1)]"
+        class="group/push details-content:grid details-content:grid-rows-[0fr] open:details-content:grid-rows-[1fr] motion-safe:details-content:transition-[grid-template-rows,content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-500 motion-safe:details-content:ease-[var(--ease-snap,cubic-bezier(0.22,1,0.36,1))]"
     >
         <summary
             class="absolute top-3 right-[max(1rem,calc((100%-72rem)/2+1rem))] flex h-10 cursor-pointer list-none items-center gap-2 rounded-full bg-background px-4 text-sm font-medium text-foreground transition-opacity outline-none hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-background/60 sm:right-[max(1.5rem,calc((100%-72rem)/2+1.5rem))] [&::-webkit-details-marker]:hidden"

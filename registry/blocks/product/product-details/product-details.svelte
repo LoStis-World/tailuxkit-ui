@@ -104,7 +104,7 @@
                     name="{uid}-details"
                     open={i === 0}
                     data-tlxk="product-details-section"
-                    class="group border-b"
+                    class="group border-b [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-[calc(200ms*var(--motion-tempo,1))] open:details-content:h-auto open:details-content:duration-[calc(300ms*var(--motion-tempo,1))] motion-reduce:details-content:transition-none"
                 >
                     <summary
                         class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"

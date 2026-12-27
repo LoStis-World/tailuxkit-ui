@@ -4,9 +4,9 @@
     import type { HTMLInputAttributes } from 'svelte/elements';
 
     const motion =
-        'motion-safe:transition-[translate,transform,rotate,scale,opacity,color,background-color,background-position,border-color,box-shadow,text-shadow] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.4,0,0.2,1)]';
+        'motion-safe:transition-[translate,transform,rotate,scale,opacity,color,background-color,background-position,border-color,box-shadow,text-shadow] motion-safe:duration-[calc(300ms*var(--motion-tempo,1))] motion-safe:ease-[cubic-bezier(0.4,0,0.2,1)]';
     const motionBefore =
-        'motion-safe:before:transition-[translate,transform,rotate,scale,opacity,color,background-color,background-position,border-color,box-shadow] motion-safe:before:duration-300 motion-safe:before:ease-[cubic-bezier(0.4,0,0.2,1)]';
+        'motion-safe:before:transition-[translate,transform,rotate,scale,opacity,color,background-color,background-position,border-color,box-shadow] motion-safe:before:duration-[calc(300ms*var(--motion-tempo,1))] motion-safe:before:ease-[cubic-bezier(0.4,0,0.2,1)]';
     const housing =
         'rounded-[1em] bg-(--switch-well) text-(--switch-unlit) shadow-[inset_0_0_0.25em_oklch(0_0_0/0.75)] before:absolute before:-inset-[0.12em] before:-z-1 before:rounded-[inherit] before:bg-linear-to-b before:from-(--switch-well) before:to-(--switch-metal-light)';
     const ringTrack =
@@ -74,10 +74,10 @@
                     track: ringTrack,
                     on: 'start-0 grid text-(--switch-lit)',
                     off: 'end-0 grid',
-                    thumb: `${ringThumb} motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] group-has-checked/switch:translate-x-[1em]`,
+                    thumb: `${ringThumb} motion-safe:ease-[var(--ease-spring,cubic-bezier(0.34,1.56,0.64,1))] group-has-checked/switch:translate-x-[1em]`,
                 },
                 neon: {
-                    track: 'w-[1.75em] rounded-[1em] bg-(--switch-well) shadow-[-0.04em_-0.04em_0.08em_oklch(0.36_0.01_286),0.05em_0.05em_0.1em_oklch(0_0_0/0.9),inset_0.04em_0.04em_0.04em_oklch(0.36_0.01_286/0.6),inset_-0.04em_-0.04em_0.04em_oklch(0.12_0.01_286)] before:absolute before:inset-[0.09em] before:rounded-[inherit] before:shadow-[inset_-0.08em_-0.08em_0.08em_oklch(0.34_0.01_286/0.7),inset_0.05em_0.08em_0.08em_oklch(0.1_0.01_286),0.02em_0.02em_0.04em_oklch(0.34_0.01_286/0.5)] after:absolute after:-inset-[0.04em] after:rounded-[1em] after:border-[calc(0.035em+1px)] after:border-transparent after:[background:linear-gradient(90deg,var(--switch-on),var(--switch-lit))_border-box] after:[mask:linear-gradient(#000_0_0)_padding-box_exclude,linear-gradient(#000_0_0)] after:[clip-path:inset(-0.2em_100%_-0.2em_-0.2em)] after:drop-shadow-[0_0_0.08em_var(--switch-on)] motion-safe:after:transition-[clip-path] motion-safe:after:duration-500 motion-safe:after:ease-[cubic-bezier(0.65,0,0.35,1)] group-has-checked/switch:after:[clip-path:inset(-0.2em)]',
+                    track: 'w-[1.75em] rounded-[1em] bg-(--switch-well) shadow-[-0.04em_-0.04em_0.08em_oklch(0.36_0.01_286),0.05em_0.05em_0.1em_oklch(0_0_0/0.9),inset_0.04em_0.04em_0.04em_oklch(0.36_0.01_286/0.6),inset_-0.04em_-0.04em_0.04em_oklch(0.12_0.01_286)] before:absolute before:inset-[0.09em] before:rounded-[inherit] before:shadow-[inset_-0.08em_-0.08em_0.08em_oklch(0.34_0.01_286/0.7),inset_0.05em_0.08em_0.08em_oklch(0.1_0.01_286),0.02em_0.02em_0.04em_oklch(0.34_0.01_286/0.5)] after:absolute after:-inset-[0.04em] after:rounded-[1em] after:border-[calc(0.035em+1px)] after:border-transparent after:[background:linear-gradient(90deg,var(--switch-on),var(--switch-lit))_border-box] after:[mask:linear-gradient(#000_0_0)_padding-box_exclude,linear-gradient(#000_0_0)] after:[clip-path:inset(-0.2em_100%_-0.2em_-0.2em)] after:drop-shadow-[0_0_0.08em_var(--switch-on)] motion-safe:after:transition-[clip-path] motion-safe:after:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:after:ease-[cubic-bezier(0.65,0,0.35,1)] group-has-checked/switch:after:[clip-path:inset(-0.2em)]',
                     thumb: `top-[0.14em] left-[0.14em] z-1 size-[0.72em] rounded-full bg-[oklch(0.22_0.01_286)] bg-[radial-gradient(88%_88%_at_50%_50%,oklch(0.27_0.01_286)_47%,transparent_50%),radial-gradient(88%_88%_at_47%_47%,oklch(0.82_0.01_286)_45%,transparent_50%),radial-gradient(65%_70%_at_40%_60%,oklch(0.27_0.01_286)_46%,transparent_50%)] shadow-[inset_-0.02em_-0.02em_0.02em_oklch(0.22_0.01_286),inset_-0.04em_-0.04em_0.02em_oklch(0.12_0.01_286),0.12em_0.06em_0.06em_oklch(0_0_0/0.8)] before:size-[0.22em] before:rounded-full before:border before:border-[oklch(0.36_0.01_286)] before:bg-(--switch-well) before:shadow-[inset_0_0_2px_oklch(0_0_0/0.8)] group-has-checked/switch:translate-x-[0.75em] group-has-checked/switch:before:bg-(--switch-lit) group-has-checked/switch:before:shadow-[0_0_0.25em_var(--switch-on)] ${motionBefore}`,
                 },
                 dimple: {

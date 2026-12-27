@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { onDestroy, type Snippet } from 'svelte';
+    import { onMount, type Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import { Button } from '@/components/ui/button';
     import { cn } from '@/lib/utils.js';
@@ -53,7 +53,7 @@
         live = buffer.slice();
     }
 
-    onDestroy(() => cancelAnimationFrame(frame));
+    onMount(() => () => cancelAnimationFrame(frame));
 
     const isEmpty = $derived(paths.length === 0 && live.length === 0);
     const interactive = $derived(!disabled && !readOnly);

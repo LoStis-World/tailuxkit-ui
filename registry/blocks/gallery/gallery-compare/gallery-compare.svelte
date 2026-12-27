@@ -22,6 +22,7 @@
         afterLabel?: string;
         label?: string;
         orientation?: 'horizontal' | 'vertical';
+        edge?: 'straight' | 'wave';
     };
 </script>
 
@@ -43,6 +44,7 @@
         afterLabel = 'After',
         label = 'Compare the living room before and after the renovation',
         orientation = 'horizontal',
+        edge = 'straight',
         class: className,
         ...restProps
     }: GalleryCompareProps = $props();
@@ -71,6 +73,7 @@
         {beforeLabel}
         {afterLabel}
         {orientation}
+        {edge}
         class="aspect-3/2"
     >
         {#snippet before()}

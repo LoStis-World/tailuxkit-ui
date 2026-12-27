@@ -19,7 +19,7 @@
     <Avatar.Root
         {size}
         aria-hidden="true"
-        class="ring-2 ring-background group-hover/person:-translate-y-1 group-hover/person:scale-115 group-focus-visible/person:-translate-y-1 group-focus-visible/person:scale-115 motion-safe:transition-[translate,scale] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+        class="ring-2 ring-background group-hover/person:-translate-y-1 group-hover/person:scale-115 group-focus-visible/person:-translate-y-1 group-focus-visible/person:scale-115 motion-safe:transition-[translate,scale] motion-safe:duration-[calc(300ms*var(--motion-tempo,1))] motion-safe:ease-[var(--ease-spring,cubic-bezier(0.34,1.56,0.64,1))]"
     >
         {#if person.image}
             <Avatar.Image src={person.image} alt="" />

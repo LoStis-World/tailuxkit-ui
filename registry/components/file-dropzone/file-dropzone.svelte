@@ -42,6 +42,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { collapseOut } from '@/lib/collapse-out.js';
     import { formatFileSize } from './format-file-size.js';
 
     const uid = $props.id();
@@ -101,6 +102,7 @@
     let dragging = $state(false);
     let errors = $state<string[]>([]);
     let message = $state('');
+    let removed = $state.raw<File>();
 
     function isAccepted(file: File) {
         if (!accept) {
@@ -175,6 +177,7 @@
     }
 
     function removeFile(file: File) {
+        removed = file;
         files = files.filter((known) => known !== file);
         errors = [];
         message = changeMessage(files);
@@ -247,7 +250,7 @@
 
 <div
     data-tlxk="file-dropzone"
-    class={cn('flex w-full flex-col gap-3', className)}
+    class={cn('flex w-full flex-col gap-2', className)}
 >
     <div
         data-dragging={dragging ? '' : undefined}
@@ -316,129 +319,126 @@
         {/if}
     </div>
 
-    {#if files.length}
-        <ul role="list" class="flex flex-col gap-2">
-            {#each files as file, index (file)}
-                {const state = $derived(states[index])}
-                <li
-                    data-tlxk="file-dropzone-file"
-                    data-status={typeof state === 'number'
-                        ? 'uploading'
-                        : state}
-                    style:--progress="{state === 'done'
-                        ? 100
-                        : typeof state === 'number'
-                          ? Math.min(100, Math.max(0, state))
-                          : 0}%"
-                    class="group/file relative isolate flex items-center gap-3 overflow-clip rounded-xl border p-2 before:absolute before:inset-0 before:-z-1 before:bg-primary/15 before:transition-[clip-path,opacity] before:duration-300 before:ease-out before:[clip-path:inset(0_calc(100%-var(--progress))_0_0)] data-[status=done]:before:opacity-0 data-[status=done]:before:delay-300 data-[status=error]:border-destructive/60 motion-safe:transition-[opacity,translate] motion-safe:duration-300 motion-safe:starting:-translate-y-1 motion-safe:starting:opacity-0"
+    <ul role={files.length ? 'list' : 'presentation'} class="contents">
+        {#each files as file, index (file)}
+            {const state = $derived(states[index])}
+            <li
+                out:collapseOut={{ skip: file !== removed }}
+                data-tlxk="file-dropzone-file"
+                data-status={typeof state === 'number' ? 'uploading' : state}
+                style:--progress="{state === 'done'
+                    ? 100
+                    : typeof state === 'number'
+                      ? Math.min(100, Math.max(0, state))
+                      : 0}%"
+                class="group/file relative isolate flex items-center gap-3 overflow-clip rounded-xl border p-2 before:absolute before:inset-0 before:-z-1 before:bg-primary/15 before:transition-[clip-path,opacity] before:duration-300 before:ease-out before:[clip-path:inset(0_calc(100%-var(--progress))_0_0)] data-[status=done]:before:opacity-0 data-[status=done]:before:delay-300 data-[status=error]:border-destructive/60 motion-safe:transition-[opacity,translate] motion-safe:duration-300 motion-safe:starting:-translate-y-1 motion-safe:starting:opacity-0"
+            >
+                <span
+                    aria-hidden="true"
+                    class="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg bg-muted text-[0.625rem] font-medium text-muted-foreground uppercase"
                 >
-                    <span
-                        aria-hidden="true"
-                        class="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg bg-muted text-[0.625rem] font-medium text-muted-foreground uppercase"
-                    >
-                        {#if file.type.startsWith('image/')}
-                            <img
-                                {@attach showPreview(file)}
-                                alt=""
-                                class="size-full object-cover"
-                            />
-                        {:else}
-                            {file.name.includes('.')
-                                ? file.name.split('.').pop()?.slice(0, 4)
-                                : ''}
+                    {#if file.type.startsWith('image/')}
+                        <img
+                            {@attach showPreview(file)}
+                            alt=""
+                            class="size-full object-cover"
+                        />
+                    {:else}
+                        {file.name.includes('.')
+                            ? file.name.split('.').pop()?.slice(0, 4)
+                            : ''}
+                    {/if}
+                </span>
+                <span class="flex min-w-0 flex-1 flex-col text-sm">
+                    <span class="truncate font-medium">{file.name}</span>
+                    <span class="text-muted-foreground tabular-nums">
+                        {formatFileSize(file.size)}
+                        {#if state !== undefined}
+                            <span aria-hidden="true">·</span>
+                            {#if typeof state === 'number'}
+                                <span
+                                    role="progressbar"
+                                    aria-label={file.name}
+                                    aria-valuenow={Math.round(state)}
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"
+                                    class="text-foreground"
+                                >
+                                    {statusLabel(state)}
+                                </span>
+                            {:else}
+                                <span
+                                    class="text-foreground group-data-[status=error]/file:text-destructive"
+                                >
+                                    {statusLabel(state)}
+                                </span>
+                            {/if}
                         {/if}
                     </span>
-                    <span class="flex min-w-0 flex-1 flex-col text-sm">
-                        <span class="truncate font-medium">{file.name}</span>
-                        <span class="text-muted-foreground tabular-nums">
-                            {formatFileSize(file.size)}
-                            {#if state !== undefined}
-                                <span aria-hidden="true">·</span>
-                                {#if typeof state === 'number'}
-                                    <span
-                                        role="progressbar"
-                                        aria-label={file.name}
-                                        aria-valuenow={Math.round(state)}
-                                        aria-valuemin="0"
-                                        aria-valuemax="100"
-                                        class="text-foreground"
-                                    >
-                                        {statusLabel(state)}
-                                    </span>
-                                {:else}
-                                    <span
-                                        class="text-foreground group-data-[status=error]/file:text-destructive"
-                                    >
-                                        {statusLabel(state)}
-                                    </span>
-                                {/if}
-                            {/if}
-                        </span>
-                    </span>
-                    {#if state === 'error' && onretry}
-                        <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            {disabled}
-                            onclick={() => onretry(file)}
-                        >
-                            {retryLabel}
-                            <span class="sr-only">{file.name}</span>
-                        </Button>
-                    {/if}
-                    {#if onedit && canEdit(file)}
-                        <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon"
-                            {disabled}
-                            aria-label={editLabel(file)}
-                            onclick={() => {
-                                const chosen = files.filter(canEdit);
-
-                                editFiles(chosen, chosen.indexOf(file));
-                            }}
-                        >
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.5"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    d="m13.5 6.5 4 4M4 20h4L18.5 9.5a2.8 2.8 0 0 0-4-4L4 16z"
-                                />
-                            </svg>
-                        </Button>
-                    {/if}
+                </span>
+                {#if state === 'error' && onretry}
+                    <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        {disabled}
+                        onclick={() => onretry(file)}
+                    >
+                        {retryLabel}
+                        <span class="sr-only">{file.name}</span>
+                    </Button>
+                {/if}
+                {#if onedit && canEdit(file)}
                     <Button
                         type="button"
                         variant="ghost"
                         size="icon"
                         {disabled}
-                        aria-label={removeLabel(file)}
-                        onclick={() => removeFile(file)}
+                        aria-label={editLabel(file)}
+                        onclick={() => {
+                            const chosen = files.filter(canEdit);
+
+                            editFiles(chosen, chosen.indexOf(file));
+                        }}
                     >
                         <svg
-                            viewBox="0 0 12 12"
+                            viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.25"
+                            stroke-width="1.5"
                             stroke-linecap="round"
+                            stroke-linejoin="round"
                             aria-hidden="true"
-                            class="size-3"
                         >
-                            <path d="m2 2 8 8m0-8-8 8" />
+                            <path
+                                d="m13.5 6.5 4 4M4 20h4L18.5 9.5a2.8 2.8 0 0 0-4-4L4 16z"
+                            />
                         </svg>
                     </Button>
-                </li>
-            {/each}
-        </ul>
-    {/if}
+                {/if}
+                <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    {disabled}
+                    aria-label={removeLabel(file)}
+                    onclick={() => removeFile(file)}
+                >
+                    <svg
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.25"
+                        stroke-linecap="round"
+                        aria-hidden="true"
+                        class="size-3"
+                    >
+                        <path d="m2 2 8 8m0-8-8 8" />
+                    </svg>
+                </Button>
+            </li>
+        {/each}
+    </ul>
     <span aria-live="polite" class="sr-only">{message}</span>
     <span aria-live="polite" class="sr-only">
         {done || failed ? statusMessage(done, failed, files.length) : ''}

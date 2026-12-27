@@ -73,7 +73,7 @@
         {#each images as image, i (i)}
             <label
                 data-tlxk="gallery-row-item"
-                class="group/strip @container relative min-h-11 min-w-0 flex-[1_1_0%] cursor-pointer overflow-clip rounded-[calc(var(--radius)*1.25)] text-white has-checked:flex-[9_1_0%] has-checked:cursor-default has-focus-visible:ring-[3px] has-focus-visible:ring-ring/60 motion-safe:transition-[flex-grow] motion-safe:duration-600 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]"
+                class="group/strip @container relative min-h-11 min-w-0 flex-[1_1_0%] cursor-pointer overflow-clip rounded-[calc(var(--radius)*1.25)] text-white has-checked:flex-[9_1_0%] has-checked:cursor-default has-focus-visible:ring-[3px] has-focus-visible:ring-ring/60 motion-safe:transition-[flex-grow] motion-safe:duration-[calc(600ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))]"
             >
                 <input
                     type="radio"

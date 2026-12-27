@@ -8,19 +8,19 @@
         { top: string; middle: string; bottom: string }
     > = {
         spin: {
-            top: 'transition duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none group-data-[state=open]:translate-y-1.5 group-data-[state=open]:rotate-45',
-            middle: 'transition duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none group-data-[state=open]:scale-x-0 group-data-[state=open]:opacity-0',
-            bottom: 'transition duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none group-data-[state=open]:-translate-y-1.5 group-data-[state=open]:-rotate-45',
+            top: 'transition duration-[calc(250ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none group-data-[state=open]:translate-y-1.5 group-data-[state=open]:rotate-45',
+            middle: 'transition duration-[calc(250ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none group-data-[state=open]:scale-x-0 group-data-[state=open]:opacity-0',
+            bottom: 'transition duration-[calc(250ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none group-data-[state=open]:-translate-y-1.5 group-data-[state=open]:-rotate-45',
         },
         elastic: {
-            top: 'transition duration-400 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none group-data-[state=open]:translate-y-1.5 group-data-[state=open]:rotate-45',
-            middle: 'transition duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none group-data-[state=open]:scale-x-0 group-data-[state=open]:opacity-0',
-            bottom: 'transition duration-400 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none group-data-[state=open]:-translate-y-1.5 group-data-[state=open]:-rotate-45',
+            top: 'transition duration-[calc(400ms*var(--motion-tempo,1))] ease-[var(--ease-spring,cubic-bezier(0.34,1.56,0.64,1))] motion-reduce:transition-none group-data-[state=open]:translate-y-1.5 group-data-[state=open]:rotate-45',
+            middle: 'transition duration-[calc(250ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none group-data-[state=open]:scale-x-0 group-data-[state=open]:opacity-0',
+            bottom: 'transition duration-[calc(400ms*var(--motion-tempo,1))] ease-[var(--ease-spring,cubic-bezier(0.34,1.56,0.64,1))] motion-reduce:transition-none group-data-[state=open]:-translate-y-1.5 group-data-[state=open]:-rotate-45',
         },
         squeeze: {
-            top: 'transition duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none group-data-[state=open]:translate-y-1.5',
-            middle: 'transition duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none group-data-[state=open]:opacity-0',
-            bottom: 'transition duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none group-data-[state=open]:-translate-y-1.5',
+            top: 'transition duration-[calc(250ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none group-data-[state=open]:translate-y-1.5',
+            middle: 'transition duration-[calc(250ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none group-data-[state=open]:opacity-0',
+            bottom: 'transition duration-[calc(250ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none group-data-[state=open]:-translate-y-1.5',
         },
     };
 

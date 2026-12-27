@@ -30,6 +30,7 @@
     import { tick } from 'svelte';
     import * as Popover from '@/components/ui/popover';
     import { cn } from '@/lib/utils.js';
+    import { collapseOut } from '@/lib/collapse-out.js';
     import { Tooltip } from '../tooltip/index.js';
 
     let {
@@ -70,6 +71,20 @@
         }
 
         onreact?.(reaction.id, active);
+    }
+
+    async function press(event: MouseEvent, reaction: Reaction) {
+        toggle(reaction);
+
+        if (event.detail > 0) {
+            return;
+        }
+
+        await tick();
+
+        if (!shown.includes(reaction)) {
+            ref?.querySelector<HTMLElement>('[data-reaction-add]')?.focus();
+        }
     }
 
     function pick(event: MouseEvent, reaction: Reaction) {
@@ -132,11 +147,12 @@
             {#snippet trigger({ props })}
                 <button
                     {...props}
+                    out:collapseOut={{ axis: 'x' }}
                     type="button"
                     data-reaction={reaction.id}
                     aria-pressed={mine.includes(reaction.id)}
                     {disabled}
-                    onclick={() => toggle(reaction)}
+                    onclick={(event) => press(event, reaction)}
                     class="group/reaction inline-flex h-8 items-center gap-1.5 rounded-full border bg-background px-2.5 text-sm font-medium text-muted-foreground transition-[background-color,border-color,color,opacity,scale] duration-150 ease-out outline-none select-none hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-pressed:border-primary/50 aria-pressed:bg-primary/10 aria-pressed:text-foreground motion-reduce:transition-none starting:scale-90 starting:opacity-0"
                 >
                     <span class="sr-only">{reaction.label}</span>

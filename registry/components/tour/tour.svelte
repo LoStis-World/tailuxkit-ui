@@ -25,6 +25,7 @@
 </script>
 
 <script lang="ts">
+    import { onDestroy } from 'svelte';
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
 
@@ -47,6 +48,8 @@
 
     const step = $derived(steps[index]);
 
+    let unmark: (() => void) | undefined;
+
     function show(dialog: HTMLDialogElement) {
         if (!open) {
             dialog.close();
@@ -60,7 +63,14 @@
     }
 
     function mark() {
-        const target = open && document.querySelector<HTMLElement>(step.target);
+        if (!open) {
+            return;
+        }
+
+        unmark?.();
+        unmark = undefined;
+
+        const target = document.querySelector<HTMLElement>(step.target);
 
         if (!target) {
             return;
@@ -77,10 +87,24 @@
                 : 'smooth',
         });
 
-        return () => {
-            target.style.setProperty('anchor-name', before);
-        };
+        unmark = () => target.style.setProperty('anchor-name', before);
     }
+
+    async function finish(dialog: HTMLDialogElement) {
+        open = false;
+
+        await Promise.allSettled(
+            dialog.getAnimations().map((animation) => animation.finished),
+        );
+
+        if (!open) {
+            index = 0;
+            unmark?.();
+            unmark = undefined;
+        }
+    }
+
+    onDestroy(() => unmark?.());
 
     function forward() {
         if (index < steps.length - 1) {
@@ -102,12 +126,9 @@
     aria-labelledby="{uid}-title"
     aria-describedby="{uid}-text"
     style:--anchor="--tour-{uid}"
-    onclose={() => {
-        open = false;
-        index = 0;
-    }}
+    onclose={(event) => finish(event.currentTarget)}
     {...restProps}
-    class="fixed inset-0 size-full max-h-none max-w-none bg-transparent p-0 backdrop:bg-transparent"
+    class="fixed inset-0 size-full max-h-none max-w-none bg-transparent p-0 not-open:pointer-events-none not-open:opacity-0 backdrop:bg-transparent motion-safe:transition-[opacity,overlay,display] motion-safe:transition-discrete motion-safe:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:open:duration-[calc(200ms*var(--motion-tempo,1))] starting:open:opacity-0"
 >
     {#if step}
         <div

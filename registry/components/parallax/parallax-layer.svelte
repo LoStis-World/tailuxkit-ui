@@ -45,7 +45,7 @@
     class={cn(
         ctx?.mode === 'scroll' && 'parallax-layer',
         ctx?.mode === 'mouse' &&
-            'transition-transform duration-250 ease-[cubic-bezier(0.16,1,0.3,1)]',
+            'transition-transform duration-250 ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))]',
         className,
     )}
 >

@@ -187,7 +187,7 @@
                             class="group/letter relative grid min-w-[0.42em] justify-items-center overflow-clip whitespace-pre motion-safe:pointer-coarse:[--show:clamp(0,(0.95-var(--view-progress))*1000,1)]"
                         >
                             <span
-                                class="block h-fit transition-[translate] delay-250 duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] [text-box:trim-both_cap_alphabetic] group-hover/letter:-translate-y-[105%] group-hover/letter:delay-0 group-hover/letter:duration-350 motion-reduce:transition-none motion-safe:pointer-coarse:translate-y-[calc(var(--show)*-105%)] motion-safe:pointer-coarse:delay-[calc(150ms+var(--i)*70ms)]"
+                                class="block h-fit transition-[translate] delay-250 duration-700 ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] [text-box:trim-both_cap_alphabetic] group-hover/letter:-translate-y-[105%] group-hover/letter:delay-0 group-hover/letter:duration-350 motion-reduce:transition-none motion-safe:pointer-coarse:translate-y-[calc(var(--show)*-105%)] motion-safe:pointer-coarse:delay-[calc(150ms+var(--i)*70ms)]"
                             >
                                 {letter}
                             </span>
@@ -195,7 +195,7 @@
                                 <span
                                     data-tlxk="footer-letters-photo"
                                     class={cn(
-                                        'absolute inset-x-[0.03em] inset-y-0 translate-y-[105%] overflow-clip rounded-[0.05em] transition-[translate] delay-250 duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/letter:translate-y-0 group-hover/letter:delay-0 group-hover/letter:duration-350 motion-reduce:transition-none motion-safe:pointer-coarse:translate-y-[calc((1-var(--show))*105%)] motion-safe:pointer-coarse:delay-[calc(150ms+var(--i)*70ms)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents',
+                                        'absolute inset-x-[0.03em] inset-y-0 translate-y-[105%] overflow-clip rounded-[0.05em] transition-[translate] delay-250 duration-700 ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] group-hover/letter:translate-y-0 group-hover/letter:delay-0 group-hover/letter:duration-350 motion-reduce:transition-none motion-safe:pointer-coarse:translate-y-[calc((1-var(--show))*105%)] motion-safe:pointer-coarse:delay-[calc(150ms+var(--i)*70ms)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents',
                                         !media &&
                                             !images.length &&
                                             tones[i % tones.length],

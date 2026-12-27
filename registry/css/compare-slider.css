@@ -1,0 +1,139 @@
+@property --cs-near-lag {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 50%;
+}
+
+@property --cs-far-lag {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 50%;
+}
+
+@supports (clip-path: shape(from 0% 0%, line to 100% 100%)) {
+    [data-tlxk='compare-slider'][data-edge='wave'] {
+        [data-tlxk='compare-slider-before'] {
+            --cs-near-lag: var(--compare);
+            --cs-far-lag: var(--compare);
+            --cs-near-gap: clamp(
+                -12%,
+                var(--cs-near-lag) - var(--compare),
+                12%
+            );
+            --cs-far-gap: clamp(-12%, var(--cs-far-lag) - var(--compare), 12%);
+            --cs-near: calc(var(--compare) + var(--cs-near-gap));
+            --cs-far: calc(var(--compare) + var(--cs-far-gap));
+
+            clip-path: shape(
+                from 0% 0%,
+                line to var(--cs-near) 0%,
+                curve to var(--compare) calc(50% - 3.5rem) with var(--cs-near)
+                    18% / calc(var(--compare) - var(--cs-near-gap) * 0.32)
+                    calc(50% - 7.5rem),
+                curve to calc(var(--compare) - 1.75rem) 50% with
+                    calc(var(--compare) + var(--cs-near-gap) * 0.12)
+                    calc(50% - 2rem) / calc(var(--compare) - 1.75rem)
+                    calc(50% - 1.25rem),
+                curve to var(--compare) calc(50% + 3.5rem) with
+                    calc(var(--compare) - 1.75rem) calc(50% + 1.25rem) /
+                    calc(var(--compare) + var(--cs-far-gap) * 0.12)
+                    calc(50% + 2rem),
+                curve to var(--cs-far) 100% with
+                    calc(var(--compare) - var(--cs-far-gap) * 0.32)
+                    calc(50% + 7.5rem) / var(--cs-far) 82%,
+                line to 0% 100%,
+                close
+            );
+        }
+
+        &[data-orientation='vertical'] [data-tlxk='compare-slider-before'] {
+            clip-path: shape(
+                from 0% 0%,
+                line to 0% var(--cs-near),
+                curve to calc(50% - 3.5rem) var(--compare) with 18%
+                    var(--cs-near) / calc(50% - 7.5rem)
+                    calc(var(--compare) - var(--cs-near-gap) * 0.32),
+                curve to 50% calc(var(--compare) - 1.75rem) with
+                    calc(50% - 2rem)
+                    calc(var(--compare) + var(--cs-near-gap) * 0.12) /
+                    calc(50% - 1.25rem) calc(var(--compare) - 1.75rem),
+                curve to calc(50% + 3.5rem) var(--compare) with
+                    calc(50% + 1.25rem) calc(var(--compare) - 1.75rem) /
+                    calc(50% + 2rem)
+                    calc(var(--compare) + var(--cs-far-gap) * 0.12),
+                curve to 100% var(--cs-far) with calc(50% + 7.5rem)
+                    calc(var(--compare) - var(--cs-far-gap) * 0.32) / 82%
+                    var(--cs-far),
+                line to 100% 0%,
+                close
+            );
+        }
+
+        [data-tlxk='compare-slider-handle'] {
+            background: none;
+            box-shadow: none;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            [data-tlxk='compare-slider-before'] {
+                transition:
+                    --cs-near-lag 1s
+                        linear(
+                            0,
+                            0.35,
+                            0.762,
+                            1.084,
+                            1.254,
+                            1.279,
+                            1.209,
+                            1.102,
+                            1.006,
+                            0.946,
+                            0.926,
+                            0.937,
+                            0.962,
+                            0.99,
+                            1.009,
+                            1.018,
+                            1.018,
+                            1.013,
+                            1.005,
+                            0.999,
+                            0.996,
+                            0.995,
+                            0.996,
+                            0.998,
+                            1
+                        ),
+                    --cs-far-lag 1.3s
+                        linear(
+                            0,
+                            0.34,
+                            0.742,
+                            1.065,
+                            1.244,
+                            1.283,
+                            1.223,
+                            1.121,
+                            1.023,
+                            0.956,
+                            0.928,
+                            0.932,
+                            0.954,
+                            0.981,
+                            1.004,
+                            1.016,
+                            1.019,
+                            1.015,
+                            1.009,
+                            1.002,
+                            0.997,
+                            0.995,
+                            0.995,
+                            0.997,
+                            1
+                        );
+            }
+        }
+    }
+}

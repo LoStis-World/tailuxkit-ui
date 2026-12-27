@@ -94,7 +94,7 @@
             </div>
 
             <details
-                class="details-content:overflow-clip motion-safe:details-content:transition-[content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-250 md:hidden"
+                class="group/menu motion-safe:details-content:transition-[content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-[calc(150ms*var(--motion-tempo,1))] md:hidden"
             >
                 <summary
                     class="grid size-8 list-none place-items-center rounded-full border [&::-webkit-details-marker]:hidden"
@@ -117,7 +117,7 @@
 
                 <nav
                     aria-label="Primary"
-                    class="absolute inset-x-4 top-full mt-2 flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain gap-1 rounded-2xl border bg-background/95 p-3 text-sm font-medium shadow-lg backdrop-blur-md"
+                    class="absolute inset-x-4 top-full mt-2 flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain gap-1 rounded-2xl border bg-background/95 p-3 text-sm font-medium shadow-lg backdrop-blur-md group-not-open/menu:-translate-y-1 group-not-open/menu:opacity-0 motion-safe:transition-[translate,opacity] motion-safe:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-safe:group-open/menu:duration-[calc(250ms*var(--motion-tempo,1))] motion-safe:group-open/menu:starting:-translate-y-1 motion-safe:group-open/menu:starting:opacity-0"
                 >
                     {#each links as link (link.href + link.label)}
                         <a

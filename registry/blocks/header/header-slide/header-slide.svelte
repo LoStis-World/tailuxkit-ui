@@ -108,7 +108,7 @@
 >
     <div
         bind:this={page}
-        class="min-h-dvh origin-[50%_calc(var(--slide-top,0px)+50dvh)] bg-background text-foreground [clip-path:inset(0_round_0)] motion-safe:transition-[scale,translate,clip-path] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-has-[dialog[open]]/slide:translate-x-[calc(var(--slide-w)*-1)] motion-safe:group-has-[dialog[open]]/slide:scale-[0.88] motion-safe:group-has-[dialog[open]]/slide:[clip-path:inset(var(--slide-top,0px)_0_calc(100%-var(--slide-top,0px)-100dvh)_0_round_2rem)] motion-safe:group-data-[side=left]/slide:group-has-[dialog[open]]/slide:translate-x-(--slide-w)"
+        class="min-h-dvh origin-[50%_calc(var(--slide-top,0px)+50dvh)] bg-background text-foreground [clip-path:inset(0_round_0)] motion-safe:transition-[scale,translate,clip-path] motion-safe:duration-700 motion-safe:ease-[var(--ease-snap,cubic-bezier(0.22,1,0.36,1))] motion-safe:group-has-[dialog[open]]/slide:translate-x-[calc(var(--slide-w)*-1)] motion-safe:group-has-[dialog[open]]/slide:scale-[0.88] motion-safe:group-has-[dialog[open]]/slide:[clip-path:inset(var(--slide-top,0px)_0_calc(100%-var(--slide-top,0px)-100dvh)_0_round_2rem)] motion-safe:group-data-[side=left]/slide:group-has-[dialog[open]]/slide:translate-x-(--slide-w)"
     >
         <header
             data-position={position}
@@ -225,7 +225,7 @@
                         <li class="group/item">
                             <div
                                 style:--i={i}
-                                class="motion-safe:transition-[translate,opacity] motion-safe:delay-[calc(var(--i)*60ms+200ms)] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:starting:translate-x-10 motion-safe:starting:opacity-0 motion-safe:group-not-open/sheet:opacity-0 motion-safe:group-not-open/sheet:delay-0 motion-safe:group-not-open/sheet:duration-200 motion-safe:group-data-[side=left]/slide:starting:-translate-x-10"
+                                class="motion-safe:transition-[translate,opacity] motion-safe:delay-[calc(var(--i)*60ms+200ms)] motion-safe:duration-500 motion-safe:ease-[var(--ease-snap,cubic-bezier(0.22,1,0.36,1))] motion-safe:starting:translate-x-10 motion-safe:starting:opacity-0 motion-safe:group-not-open/sheet:opacity-0 motion-safe:group-not-open/sheet:delay-0 motion-safe:group-not-open/sheet:duration-200 motion-safe:group-data-[side=left]/slide:starting:-translate-x-10"
                             >
                                 <a
                                     href={item.href}

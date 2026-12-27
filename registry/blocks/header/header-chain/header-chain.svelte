@@ -276,7 +276,7 @@
                 <span
                     aria-hidden="true"
                     data-tlxk="header-chain-glide"
-                    class="absolute inset-y-1.5 left-0 hidden w-(--glide-w) translate-x-(--glide-x) rounded-full bg-background transition-[translate,width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-data-glide/nav:block motion-reduce:transition-none"
+                    class="absolute inset-y-1.5 left-0 hidden w-(--glide-w) translate-x-(--glide-x) rounded-full bg-background transition-[translate,width] duration-[calc(300ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] group-data-glide/nav:block motion-reduce:transition-none"
                 ></span>
                 {#each links as link (link.href + link.label)}
                     <a
@@ -296,7 +296,9 @@
                 {/each}
             </nav>
 
-            <details class="md:hidden">
+            <details
+                class="group/menu motion-safe:details-content:transition-[content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-[calc(150ms*var(--motion-tempo,1))] md:hidden"
+            >
                 <summary
                     class={cn(
                         pill,
@@ -321,7 +323,7 @@
 
                 <nav
                     aria-label="Primary"
-                    class="absolute inset-x-4 top-full mt-3 flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain gap-1 rounded-3xl bg-foreground p-2 text-sm font-medium shadow-lg"
+                    class="absolute inset-x-4 top-full mt-3 flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain gap-1 rounded-3xl bg-foreground p-2 text-sm font-medium shadow-lg group-not-open/menu:-translate-y-1 group-not-open/menu:opacity-0 motion-safe:transition-[translate,opacity] motion-safe:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-safe:group-open/menu:duration-[calc(250ms*var(--motion-tempo,1))] motion-safe:group-open/menu:starting:-translate-y-1 motion-safe:group-open/menu:starting:opacity-0"
                 >
                     {#each links as link (link.href + link.label)}
                         <a
@@ -350,7 +352,9 @@
             </details>
 
             {#if locales.length}
-                <details class="group/locale relative max-md:hidden">
+                <details
+                    class="group/locale relative motion-safe:details-content:transition-[content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-[calc(150ms*var(--motion-tempo,1))] max-md:hidden"
+                >
                     <summary
                         class={cn(
                             pill,
@@ -365,7 +369,7 @@
                         <span class="sr-only">Change language</span>
                     </summary>
                     <ul
-                        class="absolute top-full left-1/2 mt-3 flex w-40 -translate-x-1/2 flex-col gap-1 rounded-3xl bg-foreground p-2 text-sm font-medium shadow-lg"
+                        class="absolute top-full left-1/2 mt-3 flex w-40 -translate-x-1/2 flex-col gap-1 rounded-3xl bg-foreground p-2 text-sm font-medium shadow-lg group-not-open/locale:-translate-y-1 group-not-open/locale:opacity-0 motion-safe:transition-[translate,opacity] motion-safe:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-safe:group-open/locale:duration-[calc(250ms*var(--motion-tempo,1))] motion-safe:group-open/locale:starting:-translate-y-1 motion-safe:group-open/locale:starting:opacity-0"
                     >
                         {#each locales as item (item.href)}
                             <li>

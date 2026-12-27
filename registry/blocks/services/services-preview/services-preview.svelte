@@ -61,7 +61,7 @@
     const track =
         '[--active:0] has-[li:nth-child(2):hover,li:nth-child(2)_:focus-visible]:[--active:1] has-[li:nth-child(3):hover,li:nth-child(3)_:focus-visible]:[--active:2] has-[li:nth-child(4):hover,li:nth-child(4)_:focus-visible]:[--active:3] has-[li:nth-child(5):hover,li:nth-child(5)_:focus-visible]:[--active:4] has-[li:nth-child(6):hover,li:nth-child(6)_:focus-visible]:[--active:5] has-[li:nth-child(7):hover,li:nth-child(7)_:focus-visible]:[--active:6] has-[li:nth-child(8):hover,li:nth-child(8)_:focus-visible]:[--active:7]';
     const glide =
-        'motion-safe:transition-[top,translate] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]';
+        'motion-safe:transition-[top,translate] motion-safe:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))]';
 </script>
 
 {#snippet picture(item: ServicesPreviewItem, i: number)}

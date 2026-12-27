@@ -97,13 +97,13 @@
         {#each items as item, i (i)}
             <details
                 data-tlxk="portfolio-unfold-item"
-                class="group/unfold border-t [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip open:details-content:h-auto motion-safe:details-content:transition-[height,content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-600 motion-safe:details-content:ease-[cubic-bezier(0.16,1,0.3,1)]"
+                class="group/unfold border-t [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip open:details-content:h-auto motion-safe:details-content:transition-[height,content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-600 motion-safe:details-content:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))]"
             >
                 <summary
                     class="grid cursor-pointer list-none items-stretch outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset md:grid-cols-2 [&::-webkit-details-marker]:hidden"
                 >
                     <div
-                        class="h-48 overflow-clip group-open/unfold:h-[min(60svh,34rem)] motion-safe:transition-[height] motion-safe:duration-600 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] sm:h-56 [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                        class="h-48 overflow-clip group-open/unfold:h-[min(60svh,34rem)] motion-safe:transition-[height] motion-safe:duration-600 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] sm:h-56 [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                     >
                         {#if media}
                             {@render media(item, i)}

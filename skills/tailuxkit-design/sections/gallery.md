@@ -23,6 +23,7 @@ A heading above a large before and after comparison with a draggable handle. Bui
 
 - Built on Compare Slider, so the handle needs JavaScript. The images go in through beforeImage and afterImage, or your own beforeMedia and afterMedia snippets.
 - orientation sets whether the handle moves sideways or up and down. label names the slider for screen readers.
+- edge="wave" curves the line around the handle and lets it swing while dragging. Browsers without the CSS shape() function show the straight edge.
 
 JavaScript: required. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/gallery-compare.json`
 

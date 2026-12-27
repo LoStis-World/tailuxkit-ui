@@ -107,7 +107,7 @@
             >
                 <div
                     class={cn(
-                        'grid h-full gap-px transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] transform-3d motion-reduce:transition-none',
+                        'grid h-full gap-px transition-transform duration-[calc(700ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] transform-3d motion-reduce:transition-none',
                         '[@media(hover:hover)]:min-h-80 [@media(hover:hover)]:gap-0',
                         flip,
                     )}

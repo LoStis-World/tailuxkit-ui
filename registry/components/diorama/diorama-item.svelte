@@ -32,7 +32,7 @@
     {...restProps}
     style:--dio-z={depth}
     class={cn(
-        'transform-[translateZ(calc(var(--dio-z,0)*1px))] transform-3d motion-safe:transition-transform motion-safe:duration-400 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] group-data-dof/diorama:blur-[calc(max(var(--dio-z,0),var(--dio-z,0)*-1)*0.011px)]',
+        'transform-[translateZ(calc(var(--dio-z,0)*1px))] transform-3d motion-safe:transition-transform motion-safe:duration-400 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] group-data-dof/diorama:blur-[calc(max(var(--dio-z,0),var(--dio-z,0)*-1)*0.011px)]',
         className,
     )}
 >

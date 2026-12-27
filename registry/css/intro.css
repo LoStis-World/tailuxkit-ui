@@ -68,14 +68,14 @@
         --intro-order: 0;
 
         @media (prefers-reduced-motion: no-preference) {
-            animation-name: --value(--intro-all-*);
+            animation-name: --value(--intro-all- *);
             animation-duration: var(
                 --intro-duration,
-                var(--kit-intro-duration, 0.7s)
+                var(--kit-intro-duration, calc(0.7s * var(--motion-tempo, 1)))
             );
             animation-timing-function: var(
                 --intro-ease,
-                cubic-bezier(0.16, 1, 0.3, 1)
+                var(--motion-ease, cubic-bezier(0.16, 1, 0.3, 1))
             );
             animation-delay: calc(
                 var(--intro-delay, 0s) + var(--intro-order) *

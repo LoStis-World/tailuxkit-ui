@@ -157,7 +157,7 @@
         >
             <div
                 style:translate="0 {last * -100}%"
-                class="size-full motion-safe:transition-[translate] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]"
+                class="size-full motion-safe:transition-[translate] motion-safe:duration-500 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))]"
             >
                 {#each projects as project, i (i)}
                     {@render picture(project, i, 'size-full')}

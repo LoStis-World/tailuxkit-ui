@@ -303,7 +303,7 @@
             "name": "motion",
             "type": "registry:block",
             "title": "Motion tokens",
-            "description": "Nine named easing curves as `--ease-*` theme tokens, so they double as `ease-emphasized` / `ease-spring` / `ease-bounce` utilities. Expo in and out, two springs, anticipate, snap, swift, and a real linear() bounce. No duration tokens.",
+            "description": "Nine named easing curves as `--ease-*` theme tokens, so they double as `ease-emphasized` / `ease-spring` / `ease-bounce` utilities. Expo in and out, two springs, anticipate, snap, swift, and a real linear() bounce. Three classes, `motion-calm`, `motion-crisp` and `motion-springy`, change how the components inside them move.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
             "registryDependencies": [],
@@ -319,7 +319,9 @@
             },
             "meta": {
                 "js": "none",
-                "added": "2026-09-03"
+                "added": "2026-09-03",
+                "updated": "2026-12-27",
+                "updateNote": "motion characters: calm, crisp and springy"
             }
         },
         {
@@ -856,7 +858,7 @@
             "description": "A text field that turns what you type into tags. Enter or a comma adds one, Backspace removes the last, and a pasted list is split up. Each tag is submitted as its own form value.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "badge"],
+            "registryDependencies": ["utils", "badge", "./collapse-out.json"],
             "files": [
                 {
                     "path": "registry/components/tag-input/tag-input.svelte",
@@ -937,7 +939,8 @@
                 "utils",
                 "button",
                 "./tooltip.json",
-                "./file-dropzone.json"
+                "./file-dropzone.json",
+                "./collapse-out.json"
             ],
             "files": [
                 {
@@ -1104,7 +1107,7 @@
             "description": "A file field you can drop files on, with type and size checks, thumbnails and a list of what was chosen. Built on the native file input, so it submits with a normal form.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "button"],
+            "registryDependencies": ["utils", "button", "./collapse-out.json"],
             "files": [
                 {
                     "path": "registry/components/file-dropzone/file-dropzone.svelte",
@@ -2747,6 +2750,26 @@
             }
         },
         {
+            "name": "collapse-out",
+            "type": "registry:lib",
+            "title": "collapseOut",
+            "description": "A Svelte transition for removed list items: the item fades out while its neighbors close the space it leaves, including the gap.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "registry/utils/collapse-out.ts",
+                    "type": "registry:lib"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "The item is removed either way; the transition runs in the browser.",
+                "added": "2026-12-27"
+            }
+        },
+        {
             "name": "copy-to-clipboard",
             "type": "registry:lib",
             "title": "copyToClipboard",
@@ -3218,7 +3241,12 @@
             "description": "Emoji reactions with a count under a post or comment, plus a button that offers the reactions you allow. Unicode emoji and your own pictures both work.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "popover", "./tooltip.json"],
+            "registryDependencies": [
+                "utils",
+                "popover",
+                "./tooltip.json",
+                "./collapse-out.json"
+            ],
             "files": [
                 {
                     "path": "registry/components/reaction-bar/reaction-bar.svelte",
@@ -5030,7 +5058,7 @@
             "name": "compare-slider",
             "type": "registry:component",
             "title": "Compare Slider",
-            "description": "Two pictures on top of each other with a handle to compare them, such as before and after, left and right or up and down. The handle is a real range input that works with the keyboard and screen readers.",
+            "description": "Two pictures on top of each other with a handle to compare them, such as before and after, left and right or up and down. The edge between them is straight or a wave that swings while you drag. The handle is a real range input that works with the keyboard and screen readers.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
             "registryDependencies": ["utils"],
@@ -5044,12 +5072,22 @@
                     "path": "registry/components/compare-slider/index.ts",
                     "type": "registry:component",
                     "target": "compare-slider/index.ts"
+                },
+                {
+                    "path": "registry/css/compare-slider.css",
+                    "type": "registry:file",
+                    "target": "~/resources/css/tailuxkit/compare-slider.css"
                 }
             ],
+            "css": {
+                "@import \"./tailuxkit/compare-slider.css\"": {}
+            },
             "meta": {
                 "js": "required",
                 "jsNote": "CSS cannot read the value of a range input, so a few lines of Svelte move the handle.",
-                "added": "2026-11-29"
+                "added": "2026-11-29",
+                "updated": "2026-12-27",
+                "updateNote": "new wave edge"
             }
         },
         {
@@ -6309,6 +6347,40 @@
                 "notes": [
                     "Each tile is tinted by its own value, mixed from your primary color, so higher numbers look stronger.",
                     "The tiles fade in one after another with CSS only. The grid is decoration and hidden from screen readers; the card with the main figure is real text."
+                ]
+            }
+        },
+        {
+            "name": "hero-blueprint",
+            "type": "registry:block",
+            "title": "Hero — Blueprint",
+            "description": "A very large word on a drawing grid with a line at the top and the bottom of its letters, and a card with the headline and buttons that overlaps it.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "button",
+                "./heading.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/hero/hero-blueprint/hero-blueprint.svelte",
+                    "type": "registry:component",
+                    "target": "hero-blueprint/hero-blueprint.svelte"
+                },
+                {
+                    "path": "registry/blocks/hero/hero-blueprint/index.ts",
+                    "type": "registry:component",
+                    "target": "hero-blueprint/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2026-12-27",
+                "notes": [
+                    "The word scales with the width of the page and its number of letters, so keep it short. Four to eight letters look best.",
+                    "The two lines sit exactly on the letters through text-box. Browsers without it place them by line height, which can be a little off.",
+                    "Only the lines move on load. The word, the headline and the buttons are visible from the start."
                 ]
             }
         },
@@ -12935,9 +13007,12 @@
                 "js": "required",
                 "jsNote": "The comparison handle needs a few lines of Svelte; the layout itself is CSS.",
                 "added": "2026-11-29",
+                "updated": "2026-12-27",
+                "updateNote": "new wave edge",
                 "notes": [
                     "Built on Compare Slider, so the handle needs JavaScript. The images go in through beforeImage and afterImage, or your own beforeMedia and afterMedia snippets.",
-                    "orientation sets whether the handle moves sideways or up and down. label names the slider for screen readers."
+                    "orientation sets whether the handle moves sideways or up and down. label names the slider for screen readers.",
+                    "edge=\"wave\" curves the line around the handle and lets it swing while dragging. Browsers without the CSS shape() function show the straight edge."
                 ]
             }
         },
@@ -13840,7 +13915,7 @@
             "name": "design-kits",
             "type": "registry:block",
             "title": "Design Kits",
-            "description": "Fifty-three page styles as Tailwind utilities (kit-midnight, kit-paper, kit-moss, kit-concrete, kit-terminal, kit-newsprint, kit-velvet, kit-seventies, kit-candy, kit-ember, kit-sprint, kit-harbor, kit-capri, kit-studio, kit-laser, kit-arcade, kit-linen, kit-espresso, kit-racing, kit-lumen, kit-quiet, kit-walnut, kit-frost, kit-console, kit-silver, kit-graphite, kit-neon, kit-grove, kit-tide, kit-porcelain, kit-dusk, kit-blush, kit-riviera, kit-hush, kit-brass, kit-dune, kit-roast, kit-lilac, kit-ignite, kit-aurora, kit-galaxy, kit-cobalt, kit-volt, kit-pitlane, kit-charge, kit-editorial, kit-luxury, kit-retro, kit-playful, kit-fern, kit-cocoa, kit-iris, kit-plum), plus `kitSurface`, the Surface material that suits each kit. Each kit sets the shadcn color tokens and `--radius` for everything inside it, and names an entrance for the intro-all-kit class of Intro. Kits with a heading web font fall back to a similar system font.",
+            "description": "Fifty-five page styles as Tailwind utilities (kit-midnight, kit-paper, kit-moss, kit-concrete, kit-terminal, kit-newsprint, kit-velvet, kit-seventies, kit-candy, kit-ember, kit-sprint, kit-harbor, kit-capri, kit-studio, kit-laser, kit-arcade, kit-linen, kit-espresso, kit-racing, kit-lumen, kit-quiet, kit-walnut, kit-frost, kit-console, kit-silver, kit-graphite, kit-neon, kit-grove, kit-tide, kit-porcelain, kit-dusk, kit-blush, kit-riviera, kit-hush, kit-brass, kit-dune, kit-roast, kit-lilac, kit-ignite, kit-aurora, kit-galaxy, kit-cobalt, kit-volt, kit-pitlane, kit-charge, kit-editorial, kit-luxury, kit-retro, kit-playful, kit-fern, kit-cocoa, kit-iris, kit-plum, kit-gantry, kit-plaster), plus `kitSurface`, the Surface material that suits each kit. Each kit sets the shadcn color tokens and `--radius` for everything inside it, and names an entrance for the intro-all-kit class of Intro and a motion character. Kits with a heading web font fall back to a similar system font.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": ["tailwind-variants"],
             "registryDependencies": ["./surface.json"],
@@ -13861,8 +13936,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-25",
-                "updated": "2026-12-25",
-                "updateNote": "an entrance for each kit"
+                "updated": "2026-12-27",
+                "updateNote": "two new kits and a motion character for each kit"
             }
         },
         {

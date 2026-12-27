@@ -12,7 +12,7 @@
                 default: '',
                 circle: 'rounded-full before:size-3',
                 draw: 'before:opacity-100 before:transition-[clip-path] before:duration-300 before:ease-out before:[clip-path:inset(0_100%_0_0)] checked:before:[clip-path:inset(0)] indeterminate:before:[clip-path:inset(0)]',
-                pop: 'active:scale-90 before:scale-0 before:transition-[scale,opacity] before:duration-300 before:ease-[cubic-bezier(0.34,1.56,0.64,1)] checked:before:scale-100 indeterminate:before:scale-100',
+                pop: 'active:scale-90 before:scale-0 before:transition-[scale,opacity] before:duration-[calc(300ms*var(--motion-tempo,1))] before:ease-[var(--ease-spring,cubic-bezier(0.34,1.56,0.64,1))] checked:before:scale-100 indeterminate:before:scale-100',
             },
         },
         defaultVariants: { variant: 'default' },

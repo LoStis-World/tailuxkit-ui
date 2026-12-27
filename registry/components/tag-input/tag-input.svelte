@@ -23,6 +23,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Badge } from '@/components/ui/badge';
+    import { collapseOut } from '@/lib/collapse-out.js';
 
     const uid = $props.id();
 
@@ -129,49 +130,45 @@
         className,
     )}
 >
-    {#if value.length}
-        <ul role="list" class="contents">
-            {#each value as tag (tag)}
-                <li
-                    data-tlxk="tag-input-tag"
-                    class="max-w-full motion-safe:transition-[opacity,scale] motion-safe:duration-200 motion-safe:starting:scale-90 motion-safe:starting:opacity-0"
+    <ul role={value.length ? 'list' : 'presentation'} class="contents">
+        {#each value as tag (tag)}
+            <li
+                out:collapseOut={{ axis: 'x' }}
+                data-tlxk="tag-input-tag"
+                class="max-w-full motion-safe:transition-[opacity,scale] motion-safe:duration-200 motion-safe:starting:scale-90 motion-safe:starting:opacity-0"
+            >
+                <Badge
+                    variant="secondary"
+                    class="h-6 max-w-full gap-0.5 pe-0.5"
                 >
-                    <Badge
-                        variant="secondary"
-                        class="h-6 max-w-full gap-0.5 pe-0.5"
+                    <span class="truncate">{tag}</span>
+                    <button
+                        type="button"
+                        {disabled}
+                        aria-label={removeLabel(tag)}
+                        onclick={() => remove(tag)}
+                        class="grid size-5 shrink-0 place-items-center rounded-full outline-none hover:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                        <span class="truncate">{tag}</span>
-                        <button
-                            type="button"
-                            {disabled}
-                            aria-label={removeLabel(tag)}
-                            onclick={() => remove(tag)}
-                            class="grid size-5 shrink-0 place-items-center rounded-full outline-none hover:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring"
+                        <svg
+                            viewBox="0 0 12 12"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            aria-hidden="true"
+                            class="size-2.5"
                         >
-                            <svg
-                                viewBox="0 0 12 12"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.5"
-                                stroke-linecap="round"
-                                aria-hidden="true"
-                                class="size-2.5"
-                            >
-                                <path d="m2.5 2.5 7 7m0-7-7 7" />
-                            </svg>
-                        </button>
-                        {#if name}
-                            <input
-                                type="hidden"
-                                {name}
-                                value={tag}
-                                {disabled}
-                            />
-                        {/if}
-                    </Badge>
-                </li>
-            {/each}
-        </ul>
+                            <path d="m2.5 2.5 7 7m0-7-7 7" />
+                        </svg>
+                    </button>
+                </Badge>
+            </li>
+        {/each}
+    </ul>
+    {#if name}
+        {#each value as tag (tag)}
+            <input type="hidden" {name} value={tag} {disabled} />
+        {/each}
     {/if}
     <input
         bind:this={ref}

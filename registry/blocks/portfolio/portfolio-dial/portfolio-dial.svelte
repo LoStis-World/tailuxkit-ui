@@ -107,7 +107,7 @@
         'bg-foreground/19',
     ];
     const turn =
-        'motion-safe:transition-[rotate] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]';
+        'motion-safe:transition-[rotate] motion-safe:duration-700 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))]';
 </script>
 
 <section

@@ -53,7 +53,9 @@ export type KitName =
     | 'fern'
     | 'cocoa'
     | 'iris'
-    | 'plum';
+    | 'plum'
+    | 'gantry'
+    | 'plaster';
 
 export const kitClass: Record<KitName, string> = {
     midnight: 'kit-midnight',
@@ -109,6 +111,8 @@ export const kitClass: Record<KitName, string> = {
     cocoa: 'kit-cocoa',
     iris: 'kit-iris',
     plum: 'kit-plum',
+    gantry: 'kit-gantry',
+    plaster: 'kit-plaster',
 };
 
 export const kitSurface: Record<KitName, SurfaceMaterial> = {
@@ -165,4 +169,6 @@ export const kitSurface: Record<KitName, SurfaceMaterial> = {
     cocoa: 'elevated',
     iris: 'soft',
     plum: 'glow',
+    gantry: 'blueprint',
+    plaster: 'elevated',
 };

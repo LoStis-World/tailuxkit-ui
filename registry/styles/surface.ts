@@ -1,7 +1,7 @@
 import { tv, type VariantProps } from 'tailwind-variants';
 
 export const surface = tv({
-    base: 'ring-0 transition-[box-shadow,background-color,border-color,color,translate,filter] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring motion-reduce:transition-none',
+    base: 'ring-0 transition-[box-shadow,background-color,border-color,color,translate,filter] duration-[calc(200ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring motion-reduce:transition-none',
     variants: {
         material: {
             elevated:

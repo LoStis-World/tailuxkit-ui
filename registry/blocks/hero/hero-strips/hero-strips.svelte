@@ -106,7 +106,7 @@
     >
         {#each strips as strip, i (strip.title)}
             <li
-                class="relative min-w-12 basis-0 overflow-clip [--open:0] first:[--open:1] hover:[--open:1] has-focus-visible:[--open:1] [&:first-child:has(~li:hover)]:[--open:0] [&:first-child:has(~li_:focus-visible)]:[--open:0] grow-[calc(1+3*var(--open))] transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/list:delay-120 motion-reduce:transition-none"
+                class="relative min-w-12 basis-0 overflow-clip [--open:0] first:[--open:1] hover:[--open:1] has-focus-visible:[--open:1] [&:first-child:has(~li:hover)]:[--open:0] [&:first-child:has(~li_:focus-visible)]:[--open:0] grow-[calc(1+3*var(--open))] transition-[flex-grow] duration-[calc(700ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] group-hover/list:delay-120 motion-reduce:transition-none"
             >
                 <div
                     class="absolute inset-0 bg-neutral-900 after:absolute after:inset-0 after:bg-black after:opacity-[calc(0.55-0.35*var(--open))] after:transition-opacity after:duration-500 motion-reduce:after:transition-none [&_img]:size-full [&_img]:object-cover [&_picture]:contents"

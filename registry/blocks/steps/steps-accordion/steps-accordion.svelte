@@ -80,7 +80,7 @@
                     name="{uid}-step"
                     open={i === 0}
                     data-tlxk="steps-accordion-step"
-                    class="group"
+                    class="group [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-[calc(200ms*var(--motion-tempo,1))] open:details-content:h-auto open:details-content:duration-[calc(300ms*var(--motion-tempo,1))] motion-reduce:details-content:transition-none"
                 >
                     <summary
                         class="flex cursor-pointer list-none items-center gap-6 py-6 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"

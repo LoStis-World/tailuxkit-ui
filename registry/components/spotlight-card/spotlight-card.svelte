@@ -46,7 +46,7 @@
     <div
         aria-hidden="true"
         data-tlxk="spotlight-card-light"
-        class="pointer-events-none absolute inset-0 z-1 bg-[radial-gradient(var(--spot-size)_circle_at_var(--spot-x)_var(--spot-y),var(--spot-color),transparent_70%)] opacity-0 transition-opacity duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] in-data-spotlight:opacity-100"
+        class="pointer-events-none absolute inset-0 z-1 bg-[radial-gradient(var(--spot-size)_circle_at_var(--spot-x)_var(--spot-y),var(--spot-color),transparent_70%)] opacity-0 transition-opacity duration-250 ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] in-data-spotlight:opacity-100"
         style:--spot-x="{spotX}px"
         style:--spot-y="{spotY}px"
         style:--spot-size="{size}px"

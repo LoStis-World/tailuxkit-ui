@@ -62,7 +62,7 @@
     const layerClass =
         'before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-[calc(100%-1px)] before:bg-[var(--layer-1,var(--primary))] after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:-z-10 after:h-[calc(100%-1px)] after:bg-[var(--layer-2,color-mix(in_oklab,var(--primary)_45%,var(--background)))]';
     const layerMotionClass =
-        'motion-safe:before:transition-[translate] motion-safe:before:duration-700 motion-safe:before:ease-[cubic-bezier(0.76,0,0.24,1)] motion-safe:not-open:before:-translate-y-full motion-safe:not-open:before:delay-200 motion-safe:starting:open:before:-translate-y-full motion-safe:after:transition-[translate] motion-safe:after:delay-100 motion-safe:after:duration-700 motion-safe:after:ease-[cubic-bezier(0.76,0,0.24,1)] motion-safe:not-open:after:-translate-y-full motion-safe:starting:open:after:-translate-y-full';
+        'motion-safe:before:transition-[translate] motion-safe:before:duration-700 motion-safe:before:ease-[var(--ease-swift,cubic-bezier(0.76,0,0.24,1))] motion-safe:not-open:before:-translate-y-full motion-safe:not-open:before:delay-200 motion-safe:starting:open:before:-translate-y-full motion-safe:after:transition-[translate] motion-safe:after:delay-100 motion-safe:after:duration-700 motion-safe:after:ease-[var(--ease-swift,cubic-bezier(0.76,0,0.24,1))] motion-safe:not-open:after:-translate-y-full motion-safe:starting:open:after:-translate-y-full';
 </script>
 
 {#snippet logo()}
@@ -126,7 +126,7 @@
     >
         <div
             data-tlxk="header-layers-panel"
-            class="flex max-h-dvh flex-col overflow-y-auto overscroll-contain bg-background motion-safe:transition-[translate] motion-safe:delay-200 motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.76,0,0.24,1)] motion-safe:group-not-open/layers:-translate-y-full motion-safe:group-not-open/layers:delay-0 motion-safe:starting:-translate-y-full"
+            class="flex max-h-dvh flex-col overflow-y-auto overscroll-contain bg-background motion-safe:transition-[translate] motion-safe:delay-200 motion-safe:duration-700 motion-safe:ease-[var(--ease-swift,cubic-bezier(0.76,0,0.24,1))] motion-safe:group-not-open/layers:-translate-y-full motion-safe:group-not-open/layers:delay-0 motion-safe:starting:-translate-y-full"
         >
             <div class={barClass}>
                 <a href="/" class="text-base font-semibold">{@render logo()}</a>

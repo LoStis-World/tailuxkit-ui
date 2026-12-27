@@ -106,7 +106,7 @@
     data-tlxk="tilt-card"
     {...restProps}
     class={cn(
-        'relative overflow-visible transform-3d ease-[cubic-bezier(0.16,1,0.3,1)] transition-transform',
+        'relative overflow-visible transform-3d ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] transition-transform',
         className,
     )}
     style="{userStyle}; {transformStyle}"

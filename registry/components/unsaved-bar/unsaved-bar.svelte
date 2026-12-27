@@ -72,7 +72,7 @@
     inert={!dirty}
     {...restProps}
     class={cn(
-        'pointer-events-none fixed inset-x-4 bottom-4 z-40 flex translate-y-[calc(100%+1.5rem)] justify-center opacity-0 data-dirty:translate-y-0 data-dirty:opacity-100 motion-safe:transition-[translate,opacity] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]',
+        'pointer-events-none fixed inset-x-4 bottom-4 z-40 flex translate-y-[calc(100%+1.5rem)] justify-center opacity-0 data-dirty:translate-y-0 data-dirty:opacity-100 motion-safe:transition-[translate,opacity] motion-safe:duration-[calc(300ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]',
         className,
     )}
 >

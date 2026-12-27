@@ -290,3 +290,13 @@ A headline and two buttons beside a grid of number tiles tinted by value, with a
 - The tiles fade in one after another with CSS only. The grid is decoration and hidden from screen readers; the card with the main figure is real text.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-grid.json`
+
+### Blueprint (`hero-blueprint`)
+
+A very large word on a drawing grid with a line at the top and the bottom of its letters, and a card with the headline and buttons that overlaps it.
+
+- The word scales with the width of the page and its number of letters, so keep it short. Four to eight letters look best.
+- The two lines sit exactly on the letters through text-box. Browsers without it place them by line height, which can be a little off.
+- Only the lines move on load. The word, the headline and the buttons are visible from the start.
+
+JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-blueprint.json`

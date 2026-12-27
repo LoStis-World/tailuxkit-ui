@@ -86,7 +86,7 @@
             <li>
                 <details
                     data-tlxk="faq-cards-item"
-                    class="group rounded-[calc(var(--radius)*2)] border bg-card transition-colors open:bg-muted/40"
+                    class="group rounded-[calc(var(--radius)*2)] border bg-card transition-colors open:bg-muted/40 [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,margin,content-visibility] details-content:transition-discrete details-content:duration-[calc(200ms*var(--motion-tempo,1))] open:details-content:h-auto open:details-content:-mt-2 open:details-content:duration-[calc(300ms*var(--motion-tempo,1))] motion-reduce:details-content:transition-none"
                 >
                     <summary
                         class="flex min-h-36 cursor-pointer list-none flex-col justify-between gap-6 rounded-[calc(var(--radius)*2)] p-5 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
@@ -106,9 +106,7 @@
                             {item.question}
                         </span>
                     </summary>
-                    <p
-                        class="-mt-2 px-5 pb-5 text-pretty text-muted-foreground"
-                    >
+                    <p class="px-5 pb-5 text-pretty text-muted-foreground">
                         {item.answer}
                     </p>
                 </details>

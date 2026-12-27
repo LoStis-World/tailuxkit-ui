@@ -46,12 +46,12 @@
         <span
             data-empty={(place > decimals && scaled < 10 ** place) || undefined}
             data-added={place >= initialPlaces || undefined}
-            class="inline-grid h-[1lh] grid-cols-[1fr] overflow-clip motion-safe:duration-(--number-ticker-duration) motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] data-added:starting:grid-cols-[0fr] data-added:starting:opacity-0 data-empty:grid-cols-[0fr] data-empty:opacity-0 motion-safe:transition-[grid-template-columns,opacity]"
+            class="inline-grid h-[1lh] grid-cols-[1fr] overflow-clip motion-safe:duration-(--number-ticker-duration) motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] data-added:starting:grid-cols-[0fr] data-added:starting:opacity-0 data-empty:grid-cols-[0fr] data-empty:opacity-0 motion-safe:transition-[grid-template-columns,opacity]"
         >
             <span class="flex min-w-0">
                 <span
                     style:--digit={Math.floor(scaled / 10 ** place) % 10}
-                    class="flex motion-safe:duration-(--number-ticker-duration) motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] before:translate-y-[calc(var(--digit)*-1lh)] motion-safe:before:duration-[inherit] motion-safe:before:ease-[inherit] before:content-['0\a_1\a_2\a_3\a_4\a_5\a_6\a_7\a_8\a_9'] motion-safe:before:transition-[translate]"
+                    class="flex motion-safe:duration-(--number-ticker-duration) motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] before:translate-y-[calc(var(--digit)*-1lh)] motion-safe:before:duration-[inherit] motion-safe:before:ease-[inherit] before:content-['0\a_1\a_2\a_3\a_4\a_5\a_6\a_7\a_8\a_9'] motion-safe:before:transition-[translate]"
                 ></span>
                 {#if separator}<span>{separator}</span>{/if}
             </span>

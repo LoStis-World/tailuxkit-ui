@@ -61,7 +61,7 @@
 >
     <div
         data-tlxk="hero-zoom-wall"
-        class="absolute inset-0 -z-10 motion-safe:transition-[scale] motion-safe:delay-700 motion-safe:duration-[1.3s] motion-safe:ease-[cubic-bezier(0.76,0,0.24,1)] motion-safe:starting:scale-[0.32]"
+        class="absolute inset-0 -z-10 motion-safe:transition-[scale] motion-safe:delay-700 motion-safe:duration-[1.3s] motion-safe:ease-[var(--ease-swift,cubic-bezier(0.76,0,0.24,1))] motion-safe:starting:scale-[0.32]"
     >
         {#each tiles as shade, tile (tile)}
             <div
@@ -71,7 +71,7 @@
                 style:--shade={shade}
                 class={cn(
                     'absolute inset-0 bg-[oklch(var(--shade)_0_0)] [translate:calc(var(--column)*104%)_calc(var(--row)*106%)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents [&_video]:size-full [&_video]:object-cover',
-                    'motion-safe:transition-[translate] motion-safe:delay-[calc((var(--column)+1)*90ms)] motion-safe:duration-900 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:starting:[translate:calc(var(--column)*104%)_calc(var(--row)*106%+240%)]',
+                    'motion-safe:transition-[translate] motion-safe:delay-[calc((var(--column)+1)*90ms)] motion-safe:duration-900 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-safe:starting:[translate:calc(var(--column)*104%)_calc(var(--row)*106%+240%)]',
                     tile !== CENTER && 'motion-reduce:hidden',
                 )}
             >

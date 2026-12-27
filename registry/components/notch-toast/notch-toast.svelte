@@ -68,7 +68,7 @@
     {#if description || action}
         <div
             data-tlxk="notch-toast-body"
-            class="-mt-px w-full bg-foreground [clip-path:inset(0_round_var(--corners))] [--corners:1.125rem] group-data-[align=end]/notch:[--corners:1.125rem_0_1.125rem_1.125rem] group-data-[align=start]/notch:[--corners:0_1.125rem_1.125rem_1.125rem] motion-safe:delay-300 motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:transition-[clip-path] starting:[clip-path:inset(0_30%_100%_30%_round_var(--corners))]"
+            class="-mt-px w-full bg-foreground [clip-path:inset(0_round_var(--corners))] [--corners:1.125rem] group-data-[align=end]/notch:[--corners:1.125rem_0_1.125rem_1.125rem] group-data-[align=start]/notch:[--corners:0_1.125rem_1.125rem_1.125rem] motion-safe:delay-300 motion-safe:duration-500 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-safe:transition-[clip-path] starting:[clip-path:inset(0_30%_100%_30%_round_var(--corners))]"
         >
             <div
                 class="grid gap-3 p-4 motion-safe:delay-450 motion-safe:duration-300 motion-safe:transition-opacity starting:opacity-0"

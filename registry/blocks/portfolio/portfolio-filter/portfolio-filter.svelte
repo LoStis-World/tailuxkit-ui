@@ -273,14 +273,14 @@
                         easing: (t) => 1 - Math.pow(1 - t, 4),
                     }}
                     class={cn(
-                        'group relative transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] starting:translate-y-4 starting:opacity-0 motion-reduce:transition-none',
+                        'group relative transition-[opacity,translate] duration-[calc(500ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] starting:translate-y-4 starting:opacity-0 motion-reduce:transition-none',
                         categories.map((category, k) =>
                             category === item.category ? '' : hide[k],
                         ),
                     )}
                 >
                     <div
-                        class="aspect-4/3 overflow-clip sm:aspect-4/5 rounded-[calc(var(--radius)*1.5)] bg-muted *:transition-transform *:duration-700 *:ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:*:scale-[1.03] motion-reduce:*:transition-none [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                        class="aspect-4/3 overflow-clip sm:aspect-4/5 rounded-[calc(var(--radius)*1.5)] bg-muted *:transition-transform *:duration-700 *:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] group-hover:*:scale-[1.03] motion-reduce:*:transition-none [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                     >
                         {#if media}
                             <div class="size-full">

@@ -75,7 +75,10 @@
         class="flex flex-col gap-3 rounded-[calc(var(--radius)*2.5)] border bg-card p-4 sm:p-6"
     >
         {#each items as item (item.question)}
-            <details data-tlxk="faq-chat-item" class="group">
+            <details
+                data-tlxk="faq-chat-item"
+                class="group [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-[calc(200ms*var(--motion-tempo,1))] open:details-content:h-auto open:details-content:duration-[calc(300ms*var(--motion-tempo,1))] motion-reduce:details-content:transition-none"
+            >
                 <summary
                     class="ms-auto flex w-fit max-w-[85%] cursor-pointer list-none items-center gap-2 rounded-2xl rounded-br-md bg-primary px-4 py-2.5 text-primary-foreground outline-none transition-colors select-none hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
                 >
@@ -93,7 +96,7 @@
                         <path d="m6 9 6 6 6-6" />
                     </svg>
                 </summary>
-                <div class="mt-3 flex max-w-[85%] items-end gap-2">
+                <div class="flex max-w-[85%] items-end gap-2 pt-3">
                     <span
                         aria-hidden="true"
                         class="grid size-7 shrink-0 place-items-center rounded-full bg-muted text-[0.625rem] leading-none font-semibold"

@@ -94,7 +94,7 @@
                 data-active={i === index ? '' : undefined}
                 aria-hidden={i !== index}
                 style:--shade="{shades[i % shades.length]}%"
-                class="absolute inset-0 scale-105 bg-[color-mix(in_oklab,var(--foreground)_var(--shade),var(--background))] opacity-0 data-active:scale-100 data-active:opacity-100 motion-safe:transition-[opacity,scale] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]"
+                class="absolute inset-0 scale-105 bg-[color-mix(in_oklab,var(--foreground)_var(--shade),var(--background))] opacity-0 data-active:scale-100 data-active:opacity-100 motion-safe:transition-[opacity,scale] motion-safe:duration-700 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))]"
             >
                 {#if slide.image}
                     <img
@@ -157,7 +157,7 @@
             class="group/arrow grid size-full place-items-center rounded-full bg-background text-foreground shadow-xl"
         >
             {@render arrow(
-                'size-9 group-data-[side=previous]/arrow:-rotate-180 motion-safe:transition-[rotate] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]',
+                'size-9 group-data-[side=previous]/arrow:-rotate-180 motion-safe:transition-[rotate] motion-safe:duration-500 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))]',
             )}
         </span>
     </InteractiveCursor>

@@ -1953,7 +1953,7 @@
             "name": "view-transition",
             "type": "registry:block",
             "title": "View Transition",
-            "description": "Page-transition presets for Inertia's View Transitions API (fade, slide, zoom, flip, blur, a curved rise, a curtain, an opening box, a diagonal edge, stacked pages, a soft sweep, torn paper, a zip, an old television, rising columns, a slow glide, a silky fade, a parting hairline, an arch, a gallery wall, a peeling corner, a falling poster, a wave and a turning cube), plus a `vt` action to pick one per navigation.",
+            "description": "Page-transition presets for Inertia's View Transitions API (fade, slide, zoom, flip, blur, a curved rise, a curtain, an opening box, a diagonal edge, stacked pages, a soft sweep, torn paper, a zip, an old television, rising columns, a slow glide, a silky fade, a parting hairline, an arch, a gallery wall, a peeling corner, a falling poster, a wave, a turning cube and a scribble), plus a `vt` action to pick one per navigation.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
             "registryDependencies": ["./motion.json"],

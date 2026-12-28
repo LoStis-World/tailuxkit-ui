@@ -45,7 +45,7 @@ function set(preset: string): void {
             clearTimeout(clearTimer);
             clearTimer = setTimeout(() => {
                 delete document.documentElement.dataset.vt;
-            }, 1900);
+            }, 1600);
         });
     }
 }

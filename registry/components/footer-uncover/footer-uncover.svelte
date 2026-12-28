@@ -29,7 +29,7 @@
     function matchPageCorners(node: HTMLElement) {
         const page = node.previousElementSibling;
 
-        if (height && strips.length && page) {
+        if (height && page) {
             radius = getComputedStyle(page).borderBottomLeftRadius;
         }
     }
@@ -43,27 +43,35 @@
     }
 </script>
 
+{#if strips.length}
+    <div
+        {@attach matchPageCorners}
+        aria-hidden="true"
+        style:--footer-height={height ? `${height}px` : undefined}
+        style:--footer-radius={radius}
+        style:--footer-layer="min(var(--footer-strip, 3.5rem), (1 -
+        var(--view-progress)) * var(--footer-reach) / {strips.length})"
+        style:--footer-strips={strips
+            .map(
+                (color, i) => `0 calc(${i + 1} * var(--footer-layer)) ${color}`,
+            )
+            .join(', ')}
+        class={cn(
+            'pointer-events-none relative z-1 -mb-(--footer-radius) hidden h-0 [--footer-cover:calc(var(--footer-height,0px)-var(--footer-radius))] [--footer-reach:min(var(--footer-cover),calc(100svh-var(--footer-top,0px)))] [animation-range:calc(100%-var(--footer-cover))_calc(100%-var(--footer-cover)+var(--footer-reach))] [animation-timeline:scroll(nearest)] [animation:view-progress_linear_both] before:absolute before:inset-x-0 before:bottom-0 before:h-screen before:rounded-b-(--footer-radius) before:[box-shadow:var(--footer-strips)] before:transition-[box-shadow] before:duration-[calc(900ms*var(--motion-tempo,1))] before:ease-[cubic-bezier(0.25,0.5,0.3,1)] has-[+_*_:focus-visible]:before:hidden motion-safe:supports-[animation-timeline:scroll()]:block print:hidden!',
+            className,
+        )}
+    ></div>
+{/if}
+
 <div
     bind:this={ref}
     bind:offsetHeight={height}
-    {@attach matchPageCorners}
     data-tlxk="footer-uncover"
     style:--footer-height={height ? `${height}px` : undefined}
-    style:--footer-radius={radius}
-    style:--footer-strips={strips.length
-        ? strips
-              .map(
-                  (color, i) =>
-                      `0 calc(${i + 1} * 6rem * var(--view-progress) * (1 - var(--view-progress))) ${color}`,
-              )
-              .join(', ')
-        : undefined}
     onfocusin={scrollToFocus}
     {...restProps}
     class={cn(
         'bottom-[min(0px,calc(100svh-var(--footer-top,0px)-var(--footer-height,200svh)))] z-0 motion-safe:not-has-focus-visible:sticky print:static',
-        strips.length > 0 &&
-            '[--footer-reach:min(var(--footer-height,0px),calc(100svh-var(--footer-top,0px)))] motion-safe:[animation:view-progress_linear_both] motion-safe:[animation-timeline:scroll(nearest)] motion-safe:[animation-range:calc(100%-var(--footer-height))_calc(100%-var(--footer-height)+var(--footer-reach))] motion-safe:before:pointer-events-none motion-safe:before:inset-x-0 motion-safe:before:bottom-full motion-safe:before:z-1 motion-safe:before:h-screen motion-safe:before:rounded-b-(--footer-radius) motion-safe:before:[box-shadow:var(--footer-strips)] motion-safe:before:[translate:0_calc((1-var(--view-progress))*var(--footer-reach))] motion-safe:not-has-focus-visible:before:absolute print:before:hidden',
         className,
     )}
 >

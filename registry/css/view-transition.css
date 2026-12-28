@@ -115,14 +115,14 @@
     [data-vt='scribble']::view-transition-old(root) {
         mix-blend-mode: normal;
         animation:
-            vt-scribble 0.7s 0.8s linear reverse forwards,
-            vt-scribble-ink 0.7s 0.8s forwards;
+            vt-scribble 0.46s 0.54s linear reverse forwards,
+            vt-scribble-ink 0.46s 0.54s forwards;
     }
     [data-vt='scribble']::view-transition-new(root) {
         mix-blend-mode: normal;
         animation:
-            vt-scribble 0.8s linear backwards,
-            vt-scribble-ink 0.8s backwards;
+            vt-scribble 0.54s linear backwards,
+            vt-scribble-ink 0.54s backwards;
     }
 
     [data-vt='box']::view-transition-image-pair(root),

@@ -45,6 +45,13 @@
             end: 'right span-top',
         },
     };
+
+    const ORIGIN: Record<PopoverSide, Record<PopoverAlign, string>> = {
+        top: { start: 'bottom left', center: 'bottom', end: 'bottom right' },
+        bottom: { start: 'top left', center: 'top', end: 'top right' },
+        left: { start: 'top right', center: 'right', end: 'bottom right' },
+        right: { start: 'top left', center: 'left', end: 'bottom left' },
+    };
 </script>
 
 <script lang="ts">
@@ -87,6 +94,7 @@
         ontoggle: (event: Event & { newState: string }) =>
             ctx.setOpen(event.newState === 'open'),
         style: [
+            `transform-origin:${ORIGIN[side][align]}`,
             style,
             `position-anchor:${ctx.anchor}`,
             `position-area:${AREA[side][align]}`,

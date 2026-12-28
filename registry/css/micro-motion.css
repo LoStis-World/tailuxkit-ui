@@ -1,0 +1,98 @@
+@property --arc-x {
+    syntax: '<length-percentage>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --arc-y {
+    syntax: '<length-percentage>';
+    inherits: false;
+    initial-value: 0px;
+}
+
+@utility arc {
+    translate: var(--arc-x) var(--arc-y);
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition:
+            --arc-x calc(var(--arc-duration, 600ms) * var(--motion-tempo, 1))
+                cubic-bezier(0.5, 0, 0.9, 0.6),
+            --arc-y calc(var(--arc-duration, 600ms) * var(--motion-tempo, 1))
+                cubic-bezier(0.1, 0.5, 0.4, 1);
+    }
+}
+
+@utility pulse-once {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: pulse-once calc(450ms * var(--motion-tempo, 1)) ease-out;
+    }
+}
+
+@utility press-in {
+    @media (prefers-reduced-motion: no-preference) {
+        transition: scale calc(160ms * var(--motion-tempo, 1))
+            var(--motion-ease, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+
+    &:active:not(:disabled) {
+        scale: var(--press-scale, 0.97);
+    }
+}
+
+@utility icon-swap {
+    display: inline-grid;
+    place-items: center;
+
+    & > * {
+        grid-area: 1 / 1;
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition-property: opacity, scale, filter;
+            transition-duration: calc(200ms * var(--motion-tempo, 1));
+            transition-timing-function: var(
+                --motion-ease,
+                cubic-bezier(0.16, 1, 0.3, 1)
+            );
+        }
+    }
+
+    & > :last-child {
+        opacity: 0;
+        scale: 0.5;
+        filter: blur(2px);
+    }
+
+    &:is([data-swapped], [data-swapped] *, [aria-pressed='true'] *) {
+        & > :first-child {
+            opacity: 0;
+            scale: 0.5;
+            filter: blur(2px);
+        }
+
+        & > :last-child {
+            opacity: 1;
+            scale: 1;
+            filter: none;
+        }
+    }
+}
+
+@keyframes pulse-once {
+    from {
+        box-shadow: 0 0 0 0
+            var(
+                --pulse-color,
+                color-mix(
+                    in oklab,
+                    var(--primary, currentColor) 50%,
+                    transparent
+                )
+            );
+    }
+    35% {
+        scale: 1.06;
+    }
+    to {
+        scale: 1;
+        box-shadow: 0 0 0 0.75rem transparent;
+    }
+}

@@ -109,6 +109,22 @@
         animation: vt-curtain-reveal 1s cubic-bezier(0.65, 0, 0.35, 1) both;
     }
 
+    [data-vt='scribble']::view-transition-image-pair(root) {
+        isolation: auto;
+    }
+    [data-vt='scribble']::view-transition-old(root) {
+        mix-blend-mode: normal;
+        animation:
+            vt-scribble 0.7s 0.8s linear reverse forwards,
+            vt-scribble-ink 0.7s 0.8s forwards;
+    }
+    [data-vt='scribble']::view-transition-new(root) {
+        mix-blend-mode: normal;
+        animation:
+            vt-scribble 0.8s linear backwards,
+            vt-scribble-ink 0.8s backwards;
+    }
+
     [data-vt='box']::view-transition-image-pair(root),
     [data-vt='diagonal']::view-transition-image-pair(root),
     [data-vt='stack']::view-transition-image-pair(root),
@@ -117,11 +133,12 @@
     }
     [data-vt='box']::view-transition-old(root) {
         mix-blend-mode: normal;
-        animation: vt-box-leave 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+        transform-origin: top;
+        animation: vt-box-leave 0.9s cubic-bezier(0.7, 0, 0.15, 1) both;
     }
     [data-vt='box']::view-transition-new(root) {
         mix-blend-mode: normal;
-        animation: vt-box-open 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+        animation: vt-box-open 0.9s cubic-bezier(0.7, 0, 0.15, 1) both;
     }
 
     [data-vt='diagonal']::view-transition-group(root) {
@@ -1065,12 +1082,16 @@
     [data-vt='cube']::view-transition-old(root) {
         backface-visibility: hidden;
         mix-blend-mode: normal;
-        animation: vt-cube-out 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+        animation:
+            vt-cube-out 0.9s cubic-bezier(0.65, 0, 0.35, 1) both,
+            vt-cube-back 0.9s cubic-bezier(0.45, 0, 0.55, 1) both;
     }
     [data-vt='cube']::view-transition-new(root) {
         backface-visibility: hidden;
         mix-blend-mode: normal;
-        animation: vt-cube-in 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+        animation:
+            vt-cube-in 0.9s cubic-bezier(0.65, 0, 0.35, 1) both,
+            vt-cube-back 0.9s cubic-bezier(0.45, 0, 0.55, 1) both;
     }
 
     [data-vt='glide']::view-transition-group(root) {
@@ -1252,17 +1273,319 @@
         filter: brightness(0.7);
     }
 }
+@keyframes vt-scribble {
+    from {
+        clip-path: polygon(
+            -21.5% 28.5%,
+            -21.5% 28.5%,
+            -14.9% 25.1%,
+            -7.5% 26.3%,
+            -2.3% 31.5%,
+            -1.1% 38.9%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%,
+            -4.5% 45.5%
+        );
+    }
+    18.2% {
+        clip-path: polygon(
+            -21.5% 28.5%,
+            60.5% -17.5%,
+            67.1% -20.9%,
+            74.5% -19.7%,
+            79.7% -14.5%,
+            80.9% -7.1%,
+            77.5% -0.5%,
+            77.5% -0.5%,
+            77.5% -0.5%,
+            70.9% 2.9%,
+            63.5% 1.7%,
+            58.3% -3.5%,
+            57.1% -10.9%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            60.5% -17.5%,
+            77.5% -0.5%,
+            -4.5% 45.5%
+        );
+    }
+    45.1% {
+        clip-path: polygon(
+            -21.5% 28.5%,
+            60.5% -17.5%,
+            67.1% -20.9%,
+            74.5% -19.7%,
+            79.7% -14.5%,
+            80.9% -7.1%,
+            77.5% -0.5%,
+            77.5% -0.5%,
+            -0.5% 115.5%,
+            -7.1% 118.9%,
+            -14.5% 117.7%,
+            -19.7% 112.5%,
+            -20.9% 105.1%,
+            -17.5% 98.5%,
+            -17.5% 98.5%,
+            -17.5% 98.5%,
+            -10.9% 95.1%,
+            -3.5% 96.3%,
+            1.7% 101.5%,
+            2.9% 108.9%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -0.5% 115.5%,
+            -17.5% 98.5%,
+            60.5% -17.5%,
+            77.5% -0.5%,
+            -4.5% 45.5%
+        );
+    }
+    72.7% {
+        clip-path: polygon(
+            -22.5% 27.5%,
+            59.5% -18.5%,
+            66.9% -22.3%,
+            75.1% -21%,
+            81% -15.1%,
+            82.3% -6.9%,
+            78.5% 0.5%,
+            78.5% 0.5%,
+            0.5% 116.5%,
+            -6.9% 120.3%,
+            -15.1% 119%,
+            -21% 113.1%,
+            -22.3% 104.9%,
+            -18.5% 97.5%,
+            -18.5% 97.5%,
+            99.5% 17.5%,
+            106.9% 13.7%,
+            115.1% 15%,
+            121% 20.9%,
+            122.3% 29.1%,
+            118.5% 36.5%,
+            118.5% 36.5%,
+            118.5% 36.5%,
+            111.1% 40.3%,
+            102.9% 39%,
+            97% 33.1%,
+            95.7% 24.9%,
+            99.5% 17.5%,
+            99.5% 17.5%,
+            99.5% 17.5%,
+            99.5% 17.5%,
+            99.5% 17.5%,
+            99.5% 17.5%,
+            99.5% 17.5%,
+            99.5% 17.5%,
+            99.5% 17.5%,
+            99.5% 17.5%,
+            99.5% 17.5%,
+            99.5% 17.5%,
+            118.5% 36.5%,
+            0.5% 116.5%,
+            -18.5% 97.5%,
+            59.5% -18.5%,
+            78.5% 0.5%,
+            -3.5% 46.5%
+        );
+    }
+    90.8% {
+        clip-path: polygon(
+            -27% 23%,
+            55% -23%,
+            65.9% -28.6%,
+            78% -26.6%,
+            86.6% -18%,
+            88.6% -5.9%,
+            83% 5%,
+            83% 5%,
+            5% 121%,
+            -5.9% 126.6%,
+            -18% 124.6%,
+            -26.6% 116%,
+            -28.6% 103.9%,
+            -23% 93%,
+            -23% 93%,
+            95% 13%,
+            105.9% 7.4%,
+            118% 9.4%,
+            126.6% 18%,
+            128.6% 30.1%,
+            123% 41%,
+            123% 41%,
+            77% 123%,
+            66.1% 128.6%,
+            54% 126.6%,
+            45.4% 118%,
+            43.4% 105.9%,
+            49% 95%,
+            49% 95%,
+            49% 95%,
+            59.9% 89.4%,
+            72% 91.4%,
+            80.6% 100%,
+            82.6% 112.1%,
+            77% 123%,
+            77% 123%,
+            77% 123%,
+            49% 95%,
+            95% 13%,
+            123% 41%,
+            5% 121%,
+            -23% 93%,
+            55% -23%,
+            83% 5%,
+            1% 51%
+        );
+    }
+    to {
+        clip-path: polygon(
+            -36% 14%,
+            46% -32%,
+            63.9% -41.1%,
+            83.8% -38%,
+            98% -23.8%,
+            101.1% -3.9%,
+            92% 14%,
+            92% 14%,
+            14% 130%,
+            -3.9% 139.1%,
+            -23.8% 136%,
+            -38% 121.8%,
+            -41.1% 101.9%,
+            -32% 84%,
+            -32% 84%,
+            86% 4%,
+            103.9% -5.1%,
+            123.8% -2%,
+            138% 12.2%,
+            141.1% 32.1%,
+            132% 50%,
+            132% 50%,
+            86% 132%,
+            68.1% 141.1%,
+            48.2% 138%,
+            34% 123.8%,
+            30.9% 103.9%,
+            40% 86%,
+            40% 86%,
+            86% 74%,
+            103.9% 64.9%,
+            123.8% 68%,
+            138% 82.2%,
+            141.1% 102.1%,
+            132% 120%,
+            132% 120%,
+            86% 132%,
+            40% 86%,
+            86% 4%,
+            132% 50%,
+            14% 130%,
+            -32% 84%,
+            46% -32%,
+            92% 14%,
+            10% 60%
+        );
+    }
+}
+@keyframes vt-scribble-ink {
+    from,
+    to {
+        z-index: 1;
+        object-position: 0 200vh;
+        background: var(--vt-scribble, var(--primary, #111));
+    }
+}
 @keyframes vt-box-leave {
     to {
-        transform: translateY(-12%);
+        transform: translateY(-12%) scale(1.14);
+        filter: brightness(0.35);
     }
 }
 @keyframes vt-box-open {
     from {
-        clip-path: inset(50% 50% round 1.5rem);
-    }
-    35% {
-        clip-path: inset(36% 34% round 1.5rem);
+        clip-path: inset(84% 28% 16% round 1.5rem);
     }
     to {
         clip-path: inset(0 round 0);
@@ -1434,14 +1757,15 @@
             translateZ(50vw);
         filter: brightness(1);
     }
-    50% {
-        transform: perspective(160vw) translateZ(-75vw) rotateY(-45deg)
-            translateZ(50vw);
-    }
     to {
         transform: perspective(160vw) translateZ(-50vw) rotateY(-90deg)
             translateZ(50vw);
         filter: brightness(0.3);
+    }
+}
+@keyframes vt-cube-back {
+    50% {
+        scale: 0.86;
     }
 }
 @keyframes vt-cube-in {
@@ -1449,10 +1773,6 @@
         transform: perspective(160vw) translateZ(-50vw) rotateY(90deg)
             translateZ(50vw);
         filter: brightness(0.3);
-    }
-    50% {
-        transform: perspective(160vw) translateZ(-75vw) rotateY(45deg)
-            translateZ(50vw);
     }
     to {
         transform: perspective(160vw) translateZ(-50vw) rotateY(0deg)

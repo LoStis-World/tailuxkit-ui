@@ -22,6 +22,8 @@
 </script>
 
 <script lang="ts">
+    import type { Attachment } from 'svelte/attachments';
+    import { on } from 'svelte/events';
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
 
@@ -64,6 +66,133 @@
               }))
             : placeholders.map((caption) => ({ image: undefined, caption })),
     );
+
+    const zoomFromThumb: Attachment<HTMLElement> = (popover) => {
+        const thumb = popover.previousElementSibling as HTMLElement;
+        const easing = 'cubic-bezier(0.3, 0, 0.1, 1)';
+        let animation: Animation | undefined;
+
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+
+        function picture() {
+            return popover.querySelector<HTMLElement>(
+                '[data-tlxk="gallery-lightbox-picture"]',
+            );
+        }
+
+        function thumbFrame(large: HTMLElement): Keyframe | undefined {
+            const from = thumb.getBoundingClientRect();
+            const box = large.getBoundingClientRect();
+
+            if (!box.height || from.bottom < 0 || from.top > innerHeight) {
+                return;
+            }
+
+            const small = thumb.querySelector('img');
+            const ratio = small?.naturalWidth
+                ? small.naturalWidth / small.naturalHeight
+                : box.width / box.height;
+            const width = Math.min(box.width, box.height * ratio);
+            const scale = Math.max(
+                from.width / width,
+                from.height / (width / ratio),
+            );
+            const x = from.left + from.width / 2 - box.left - box.width / 2;
+            const y = from.top + from.height / 2 - box.top - box.height / 2;
+            const radius = parseFloat(getComputedStyle(thumb).borderRadius);
+
+            return {
+                transform: `translate(${x}px, ${y}px) scale(${scale})`,
+                clipPath: `inset(${(box.height - from.height / scale) / 2}px ${(box.width - from.width / scale) / 2}px round ${(radius || 0) / scale}px)`,
+            };
+        }
+
+        function grow() {
+            const large = picture();
+            const small = thumb.querySelector('img');
+
+            if (!large) {
+                return;
+            }
+
+            animation?.cancel();
+            animation = undefined;
+
+            if (small?.naturalWidth) {
+                large.style.aspectRatio = `${small.naturalWidth} / ${small.naturalHeight}`;
+                large.style.background = `url("${small.currentSrc}") center / contain no-repeat`;
+                (large as HTMLImageElement).decode().then(
+                    () => (large.style.background = ''),
+                    () => {},
+                );
+            }
+
+            const frame = thumbFrame(large);
+
+            if (frame) {
+                thumb.style.opacity = '0';
+                animation = large.animate(
+                    [
+                        frame,
+                        { transform: 'none', clipPath: 'inset(0px round 0px)' },
+                    ],
+                    { duration: 380, easing, fill: 'both' },
+                );
+            }
+        }
+
+        function shrink() {
+            const large = picture();
+            const running = animation?.playState === 'running';
+            const frame = large && !running ? thumbFrame(large) : undefined;
+
+            if (running) {
+                animation?.reverse();
+            } else {
+                animation?.cancel();
+                animation =
+                    frame &&
+                    large?.animate(
+                        [
+                            {
+                                transform: 'none',
+                                clipPath: 'inset(0px round 0px)',
+                            },
+                            frame,
+                        ],
+                        { duration: 300, easing, fill: 'both' },
+                    );
+            }
+
+            popover.toggleAttribute('data-zoom', Boolean(animation));
+
+            if (animation) {
+                animation.finished.then(
+                    () => (thumb.style.opacity = ''),
+                    () => {},
+                );
+            } else {
+                thumb.style.opacity = '';
+            }
+        }
+
+        const stop = on(popover, 'beforetoggle', ({ newState }) => {
+            if (newState === 'open') {
+                popover.toggleAttribute('data-zoom', true);
+                requestAnimationFrame(grow);
+            } else {
+                shrink();
+            }
+        });
+
+        return () => {
+            stop();
+            animation?.cancel();
+            thumb.style.opacity = '';
+        };
+    };
 </script>
 
 <section
@@ -113,8 +242,9 @@
                 <div
                     id="{uid}-{i}"
                     popover
+                    {@attach zoomFromThumb}
                     data-tlxk="gallery-lightbox-popover"
-                    class="m-auto w-[min(92vw,64rem)] overflow-visible border-0 bg-transparent p-0 text-white not-open:scale-96 not-open:opacity-0 backdrop:bg-black/85 not-open:backdrop:opacity-0 motion-safe:transition-[opacity,scale,overlay,display] motion-safe:transition-discrete motion-safe:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-safe:open:duration-[calc(250ms*var(--motion-tempo,1))] motion-safe:backdrop:transition-[opacity,overlay,display] motion-safe:backdrop:transition-discrete motion-safe:backdrop:duration-[calc(150ms*var(--motion-tempo,1))] starting:open:scale-96 starting:open:opacity-0 starting:open:backdrop:opacity-0"
+                    class="group/zoom m-auto w-[min(92vw,64rem)] overflow-visible border-0 bg-transparent p-0 text-white not-data-zoom:not-open:scale-96 not-data-zoom:not-open:opacity-0 backdrop:bg-black/85 not-open:backdrop:opacity-0 motion-safe:transition-[opacity,scale,overlay,display] motion-safe:transition-discrete motion-safe:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-safe:open:duration-[calc(250ms*var(--motion-tempo,1))] motion-safe:backdrop:transition-[opacity,overlay,display] motion-safe:backdrop:transition-discrete motion-safe:backdrop:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:data-zoom:duration-300 motion-safe:data-zoom:backdrop:duration-300 not-data-zoom:starting:open:scale-96 not-data-zoom:starting:open:opacity-0 starting:open:backdrop:opacity-0"
                 >
                     <figure>
                         {#if slide.image}
@@ -122,16 +252,18 @@
                                 src={slide.image.full ?? slide.image.src}
                                 alt={slide.image.alt}
                                 loading="lazy"
+                                data-tlxk="gallery-lightbox-picture"
                                 class="max-h-[80vh] w-full rounded-[calc(var(--radius)*2)] object-contain"
                             />
                         {:else}
                             <div
                                 aria-hidden="true"
+                                data-tlxk="gallery-lightbox-picture"
                                 class="aspect-16/10 w-full rounded-[calc(var(--radius)*2)] bg-neutral-700"
                             ></div>
                         {/if}
                         <figcaption
-                            class="mt-3 flex items-center justify-between gap-4 text-sm"
+                            class="mt-3 flex items-center justify-between gap-4 text-sm motion-safe:group-data-zoom/zoom:transition-opacity motion-safe:group-data-zoom/zoom:duration-200 group-data-zoom/zoom:group-not-open/zoom:opacity-0 group-data-zoom/zoom:starting:opacity-0"
                         >
                             <span>{slide.caption}</span>
                             <button

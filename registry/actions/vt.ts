@@ -29,6 +29,7 @@ export type VtPreset =
     | 'poster'
     | 'wave'
     | 'cube'
+    | 'scribble'
     | (string & {});
 
 let clearTimer: ReturnType<typeof setTimeout> | undefined;
@@ -44,7 +45,7 @@ function set(preset: string): void {
             clearTimeout(clearTimer);
             clearTimer = setTimeout(() => {
                 delete document.documentElement.dataset.vt;
-            }, 1600);
+            }, 1900);
         });
     }
 }

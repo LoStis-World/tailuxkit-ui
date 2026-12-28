@@ -56,12 +56,12 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Lightbox (`gallery-lightbox`)
 
-A grid of square thumbnails; each opens its picture large over a dark backdrop with the caption and a close button. Built on the HTML popover attribute, no JavaScript.
+A grid of square thumbnails; each picture grows out of its thumbnail to full size over a dark backdrop, with the caption and a close button, and shrinks back when it closes. Built on the HTML popover attribute.
 
 - Each thumbnail is a button with popovertarget. Escape or a click outside closes the picture, and Tab moves from the thumbnail into the open picture.
 - Pass full for a larger file in the open view; the thumbnail keeps src.
 
-JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/gallery-lightbox.json`
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/gallery-lightbox.json`
 
 ### Labels (`gallery-labels`)
 

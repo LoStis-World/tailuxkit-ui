@@ -81,35 +81,36 @@
             placement,
         )}
     >
-        {#if copied}
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-                class="size-3.5"
-            >
-                <path d="M20 6 9 17l-5-5" />
-            </svg>
-        {:else}
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-                class="size-3.5"
-            >
-                <rect x="9" y="9" width="12" height="12" rx="2" />
-                <path
-                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
-                />
-            </svg>
-        {/if}
+        <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class={cn(
+                'col-start-1 row-start-1 size-3.5 transition-[opacity,scale,filter] duration-[calc(200ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none',
+                !copied && 'scale-50 opacity-0 blur-[2px]',
+            )}
+        >
+            <path d="M20 6 9 17l-5-5" />
+        </svg>
+        <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class={cn(
+                'col-start-1 row-start-1 size-3.5 transition-[opacity,scale,filter] duration-[calc(200ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none',
+                copied && 'scale-50 opacity-0 blur-[2px]',
+            )}
+        >
+            <rect x="9" y="9" width="12" height="12" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
     </button>
 {/snippet}

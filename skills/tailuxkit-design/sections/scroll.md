@@ -51,8 +51,18 @@ A full-screen hero that stays in place while the next section rises over it on a
 
 - The hero stays in place while the next section rises over it on a curve. Pass children to replace the built-in statement in that section.
 - Pass your own media for the hero or keep the placeholder.
+- Set glow for a soft light behind the curved edge. It uses your primary color; --curve-glow changes it.
 
 JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/scroll-curve.json`
+
+### Side panels (`scroll-panels`)
+
+Full-screen colored panels that swing in from the right, tilted, and stack up while you scroll. The edges of the earlier panels stay visible on the left. A plain list under reduced motion.
+
+- Each panel adds one screen of scrolling. Keep the text short, because a panel does not scroll by itself.
+- The panels use your muted, primary, foreground and card colors in turn.
+
+JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/scroll-panels.json`
 
 ### Swap (`scroll-swap`)
 

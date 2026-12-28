@@ -83,6 +83,15 @@ The footer on a full-width picture, with brand, link columns and the legal row o
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/footer-scene.json`
 
+### Rising glow (`footer-rise`)
+
+A dark, centered footer with one large line and your email as a button, on a fine grid with glowing crossings. A color glow rises from the bottom edge as the footer scrolls into view.
+
+- The glow and the dots use your primary color. Set --rise-glow for another color and --rise-cell for the size of the grid.
+- The footer stays dark in light mode.
+
+JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/footer-rise.json`
+
 ### Statement (`footer-statement`)
 
 A footer that opens with one large sentence ending in your email address as a link, then a single row with brand, links, copyright and legal links. No JavaScript.

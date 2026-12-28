@@ -150,10 +150,10 @@
             "name": "footer-uncover",
             "type": "registry:block",
             "title": "Footer Uncover",
-            "description": "A wrapper that keeps your footer at the bottom of the window while the page slides up and off it. Also works with footers taller than the window.",
+            "description": "A wrapper that keeps your footer at the bottom of the window while the page slides up and off it. Also works with footers taller than the window. Optional colored strips trail behind the edge of the page.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils"],
+            "registryDependencies": ["utils", "./view-progress.json"],
             "files": [
                 {
                     "path": "registry/components/footer-uncover/footer-uncover.svelte",
@@ -169,7 +169,9 @@
             "meta": {
                 "js": "enhance",
                 "jsNote": "Measures the height of the footer. Without JavaScript the footer scrolls like any other.",
-                "added": "2026-12-15"
+                "added": "2026-12-15",
+                "updated": "2026-12-28",
+                "updateNote": "colored strips behind the page edge"
             }
         },
         {
@@ -1973,8 +1975,8 @@
                 "js": "required",
                 "jsNote": "The presets are CSS. Starting a transition on Inertia or SvelteKit navigation takes a few lines of script.",
                 "added": "2026-09-03",
-                "updated": "2026-12-14",
-                "updateNote": "new glide, silk, hairline, arch, gallery, peel, poster, wave and cube presets"
+                "updated": "2026-12-28",
+                "updateNote": "new scribble preset"
             }
         },
         {
@@ -4863,6 +4865,34 @@
             }
         },
         {
+            "name": "micro-motion",
+            "type": "registry:block",
+            "title": "Micro Motion",
+            "description": "Four classes for small details on any element: arc moves it on a curve, pulse-once plays a single pulse, press-in shrinks it while pressed and icon-swap fades between two icons. The flyTo() helper sends a copy of one element to another.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "registry/css/micro-motion.css",
+                    "type": "registry:file",
+                    "target": "~/resources/css/tailuxkit/micro-motion.css"
+                },
+                {
+                    "path": "registry/utils/fly-to.ts",
+                    "type": "registry:lib"
+                }
+            ],
+            "css": {
+                "@import \"./tailuxkit/micro-motion.css\"": {}
+            },
+            "meta": {
+                "js": "none",
+                "jsNote": "The classes need no JavaScript. flyTo() is a separate, optional helper.",
+                "added": "2026-12-28"
+            }
+        },
+        {
             "name": "intro",
             "type": "registry:block",
             "title": "Intro",
@@ -5679,6 +5709,36 @@
                 ],
                 "updateNote": "style and hover effect for the button",
                 "updated": "2026-12-15"
+            }
+        },
+        {
+            "name": "header-mega",
+            "type": "registry:block",
+            "title": "Header — Mega menu",
+            "description": "A bar whose menu items share one panel. When you move from item to item, the panel glides along and changes its size to fit the next set of links. On phones the items become a list that folds open.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./action-button.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/header/header-mega/header-mega.svelte",
+                    "type": "registry:component",
+                    "target": "header-mega/header-mega.svelte"
+                },
+                {
+                    "path": "registry/blocks/header/header-mega/index.ts",
+                    "type": "registry:component",
+                    "target": "header-mega/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "required",
+                "jsNote": "A script opens the panel on wide screens, moves it and measures its size. The phone menu works without JavaScript.",
+                "added": "2026-12-28",
+                "notes": [
+                    "Opens on hover and on click. A click keeps the panel open; Escape, a click outside or tabbing out closes it.",
+                    "An item with links gets a panel, an item with only an href is a plain link. More than three links go into two columns."
+                ]
             }
         },
         {
@@ -10676,6 +10736,40 @@
             }
         },
         {
+            "name": "footer-rise",
+            "type": "registry:block",
+            "title": "Footer — Rising glow",
+            "description": "A dark, centered footer with one large line and your email as a button, on a fine grid with glowing crossings. A color glow rises from the bottom edge as the footer scrolls into view.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./view-progress.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/footer/footer-rise/footer-rise.svelte",
+                    "type": "registry:component",
+                    "target": "footer-rise/footer-rise.svelte"
+                },
+                {
+                    "path": "registry/blocks/footer/footer-rise/index.ts",
+                    "type": "registry:component",
+                    "target": "footer-rise/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "fallback",
+                "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
+                "added": "2026-12-28",
+                "notes": [
+                    "The glow and the dots use your primary color. Set --rise-glow for another color and --rise-cell for the size of the grid.",
+                    "The footer stays dark in light mode."
+                ]
+            }
+        },
+        {
             "name": "footer-statement",
             "type": "registry:block",
             "title": "Footer — Statement",
@@ -12187,9 +12281,46 @@
                 "js": "fallback",
                 "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
                 "added": "2026-11-29",
+                "updated": "2026-12-28",
+                "updateNote": "glow behind the curved edge",
                 "notes": [
                     "The hero stays in place while the next section rises over it on a curve. Pass children to replace the built-in statement in that section.",
-                    "Pass your own media for the hero or keep the placeholder."
+                    "Pass your own media for the hero or keep the placeholder.",
+                    "Set glow for a soft light behind the curved edge. It uses your primary color; --curve-glow changes it."
+                ]
+            }
+        },
+        {
+            "name": "scroll-panels",
+            "type": "registry:block",
+            "title": "Scroll — Side panels",
+            "description": "Full-screen colored panels that swing in from the right, tilted, and stack up while you scroll. The edges of the earlier panels stay visible on the left. A plain list under reduced motion.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./view-progress.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/scroll/scroll-panels/scroll-panels.svelte",
+                    "type": "registry:component",
+                    "target": "scroll-panels/scroll-panels.svelte"
+                },
+                {
+                    "path": "registry/blocks/scroll/scroll-panels/index.ts",
+                    "type": "registry:component",
+                    "target": "scroll-panels/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "fallback",
+                "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
+                "added": "2026-12-28",
+                "notes": [
+                    "Each panel adds one screen of scrolling. Keep the text short, because a panel does not scroll by itself.",
+                    "The panels use your muted, primary, foreground and card colors in turn."
                 ]
             }
         },
@@ -13167,7 +13298,7 @@
             "name": "gallery-lightbox",
             "type": "registry:block",
             "title": "Gallery — Lightbox",
-            "description": "A grid of square thumbnails; each opens its picture large over a dark backdrop with the caption and a close button. Built on the HTML popover attribute, no JavaScript.",
+            "description": "A grid of square thumbnails; each picture grows out of its thumbnail to full size over a dark backdrop, with the caption and a close button, and shrinks back when it closes. Built on the HTML popover attribute.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
             "registryDependencies": ["utils", "./heading.json"],
@@ -13184,8 +13315,11 @@
                 }
             ],
             "meta": {
-                "js": "none",
+                "js": "enhance",
+                "jsNote": "Pictures open and close without JavaScript. A script adds the growing and shrinking; without it they fade.",
                 "added": "2026-12-07",
+                "updated": "2026-12-28",
+                "updateNote": "the picture grows out of its thumbnail",
                 "notes": [
                     "Each thumbnail is a button with popovertarget. Escape or a click outside closes the picture, and Tab moves from the thumbnail into the open picture.",
                     "Pass full for a larger file in the open view; the thumbnail keeps src."

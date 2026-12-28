@@ -11,6 +11,7 @@
         eyebrow?: string;
         statement?: string;
         description?: string;
+        glow?: boolean;
         media?: Snippet;
         children?: Snippet;
     };
@@ -27,6 +28,7 @@
         eyebrow = 'How we work',
         statement = 'Software does the heavy lifting. The judgement stays ours, from the first sketch to the last line of copy.',
         description = 'We build your site like a tailored suit: measured, fitted and adjusted with you, not for you.',
+        glow = false,
         media,
         children,
         class: className,
@@ -62,8 +64,9 @@
     bind:this={ref}
     {@attach scrollFallback}
     data-tlxk="scroll-curve"
+    data-glow={glow || undefined}
     {...restProps}
-    class={cn('relative isolate overflow-x-clip', className)}
+    class={cn('group/curve relative isolate overflow-x-clip', className)}
 >
     <div
         class="sticky top-0 -z-10 h-dvh overflow-clip motion-reduce:static motion-reduce:h-[70dvh]"
@@ -97,6 +100,7 @@
     <div
         class={cn(
             'view-progress relative bg-background text-foreground [--view-progress-range:cover_0%_cover_45%] before:absolute before:inset-x-[-20%] before:bottom-[calc(100%-1px)] before:h-[calc((1-var(--view-progress))*min(14rem,22vw))] before:rounded-[50%_50%_0_0/100%_100%_0_0] before:bg-background',
+            'group-data-glow/curve:after:absolute group-data-glow/curve:after:inset-x-[-10%] group-data-glow/curve:after:bottom-full group-data-glow/curve:after:-z-1 group-data-glow/curve:after:h-[calc(min(14rem,22vw)+2.5rem)] group-data-glow/curve:after:origin-bottom group-data-glow/curve:after:[scale:1_calc(1-var(--view-progress))] group-data-glow/curve:after:rounded-[50%_50%_0_0/100%_100%_0_0] group-data-glow/curve:after:bg-(--curve-glow,var(--primary)) group-data-glow/curve:after:blur-2xl',
             !children && 'px-4 pt-24 pb-32 sm:px-6 sm:pt-32',
         )}
     >

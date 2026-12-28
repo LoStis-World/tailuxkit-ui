@@ -101,6 +101,15 @@ A header whose links become a tab bar with icons at the bottom of the screen on 
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/header-bottom.json`
 
+### Mega menu (`header-mega`)
+
+A bar whose menu items share one panel. When you move from item to item, the panel glides along and changes its size to fit the next set of links. On phones the items become a list that folds open.
+
+- Opens on hover and on click. A click keeps the panel open; Escape, a click outside or tabbing out closes it.
+- An item with links gets a panel, an item with only an href is a plain link. More than three links go into two columns.
+
+JavaScript: required. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/header-mega.json`
+
 ### Side drawer (`header-drawer`)
 
 A slim bar whose menu slides in from the left or the right as a narrow panel, with links in your heading font. Built on a native dialog that opens without JavaScript; the page behind it dims and stops scrolling.

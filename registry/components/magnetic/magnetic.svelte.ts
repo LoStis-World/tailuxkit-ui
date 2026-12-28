@@ -102,6 +102,8 @@ export function magnetic(
             { stiffness: 0.16, damping: 0.72 },
         );
 
+        const inlineTransition = element.style.transition;
+
         const entry: MagneticEntry = {
             element,
             radius,
@@ -122,8 +124,11 @@ export function magnetic(
             once: false,
             callback: (_target, isIntersecting) => {
                 entry.visible = isIntersecting;
+                element.style.transition = inlineTransition;
 
-                if (!isIntersecting) {
+                if (isIntersecting) {
+                    element.style.transition = `${getComputedStyle(element).transition}, translate 0s`;
+                } else {
                     offset.target = { x: 0, y: 0 };
                 }
             },
@@ -135,6 +140,7 @@ export function magnetic(
 
         return () => {
             entries.delete(entry);
+            element.style.transition = inlineTransition;
             stopObserving?.();
             teardown();
         };

@@ -52,7 +52,7 @@ When a project has its own design system, it wins. Read its tokens and existing 
 
 ## Section patterns
 
-The `sections/` folder holds one file per kind of section, with every layout tailuxkit ships as a block: what it looks like, when to pick it, its notes and its install command. Open only the file for the section you are building.
+The `sections/` folder holds one file per kind of section, with every layout tailuxkit ships as a block: what it looks like, when to pick it, its notes and its install command. Open only the file for the section you are building. The commands are for Laravel: in SvelteKit put `sveltekit/` after `/r/`, in Astro `astro/`.
 
 [header](sections/header.md), [announcement](sections/announcement.md), [hero](sections/hero.md), [services](sections/services.md), [schedule](sections/schedule.md), [features](sections/features.md), [product](sections/product.md), [scroll](sections/scroll.md), [cta](sections/cta.md), [newsletter](sections/newsletter.md), [pricing](sections/pricing.md), [stats](sections/stats.md), [testimonials](sections/testimonials.md), [logos](sections/logos.md), [faq](sections/faq.md), [gallery](sections/gallery.md), [blog](sections/blog.md), [steps](sections/steps.md), [comparison](sections/comparison.md), [contact](sections/contact.md), [portfolio](sections/portfolio.md), [team](sections/team.md), [footer](sections/footer.md), [error](sections/error.md), [auth](sections/auth.md).
 

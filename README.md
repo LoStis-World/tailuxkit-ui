@@ -15,7 +15,9 @@ you can read and change it:
 npx shadcn-svelte@latest add https://tailuxkit.com/r/accordion.json
 ```
 
-Swap `accordion` for any item name from the docs. Your project needs Svelte
+That URL is for Laravel. In SvelteKit use `/r/sveltekit/accordion.json`, in Astro
+`/r/astro/accordion.json`; only the folder of the CSS files differs. Swap
+`accordion` for any item name from the docs. Your project needs Svelte
 5.56 or newer. The
 [installation guide](https://tailuxkit.com/docs/installation) covers the setup.
 

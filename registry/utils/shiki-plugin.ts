@@ -19,6 +19,7 @@ const LANGS = [
     'css',
     'html',
     'php',
+    'astro',
 ] as const;
 
 const EXT_TO_LANG: Record<string, string> = {
@@ -32,6 +33,7 @@ const EXT_TO_LANG: Record<string, string> = {
     css: 'css',
     html: 'html',
     php: 'php',
+    astro: 'astro',
     sh: 'bash',
     bash: 'bash',
 };

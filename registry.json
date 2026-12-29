@@ -175,6 +175,32 @@
             }
         },
         {
+            "name": "gather",
+            "type": "registry:block",
+            "title": "Gather",
+            "description": "One element fills the screen. As you scroll, it shrinks to the middle and up to nine tiles slide in from all sides and close up around it. The tiles hold anything: pictures, cards, numbers or quotes.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./view-progress.json"],
+            "files": [
+                {
+                    "path": "registry/components/gather/gather.svelte",
+                    "type": "registry:component",
+                    "target": "gather/gather.svelte"
+                },
+                {
+                    "path": "registry/components/gather/index.ts",
+                    "type": "registry:component",
+                    "target": "gather/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "fallback",
+                "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
+                "added": "2026-12-29"
+            }
+        },
+        {
             "name": "section-heading",
             "type": "registry:block",
             "title": "Section Heading",
@@ -6934,6 +6960,42 @@
                 ],
                 "updated": "2026-12-08",
                 "updateNote": "the pictures sit on a concave arc with even gaps, the outer ones turned in and larger; the changing word no longer leaves a gap"
+            }
+        },
+        {
+            "name": "hero-gather",
+            "type": "registry:block",
+            "title": "Hero — Gather",
+            "description": "A full-screen picture with the headline on top. As you scroll, it shrinks to the middle while more pictures slide in from all sides and close up around it into a wall. Pass your own pictures or keep the grey tiles.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "button",
+                "./heading.json",
+                "./gather.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/hero/hero-gather/hero-gather.svelte",
+                    "type": "registry:component",
+                    "target": "hero-gather/hero-gather.svelte"
+                },
+                {
+                    "path": "registry/blocks/hero/hero-gather/index.ts",
+                    "type": "registry:component",
+                    "target": "hero-gather/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "fallback",
+                "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
+                "added": "2026-12-29",
+                "notes": [
+                    "The wall has nine places around the picture in the middle, eight on phones. Pass fewer pictures and they repeat.",
+                    "The hero stays in place while the wall closes, so the section is taller than the screen: 270vh, on phones 230vh. With reduced motion the pictures follow below as a grid.",
+                    "A click opens a picture large, through the HTML popover attribute. Set full on a picture to load a bigger file there."
+                ]
             }
         },
         {

@@ -177,6 +177,16 @@ A very large headline with a round cursor that grows over it and inverts the let
 
 JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-invert.json`
 
+### Gather (`hero-gather`)
+
+A full-screen picture with the headline on top. As you scroll, it shrinks to the middle while more pictures slide in from all sides and close up around it into a wall. Pass your own pictures or keep the grey tiles.
+
+- The wall has nine places around the picture in the middle, eight on phones. Pass fewer pictures and they repeat.
+- The hero stays in place while the wall closes, so the section is taller than the screen: 270vh, on phones 230vh. With reduced motion the pictures follow below as a grid.
+- A click opens a picture large, through the HTML popover attribute. Set full on a picture to load a bigger file there.
+
+JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-gather.json`
+
 ## Playful
 
 ### Particles (`hero-particles`)

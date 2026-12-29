@@ -46,6 +46,7 @@
 
         import('@/lib/view-progress.js').then(({ viewProgress }) => {
             if (!cancelled) {
+                node.classList.add('view-progress');
                 stop = viewProgress(node);
             }
         });
@@ -63,17 +64,17 @@
     data-tlxk="gather"
     {...restProps}
     class={cn(
-        'view-progress [--cell:0.46] [--gather-gap:clamp(3px,0.45vw,9px)] [--gather-screen:max(100dvh,30rem)] [--view-progress-range:contain_0%_contain_88%] [--view-progress:0] motion-safe:h-[var(--gather-length,230vh)] md:[--cell:0.34] motion-safe:md:h-[var(--gather-length,270vh)]',
+        '[--cell:0.46] [--gather-gap:clamp(3px,0.45vw,9px)] [--gather-screen:max(100svh,30rem)] [--view-progress-range:contain_0%_contain_88%] [--view-progress:0] motion-safe:h-[var(--gather-length,230vh)] md:[--cell:0.34] motion-safe:md:h-[var(--gather-length,270vh)]',
         className,
     )}
 >
     <div
         data-tlxk="gather-stage"
-        class="relative isolate bg-background [--gather:calc(var(--view-progress)*var(--view-progress)*(3-2*var(--view-progress)))] has-[[data-tlxk=gather-item]_:focus-visible]:[--view-progress:1] has-[[data-tlxk=gather-overlay]_:focus-visible]:[--view-progress:0] motion-safe:sticky motion-safe:top-0 motion-safe:h-(--gather-screen) motion-safe:overflow-clip motion-safe:[container-type:size] motion-reduce:grid motion-reduce:grid-cols-2 motion-reduce:gap-(--gather-gap) motion-reduce:[--view-progress:0] motion-reduce:md:grid-cols-3"
+        class="relative isolate bg-background has-[[data-tlxk=gather-item]_:focus-visible]:[--view-progress-range:contain_-200%_contain_-100%] has-[[data-tlxk=gather-item]_:focus-visible]:[--view-progress:1] has-[[data-tlxk=gather-overlay]_:focus-visible]:[--view-progress-range:contain_200%_contain_300%] has-[[data-tlxk=gather-overlay]_:focus-visible]:[--view-progress:0] motion-safe:sticky motion-safe:top-0 motion-safe:h-(--gather-screen) motion-safe:overflow-clip motion-safe:[container-type:size] motion-reduce:grid motion-reduce:grid-cols-2 motion-reduce:gap-(--gather-gap) motion-reduce:[--view-progress:0] motion-reduce:md:grid-cols-3"
     >
         <div
             data-tlxk="gather-center"
-            class="[clip-path:inset(calc(var(--gather)*var(--gather-gap)/var(--cell))_round_calc(var(--gather)*var(--radius)/var(--cell)))] [scale:calc(1-(1-var(--cell))*var(--gather))] motion-safe:absolute motion-safe:inset-0 motion-reduce:relative motion-reduce:col-span-full motion-reduce:h-(--gather-screen)"
+            class="[--gather:calc(var(--view-progress)*var(--view-progress)*(3-2*var(--view-progress)))] motion-safe:absolute motion-safe:inset-0 motion-reduce:relative motion-reduce:col-span-full motion-reduce:h-(--gather-screen)"
         >
             {@render children()}
         </div>
@@ -81,7 +82,7 @@
         {#if overlay}
             <div
                 data-tlxk="gather-overlay"
-                class="pointer-events-none absolute inset-x-0 top-0 flex h-(--gather-screen) flex-col justify-end opacity-[calc(1-var(--view-progress)*4)] [clip-path:inset(-100vh_-100vw_calc(clamp(0,(var(--view-progress)-0.25)*1000,1)*200vh-100vh))] [translate:0_calc(var(--view-progress)*-16rem)] *:pointer-events-auto"
+                class="pointer-events-none absolute inset-x-0 top-0 flex h-(--gather-screen) flex-col justify-end *:pointer-events-auto"
             >
                 {@render overlay()}
             </div>
@@ -103,7 +104,6 @@
                     '-z-1 overflow-clip rounded-(--radius) motion-reduce:aspect-square',
                     'motion-safe:absolute motion-safe:top-[calc(var(--y)*1%+var(--gather-gap))] motion-safe:left-[calc(var(--x)*1%+var(--gather-gap))] motion-safe:h-[calc(var(--h)*1%-2*var(--gather-gap))] motion-safe:w-[calc(var(--w)*1%-2*var(--gather-gap))]',
                     '[--h:var(--narrow-h)] [--w:var(--narrow-w)] [--x:var(--narrow-x)] [--y:var(--narrow-y)] md:[--h:var(--wide-h)] md:[--w:var(--wide-w)] md:[--x:var(--wide-x)] md:[--y:var(--wide-y)]',
-                    'motion-safe:[scale:calc(1.5-0.5*var(--gather))] motion-safe:[translate:calc((1-var(--gather))*(var(--x)+var(--w)/2-50)*2.3cqw)_calc((1-var(--gather))*(var(--y)+var(--h)/2-50)*2.3cqh)]',
                     !narrow && 'motion-safe:max-md:hidden',
                 )}
             >

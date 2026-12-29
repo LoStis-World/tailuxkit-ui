@@ -192,8 +192,16 @@
                     "path": "registry/components/gather/index.ts",
                     "type": "registry:component",
                     "target": "gather/index.ts"
+                },
+                {
+                    "path": "registry/css/gather.css",
+                    "type": "registry:file",
+                    "target": "~/resources/css/tailuxkit/gather.css"
                 }
             ],
+            "css": {
+                "@import \"./tailuxkit/gather.css\"": {}
+            },
             "meta": {
                 "js": "fallback",
                 "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",

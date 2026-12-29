@@ -1,0 +1,94 @@
+@media (prefers-reduced-motion: no-preference) {
+    [data-tlxk='gather-center'],
+    [data-tlxk='gather-item'],
+    [data-tlxk='gather-overlay'] {
+        animation-duration: 1s;
+        animation-delay: calc(var(--view-progress) * -1s);
+        animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 1);
+        animation-fill-mode: both;
+        animation-play-state: paused;
+    }
+
+    [data-tlxk='gather-center'] {
+        animation-name: gather-center, gather-clip;
+    }
+
+    [data-tlxk='gather-item'] {
+        animation-name: gather-item;
+    }
+
+    [data-tlxk='gather-overlay'] {
+        animation-name: gather-overlay, gather-cut;
+        animation-timing-function: linear;
+    }
+
+    @supports (animation-timeline: view()) {
+        [data-tlxk='gather'] {
+            view-timeline: --gather-scroll block 0px;
+        }
+
+        [data-tlxk='gather-center'],
+        [data-tlxk='gather-item'],
+        [data-tlxk='gather-overlay'] {
+            animation-duration: auto;
+            animation-delay: 0s;
+            animation-play-state: running;
+            animation-timeline: --gather-scroll;
+            animation-range: var(--view-progress-range);
+        }
+
+        [data-tlxk='gather-center'] {
+            animation-name: gather-center, gather-clip, view-progress;
+            animation-timing-function:
+                cubic-bezier(0.3333, 0, 0.6667, 1),
+                cubic-bezier(0.3333, 0, 0.6667, 1), linear;
+        }
+    }
+}
+
+@keyframes gather-center {
+    to {
+        scale: var(--cell);
+    }
+}
+
+@keyframes gather-clip {
+    from {
+        clip-path: inset(0 round 0);
+    }
+    to {
+        clip-path: inset(
+            calc(var(--gather-gap) / var(--cell)) round
+                calc(var(--radius) / var(--cell))
+        );
+    }
+}
+
+@keyframes gather-item {
+    from {
+        scale: 1.5;
+        translate: calc((var(--x) + var(--w) / 2 - 50) * 2.3cqw)
+            calc((var(--y) + var(--h) / 2 - 50) * 2.3cqh);
+    }
+}
+
+@keyframes gather-overlay {
+    25% {
+        opacity: 0;
+    }
+    to {
+        opacity: 0;
+        translate: 0 -16rem;
+    }
+}
+
+@keyframes gather-cut {
+    from,
+    25% {
+        clip-path: inset(-100vh -100vw);
+    }
+    25.01%,
+    to {
+        clip-path: inset(-100vh -100vw 100vh);
+    }
+}

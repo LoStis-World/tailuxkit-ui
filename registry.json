@@ -496,7 +496,7 @@
             "name": "section-frame",
             "type": "registry:block",
             "title": "Section Frame",
-            "description": "A page grid around a section: full-width rules above and below, rails down both sides of the content (lines, dashed or hatched) and square or plus marks where they cross. Stacked frames share one line. Plain Tailwind, no JavaScript.",
+            "description": "A page grid around a section: full-width rules above and below, rails down both sides of the content (lines, dashed or hatched) and square, plus or star marks at the corners, with or without the lines. Stacked frames share one line. Plain Tailwind, no JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": ["tailwind-variants"],
             "registryDependencies": ["utils"],
@@ -514,7 +514,9 @@
             ],
             "meta": {
                 "js": "none",
-                "added": "2026-11-28"
+                "added": "2026-11-28",
+                "updated": "2026-12-29",
+                "updateNote": "star corners, corners without lines and a hatch that lines up"
             }
         },
         {

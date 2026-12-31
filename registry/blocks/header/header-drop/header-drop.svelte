@@ -130,7 +130,7 @@
     >
         <header
             data-position={position}
-            class="sticky top-0 z-40 data-[position=static]:relative bg-background/80 backdrop-blur-md"
+            class="sticky top-0 z-40 data-[position=static]:relative bg-background/80 backdrop-blur-md group-has-[dialog[open]]/drop:bg-background group-has-[dialog[open]]/drop:backdrop-filter-none"
         >
             <div
                 class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6"

@@ -1,10 +1,11 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type LogosCasesItem = {
         name: string;
-        src?: string;
+        src?: PictureSource;
         value: string;
         result: string;
         href: string;
@@ -23,6 +24,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const shapes = [
         'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z',
@@ -89,7 +91,8 @@
                 class="group relative isolate flex min-h-80 flex-col p-6 before:absolute before:inset-0 before:-z-1 before:origin-bottom before:scale-y-0 before:bg-foreground before:transition-transform before:duration-600 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:scale-y-100 has-focus-visible:before:scale-y-100 motion-reduce:before:transition-none sm:p-8 lg:min-h-[28rem]"
             >
                 {#if item.src}
-                    <img
+                    <Picture
+                        sizes="9rem"
                         src={item.src}
                         alt={item.name}
                         loading="lazy"

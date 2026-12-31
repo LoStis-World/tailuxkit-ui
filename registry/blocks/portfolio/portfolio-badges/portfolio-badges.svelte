@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -8,7 +9,7 @@
         category?: string;
         year?: string;
         href: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -29,6 +30,7 @@
 >
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
     import { imageColor } from '@/lib/image-color.js';
 
     let {
@@ -121,7 +123,10 @@
                         {#if media}
                             {@render media(item, i)}
                         {:else if item.image}
-                            <img
+                            <Picture
+                                box={4 / 5}
+                                sizes={(zoom) =>
+                                    `(min-width: 80rem) ${zoom * 18.5}rem, (min-width: 64rem) ${zoom * 27}vw, (min-width: 48rem) ${zoom * 39}vw, ${zoom * 76}vw`}
                                 src={item.image}
                                 alt={item.alt ?? ''}
                                 loading="lazy"

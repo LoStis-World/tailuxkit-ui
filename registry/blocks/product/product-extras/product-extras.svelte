@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes, HTMLFormAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -20,7 +21,7 @@
             name: string;
             detail?: string;
             price: number;
-            image?: string;
+            image?: PictureSource;
         };
         deliveries?: ProductExtrasOption[];
         extras?: ProductExtrasOption[];
@@ -47,6 +48,7 @@
     import * as Field from '@/components/ui/field';
     import { ChoiceCard } from '@/components/choice-card';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -221,7 +223,10 @@
             class="rounded-[calc(var(--radius)*2.5)] bg-muted p-6 sm:p-8"
         >
             {#if product.image}
-                <img
+                <Picture
+                    box={4 / 3}
+                    sizes={(zoom) =>
+                        `(min-width: 80rem) ${zoom * 18}rem, (min-width: 64rem) ${zoom * 29}vw, ${zoom * 86}vw`}
                     src={product.image}
                     alt=""
                     loading="lazy"

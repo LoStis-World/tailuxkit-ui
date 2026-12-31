@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { HamburgerIconMorph } from '@/components/hamburger-icon';
@@ -8,7 +9,7 @@
         title: string;
         description?: string;
         href: string;
-        image?: string;
+        image?: PictureSource;
     };
 
     export type HeaderSlideSide = 'left' | 'right';
@@ -40,6 +41,7 @@
     import { HamburgerBars } from '@/components/hamburger-icon';
     import { dialogMenu } from '@/lib/dialog-menu.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -240,7 +242,9 @@
                                 )}
                             >
                                 {#if item.image}
-                                    <img
+                                    <Picture
+                                        box={4 / 5}
+                                        sizes={(zoom) => `${zoom * 15}rem`}
                                         src={item.image}
                                         alt=""
                                         loading="lazy"

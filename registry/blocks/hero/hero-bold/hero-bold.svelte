@@ -1,5 +1,6 @@
 <script lang="ts" module>
     import type { ActionButtonEffect } from '@/components/action-button';
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -14,7 +15,7 @@
         primary?: HeroLink | null;
         secondary?: HeroLink | null;
         stats?: HeroStat[];
-        image?: string;
+        image?: PictureSource;
         imageAlt?: string;
         media?: Snippet;
         effect?: ActionButtonEffect;
@@ -26,6 +27,7 @@
     import { Button } from '@/components/ui/button';
     import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -112,8 +114,11 @@
             {#if media}
                 {@render media()}
             {:else if image}
-                <img
+                <Picture
                     src={image}
+                    box={4 / 5}
+                    sizes={(zoom) =>
+                        `(min-width: 80rem) ${zoom * 34.25}rem, (min-width: 64rem) ${zoom * 42}vw, ${zoom * 92}vw`}
                     alt={imageAlt}
                     class="size-full object-cover"
                 />

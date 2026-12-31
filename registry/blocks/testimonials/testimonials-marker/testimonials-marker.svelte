@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -8,12 +9,13 @@
         quote?: string;
         name?: string;
         role?: string;
-        avatar?: string;
+        avatar?: PictureSource;
         company?: string;
     };
 </script>
 
 <script lang="ts">
+    import { Picture } from '@/components/picture';
     import { cn } from '@/lib/utils.js';
 
     let {
@@ -50,7 +52,8 @@
             class="mt-12 flex flex-wrap items-center gap-x-4 gap-y-6 border-t pt-6 sm:mt-16"
         >
             {#if avatar}
-                <img
+                <Picture
+                    sizes="3.5rem"
                     src={avatar}
                     alt=""
                     loading="lazy"

@@ -1,11 +1,12 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type GalleryStoryEntry = {
         title: string;
         text: string;
-        image?: { src: string; alt: string };
+        image?: { src: PictureSource; alt: string };
         caption?: string;
     };
 
@@ -21,6 +22,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -88,7 +90,10 @@
             >
                 <figure class={cn(!wide && i % 3 === 2 && 'md:order-2')}>
                     {#if entry.image}
-                        <img
+                        <Picture
+                            box={4 / 5}
+                            sizes={(zoom) =>
+                                `(min-width: 80rem) 69rem, (min-width: 40rem) 96vw, ${zoom * 96}vw`}
                             src={entry.image.src}
                             alt={entry.image.alt}
                             loading="lazy"

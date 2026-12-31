@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -6,7 +7,7 @@
         title: string;
         kind?: string;
         year?: string;
-        image?: string;
+        image?: PictureSource;
         href: string;
     };
 
@@ -27,6 +28,7 @@
         InteractiveCursor,
         type ActiveDataValue,
     } from '@/components/interactive-cursor';
+    import { Picture } from '@/components/picture';
 
     const uid = $props.id();
 
@@ -85,7 +87,9 @@
         )}
     >
         {#if project.image}
-            <img
+            <Picture
+                box={4 / 3}
+                sizes={(zoom) => `${zoom * 20}rem`}
                 src={project.image}
                 alt=""
                 loading="lazy"

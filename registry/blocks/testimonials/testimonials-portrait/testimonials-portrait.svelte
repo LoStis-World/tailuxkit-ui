@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -7,7 +8,7 @@
         quote: string;
         name: string;
         role?: string;
-        avatar?: string;
+        avatar?: PictureSource;
     };
 
     export type TestimonialsPortraitProps<T extends Testimonial = Testimonial> =
@@ -20,6 +21,7 @@
 </script>
 
 <script lang="ts" generics="T extends Testimonial = Testimonial">
+    import { Picture } from '@/components/picture';
     import { cn } from '@/lib/utils.js';
 
     const defaultItems: Testimonial[] = [
@@ -98,7 +100,13 @@
                     {#if media}
                         {@render media(item, i)}
                     {:else if item.avatar}
-                        <img src={item.avatar} alt="" />
+                        <Picture
+                            box={4 / 5}
+                            sizes={(zoom) =>
+                                `(min-width: 80rem) ${zoom * 29.5}rem, (min-width: 48rem) ${zoom * 36}vw, ${zoom * 95}vw`}
+                            src={item.avatar}
+                            alt=""
+                        />
                     {:else}
                         <div aria-hidden="true" class="absolute inset-0">
                             <span

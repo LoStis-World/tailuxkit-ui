@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -6,7 +7,7 @@
     export type ExpandingSelectorItem = {
         title: string;
         description?: string;
-        image?: string;
+        image?: PictureSource;
     };
 
     export type ExpandingSelectorProps<
@@ -26,6 +27,7 @@
     generics="T extends ExpandingSelectorItem = ExpandingSelectorItem"
 >
     import { cn } from '@/lib/utils.js';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -85,7 +87,7 @@
                 {#if media}
                     {@render media(item, i)}
                 {:else if item.image}
-                    <img src={item.image} alt="" loading="lazy" />
+                    <Picture src={item.image} alt="" loading="lazy" />
                 {/if}
             </span>
             <span class="mt-auto flex min-w-0 flex-col gap-1 p-4 sm:p-5">

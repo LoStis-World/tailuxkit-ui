@@ -1,12 +1,13 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type GalleryLightboxImage = {
-        src: string;
+        src: PictureSource;
         alt: string;
         caption?: string;
-        full?: string;
+        full?: PictureSource;
     };
 
     export type GalleryLightboxProps = WithElementRef<
@@ -27,6 +28,7 @@
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -223,7 +225,10 @@
                     class="group block w-full cursor-zoom-in overflow-clip rounded-[calc(var(--radius)*2)] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                     {#if slide.image}
-                        <img
+                        <Picture
+                            box={1}
+                            sizes={(zoom) =>
+                                `(min-width: 80rem) ${zoom * 16.75}rem, (min-width: 48rem) ${zoom * 23}vw, ${zoom * 45}vw`}
                             src={slide.image.src}
                             alt=""
                             loading="lazy"
@@ -249,7 +254,9 @@
                 >
                     <figure>
                         {#if slide.image}
-                            <img
+                            <Picture
+                                sizes={(_, ratio) =>
+                                    `min(92vw, ${ratio * 80}vh)`}
                                 src={slide.image.full ?? slide.image.src}
                                 alt={slide.image.alt}
                                 loading="lazy"

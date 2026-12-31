@@ -1,11 +1,12 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type ScrollPhoneItem = {
         title: string;
         caption?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -22,6 +23,7 @@
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
     import { PhoneMockup } from '@/components/phone-mockup';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -102,7 +104,10 @@
                         class="relative isolate flex size-full flex-col justify-end overflow-clip p-[7cqw] pb-[10cqw] after:absolute after:inset-x-0 after:bottom-0 after:-z-10 after:h-1/2 after:bg-linear-to-t after:from-black/70 after:to-transparent motion-safe:col-start-1 motion-safe:row-start-1 view-steps [--view-steps:view-clip] [--view-from:calc((var(--i)-0.75)/max(1,var(--n)-1))] [--view-to:calc((var(--i)-0.25)/max(1,var(--n)-1))] [--clip-from:inset(100%_0_0_0)] [--clip-to:inset(0_0_0_0)] motion-reduce:h-full motion-reduce:shrink-0 motion-reduce:snap-start"
                     >
                         {#if item.image}
-                            <img
+                            <Picture
+                                box={0.48}
+                                sizes={(zoom) =>
+                                    `(min-width: 64rem) ${zoom * 21}vw, (min-width: 48rem) ${zoom * 36}vw, ${zoom * 58}vw`}
                                 src={item.image}
                                 alt={item.alt ?? ''}
                                 loading="lazy"

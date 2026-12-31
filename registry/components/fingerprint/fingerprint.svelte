@@ -1,12 +1,12 @@
 <script lang="ts" module>
     import type { SVGAttributes } from 'svelte/elements';
-    import type { WithElementRef } from '@/lib/utils.js';
     import type { FingerprintPattern } from './draw.js';
 
     export type FingerprintProps = Omit<
-        WithElementRef<SVGAttributes<SVGSVGElement>, SVGSVGElement>,
+        SVGAttributes<SVGSVGElement>,
         'children' | 'values'
     > & {
+        ref?: SVGSVGElement | null;
         value: string;
         pattern?: FingerprintPattern;
         color?: string;

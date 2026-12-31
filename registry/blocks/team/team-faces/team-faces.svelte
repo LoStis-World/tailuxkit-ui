@@ -1,11 +1,12 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type TeamFacesMember = {
         name: string;
         role: string;
-        photo?: string;
+        photo?: PictureSource;
         href?: string;
     };
 
@@ -21,6 +22,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -86,11 +88,14 @@
                 class="group/face relative grid aspect-square grid-rows-[minmax(0,1fr)] overflow-clip rounded-[calc(var(--radius)*2)] [&>*]:col-start-1 [&>*]:row-start-1"
             >
                 {#if member.photo}
-                    <img
+                    <Picture
+                        box={1}
+                        sizes={(zoom) =>
+                            `(min-width: 80rem) ${zoom * 11.25}rem, (min-width: 64rem) ${zoom * 16}vw, (min-width: 48rem) ${zoom * 23}vw, ${zoom * 45}vw`}
                         src={member.photo}
                         alt=""
                         loading="lazy"
-                        class="size-full object-cover grayscale transition-[filter,scale] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within/face:scale-105 group-focus-within/face:grayscale-0 group-hover/face:scale-105 group-hover/face:grayscale-0 motion-reduce:transition-none"
+                        class="col-start-1 row-start-1 size-full object-cover grayscale transition-[filter,scale] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within/face:scale-105 group-focus-within/face:grayscale-0 group-hover/face:scale-105 group-hover/face:grayscale-0 motion-reduce:transition-none"
                     />
                 {:else}
                     <span

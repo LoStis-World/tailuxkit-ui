@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -7,7 +8,7 @@
         label: string;
         title: string;
         description: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -24,6 +25,7 @@
 <script lang="ts" generics="T extends ScrollGlideStep = ScrollGlideStep">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const defaultSteps: ScrollGlideStep[] = [
         {
@@ -150,7 +152,10 @@
                             {@render media(step, i)}
                         </div>
                     {:else if step.image}
-                        <img
+                        <Picture
+                            box={1}
+                            sizes={(zoom) =>
+                                `(min-width: 80rem) ${zoom * 39.5}rem, (min-width: 64rem) ${zoom * 54}vw, ${zoom * 94}vw`}
                             src={step.image}
                             alt={step.alt ?? ''}
                             loading="lazy"

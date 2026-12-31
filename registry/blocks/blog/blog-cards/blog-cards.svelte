@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -10,7 +11,7 @@
         date: string;
         category?: string;
         author?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -31,6 +32,7 @@
 <script lang="ts" generics="T extends BlogPost = BlogPost">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const defaultPosts: BlogPost[] = [
         {
@@ -135,7 +137,10 @@
                             {@render media(post, i)}
                         </div>
                     {:else if post.image}
-                        <img
+                        <Picture
+                            box={4 / 5}
+                            sizes={(zoom) =>
+                                `(min-width: 80rem) ${zoom * 22}rem, (min-width: 48rem) ${zoom * 31}vw, ${zoom * 92}vw`}
                             src={post.image}
                             alt={post.alt ?? ''}
                             loading="lazy"

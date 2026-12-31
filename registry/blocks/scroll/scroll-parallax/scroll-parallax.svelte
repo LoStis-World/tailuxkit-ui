@@ -1,10 +1,11 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type ScrollParallaxImage = {
-        src: string;
+        src: PictureSource;
         alt: string;
     };
 
@@ -25,6 +26,7 @@
 >
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -117,7 +119,10 @@
                             {@render media(image, index)}
                         </div>
                     {:else if image}
-                        <img
+                        <Picture
+                            box={1.5}
+                            sizes={(zoom) =>
+                                `(min-width: 80rem) ${zoom * 22}rem, ${zoom * 31}vw`}
                             src={image.src}
                             alt={image.alt}
                             loading="lazy"

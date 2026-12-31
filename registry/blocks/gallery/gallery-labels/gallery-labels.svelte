@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -7,7 +8,7 @@
         artist: string;
         year?: string;
         medium?: string;
-        src?: string;
+        src?: PictureSource;
         alt?: string;
         ratio?: 'portrait' | 'landscape' | 'square';
     };
@@ -25,6 +26,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -106,7 +108,10 @@
             <li>
                 <figure data-tlxk="gallery-labels-work">
                     {#if work.src}
-                        <img
+                        <Picture
+                            box={4 / 5}
+                            sizes={(zoom) =>
+                                `(min-width: 80rem) ${zoom * 21.5}rem, (min-width: 64rem) ${zoom * 30}vw, (min-width: 48rem) ${zoom * 45}vw, ${zoom * 92}vw`}
                             src={work.src}
                             alt={work.alt ?? ''}
                             loading="lazy"

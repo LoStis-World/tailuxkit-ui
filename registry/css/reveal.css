@@ -307,6 +307,48 @@
     }
 }
 
+@utility reveal-parts {
+    @media (prefers-reduced-motion: no-preference) {
+        [data-area] {
+            animation-name: var(--reveal-part, none);
+            animation-duration: auto;
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: view();
+            animation-range: entry 0% entry min(100%, 45svh);
+
+            @supports (animation-trigger: --reveal play-forwards) {
+                animation-duration: var(--reveal-duration, 700ms);
+                animation-timing-function: var(
+                    --reveal-ease,
+                    cubic-bezier(0.16, 1, 0.3, 1)
+                );
+                animation-delay: var(--reveal-delay);
+                animation-fill-mode: backwards;
+                animation-timeline: auto;
+                animation-range: normal;
+                timeline-trigger: --reveal view() entry 20% exit 100%;
+                animation-trigger: --reveal play-forwards;
+            }
+        }
+    }
+}
+
+@utility reveal-parts-load {
+    @media (prefers-reduced-motion: no-preference) {
+        [data-area] {
+            animation-name: var(--reveal-part, none);
+            animation-duration: var(--reveal-duration, 700ms);
+            animation-timing-function: var(
+                --reveal-ease,
+                cubic-bezier(0.16, 1, 0.3, 1)
+            );
+            animation-delay: var(--reveal-delay);
+            animation-fill-mode: backwards;
+        }
+    }
+}
+
 @property --reveal-delay {
     syntax: '<time>';
     inherits: false;
@@ -323,6 +365,24 @@
     syntax: '<number>';
     inherits: false;
     initial-value: 1.05;
+}
+
+@keyframes reveal-uncover-up {
+    from {
+        clip-path: inset(100% -4rem -4rem);
+    }
+    to {
+        clip-path: inset(-4rem);
+    }
+}
+
+@keyframes reveal-uncover-down {
+    from {
+        clip-path: inset(-4rem -4rem 100%);
+    }
+    to {
+        clip-path: inset(-4rem);
+    }
 }
 
 @keyframes reveal-doors {

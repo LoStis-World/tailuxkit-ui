@@ -1,11 +1,12 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type Logo = {
         name: string;
-        src?: string;
+        src?: PictureSource;
     };
 
     export type LogosMarqueeProps<T extends Logo = Logo> = WithElementRef<
@@ -22,6 +23,7 @@
 <script lang="ts" generics="T extends Logo = Logo">
     import { cn } from '@/lib/utils.js';
     import { Marquee } from '@/components/marquee';
+    import { Picture } from '@/components/picture';
 
     const defaultItems: Logo[] = [
         { name: 'Halden' },
@@ -103,7 +105,8 @@
                     {@render media(logo, i)}
                 </div>
             {:else if logo.src}
-                <img
+                <Picture
+                    sizes="13rem"
                     src={logo.src}
                     alt={logo.name}
                     class="h-9 w-auto max-w-52 shrink-0 object-contain sm:h-11"

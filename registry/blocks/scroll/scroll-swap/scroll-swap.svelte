@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -7,7 +8,7 @@
         title: string;
         category?: string;
         href?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -31,6 +32,7 @@
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -115,7 +117,12 @@
     {#if media}
         {@render media(item, index)}
     {:else if item.image}
-        <img src={item.image} {alt} loading="lazy" />
+        <Picture
+            sizes={(_, ratio) => `max(100vw, ${ratio * 100}vh)`}
+            src={item.image}
+            {alt}
+            loading="lazy"
+        />
     {:else}
         <div
             aria-hidden="true"

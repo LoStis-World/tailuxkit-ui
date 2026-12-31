@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes, HTMLFormAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -30,7 +31,7 @@
         submitLabel?: string;
         footerText?: string;
         footerLink?: AuthSplitLink | null;
-        image?: string;
+        image?: PictureSource;
         imageAlt?: string;
         media?: Snippet;
         quote?: AuthSplitQuote | null;
@@ -45,6 +46,7 @@
     import { Heading } from '@/components/heading';
     import { Checkbox } from '@/components/checkbox';
     import { PasswordInput } from '@/components/password-input';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -229,7 +231,12 @@
                     {#if media}
                         {@render media()}
                     {:else}
-                        <img src={image} alt={imageAlt} />
+                        <Picture
+                            sizes={(_, ratio) =>
+                                `(min-width: 64rem) max(49vw, ${ratio * 44}rem), 1px`}
+                            src={image}
+                            alt={imageAlt}
+                        />
                     {/if}
                 </div>
             {:else}

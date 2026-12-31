@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -7,7 +8,7 @@
         label?: string;
         title: string;
         description: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -27,6 +28,7 @@
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
     import * as StickyStack from '@/components/sticky-stack';
+    import { Picture } from '@/components/picture';
 
     const defaultItems: ScrollStackItem[] = [
         {
@@ -119,7 +121,10 @@
                             {@render media(item, i)}
                         </div>
                     {:else if item.image}
-                        <img
+                        <Picture
+                            box={4 / 3}
+                            sizes={(zoom) =>
+                                `(min-width: 80rem) ${zoom * 32.5}rem, (min-width: 48rem) ${zoom * 45}vw, ${zoom * 79}vw`}
                             src={item.image}
                             alt={item.alt ?? ''}
                             loading="lazy"

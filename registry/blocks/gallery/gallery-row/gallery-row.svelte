@@ -1,9 +1,10 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type GalleryRowImage = {
-        src?: string;
+        src?: PictureSource;
         alt?: string;
         caption: string;
         detail?: string;
@@ -22,6 +23,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -82,7 +84,10 @@
                     class="sr-only"
                 />
                 {#if image.src}
-                    <img
+                    <Picture
+                        box={0.91}
+                        sizes={(zoom) =>
+                            `(min-width: 48rem) ${zoom * 46}rem, ${zoom * 96}vw`}
                         src={image.src}
                         alt={image.alt ?? ''}
                         loading="lazy"

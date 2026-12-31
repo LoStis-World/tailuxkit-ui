@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -6,7 +7,7 @@
         title: string;
         count?: string;
         href: string;
-        images?: string[];
+        images?: PictureSource[];
     };
 
     export type GalleryStackProps = WithElementRef<
@@ -22,6 +23,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -85,7 +87,10 @@
                             )}
                         >
                             {#if src}
-                                <img
+                                <Picture
+                                    box={4 / 5}
+                                    sizes={(zoom) =>
+                                        `min(${zoom * 62}vw, ${zoom * 14}rem)`}
                                     {src}
                                     alt=""
                                     loading="lazy"

@@ -1,13 +1,15 @@
 <script lang="ts" module>
+    import type { PictureProps } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
     import type { MeltDirection, MeltEffect } from './melt.js';
 
     export type MeltImageItem = {
-        src?: string;
+        src?: PictureProps['src'];
         srcset?: string;
-        sizes?: string;
+        sizes?: PictureProps['sizes'];
+        box?: number;
         alt?: string;
     };
 
@@ -28,6 +30,7 @@
 
 <script lang="ts" generics="T extends MeltImageItem = MeltImageItem">
     import { cn } from '@/lib/utils.js';
+    import { Picture } from '@/components/picture';
     import { createMelt } from './melt.js';
 
     let {
@@ -128,7 +131,8 @@
             {#if media}
                 {@render media(item, i)}
             {:else}
-                <img
+                <Picture
+                    box={item.box}
                     src={item.src}
                     srcset={item.srcset}
                     sizes={item.sizes}

@@ -1342,7 +1342,8 @@
                 "utils",
                 "./canvas-image.json",
                 "./observer.json",
-                "./scroll-timeline.json"
+                "./scroll-timeline.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -1364,7 +1365,9 @@
             "meta": {
                 "js": "enhance",
                 "jsNote": "The blocks are drawn on a canvas above the image. Without JavaScript the sharp image shows.",
-                "added": "2026-12-15"
+                "added": "2026-12-15",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats"
             }
         },
         {
@@ -1374,7 +1377,7 @@
             "description": "A frame with several pictures that melt into each other when you change the active one. Four effects: pulled along by their own light and dark parts, or running like ink, strands or sand.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils"],
+            "registryDependencies": ["utils", "./picture.json"],
             "files": [
                 {
                     "path": "registry/components/melt-image/melt-image.svelte",
@@ -1399,13 +1402,41 @@
             }
         },
         {
+            "name": "picture",
+            "type": "registry:block",
+            "title": "Picture",
+            "description": "Shows a picture in the size and format the browser needs. Takes the result of an image tool such as @sveltejs/enhanced-img, or a plain address.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils"
+            ],
+            "files": [
+                {
+                    "path": "registry/components/picture/picture.svelte",
+                    "type": "registry:component",
+                    "target": "picture/picture.svelte"
+                },
+                {
+                    "path": "registry/components/picture/index.ts",
+                    "type": "registry:component",
+                    "target": "picture/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "jsNote": "Plain picture and source elements. The browser chooses the file.",
+                "added": "2026-12-31"
+            }
+        },
+        {
             "name": "soft-image",
             "type": "registry:block",
             "title": "Soft Image",
             "description": "An image that shows a blurred preview or a color while it loads and then fades, sharpens or wipes into the real picture. Images from the cache show right away.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils"],
+            "registryDependencies": ["utils", "./picture.json"],
             "files": [
                 {
                     "path": "registry/components/soft-image/soft-image.svelte",
@@ -1426,7 +1457,9 @@
             "meta": {
                 "js": "enhance",
                 "jsNote": "Notices when the image has loaded. Without JavaScript the image simply covers the placeholder.",
-                "added": "2026-12-25"
+                "added": "2026-12-25",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats"
             }
         },
         {
@@ -1570,7 +1603,8 @@
             "registryDependencies": [
                 "utils",
                 "./canvas-image.json",
-                "./scroll-timeline.json"
+                "./scroll-timeline.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -1592,7 +1626,9 @@
             "meta": {
                 "js": "enhance",
                 "jsNote": "The line is drawn on a canvas above the image. Without JavaScript the image shows as usual.",
-                "added": "2026-12-15"
+                "added": "2026-12-15",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats"
             }
         },
         {
@@ -1602,7 +1638,11 @@
             "description": "A picture woven from threads. Change the picture and the new one is woven over the old one from the bottom up.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./canvas-image.json"],
+            "registryDependencies": [
+                "utils",
+                "./canvas-image.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/components/loom-image/loom-image.svelte",
@@ -1623,7 +1663,9 @@
             "meta": {
                 "js": "enhance",
                 "jsNote": "The threads are drawn on a canvas above the images. Without JavaScript the current image shows as usual.",
-                "added": "2026-12-15"
+                "added": "2026-12-15",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats"
             }
         },
         {
@@ -1664,7 +1706,11 @@
             "description": "An image redrawn as dots in a single color, with dot size following the light in the picture. The dots move out of the way of the pointer and spring back.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./canvas-image.json"],
+            "registryDependencies": [
+                "utils",
+                "./canvas-image.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/components/dot-image/dot-image.svelte",
@@ -1685,7 +1731,9 @@
             "meta": {
                 "js": "enhance",
                 "jsNote": "The dots are drawn on a canvas. Without JavaScript the image shows in grayscale.",
-                "added": "2026-12-15"
+                "added": "2026-12-15",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats"
             }
         },
         {
@@ -2407,7 +2455,7 @@
             "name": "reveal",
             "type": "registry:block",
             "title": "Reveal on Scroll",
-            "description": "reveal-up / -down / -left / -right / -fade / -scale / -blur / -tilt, plus the clip reveals reveal-wipe-* / -iris / -corner / -wiper / -doors / -blinds / -dots, and the effects -develop / -unfold / -swing: an element animates itself into view as it scrolls in, via CSS animation-timeline: view(). Add reveal-once to play it once on a scroll trigger instead, or put reveal-steps on a section to bring in its heading, text, buttons and list items one after the other. No observer, reduced-motion aware.",
+            "description": "reveal-up / -down / -left / -right / -fade / -scale / -blur / -tilt, plus the clip reveals reveal-wipe-* / -iris / -corner / -wiper / -doors / -blinds / -dots, and the effects -develop / -unfold / -swing: an element animates itself into view as it scrolls in, via CSS animation-timeline: view(). Add reveal-once to play it once on a scroll trigger instead, or put reveal-steps on a section to bring in its heading, text, buttons and list items one after the other. reveal-parts gives each element with data-area its own effect. No observer, reduced-motion aware.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
             "registryDependencies": [],
@@ -2424,8 +2472,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-09-02",
-                "updated": "2026-12-15",
-                "updateNote": "reveal-steps brings in the parts of a section one by one"
+                "updated": "2026-12-31",
+                "updateNote": "reveal-parts gives single elements of a section their own effect"
             }
         },
         {
@@ -5252,7 +5300,7 @@
             "description": "A row of pictures where the one you pick grows wide and the others shrink to strips. It is a radio group, so it works without JavaScript, with the keyboard and inside a form.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils"],
+            "registryDependencies": ["utils", "./picture.json"],
             "files": [
                 {
                     "path": "registry/components/expanding-selector/expanding-selector.svelte",
@@ -5269,8 +5317,8 @@
                 "js": "none",
                 "jsNote": "The radio inputs and :has(:checked) open the panels; Svelte only keeps bind:value in sync.",
                 "added": "2026-12-06",
-                "updated": "2026-12-08",
-                "updateNote": "text fades out quickly when a panel closes and keeps its width, so it no longer jumps while the panel shrinks"
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats"
             }
         },
         {
@@ -5891,7 +5939,8 @@
                 "button",
                 "utils",
                 "./action-button.json",
-                "./hamburger-icon.json"
+                "./hamburger-icon.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -5916,8 +5965,8 @@
                     "Set images and give links an image to show a picture beside the link you hover, on wider screens only.",
                     "Pick the menu icon with icon. It turns into an X when the menu is open."
                 ],
-                "updateNote": "the menu icon turns into an X, icon to choose",
-                "updated": "2026-12-30"
+                "updateNote": "the menu icon turns into an X, icon to choose; pictures in several sizes and formats",
+                "updated": "2026-12-31"
             }
         },
         {
@@ -5931,7 +5980,8 @@
                 "utils",
                 "./action-button.json",
                 "./hamburger-icon.json",
-                "./details-menu.json"
+                "./details-menu.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -5950,8 +6000,8 @@
                 "jsNote": "A script opens the panel on wide screens, moves it and measures its size. The phone menu works without JavaScript.",
                 "icons": ["spin", "slash", "pair", "plus", "dots"],
                 "added": "2026-12-28",
-                "updated": "2026-12-30",
-                "updateNote": "phone menu folds smoothly, menu icon to choose",
+                "updated": "2026-12-31",
+                "updateNote": "phone menu folds smoothly, menu icon to choose; pictures in several sizes and formats",
                 "notes": [
                     "Opens on hover and on click. A click keeps the panel open; Escape, a click outside or tabbing out closes it.",
                     "An item with links gets a panel, an item with only an href is a plain link. More than three links go into two columns.",
@@ -6094,7 +6144,8 @@
                 "utils",
                 "./heading.json",
                 "./dialog-menu.json",
-                "./hamburger-icon.json"
+                "./hamburger-icon.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -6121,8 +6172,8 @@
                     "Set --slide-menu on the block to change the color of the menu. The text on it stays white, so pick a dark color.",
                     "Pick the menu icon with icon. It turns into an X when the menu is open."
                 ],
-                "updated": "2026-12-30",
-                "updateNote": "the menu icon turns into an X, icon to choose"
+                "updated": "2026-12-31",
+                "updateNote": "the menu icon turns into an X, icon to choose; pictures in several sizes and formats"
             }
         },
         {
@@ -6193,13 +6244,14 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-26",
-                "updated": "2026-12-30",
-                "updateNote": "a calendar that fills on load, larger heading, button effect to choose",
+                "updated": "2026-12-31",
+                "updateNote": "column widths to set, also in the page builder",
                 "notes": [
                     "reverse swaps the text and media sides on wide screens. On phones they always stack with the text first.",
                     "shape cuts the media into an arch or a blob. card adds a tilted card over the lower corner that straightens on hover and focus.",
                     "The bookings drop in once on load with CSS only. They are decoration and hidden from screen readers; the media snippet replaces them.",
-                    "Set effect to one of the Action Button effects, such as swap, to give the main button a hover effect."
+                    "Set effect to one of the Action Button effects, such as swap, to give the main button a hover effect.",
+                    "The columns read --tracks: class=\"lg:[--tracks:2fr_1fr]\" makes the text twice as wide as the media. The page builder sets it for you."
                 ]
             }
         },
@@ -6821,6 +6873,7 @@
             "dependencies": [],
             "registryDependencies": [
                 "utils",
+                "./picture.json",
                 "./heading.json",
                 "./marquee.json",
                 "./action-button.json"
@@ -6840,8 +6893,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-28",
-                "updated": "2026-12-30",
-                "updateNote": "larger cards at two heights, names below the pictures, button effect to choose",
+                "updated": "2026-12-31",
+                "updateNote": "larger cards at two heights, names below the pictures, button effect to choose; pictures in several sizes and formats",
                 "notes": [
                     "The strip runs on the Marquee and pauses on hover. The pause switch is a checkbox that works without JavaScript.",
                     "With reduced motion the strip stands still and you can scroll it sideways.",
@@ -6970,6 +7023,7 @@
             "registryDependencies": [
                 "utils",
                 "button",
+                "./picture.json",
                 "./heading.json",
                 "./view-progress.json",
                 "./action-button.json"
@@ -6990,6 +7044,8 @@
                 "js": "fallback",
                 "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
                 "added": "2026-12-05",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The picture turns into a rounded card through clip-path, so the layout does not shift while you scroll.",
                     "Without scroll support and with reduced motion the picture stays full width. The image loads with high priority because it is usually the largest element.",
@@ -7006,6 +7062,7 @@
             "dependencies": [],
             "registryDependencies": [
                 "utils",
+                "./picture.json",
                 "./heading.json",
                 "./action-button.json"
             ],
@@ -7030,7 +7087,7 @@
                     "Set effect to one of the Action Button effects, such as swap, to give the main button a hover effect."
                 ],
                 "updated": "2026-12-31",
-                "updateNote": "button effect to choose"
+                "updateNote": "button effect to choose; pictures in several sizes and formats"
             }
         },
         {
@@ -7043,6 +7100,7 @@
             "registryDependencies": [
                 "utils",
                 "button",
+                "./picture.json",
                 "./heading.json",
                 "./intro.json",
                 "./action-button.json"
@@ -7062,6 +7120,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-13",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "It shows three pictures; further entries are ignored.",
                     "On phones the first picture takes the full width and the other two share a row.",
@@ -7080,6 +7140,7 @@
             "registryDependencies": [
                 "utils",
                 "button",
+                "./picture.json",
                 "./heading.json",
                 "./action-button.json"
             ],
@@ -7098,6 +7159,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-14",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The wall has eight places around the middle picture. Pass fewer pictures and they repeat.",
                     "The pictures around the middle leave the view after the zoom, but the browser still loads them. Use small files.",
@@ -7116,6 +7179,7 @@
             "registryDependencies": [
                 "utils",
                 "button",
+                "./picture.json",
                 "./heading.json",
                 "./image-mask.json",
                 "./view-progress.json",
@@ -7136,6 +7200,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-13",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "Without scroll-driven animations or with reduced motion the panels stay as they are and the section is one screen tall.",
                     "On wide screens the headline has the left half above the panels, so keep the text short.",
@@ -7153,6 +7219,7 @@
             "dependencies": [],
             "registryDependencies": [
                 "utils",
+                "./picture.json",
                 "./heading.json",
                 "button",
                 "./action-button.json"
@@ -7172,6 +7239,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-06",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "Every second line is drawn as an outline only. The lines are separate spans with spaces between, so screen readers read them as words.",
                     "The numbers below the rule are not uppercased, so units such as m keep their case.",
@@ -7188,6 +7257,7 @@
             "dependencies": [],
             "registryDependencies": [
                 "utils",
+                "./picture.json",
                 "./heading.json",
                 "./action-button.json"
             ],
@@ -7206,12 +7276,13 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-06",
-                "updated": "2026-12-30",
-                "updateNote": "the picture rises in front of the word on load, button effect to choose",
+                "updated": "2026-12-31",
+                "updateNote": "column widths to set, also in the page builder; pictures in several sizes and formats",
                 "notes": [
                     "The large word is decoration and hidden from screen readers. Its size fits about seven letters; for longer words override the class.",
                     "The picture card stands in front of the word and overlaps it.",
-                    "Set effect to one of the Action Button effects, such as swap, to give the button a hover effect."
+                    "Set effect to one of the Action Button effects, such as swap, to give the button a hover effect.",
+                    "The columns read --tracks: class=\"lg:[--tracks:2fr_24rem_1fr]\" gives the title twice the room of the description. If you also give the picture a larger width, pass imageSizes so the browser loads a larger file."
                 ]
             }
         },
@@ -7224,6 +7295,7 @@
             "dependencies": [],
             "registryDependencies": [
                 "utils",
+                "./picture.json",
                 "./heading.json",
                 "button",
                 "./action-button.json"
@@ -7243,8 +7315,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-06",
-                "updated": "2026-12-30",
-                "updateNote": "an opening arch, larger cards, button effect to choose",
+                "updated": "2026-12-31",
+                "updateNote": "an opening arch, larger cards, button effect to choose; pictures in several sizes and formats",
                 "notes": [
                     "Up to four cards hang over the picture edges at fixed spots. Further cards are not shown.",
                     "The cards move once on load and then stand still, so the block needs no pause button.",
@@ -7349,6 +7421,7 @@
             "registryDependencies": [
                 "utils",
                 "button",
+                "./picture.json",
                 "./heading.json",
                 "./gather.json",
                 "./action-button.json"
@@ -7369,6 +7442,8 @@
                 "js": "fallback",
                 "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
                 "added": "2026-12-29",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The wall has nine places around the picture in the middle, eight on phones. Pass fewer pictures and they repeat.",
                     "The hero stays in place while the wall closes, so the section is taller than the screen: 270vh, on phones 230vh. With reduced motion the pictures follow below as a grid.",
@@ -7427,7 +7502,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -7446,7 +7522,7 @@
                 "jsNote": "The fold is CSS. Browsers without scroll-driven animations load a small script that sets the scroll progress instead.",
                 "added": "2026-12-03",
                 "updated": "2026-12-31",
-                "updateNote": "calmer rows with a larger picture",
+                "updateNote": "calmer rows with a larger picture; pictures in several sizes and formats",
                 "notes": [
                     "Each row unfolds while it enters the screen and is fully open once it is completely in view, so the last row also opens at the end of the page.",
                     "With reduced motion, and before the fallback script has loaded, the rows lie flat and open."
@@ -7460,7 +7536,11 @@
             "description": "A list of services where each row opens on hover or keyboard focus: the row shifts, an accent bar appears and a panel with more text and three pictures unfolds. Pure CSS with grid-template-rows; rows stay open on touch screens and for rows without a link.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/services/services-hover/services-hover.svelte",
@@ -7478,7 +7558,7 @@
                 "jsNote": "Hover, focus and the opening panel are CSS.",
                 "added": "2026-12-03",
                 "updated": "2026-12-31",
-                "updateNote": "larger pictures, and the text fades in as a row opens",
+                "updateNote": "larger pictures, and the text fades in as a row opens; pictures in several sizes and formats",
                 "notes": [
                     "Hover effects only apply on devices with a fine pointer. On touch screens every row stays open so the text and pictures stay reachable.",
                     "A row opens on keyboard focus of its link as well. Rows without a link stay open, because nothing in them can take focus."
@@ -7492,7 +7572,11 @@
             "description": "Services as large words beside one picture. On hover or keyboard focus the other words turn grey and the picture moves level with the word and rolls on to the matching one. CSS only.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/services/services-preview/services-preview.svelte",
@@ -7510,7 +7594,7 @@
                 "jsNote": "The picture follows the list through :has() and a CSS variable.",
                 "added": "2026-12-13",
                 "updated": "2026-12-31",
-                "updateNote": "the heading leads, with calmer words below it",
+                "updateNote": "the heading leads, with calmer words below it; pictures in several sizes and formats",
                 "notes": [
                     "The picture follows up to eight services. Later ones still work as links, but the picture stays on the first.",
                     "On phones and touch screens every row shows its own small picture instead, because there is no hover.",
@@ -7607,7 +7691,8 @@
             "registryDependencies": [
                 "button",
                 "utils",
-                "./heading.json"
+                "./heading.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -7625,7 +7710,7 @@
                 "js": "none",
                 "added": "2026-12-07",
                 "updated": "2026-12-31",
-                "updateNote": "new look, gliding surface and sliding pictures",
+                "updateNote": "new look, gliding surface and sliding pictures; pictures in several sizes and formats",
                 "notes": [
                     "The tabs are radio buttons in a fieldset, so arrow keys move between services. On phones the details open below the list.",
                     "All panels share one cell, so the block keeps its height when you switch.",
@@ -7706,7 +7791,11 @@
             "description": "Tall panels side by side; the one you point at or tab to grows to three times the width and shows its description. Stacked and fully open on phones. Pure CSS.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/services/services-expand/services-expand.svelte",
@@ -7727,7 +7816,7 @@
                     "With reduced motion the panels change width without a transition. The descriptions are always in the markup, only hidden visually while a panel is narrow."
                 ],
                 "updated": "2026-12-31",
-                "updateNote": "the titles stand on one line, and the text slides open under them"
+                "updateNote": "the titles stand on one line, and the text slides open under them; pictures in several sizes and formats"
             }
         },
         {
@@ -7770,7 +7859,8 @@
             "registryDependencies": [
                 "button",
                 "utils",
-                "./heading.json"
+                "./heading.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -7788,7 +7878,7 @@
                 "js": "none",
                 "added": "2026-12-08",
                 "updated": "2026-12-31",
-                "updateNote": "new front with a picture, new back with a list and a button",
+                "updateNote": "new front with a picture, new back with a list and a button; pictures in several sizes and formats",
                 "notes": [
                     "On devices that cannot hover the cards do not turn; front and back sit one above the other. Screen readers always read both sides.",
                     "The back turns towards you when its link has focus, so keyboard users see what they are on. With reduced motion the card turns without a transition.",
@@ -7803,7 +7893,11 @@
             "description": "Services as a drawer of folders with slanted tabs. Each folder slides over the last one as you scroll, and the tabs stay side by side so you always see all of them. Position sticky, no JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/services/services-folders/services-folders.svelte",
@@ -7820,7 +7914,7 @@
                 "js": "none",
                 "added": "2026-12-13",
                 "updated": "2026-12-31",
-                "updateNote": "the points are a list, and the folders stand out more",
+                "updateNote": "the points are a list, and the folders stand out more; pictures in several sizes and formats",
                 "notes": [
                     "The folders stick on screens from 768px wide and 44rem high. Below that they scroll normally, so long text is never cut off.",
                     "Set --folders-top on the block when your header is taller or shorter than the space of 6rem above the folders.",
@@ -7838,7 +7932,8 @@
             "registryDependencies": [
                 "button",
                 "utils",
-                "./heading.json"
+                "./heading.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -7857,7 +7952,7 @@
                 "jsNote": "Choosing a service moves its card to the top of the stack.",
                 "added": "2026-12-17",
                 "updated": "2026-12-31",
-                "updateNote": "a picture field on every card and a list of what is included",
+                "updateNote": "a picture field on every card and a list of what is included; pictures in several sizes and formats",
                 "notes": [
                     "The list is a set of radio buttons, so arrow keys move between services. Cards under the top one are hidden from screen readers and cannot be focused.",
                     "With reduced motion the chosen card is put on top without the slide.",
@@ -8347,7 +8442,11 @@
             "description": "Feature cards with a round bite in the top edge that holds an arrow, a number or your icon. The whole card is one link. Cut with a CSS mask, no JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/features/features-notch/features-notch.svelte",
@@ -8363,6 +8462,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-13",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The notch is cut out with a mask, so the background shows through, also on a picture or a gradient.",
                     "With href the whole card is one link and the arrow turns on hover and keyboard focus. Without it the circle shows the number of the card."
@@ -8842,7 +8943,8 @@
                 "button",
                 "./heading.json",
                 "./view-progress.json",
-                "./action-button.json"
+                "./action-button.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -8859,8 +8961,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-07",
-                "updated": "2026-12-30",
-                "updateNote": "larger quote that darkens as you scroll, button effect to choose",
+                "updated": "2026-12-31",
+                "updateNote": "larger quote that darkens as you scroll, button effect to choose; pictures in several sizes and formats",
                 "notes": [
                     "The quote is a figure with blockquote and figcaption; without photo the figcaption shows the initials you pass.",
                     "Either button can be left out by passing null.",
@@ -10094,7 +10196,11 @@
             "description": "Project cards in a grid of two large and three small, with tags under each picture. Pictures come from an image field or your own media snippet. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/portfolio/portfolio-grid/portfolio-grid.svelte",
@@ -10110,6 +10216,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-30",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The grid repeats a pattern of two large and three small cards.",
                     "Each project takes an image or your own media snippet."
@@ -10126,7 +10234,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./filter-transition.json"
+                "./filter-transition.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -10145,7 +10254,7 @@
                 "jsNote": "The filter works without JavaScript. motion animates the projects into place with a view transition or Svelte flip.",
                 "added": "2026-12-05",
                 "updated": "2026-12-31",
-                "updateNote": "projects slide by default",
+                "updateNote": "projects slide by default; pictures in several sizes and formats",
                 "notes": [
                     "The filter is radio buttons and CSS, so it works without JavaScript. At most eight categories are used.",
                     "motion sets how projects move when the filter changes: view-transition is the default, flip and none are the others."
@@ -10162,7 +10271,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./reveal.json"
+                "./reveal.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -10180,7 +10290,7 @@
                 "js": "none",
                 "added": "2026-12-05",
                 "updated": "2026-12-31",
-                "updateNote": "pictures uncover on scroll",
+                "updateNote": "pictures uncover on scroll; pictures in several sizes and formats",
                 "notes": [
                     "The first picture loads with high priority because it is usually the largest element; the others are uncovered with Reveal as you scroll.",
                     "Each place in the layout has its own aspect ratio and the picture is cropped to it.",
@@ -10195,7 +10305,11 @@
             "description": "Projects as folders with three screenshots sticking out of the top. On hover or keyboard focus the front tips open and the screenshots fan out. The whole folder is one link. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/portfolio/portfolio-folders/portfolio-folders.svelte",
@@ -10212,7 +10326,7 @@
                 "js": "none",
                 "added": "2026-12-07",
                 "updated": "2026-12-31",
-                "updateNote": "folders tip open, pictures per project",
+                "updateNote": "folders tip open, pictures per project; pictures in several sizes and formats",
                 "notes": [
                     "images takes up to three pictures per project; the last one sits in front. They are decoration and hidden from screen readers. For your own markup use the sheet snippet, which receives the project and the index 0, 1 or 2.",
                     "The title link stretches over the whole folder, so keep other links out of it."
@@ -10289,7 +10403,11 @@
             "description": "Project tiles of different sizes in a tight grid, each with a label for title and client in the corner. The picture zooms a little on hover. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/portfolio/portfolio-wall/portfolio-wall.svelte",
@@ -10305,6 +10423,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-07",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The tile sizes repeat in a pattern of six on wide screens; on phones every tile is full width.",
                     "Without image each tile is a flat grey field and the label still shows."
@@ -10352,7 +10472,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./melt-image.json"
+                "./melt-image.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -10371,7 +10492,7 @@
                 "jsNote": "The change between two pictures needs it. Without JavaScript the pictures cross-fade.",
                 "added": "2026-12-08",
                 "updated": "2026-12-31",
-                "updateNote": "deliverables change the picture",
+                "updateNote": "deliverables change the picture; pictures in several sizes and formats",
                 "notes": [
                     "deliverables is now a list of objects with title, image and alt, at most eight. Before it was a list of strings.",
                     "The deliverables are radio buttons, so arrow keys step through them.",
@@ -10390,7 +10511,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./interactive-cursor.json"
+                "./interactive-cursor.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -10408,6 +10530,8 @@
                 "js": "enhance",
                 "jsNote": "The list and links work without it. The picture at the pointer needs it.",
                 "added": "2026-12-13",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "On touch screens, on narrow screens and with reduced motion each row shows a small picture of its own.",
                     "projects take an image. Without one the picture is a flat grey area."
@@ -10424,7 +10548,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./image-color.json"
+                "./image-color.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -10446,8 +10571,8 @@
                     "With reduced motion the badges hang still."
                 ],
                 "jsNote": "Without JavaScript the straps use --strap or your primary color. JavaScript gives each strap the main color of its image.",
-                "updated": "2026-12-20",
-                "updateNote": "straps take the image color"
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats"
             }
         },
         {
@@ -10461,7 +10586,8 @@
                 "button",
                 "utils",
                 "./heading.json",
-                "./melt-image.json"
+                "./melt-image.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -10480,7 +10606,7 @@
                 "jsNote": "The melt between two pictures needs it. Without JavaScript the ring still turns and the pictures cross-fade.",
                 "added": "2026-12-15",
                 "updated": "2026-12-31",
-                "updateNote": "pictures melt into each other",
+                "updateNote": "pictures melt into each other; pictures in several sizes and formats",
                 "notes": [
                     "The ring holds up to eight projects. Further ones are not shown.",
                     "Arrow keys step through the projects, and screen readers hear the project name instead of the number.",
@@ -10500,7 +10626,8 @@
                 "utils",
                 "./heading.json",
                 "./carousel.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -10518,6 +10645,8 @@
                 "js": "required",
                 "jsNote": "The arrows and the loop come from the Carousel component. Without it the row can still be swiped.",
                 "added": "2026-12-15",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "Where CSS view timelines are missing, and with reduced motion, all pictures have the same size and every text is visible."
                 ]
@@ -10534,7 +10663,8 @@
                 "utils",
                 "button",
                 "./heading.json",
-                "./compare-slider.json"
+                "./compare-slider.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -10553,7 +10683,7 @@
                 "jsNote": "JavaScript moves the handle. Without it both halves show side by side.",
                 "added": "2026-12-15",
                 "updated": "2026-12-31",
-                "updateNote": "compare before and after",
+                "updateNote": "compare before and after; pictures in several sizes and formats",
                 "notes": [
                     "The handle is a range input, so it also works with the arrow keys and with touch.",
                     "edge sets the line between the two pictures: a wave that swings while you drag, or straight.",
@@ -10571,7 +10701,8 @@
             "registryDependencies": [
                 "button",
                 "utils",
-                "./heading.json"
+                "./heading.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -10588,6 +10719,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-15",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "Pass a content snippet to fill the opened part with your own layout.",
                     "Several projects can be open at once. Opening one never closes another, so the page does not jump.",
@@ -10774,7 +10907,11 @@
             "description": "One portrait per person to contact, with what they handle, what to ask them about, and their email and phone as links. Without a photo it shows initials. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/contact/contact-people/contact-people.svelte",
@@ -10791,7 +10928,7 @@
                 "js": "none",
                 "added": "2026-12-07",
                 "updated": "2026-12-31",
-                "updateNote": "large portraits",
+                "updateNote": "large portraits; pictures in several sizes and formats",
                 "notes": [
                     "Email and phone are mailto and tel links; spaces are removed from the phone number in the link but kept in the text.",
                     "Without photo each person gets their initials on a flat grey area.",
@@ -10882,7 +11019,11 @@
             "description": "Large portraits with name, role and one line about each person. On wide screens the middle column sits lower than its neighbors. Without a photo, the card shows initials on a soft color.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/team/team-grid/team-grid.svelte",
@@ -10899,7 +11040,7 @@
                 "js": "none",
                 "added": "2026-11-29",
                 "updated": "2026-12-31",
-                "updateNote": "photos in portrait format, middle column set lower",
+                "updateNote": "photos in portrait format, middle column set lower; pictures in several sizes and formats",
                 "notes": [
                     "Without a photo the card shows the initials of the name on a soft color.",
                     "Photos are cropped to 4:5, and to a square on phones, so keep faces away from the edges."
@@ -10913,7 +11054,11 @@
             "description": "A heading beside a two-column list of round avatars, names and roles. The hiring link takes the last seat as an empty circle with a plus. Fits bigger teams.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/team/team-list/team-list.svelte",
@@ -10930,7 +11075,7 @@
                 "js": "none",
                 "added": "2026-11-29",
                 "updated": "2026-12-31",
-                "updateNote": "the hiring link is now an open seat at the end of the list",
+                "updateNote": "the hiring link is now an open seat at the end of the list; pictures in several sizes and formats",
                 "notes": [
                     "The compact two-column list fits larger teams. link adds the empty seat at the end; pass null to hide it."
                 ]
@@ -10943,7 +11088,11 @@
             "description": "A founder portrait and quote joined on one surface, with overlapping avatars of the team and a link to the full team page. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/team/team-founder/team-founder.svelte",
@@ -10960,7 +11109,7 @@
                 "js": "none",
                 "added": "2026-11-29",
                 "updated": "2026-12-31",
-                "updateNote": "portrait and quote share one surface",
+                "updateNote": "portrait and quote share one surface; pictures in several sizes and formats",
                 "notes": [
                     "The quote is a figure with a blockquote, so screen readers know who said it.",
                     "The overlapping avatars carry each name as hidden text for screen readers."
@@ -10974,7 +11123,11 @@
             "description": "Names as a list, each with a role. On wide screens the portrait of the name you point at or tab to rises over the one before it; without photos it shows initials. Pure CSS.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/team/team-roster/team-roster.svelte",
@@ -10991,7 +11144,7 @@
                 "js": "none",
                 "added": "2026-12-07",
                 "updated": "2026-12-31",
-                "updateNote": "the next portrait slides over the last one",
+                "updateNote": "the next portrait slides over the last one; pictures in several sizes and formats",
                 "notes": [
                     "The portrait swap is CSS only and starts at the lg breakpoint. Below it every row shows a small round portrait instead.",
                     "Give a member an href to make the whole row a link; the link is what keyboard users tab to. The portraits are decoration and hidden from screen readers."
@@ -11005,7 +11158,11 @@
             "description": "The team grouped by department, joined on one surface: each part has its name, a sentence about what it owns and its people with portrait or initials. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/team/team-departments/team-departments.svelte",
@@ -11022,7 +11179,7 @@
                 "js": "none",
                 "added": "2026-12-07",
                 "updated": "2026-12-31",
-                "updateNote": "departments joined on one surface",
+                "updateNote": "departments joined on one surface; pictures in several sizes and formats",
                 "notes": [
                     "The departments share the width equally from the md breakpoint, so two to four of them fit best.",
                     "Long names and roles wrap inside their column."
@@ -11100,7 +11257,11 @@
             "description": "One person at a time in a large portrait with name, role, a short story and a few facts, and a row of small portraits to switch between people. The next portrait wipes in from the left. Radio buttons and CSS, no JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/team/team-spotlight/team-spotlight.svelte",
@@ -11117,7 +11278,7 @@
                 "js": "none",
                 "added": "2026-12-07",
                 "updated": "2026-12-31",
-                "updateNote": "portraits wipe in, larger thumbnails",
+                "updateNote": "portraits wipe in, larger thumbnails; pictures in several sizes and formats",
                 "notes": [
                     "The small portraits are radio buttons with the name as hidden text, so arrow keys switch people and screen readers hear who is selected.",
                     "Without a photo the portrait is a flat grey field. Pass photo for each person."
@@ -11131,7 +11292,11 @@
             "description": "A wall of square portraits, black and white until you point at one; then it turns to color and the name and role slide up. A tile at the end links to the full team. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/team/team-faces/team-faces.svelte",
@@ -11147,6 +11312,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-08",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "Names and roles are always in the page and always visible on touch screens; they are only hidden visually on devices that can hover. Portraits have empty alt because the name is right beside them.",
                     "With href the name becomes a link that covers the tile and shows its caption on keyboard focus. Without a photo the tile shows initials on a soft color."
@@ -11160,7 +11327,11 @@
             "description": "The team as credits: every name in one flowing line, each with a small role beside it and a slash between people. On phones every person gets a line. With a photo, a round portrait pops up above the name you point at. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/team/team-names/team-names.svelte",
@@ -11177,7 +11348,7 @@
                 "js": "none",
                 "added": "2026-12-08",
                 "updated": "2026-12-31",
-                "updateNote": "portraits pop up above the names",
+                "updateNote": "portraits pop up above the names; pictures in several sizes and formats",
                 "notes": [
                     "It is a list, so screen readers announce the number of people. The slashes are generated content with empty alt text and are not read.",
                     "photo is optional. With a mouse it pops up on hover, and on keyboard focus when the name is a link. On touch screens it sits small in front of the name. Names with href become links. Keep roles to a word or two so the line stays readable."
@@ -11427,7 +11598,11 @@
             "description": "Brand, link columns and a legal row above the name in large letters. Each letter turns into a photo under the pointer and comes back a moment later.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./view-progress.json"],
+            "registryDependencies": [
+                "utils",
+                "./view-progress.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/footer/footer-letters/footer-letters.svelte",
@@ -11444,6 +11619,8 @@
                 "js": "fallback",
                 "jsNote": "Hover runs on CSS. On touch screens the band arrives as photos and turns into letters once it is fully on screen. That uses CSS animation-timeline, and browsers without it load a small scroll script.",
                 "added": "2026-12-21",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "Letters return after a short delay, so a quick move across the name leaves a trail of photos.",
                     "Touch screens have no hover. There the name arrives as photos, and the letters roll in one by one once it is fully on screen.",
@@ -11541,7 +11718,7 @@
                 "js": "none",
                 "added": "2026-12-07",
                 "updated": "2026-12-31",
-                "updateNote": "the email fills with color under the pointer",
+                "updateNote": "the email fills with color under the pointer, logo snippet",
                 "notes": [
                     "Main links and legal links are two navs with their own labels.",
                     "The email address may break at any character, but only when it does not fit on its line."
@@ -11602,7 +11779,7 @@
                 "js": "none",
                 "added": "2026-12-08",
                 "updated": "2026-12-31",
-                "updateNote": "joined surfaces that fill under the pointer",
+                "updateNote": "joined surfaces that fill under the pointer, logo snippet, logo snippet",
                 "notes": [
                     "The channels are a description list. A channel with href links through its value, and the link covers the whole card; use tel: and mailto: links for phone and email."
                 ]
@@ -12006,7 +12183,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -12023,8 +12201,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-28",
-                "updated": "2026-12-30",
-                "updateNote": "a wall of quotes with one very large",
+                "updated": "2026-12-31",
+                "updateNote": "a wall of quotes with one very large; pictures in several sizes and formats",
                 "notes": [
                     "Each quote is a figure with a blockquote and a caption; without a photo the caption shows initials.",
                     "The shortest quote becomes the large tile if it has fewer than 45 characters. Without one that short, all tiles look the same."
@@ -12041,7 +12219,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./marquee.json"
+                "./marquee.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -12058,8 +12237,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-28",
-                "updated": "2026-12-30",
-                "updateNote": "quotes run past as two lines of large type",
+                "updated": "2026-12-31",
+                "updateNote": "quotes run past as two lines of large type; pictures in several sizes and formats",
                 "notes": [
                     "The two rows pause on hover and with a checkbox switch, both without JavaScript.",
                     "With reduced motion the rows stand still, scroll sideways by hand and the pause switch is hidden."
@@ -12076,7 +12255,8 @@
             "registryDependencies": [
                 "utils",
                 "./carousel.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -12094,8 +12274,8 @@
                 "js": "enhance",
                 "jsNote": "Swiping works with CSS scroll snap. The arrow buttons need the Carousel script.",
                 "added": "2026-11-28",
-                "updated": "2026-12-30",
-                "updateNote": "the portrait grows as it reaches the middle",
+                "updated": "2026-12-31",
+                "updateNote": "the portrait grows as it reaches the middle; pictures in several sizes and formats",
                 "notes": [
                     "Swiping works with CSS scroll snap alone. The arrow buttons need the Carousel script.",
                     "Without view timelines, or with reduced motion, all portraits have the same size and every quote is visible."
@@ -12113,7 +12293,8 @@
                 "utils",
                 "./heading.json",
                 "./carousel.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -12131,8 +12312,8 @@
                 "js": "enhance",
                 "jsNote": "Swiping works with CSS scroll snap. The arrow buttons need the Carousel script.",
                 "added": "2026-11-28",
-                "updated": "2026-12-30",
-                "updateNote": "arrows beside the heading, only the middle card at full size",
+                "updated": "2026-12-31",
+                "updateNote": "arrows beside the heading, only the middle card at full size; pictures in several sizes and formats",
                 "notes": [
                     "The carousel loops. Cards away from the center shrink through a horizontal view timeline in CSS, only where the browser supports it and the visitor allows motion.",
                     "Swiping works with CSS scroll snap alone; the arrow buttons need the Carousel script."
@@ -12149,7 +12330,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -12166,8 +12348,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-28",
-                "updated": "2026-12-30",
-                "updateNote": "tall portraits that open as you scroll",
+                "updated": "2026-12-31",
+                "updateNote": "tall portraits that open as you scroll; pictures in several sizes and formats",
                 "notes": [
                     "The portraits fill a 4:5 frame, so pass pictures with the face near the center. Without one the frame shows initials.",
                     "From the md breakpoint the second and third column start lower. On small screens the profiles stand below each other."
@@ -12184,7 +12366,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -12201,8 +12384,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-28",
-                "updated": "2026-12-30",
-                "updateNote": "small cards settle onto a large quote",
+                "updated": "2026-12-31",
+                "updateNote": "small cards settle onto a large quote; pictures in several sizes and formats",
                 "notes": [
                     "Words that start with @ in a quote are highlighted automatically.",
                     "The last small card is drawn as a speech bubble."
@@ -12283,7 +12466,7 @@
             "description": "One quote at a time beside a large portrait, with a counter and arrows. The quotes cross-fade on radio buttons and CSS, so it works without JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils"],
+            "registryDependencies": ["utils", "./picture.json"],
             "files": [
                 {
                     "path": "registry/blocks/testimonials/testimonials-portrait/testimonials-portrait.svelte",
@@ -12299,8 +12482,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-08",
-                "updated": "2026-12-30",
-                "updateNote": "larger portrait and quote",
+                "updated": "2026-12-31",
+                "updateNote": "larger portrait and quote; pictures in several sizes and formats",
                 "notes": [
                     "Keyboard users tab to the group and switch with the arrow keys. The arrows on the slide are for the mouse and wrap around at the ends.",
                     "Pass media or avatar for each portrait; without them the block shows a flat grey figure. The portrait is decoration and has an empty alt."
@@ -12348,7 +12531,11 @@
             "description": "One quote across the full width in very large type, with the important words marked as if with a highlighter. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./text-marker.json"],
+            "registryDependencies": [
+                "utils",
+                "./text-marker.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/testimonials/testimonials-marker/testimonials-marker.svelte",
@@ -12364,6 +12551,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-25",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "Put == before and after the words to mark, such as \"It ==just works== for us\".",
                     "The marker is drawn on scroll where the browser supports animation-timeline. Everywhere else, and with reduced motion, it is there from the start."
@@ -12440,7 +12629,11 @@
             "description": "A picture with numbered pins, and beside it what customers say about each spot. Pointing at a comment lights up its pin. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/testimonials/testimonials-pins/testimonials-pins.svelte",
@@ -12456,8 +12649,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-25",
-                "updated": "2026-12-30",
-                "updateNote": "larger heading, softer hover",
+                "updated": "2026-12-31",
+                "updateNote": "larger heading, softer hover; pictures in several sizes and formats",
                 "notes": [
                     "x and y place a pin in percent from the left and the top of the picture.",
                     "The picture is cropped to 4:5, so set the pins on the cropped version.",
@@ -12475,7 +12668,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -12492,8 +12686,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-25",
-                "updated": "2026-12-30",
-                "updateNote": "the line grows as you scroll",
+                "updated": "2026-12-31",
+                "updateNote": "the line grows as you scroll; pictures in several sizes and formats",
                 "notes": [
                     "The person and heading stay in view on wide screens while the notes scroll past.",
                     "All notes belong to one person. For several people, use Before or Grid."
@@ -12572,7 +12766,11 @@
             "description": "Customer or partner logos in a centered, wrapping row under a line that grows out from both sides of the title. Point at one logo and the others step back. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./view-progress.json"],
+            "registryDependencies": [
+                "utils",
+                "./view-progress.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/logos/logos-grid/logos-grid.svelte",
@@ -12588,8 +12786,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-28",
-                "updated": "2026-12-30",
-                "updateNote": "larger logos under a line that grows as you scroll",
+                "updated": "2026-12-31",
+                "updateNote": "larger logos under a line that grows as you scroll; pictures in several sizes and formats",
                 "notes": [
                     "Each logo takes an image or falls back to a wordmark. The name becomes the image's alt text.",
                     "Give a logo an href to make it a link."
@@ -12603,7 +12801,11 @@
             "description": "Large logos scrolling in a loop across the full width. A logo gets its full strength in the middle and is faint at the sides. A checkbox switch pauses them without JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./marquee.json"],
+            "registryDependencies": [
+                "utils",
+                "./marquee.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/logos/logos-marquee/logos-marquee.svelte",
@@ -12619,8 +12821,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-28",
-                "updated": "2026-12-30",
-                "updateNote": "full width, with the logo in the middle at full strength",
+                "updated": "2026-12-31",
+                "updateNote": "full width, with the logo in the middle at full strength; pictures in several sizes and formats",
                 "notes": [
                     "The row pauses with a checkbox switch that needs no JavaScript. With reduced motion it stands still, scrolls sideways by hand and the switch is hidden.",
                     "A mask makes the logos faint at the sides and strong in the middle. With reduced motion the mask is gone and every logo is at full strength."
@@ -12637,7 +12839,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -12654,8 +12857,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-29",
-                "updated": "2026-12-30",
-                "updateNote": "open grid whose lines draw as you scroll",
+                "updated": "2026-12-31",
+                "updateNote": "open grid whose lines draw as you scroll; pictures in several sizes and formats",
                 "notes": [
                     "Multiples of four fill the rows evenly. With other numbers the last row has empty cells.",
                     "Each logo's name becomes the image's alt text."
@@ -12672,7 +12875,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -12689,8 +12893,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-07",
-                "updated": "2026-12-30",
-                "updateNote": "two columns of tiles that slide past each other",
+                "updated": "2026-12-31",
+                "updateNote": "two columns of tiles that slide past each other; pictures in several sizes and formats",
                 "notes": [
                     "Without src each logo shows its name next to a simple shape, so the block works before you have real logo files.",
                     "The link is optional; leave it out and only the heading and text stay on the left."
@@ -12707,7 +12911,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -12724,8 +12929,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-07",
-                "updated": "2026-12-30",
-                "updateNote": "logo size follows the tier",
+                "updated": "2026-12-31",
+                "updateNote": "logo size follows the tier; pictures in several sizes and formats",
                 "notes": [
                     "Each group label is a small h3, so screen reader users can jump between the rows.",
                     "The rows wrap, so a group can hold any number of logos. The first group is the largest; from the third group on the logos keep the smallest size."
@@ -12739,7 +12944,11 @@
             "description": "A heading in the middle with up to ten logo tiles scattered around it, each tilted a little. A tile straightens and lifts on hover or focus. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/logos/logos-scatter/logos-scatter.svelte",
@@ -12755,6 +12964,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-08",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "Up to ten logos are placed; further items are left out. Below the lg breakpoint the tiles wrap in rows under the heading.",
                     "Pass src for an image or leave it out to show the name with a simple mark. With href the whole tile is the link."
@@ -12768,7 +12979,7 @@
             "description": "A grid of logo tiles where each one moves up on hover or focus to show a short result for that customer. On touch screens the result is always visible. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils"],
+            "registryDependencies": ["utils", "./picture.json"],
             "files": [
                 {
                     "path": "registry/blocks/logos/logos-reveal/logos-reveal.svelte",
@@ -12784,6 +12995,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-08",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The result text is always in the page, so screen readers read it with the name. It is only hidden visually on devices that can hover.",
                     "With href the result becomes a link that covers the whole tile."
@@ -12800,7 +13013,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -12817,8 +13031,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-07",
-                "updated": "2026-12-30",
-                "updateNote": "wide card with an oversized mark, other logos below",
+                "updated": "2026-12-31",
+                "updateNote": "wide card with an oversized mark, other logos below; pictures in several sizes and formats",
                 "notes": [
                     "The featured card is a figure with a blockquote and a figcaption for the person who said it.",
                     "The card uses the foreground color as its background, so it turns light in dark mode. The oversized mark only shows when the featured customer has no src."
@@ -12832,7 +13046,11 @@
             "description": "Each customer as an open column with its logo, one large number and what it measures, linking to the full story. On hover or focus a dark fill rises through the column. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/logos/logos-cases/logos-cases.svelte",
@@ -12848,8 +13066,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-07",
-                "updated": "2026-12-30",
-                "updateNote": "open columns with a fill that rises on hover",
+                "updated": "2026-12-31",
+                "updateNote": "open columns with a fill that rises on hover; pictures in several sizes and formats",
                 "notes": [
                     "The whole column is one stretched link. Its text adds the customer name for screen readers, so three \"Read the story\" links stay distinct.",
                     "Each column needs an href; the block has no plain variant without links."
@@ -12866,7 +13084,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -12883,8 +13102,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-07",
-                "updated": "2026-12-30",
-                "updateNote": "pills open out of their marks as you scroll",
+                "updated": "2026-12-31",
+                "updateNote": "pills open out of their marks as you scroll; pictures in several sizes and formats",
                 "notes": [
                     "A pill becomes a link when you pass href; the filled last pill can link too, or be left out.",
                     "With src the image fills the round mark, so square icons work best."
@@ -12930,7 +13149,8 @@
             "dependencies": [],
             "registryDependencies": [
                 "utils",
-                "./heading.json"
+                "./heading.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -12947,6 +13167,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-25",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "A real table with column and row headers.",
                     "Give an item a src to show its logo in place of the name."
@@ -13222,7 +13444,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -13241,7 +13464,7 @@
                 "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
                 "added": "2026-12-28",
                 "updated": "2026-12-31",
-                "updateNote": "the edges of earlier panels show their titles",
+                "updateNote": "the edges of earlier panels show their titles; pictures in several sizes and formats",
                 "notes": [
                     "Each panel adds one screen of scrolling. Keep the text short, because a panel does not scroll by itself.",
                     "The panels use your muted, primary, foreground and card colors in turn."
@@ -13330,7 +13553,8 @@
                 "button",
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -13348,6 +13572,8 @@
                 "js": "enhance",
                 "jsNote": "The swap runs on CSS animation-timeline; browsers without it load a small scroll script. A few lines bring a project on screen when its link gets keyboard focus.",
                 "added": "2026-12-15",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The section is one screen tall per project and stays pinned while you scroll through it.",
                     "Each picture is used twice, full screen and cropped to a 4:5 frame, so keep the subject near the middle.",
@@ -13365,7 +13591,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -13383,6 +13610,8 @@
                 "js": "enhance",
                 "jsNote": "The movement runs on CSS animation-timeline; browsers without it load a small scroll script. A few lines bring a card to the middle when its link gets keyboard focus.",
                 "added": "2026-12-15",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The section gets taller with every card, so more cards mean more scrolling.",
                     "Keep the title to one short word. It is set almost as wide as the screen.",
@@ -13400,7 +13629,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -13418,6 +13648,8 @@
                 "js": "fallback",
                 "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
                 "added": "2026-11-29",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The section grows with the number of cards, about 55vh of scrolling per card. With reduced motion it is a row you swipe instead.",
                     "The cards have no links on purpose: focusing a card that has slid out of view would not bring it back. tilt turns the cards in 3D as they pass."
@@ -13434,7 +13666,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -13452,6 +13685,8 @@
                 "js": "fallback",
                 "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
                 "added": "2026-12-06",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The section is pinned and about 70vh taller per step. The highlight and the panel wipe come from one scroll value, so they stay in sync both ways.",
                     "With reduced motion the panels are a plain list."
@@ -13468,7 +13703,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./sticky-stack.json"
+                "./sticky-stack.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -13486,6 +13722,8 @@
                 "js": "fallback",
                 "jsNote": "The stacking is CSS position: sticky. Browsers without animation-timeline load a small script for the step-back effect.",
                 "added": "2026-11-29",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "Built on Sticky Stack, so the stacking itself is position: sticky. top sets the offset for pages with a fixed header.",
                     "shrink sets how far a covered card steps back; 0 keeps every card the same size."
@@ -13571,7 +13809,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -13589,6 +13828,8 @@
                 "js": "fallback",
                 "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
                 "added": "2026-12-21",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The path is a cosine of the scroll position, so the picture slows down at every stop, however many you pass.",
                     "On small screens the picture stays in the upper part of the screen and the texts scroll by below it.",
@@ -13606,7 +13847,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -13624,6 +13866,8 @@
                 "js": "fallback",
                 "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
                 "added": "2026-12-21",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "Every item rests for a moment before the next one moves in, so there is time to read it.",
                     "The longest name sets the size of all names, so long words make the whole row smaller.",
@@ -13675,7 +13919,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -13694,7 +13939,7 @@
                 "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
                 "added": "2026-11-29",
                 "updated": "2026-12-31",
-                "updateNote": "the columns end on one line",
+                "updateNote": "the columns end on one line; pictures in several sizes and formats",
                 "notes": [
                     "All three columns stay visible on phones too, so no picture is hidden on small screens.",
                     "With reduced motion the columns do not move."
@@ -13780,7 +14025,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -13798,6 +14044,8 @@
                 "js": "fallback",
                 "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
                 "added": "2026-11-29",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The frame is pinned and the section grows by about 70vh per step. With reduced motion the steps are a plain list."
                 ]
@@ -13849,7 +14097,8 @@
                 "button",
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -13867,8 +14116,8 @@
                 "js": "fallback",
                 "jsNote": "Runs on CSS animation-timeline. Browsers without it load a small scroll script.",
                 "added": "2026-12-02",
-                "updated": "2026-12-06",
-                "updateNote": "color per project, counter and running name can be turned off",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "Each project takes the full screen for a while: the panels are about 250dvh tall and overlap, so every project adds a lot of scrolling.",
                     "counter shows the project number and marquee the running name along the bottom; both can be turned off."
@@ -13886,7 +14135,8 @@
                 "utils",
                 "./heading.json",
                 "./phone-mockup.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -13904,6 +14154,8 @@
                 "js": "fallback",
                 "jsNote": "The scroll effect is CSS only. Browsers without scroll-driven animations load a small script that sets the scroll progress instead.",
                 "added": "2026-12-03",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The words beside the phone are decoration; screen readers get a hidden heading instead.",
                     "With reduced motion the phone does not stay in place and you swipe through the pictures inside the screen."
@@ -13920,7 +14172,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -13938,6 +14191,8 @@
                 "js": "fallback",
                 "jsNote": "The rolling list is CSS only. Browsers without scroll-driven animations load a small script that sets the scroll progress instead.",
                 "added": "2026-12-03",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The list only moves with the scroll and never on its own, so it needs no pause button. With reduced motion nothing moves.",
                     "The roles are a description list. A role without its own name uses name."
@@ -14020,7 +14275,11 @@
             "description": "A picture gallery with two layouts: a grid with one large picture, or masonry columns in which every picture keeps its own height. Captions are optional. It lays out your images; click behavior is up to you.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/gallery/gallery-images/gallery-images.svelte",
@@ -14036,6 +14295,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-29",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "layout grid makes the first picture 2×2 and lets the next four fill the rest, so five pictures fit exactly. layout columns keeps each picture's own height.",
                     "The block only lays out your images. Opening a picture on click is up to you."
@@ -14052,7 +14313,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./compare-slider.json"
+                "./compare-slider.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -14070,8 +14332,8 @@
                 "js": "required",
                 "jsNote": "The comparison handle needs a few lines of Svelte; the layout itself is CSS.",
                 "added": "2026-11-29",
-                "updated": "2026-12-27",
-                "updateNote": "new wave edge",
+                "updated": "2026-12-31",
+                "updateNote": "new wave edge; pictures in several sizes and formats",
                 "notes": [
                     "Built on Compare Slider, so the handle needs JavaScript. The images go in through beforeImage and afterImage, or your own beforeMedia and afterMedia snippets.",
                     "orientation sets whether the handle moves sideways or up and down. label names the slider for screen readers.",
@@ -14086,7 +14348,11 @@
             "description": "Square pictures as slightly tilted prints with captions, scattered in a wrapping row. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/gallery/gallery-polaroid/gallery-polaroid.svelte",
@@ -14102,6 +14368,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-29",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The prints are tilted by rotation only; on phones the offset is turned off so they line up."
                 ]
@@ -14117,7 +14385,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./reveal.json"
+                "./reveal.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -14134,6 +14403,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-06",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "Every picture opens with a different clip reveal as it scrolls into view, through the Reveal utilities. The layout is made for six pictures."
                 ]
@@ -14146,7 +14417,11 @@
             "description": "One large picture with its caption and position, and a row of thumbnails below to switch. The pictures blur into each other. Radio buttons and CSS, no JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/gallery/gallery-viewer/gallery-viewer.svelte",
@@ -14163,7 +14438,7 @@
                 "js": "none",
                 "added": "2026-12-07",
                 "updated": "2026-12-31",
-                "updateNote": "the pictures blur into each other",
+                "updateNote": "the pictures blur into each other; pictures in several sizes and formats",
                 "notes": [
                     "The thumbnails are radio buttons with the caption as hidden text, so arrow keys step through the pictures and screen readers hear which one is chosen.",
                     "All thumbnails share one row, so six to eight pictures work best. Without images the block shows six flat gray placeholders."
@@ -14181,7 +14456,8 @@
                 "button",
                 "utils",
                 "./heading.json",
-                "./carousel.json"
+                "./carousel.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -14200,7 +14476,7 @@
                 "jsNote": "Swiping and scrolling work without JavaScript. Grabbing with the mouse and the arrow buttons need it.",
                 "added": "2026-12-07",
                 "updated": "2026-12-31",
-                "updateNote": "grab with the mouse, arrow buttons",
+                "updateNote": "grab with the mouse, arrow buttons; pictures in several sizes and formats",
                 "notes": [
                     "The row can take keyboard focus and is named after the heading, so arrow keys scroll it.",
                     "The first picture lines up with the page content, the rest run to the right edge of the screen."
@@ -14214,7 +14490,11 @@
             "description": "A photo essay: chapters with a picture, a heading and a paragraph, alternating between a wide picture and pictures beside the text. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/gallery/gallery-story/gallery-story.svelte",
@@ -14230,6 +14510,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-07",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The layout repeats every three entries: wide, picture left, picture right.",
                     "Each chapter is an article with its own h3, and captions sit under the pictures as figcaptions."
@@ -14246,7 +14528,8 @@
             "registryDependencies": [
                 "button",
                 "utils",
-                "./heading.json"
+                "./heading.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -14264,8 +14547,8 @@
                 "js": "enhance",
                 "jsNote": "Pictures open and close without JavaScript. A script adds the growing and shrinking; without it they fade.",
                 "added": "2026-12-07",
-                "updated": "2026-12-28",
-                "updateNote": "the picture grows out of its thumbnail",
+                "updated": "2026-12-31",
+                "updateNote": "the picture grows out of its thumbnail; pictures in several sizes and formats",
                 "notes": [
                     "Each thumbnail is a button with popovertarget. Escape or a click outside closes the picture, and Tab moves from the thumbnail into the open picture.",
                     "Pass full for a larger file in the open view; the thumbnail keeps src."
@@ -14279,7 +14562,11 @@
             "description": "Collections as small piles of prints, each with a title and a count. Pointing at a pile or tabbing to its link fans the top three pictures out. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/gallery/gallery-stack/gallery-stack.svelte",
@@ -14295,6 +14582,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-08",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "images takes up to three picture URLs per collection, top one first. They are decoration (empty alt) because the title already names the collection; without them the prints are flat gray.",
                     "The title links and its link covers the pile. With reduced motion the pile fans out without a transition."
@@ -14308,7 +14597,11 @@
             "description": "Works hung in a row, each with a label like the ones on a gallery wall: artist, title, year and medium. Pictures keep their shape: portrait, landscape or square. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/gallery/gallery-labels/gallery-labels.svelte",
@@ -14324,6 +14617,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-08",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "Each work is a figure and the label is its figcaption, with the title in a cite element. The list is ordered.",
                     "ratio picks portrait (4:5), landscape (3:2) or square. Without src the picture is a flat gray placeholder."
@@ -14341,7 +14636,8 @@
                 "utils",
                 "./heading.json",
                 "./carousel.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -14359,6 +14655,8 @@
                 "js": "enhance",
                 "jsNote": "Scrolling and swiping work without JavaScript. The arrows and dots need it.",
                 "added": "2026-12-13",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The curve is drawn with CSS scroll-driven animations. Without them, or with reduced motion, it is a flat carousel with the same controls.",
                     "It loops, so use at least five slides or the same picture shows twice on wide screens.",
@@ -14376,7 +14674,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./interactive-cursor.json"
+                "./interactive-cursor.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -14394,6 +14693,8 @@
                 "js": "required",
                 "jsNote": "Switches the pictures and moves the round cursor.",
                 "added": "2026-12-13",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "Each half is a real button with its own name, so Tab, Enter and screen readers work.",
                     "On touch screens, on narrow screens and with reduced motion two small arrow buttons show in the corners instead.",
@@ -14408,7 +14709,11 @@
             "description": "A row of tall, narrow pictures. The chosen one opens wide and shows its caption while the others close to strips. On phones the strips lie below each other. Radio buttons and CSS, no JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/gallery/gallery-row/gallery-row.svelte",
@@ -14424,6 +14729,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-15",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "Five to eight pictures work best. With more, the strips get too narrow for their captions.",
                     "Arrow keys step through the pictures.",
@@ -14441,7 +14748,8 @@
             "registryDependencies": [
                 "button",
                 "utils",
-                "./heading.json"
+                "./heading.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -14458,6 +14766,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-15",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The title prop is only read by screen readers. What people see are the titles of the pictures.",
                     "The thumbnails share one row, so up to eight pictures fit on a phone.",
@@ -14475,7 +14785,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./view-progress.json"
+                "./view-progress.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -14493,6 +14804,8 @@
                 "js": "fallback",
                 "jsNote": "A scroll helper loads only in browsers without animation-timeline.",
                 "added": "2026-12-15",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The outer ring has 16 places and the inner one 10. Fewer pictures repeat, and the repeats are hidden from screen readers.",
                     "With reduced motion the rings stand still.",
@@ -14510,7 +14823,8 @@
             "registryDependencies": [
                 "utils",
                 "./heading.json",
-                "./loom-image.json"
+                "./loom-image.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -14528,6 +14842,8 @@
                 "js": "required",
                 "jsNote": "Without JavaScript the first picture shows as a normal image, and the list does not change it.",
                 "added": "2026-12-15",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The pictures are cropped to a square.",
                     "Pictures from another domain work too, because the canvas is never read back.",
@@ -14546,7 +14862,8 @@
                 "button",
                 "utils",
                 "./heading.json",
-                "./canvas-image.json"
+                "./canvas-image.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -14569,6 +14886,8 @@
                 "js": "enhance",
                 "jsNote": "The fog is drawn on a canvas. Without JavaScript the clear picture shows, with its text and link.",
                 "added": "2026-12-15",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "One wiped streak is there from the start, so people see what to do.",
                     "On touch screens a sideways finger wipes and an up or down one still scrolls the page.",
@@ -14587,7 +14906,8 @@
                 "utils",
                 "button",
                 "./heading.json",
-                "./hotspots.json"
+                "./hotspots.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -14604,6 +14924,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-28",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The color swatches are radio buttons that swap the picture with CSS, so they work without JavaScript.",
                     "The labeled parts come from Hotspots. Give each color an image or pass a media snippet; without either the block draws a placeholder product. Each picture gets the product and color name as alt text."
@@ -14621,7 +14943,8 @@
                 "utils",
                 "button",
                 "./heading.json",
-                "./hotspots.json"
+                "./hotspots.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -14638,6 +14961,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-28",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The color swatches are radio buttons that swap the picture with CSS, without JavaScript.",
                     "The labeled parts come from Hotspots and sit on the picture."
@@ -14651,7 +14976,11 @@
             "description": "A grid of product cards with picture, price, color dots and an optional tag. Each card is clickable through one link on the name. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/product/product-grid/product-grid.svelte",
@@ -14667,6 +14996,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-29",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "Each card is clickable through one stretched link on the product name, so keep other links out of the card.",
                     "The color dots are hidden from screen readers, which hear the number of colors instead."
@@ -14751,7 +15082,8 @@
             "registryDependencies": [
                 "button",
                 "utils",
-                "./heading.json"
+                "./heading.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -14769,7 +15101,7 @@
                 "js": "none",
                 "added": "2026-12-07",
                 "updated": "2026-12-31",
-                "updateNote": "joined surfaces",
+                "updateNote": "joined surfaces; pictures in several sizes and formats",
                 "notes": [
                     "labels sets the spec names once; each product passes its values in the same order. A missing value shows a dash.",
                     "Each product has its own link whose text names the product for screen readers."
@@ -14786,7 +15118,8 @@
             "registryDependencies": [
                 "button",
                 "utils",
-                "./heading.json"
+                "./heading.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -14803,6 +15136,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-07",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The separate total and the saving are added up from the item prices; the bundle price is a prop.",
                     "The plus signs sit inside the items and are hidden from screen readers, so the list counts only the products."
@@ -14821,7 +15156,8 @@
                 "button",
                 "field",
                 "./choice-card.json",
-                "./heading.json"
+                "./heading.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -14838,6 +15174,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-13",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "CSS counters add up the total, so prices have to be whole numbers and the sum shows no thousands separator.",
                     "The total is only shown, not sent. Work out the real price on the server from the submitted values.",
@@ -14855,7 +15193,8 @@
             "registryDependencies": [
                 "button",
                 "utils",
-                "./heading.json"
+                "./heading.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -14872,6 +15211,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-07",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The accordion uses details elements that share a name, so opening one closes the others in browsers that support it; older ones simply let several stay open.",
                     "The picture is sticky from the md breakpoint while the text column scrolls."
@@ -15354,7 +15695,11 @@
             "description": "A grid of article cards with picture, category, date, title, excerpt and author. The whole card is clickable through one link on the title.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/blog/blog-cards/blog-cards.svelte",
@@ -15371,7 +15716,7 @@
                 "js": "none",
                 "added": "2026-11-29",
                 "updated": "2026-12-31",
-                "updateNote": "taller pictures",
+                "updateNote": "taller pictures; pictures in several sizes and formats",
                 "notes": [
                     "Each card is clickable through one stretched link on the title, so keep other links out of the card."
                 ]
@@ -15384,7 +15729,11 @@
             "description": "One featured article with a large picture and excerpt beside a short list of recent articles. Each item is clickable through one link on its title.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/blog/blog-featured/blog-featured.svelte",
@@ -15400,6 +15749,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-11-29",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The featured article and each recent one are clickable through one link on their title."
                 ]
@@ -15565,7 +15916,11 @@
             "description": "A large video with its title and summary beside a list of more clips, like the video section of a news site. Picking a clip plays it in the large player.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/blog/blog-video/blog-video.svelte",
@@ -15582,6 +15937,8 @@
                 "js": "enhance",
                 "jsNote": "Without JavaScript the list links to each video page.",
                 "added": "2026-12-13",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "It uses the native video element with its own controls. Nothing loads before someone presses play or picks a clip.",
                     "clips take src, poster and captions. captions is a path to a WebVTT file; set captionsLang and captionsLabel to match.",
@@ -15628,7 +15985,8 @@
                 "button",
                 "utils",
                 "./heading.json",
-                "./carousel.json"
+                "./carousel.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -15647,7 +16005,7 @@
                 "jsNote": "Swiping and scrolling work without JavaScript. Grabbing with the mouse and the arrow buttons need it.",
                 "added": "2026-12-07",
                 "updated": "2026-12-31",
-                "updateNote": "grab with the mouse, arrow buttons, runs to the edge",
+                "updateNote": "grab with the mouse, arrow buttons, runs to the edge; pictures in several sizes and formats",
                 "notes": [
                     "The arrow buttons sit beside the heading from the sm breakpoint up. On phones the row is swiped.",
                     "A click on a card opens it; pulling the row over a card does not.",
@@ -15662,7 +16020,11 @@
             "description": "One large lead story and four small ones in tiles of different colors, two rows of four on wide screens. Only the lead takes a picture. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/blog/blog-mosaic/blog-mosaic.svelte",
@@ -15679,7 +16041,7 @@
                 "js": "none",
                 "added": "2026-12-07",
                 "updated": "2026-12-31",
-                "updateNote": "joined tiles",
+                "updateNote": "joined tiles; pictures in several sizes and formats",
                 "notes": [
                     "Only the first post can carry an image; it sits behind the text with a dark gradient so the white title stays readable.",
                     "The small tiles cycle through muted, primary, card and foreground surfaces."
@@ -15824,7 +16186,11 @@
             "description": "Numbered steps as picture cards that climb like a staircase on wide screens. The step number sits in a round notch cut into each picture with a CSS mask; without a picture the card shows a flat gray field. An ordered list, so screen readers count the steps.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/steps/steps-stairs/steps-stairs.svelte",
@@ -15841,6 +16207,8 @@
                 "js": "none",
                 "jsNote": "Stair offsets, notches and placeholders are CSS.",
                 "added": "2026-12-03",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The staircase starts at the lg breakpoint and works for any number of steps. On tablets the left column is offset instead.",
                     "Without a picture a card shows a flat gray field."
@@ -15925,7 +16293,11 @@
             "description": "Numbered steps as an accordion: one open at a time with its description and a picture, the big number turning to the accent color when open. No JavaScript.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils", "./heading.json"],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
             "files": [
                 {
                     "path": "registry/blocks/steps/steps-accordion/steps-accordion.svelte",
@@ -15941,6 +16313,8 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-07",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The steps are details elements sharing a name inside an ordered list; the first one starts open.",
                     "Without image each open step shows a flat gray picture field."
@@ -17091,7 +17465,8 @@
                 "field",
                 "./heading.json",
                 "./checkbox.json",
-                "./password-input.json"
+                "./password-input.json",
+                "./picture.json"
             ],
             "files": [
                 {
@@ -17109,6 +17484,8 @@
                 "js": "enhance",
                 "jsNote": "Signing in with email and password and the provider links work without JavaScript; the password show button needs it.",
                 "added": "2026-12-18",
+                "updated": "2026-12-31",
+                "updateNote": "pictures in several sizes and formats",
                 "notes": [
                     "The block renders the page's only h1. The form posts email, password and remember to action; errors takes one message per field and processing disables the button.",
                     "The panel shows from the lg breakpoint up. Pass image and imageAlt, or a media snippet for a picture element or video; a dark gradient keeps the quote readable over it.",

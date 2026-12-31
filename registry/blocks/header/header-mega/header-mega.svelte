@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { ActionLink } from '@/components/action-button';
@@ -15,7 +16,7 @@
         label: string;
         description?: string;
         href: string;
-        image?: string;
+        image?: PictureSource;
     };
 
     export type HeaderMegaItem = {
@@ -48,6 +49,7 @@
     import { detailsMenu } from '@/lib/details-menu.js';
     import { HamburgerBars } from '@/components/hamburger-icon';
     import { ActionButton } from '@/components/action-button';
+    import { Picture } from '@/components/picture';
 
     const defaultItems: HeaderMegaItem[] = [
         {
@@ -370,7 +372,8 @@
                                             class="flex w-52 flex-col rounded-xl bg-foreground/5 p-3 text-foreground transition-colors outline-none hover:bg-foreground/10 focus-visible:ring-[3px] focus-visible:ring-ring/50"
                                         >
                                             {#if item.feature.image}
-                                                <img
+                                                <Picture
+                                                    sizes="18rem"
                                                     src={item.feature.image}
                                                     alt=""
                                                     loading="lazy"

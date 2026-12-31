@@ -1,12 +1,12 @@
 <script lang="ts" module>
-    import type { HTMLImgAttributes } from 'svelte/elements';
+    import type { PictureProps, PictureSource } from '@/components/picture';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type PixelImageProps = WithElementRef<
-        HTMLImgAttributes,
+        Omit<PictureProps, 'ref'>,
         HTMLSpanElement
     > & {
-        src: string;
+        src: PictureSource;
         alt: string;
         columns?: number;
         duration?: number;
@@ -16,6 +16,7 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Picture } from '@/components/picture';
     import { pixels } from './pixels.js';
 
     let {
@@ -38,8 +39,8 @@
     data-tlxk="pixel-image"
     class={cn('relative block overflow-clip', className)}
 >
-    <img
-        bind:this={image}
+    <Picture
+        bind:ref={image}
         {loading}
         {...restProps}
         {src}

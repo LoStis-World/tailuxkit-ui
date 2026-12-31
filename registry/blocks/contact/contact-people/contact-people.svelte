@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -8,7 +9,7 @@
         topics: string;
         email: string;
         phone?: string;
-        photo?: string;
+        photo?: PictureSource;
     };
 
     export type ContactPeopleProps = WithElementRef<
@@ -24,6 +25,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -94,7 +96,10 @@
                     class="grid aspect-4/5 w-28 shrink-0 self-start place-items-center overflow-clip bg-muted rounded-[calc(var(--radius)*2)] font-heading text-4xl font-semibold text-foreground/40 transition-opacity duration-500 group-has-[li:hover,a:focus-visible]/people:not-in-[li:hover,li:focus-within]:opacity-50 md:w-full md:rounded-[calc(var(--radius)*2.5)] md:text-7xl"
                 >
                     {#if person.photo}
-                        <img
+                        <Picture
+                            box={4 / 5}
+                            sizes={(zoom) =>
+                                `(min-width: 80rem) ${zoom * 22.25}rem, ${zoom * 31}vw`}
                             src={person.photo}
                             alt=""
                             loading="lazy"

@@ -1,11 +1,12 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type TeamRosterMember = {
         name: string;
         role: string;
-        photo?: string;
+        photo?: PictureSource;
         href?: string;
     };
 
@@ -22,6 +23,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -59,7 +61,10 @@
 
 {#snippet portrait(member: TeamRosterMember, i: number, size: string)}
     {#if member.photo}
-        <img
+        <Picture
+            box={4 / 5}
+            sizes={(zoom) =>
+                `(min-width: 64rem) ${zoom * 22}rem, ${zoom * 3}rem`}
             src={member.photo}
             alt=""
             loading="lazy"

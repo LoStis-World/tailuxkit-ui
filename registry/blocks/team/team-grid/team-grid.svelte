@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -7,7 +8,7 @@
         name: string;
         role: string;
         bio?: string;
-        photo?: string;
+        photo?: PictureSource;
     };
 
     export type TeamGridProps<T extends TeamMember = TeamMember> =
@@ -23,6 +24,7 @@
 <script lang="ts" generics="T extends TeamMember = TeamMember">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const tints = [
         'bg-foreground/10',
@@ -120,7 +122,10 @@
                         {@render media(member, i)}
                     </div>
                 {:else if member.photo}
-                    <img
+                    <Picture
+                        box={4 / 5}
+                        sizes={(zoom) =>
+                            `(min-width: 80rem) ${zoom * 22}rem, (min-width: 64rem) ${zoom * 31}vw, (min-width: 40rem) ${zoom * 46}vw, ${zoom * 92}vw`}
                         src={member.photo}
                         alt=""
                         loading="lazy"

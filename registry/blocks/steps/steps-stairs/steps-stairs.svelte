@@ -1,11 +1,12 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type StepsStairsStep = {
         title: string;
         description?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -22,6 +23,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -87,7 +89,10 @@
                     class="[mask:radial-gradient(circle_at_calc(100%-1.5rem)_1.5rem,#0000_1.875rem,#000_calc(1.875rem+0.5px))]"
                 >
                     {#if step.image}
-                        <img
+                        <Picture
+                            box={4 / 5}
+                            sizes={(zoom) =>
+                                `(min-width: 80rem) ${zoom * 16.5}rem, (min-width: 64rem) ${zoom * 23}vw, (min-width: 40rem) ${zoom * 46}vw, 104vw`}
                             src={step.image}
                             alt={step.alt ?? ''}
                             loading="lazy"

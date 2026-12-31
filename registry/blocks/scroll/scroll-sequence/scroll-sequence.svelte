@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -6,7 +7,7 @@
     export type ScrollSequenceStep = {
         title: string;
         description: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -22,6 +23,7 @@
 <script lang="ts" generics="T extends ScrollSequenceStep = ScrollSequenceStep">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -134,7 +136,10 @@
                             {@render media(step, i)}
                         </div>
                     {:else if step.image}
-                        <img
+                        <Picture
+                            box={4 / 3}
+                            sizes={(zoom) =>
+                                `(min-width: 80rem) ${zoom * 35.5}rem, (min-width: 48rem) ${zoom * 49}vw, ${zoom * 92}vw`}
                             src={step.image}
                             alt={step.alt ?? ''}
                             loading="lazy"

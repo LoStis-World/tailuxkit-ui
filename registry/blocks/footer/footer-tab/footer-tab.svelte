@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -8,6 +9,7 @@
 
     export type FooterTabProps = WithElementRef<HTMLAttributes<HTMLElement>> & {
         brand?: string;
+        logo?: Snippet;
         tagline?: string;
         top?: FooterTabLink | null;
         columns?: FooterTabColumn[];
@@ -23,6 +25,7 @@
     let {
         ref = $bindable(null),
         brand = 'Northlight',
+        logo,
         tagline = 'Nine cabins by the fjord, open all year.',
         top = { label: 'Back to top', href: '#top' },
         columns = [
@@ -89,7 +92,11 @@
                 <p
                     class="font-heading text-2xl font-semibold tracking-tight text-white"
                 >
-                    {brand}
+                    {#if logo}
+                        {@render logo()}
+                    {:else}
+                        {brand}
+                    {/if}
                 </p>
                 {#if tagline}
                     <p class="mt-3 max-w-xs text-pretty">{tagline}</p>

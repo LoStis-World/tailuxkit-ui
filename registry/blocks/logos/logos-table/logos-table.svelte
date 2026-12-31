@@ -1,10 +1,11 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type LogosTableItem = {
         name: string;
-        src?: string;
+        src?: PictureSource;
         href?: string;
         use: string;
         since: string;
@@ -26,6 +27,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -106,7 +108,8 @@
                             class="inline-block rounded-sm underline-offset-4 outline-none [a&]:hover:underline [a&]:focus-visible:ring-[3px] [a&]:focus-visible:ring-ring/50"
                         >
                             {#if item.src}
-                                <img
+                                <Picture
+                                    sizes="8rem"
                                     src={item.src}
                                     alt={item.name}
                                     loading="lazy"

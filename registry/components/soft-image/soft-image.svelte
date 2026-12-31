@@ -1,9 +1,9 @@
 <script lang="ts" module>
-    import type { HTMLImgAttributes } from 'svelte/elements';
+    import type { PictureProps } from '@/components/picture';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type SoftImageProps = WithElementRef<
-        HTMLImgAttributes,
+        Omit<PictureProps, 'ref'>,
         HTMLSpanElement
     > & {
         alt: string;
@@ -15,6 +15,7 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Picture } from '@/components/picture';
     import { whenLoaded } from './when-loaded.js';
 
     let {
@@ -49,8 +50,8 @@
         className,
     )}
 >
-    <img
-        {@attach (image) =>
+    <Picture
+        {@attach (image: HTMLImageElement) =>
             whenLoaded(
                 image,
                 Boolean(src || srcset),

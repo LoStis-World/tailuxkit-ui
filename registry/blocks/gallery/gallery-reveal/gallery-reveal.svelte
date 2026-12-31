@@ -1,10 +1,11 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type GalleryRevealImage = {
-        src?: string;
+        src?: PictureSource;
         alt?: string;
         caption: string;
         detail?: string;
@@ -24,6 +25,7 @@
 <script lang="ts" generics="T extends GalleryRevealImage = GalleryRevealImage">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const defaultImages: GalleryRevealImage[] = [
         { caption: 'Harbor library', detail: 'Bergen, 2025' },
@@ -115,7 +117,10 @@
                         {#if media}
                             {@render media(image, i)}
                         {:else if image.src}
-                            <img
+                            <Picture
+                                box={4 / 3}
+                                sizes={(zoom) =>
+                                    `(min-width: 80rem) 69rem, (min-width: 48rem) 96vw, ${zoom * 96}vw`}
                                 src={image.src}
                                 alt={image.alt ?? ''}
                                 loading="lazy"

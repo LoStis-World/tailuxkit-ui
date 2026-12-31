@@ -1,11 +1,12 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type TeamFounderPerson = {
         name: string;
-        photo?: string;
+        photo?: PictureSource;
     };
 
     export type TeamFounderLink = { label: string; href: string };
@@ -17,7 +18,7 @@
         quote?: string;
         name?: string;
         role?: string;
-        photo?: string;
+        photo?: PictureSource;
         portrait?: Snippet;
         team?: T[];
         media?: Snippet<[item: T, index: number]>;
@@ -29,6 +30,7 @@
 <script lang="ts" generics="T extends TeamFounderPerson = TeamFounderPerson">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -78,7 +80,10 @@
             {@render portrait()}
         </div>
     {:else if photo}
-        <img
+        <Picture
+            box={0.61}
+            sizes={(zoom) =>
+                `(min-width: 80rem) ${zoom * 31.25}rem, (min-width: 64rem) ${zoom * 43}vw, ${zoom * 94}vw`}
             src={photo}
             alt=""
             loading="lazy"
@@ -132,7 +137,8 @@
                                     {@render media(person, i)}
                                 </div>
                             {:else if person.photo}
-                                <img
+                                <Picture
+                                    sizes="2.75rem"
                                     src={person.photo}
                                     alt={person.name}
                                     loading="lazy"

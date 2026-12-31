@@ -1,8 +1,9 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
-    export type ServicesHoverImage = { src: string; alt?: string };
+    export type ServicesHoverImage = { src: PictureSource; alt?: string };
 
     export type ServicesHoverItem = {
         title: string;
@@ -25,6 +26,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -150,8 +152,11 @@
                                     class="grid grid-cols-3 gap-3 md:col-start-2"
                                 >
                                     {#if item.images?.length}
-                                        {#each item.images.slice(0, 3) as image (image.src)}
-                                            <img
+                                        {#each item.images.slice(0, 3) as image, n (n)}
+                                            <Picture
+                                                box={4 / 3}
+                                                sizes={(zoom) =>
+                                                    `(min-width: 80rem) ${zoom * 16}rem, (min-width: 48rem) ${zoom * 21}vw, ${zoom * 31}vw`}
                                                 src={image.src}
                                                 alt={image.alt ?? ''}
                                                 loading="lazy"

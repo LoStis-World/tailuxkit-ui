@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -8,7 +9,7 @@
         date: string;
         category?: string;
         excerpt?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -24,6 +25,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -110,7 +112,10 @@
                 )}
             >
                 {#if i === 0 && post.image}
-                    <img
+                    <Picture
+                        box={3 / 4}
+                        sizes={(zoom) =>
+                            `(min-width: 80rem) ${zoom * 34.5}rem, (min-width: 64rem) ${zoom * 48}vw, (min-width: 48rem) 94vw, ${zoom * 94}vw`}
                         src={post.image}
                         alt={post.alt ?? ''}
                         loading="lazy"

@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -7,7 +8,7 @@
     > & {
         title?: string;
         description?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
         link?: { label: string; href: string };
         clearLabel?: string;
@@ -25,6 +26,7 @@
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
     import { fog } from './fog.js';
 
     let {
@@ -56,8 +58,9 @@
         className,
     )}
 >
-    <img
-        bind:this={picture}
+    <Picture
+        sizes={(_, ratio) => `max(100vw, ${ratio * 100}vh)`}
+        bind:ref={picture}
         src={image || PLACEHOLDER}
         {alt}
         draggable="false"

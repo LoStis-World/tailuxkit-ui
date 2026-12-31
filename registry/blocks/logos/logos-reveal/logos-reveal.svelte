@@ -1,11 +1,12 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type LogosRevealItem = {
         name: string;
         result: string;
-        src?: string;
+        src?: PictureSource;
         href?: string;
     };
 
@@ -18,6 +19,7 @@
 </script>
 
 <script lang="ts">
+    import { Picture } from '@/components/picture';
     import { cn } from '@/lib/utils.js';
 
     const shapes = [
@@ -71,7 +73,8 @@
                     class="grid place-items-center px-4 transition-[translate,opacity] duration-[calc(500ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] col-start-1 row-start-1 group-focus-within/logo:-translate-y-6 group-hover/logo:-translate-y-6 motion-reduce:transition-none"
                 >
                     {#if item.src}
-                        <img
+                        <Picture
+                            sizes="8rem"
                             src={item.src}
                             alt={item.name}
                             class="h-7 w-auto max-w-32 object-contain"

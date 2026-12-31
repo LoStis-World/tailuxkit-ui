@@ -1,10 +1,11 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type GalleryPolaroidImage = {
-        src: string;
+        src: PictureSource;
         alt: string;
         caption?: string;
     };
@@ -26,6 +27,7 @@
 >
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -101,7 +103,9 @@
                             {@render media(image, i)}
                         </div>
                     {:else if image}
-                        <img
+                        <Picture
+                            box={1}
+                            sizes={(zoom) => `${zoom * 13.5}rem`}
                             src={image.src}
                             alt={image.alt}
                             loading="lazy"

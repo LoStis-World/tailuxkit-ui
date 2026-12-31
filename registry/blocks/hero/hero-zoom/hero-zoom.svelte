@@ -1,11 +1,12 @@
 <script lang="ts" module>
     import type { ActionButtonEffect } from '@/components/action-button';
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type HeroZoomLink = { label: string; href: string };
-    export type HeroZoomPicture = { image?: string };
+    export type HeroZoomPicture = { image?: PictureSource };
 
     export type HeroZoomProps = WithElementRef<HTMLAttributes<HTMLElement>> & {
         eyebrow?: string;
@@ -13,7 +14,7 @@
         description?: string;
         primary?: HeroZoomLink;
         secondary?: HeroZoomLink | null;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
         pictures?: HeroZoomPicture[];
         actions?: Snippet;
@@ -27,6 +28,7 @@
     import { Button } from '@/components/ui/button';
     import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const CENTER = 4;
     const tiles = [0.42, 0.26, 0.36, 0.3, 0.34, 0.46, 0.38, 0.28, 0.4];
@@ -80,9 +82,11 @@
                 )}
             >
                 {#if tile !== CENTER}
-                    {#if pictureAt(tile)}
-                        <img
-                            src={pictureAt(tile)}
+                    {const picture = $derived(pictureAt(tile))}
+                    {#if picture}
+                        <Picture
+                            src={picture}
+                            sizes={(_, ratio) => `max(34vw, ${ratio * 34}vh)`}
                             alt=""
                             loading="lazy"
                             decoding="async"
@@ -92,7 +96,12 @@
                 {:else if media}
                     {@render media()}
                 {:else if image}
-                    <img src={image} {alt} fetchpriority="high" />
+                    <Picture
+                        src={image}
+                        {alt}
+                        fetchpriority="high"
+                        sizes={(_, ratio) => `max(100vw, ${ratio * 100}vh)`}
+                    />
                 {/if}
             </div>
         {/each}

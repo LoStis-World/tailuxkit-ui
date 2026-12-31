@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -9,7 +10,7 @@
         href: string;
         tag?: string;
         colors?: string[];
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -27,6 +28,7 @@
 <script lang="ts" generics="T extends ProductGridItem = ProductGridItem">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -111,7 +113,10 @@
                                 {@render media(product, i)}
                             </div>
                         {:else if product.image}
-                            <img
+                            <Picture
+                                box={4 / 5}
+                                sizes={(zoom) =>
+                                    `(min-width: 80rem) ${zoom * 16.25}rem, (min-width: 64rem) ${zoom * 23}vw, ${zoom * 46}vw`}
                                 src={product.image}
                                 alt={product.alt ?? ''}
                                 loading="lazy"

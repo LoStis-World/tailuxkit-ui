@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -6,7 +7,7 @@
         title: string;
         category?: string;
         href?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
         color?: string;
     };
@@ -29,6 +30,7 @@
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -103,7 +105,8 @@
                     class="sticky top-0 isolate flex h-dvh flex-col overflow-clip bg-neutral-950 text-white after:absolute after:inset-0 after:-z-10 after:bg-linear-to-b after:from-black/50 after:via-black/20 after:to-black/70 motion-reduce:static"
                 >
                     {#if item.image}
-                        <img
+                        <Picture
+                            sizes="20rem"
                             src={item.image}
                             alt=""
                             loading="lazy"
@@ -138,7 +141,10 @@
                             class="min-h-0 aspect-4/5 h-auto sm:aspect-4/3 max-h-full w-[min(100%,42rem)] overflow-clip rounded-[calc(var(--radius)*2)] shadow-[0_40px_80px_-30px_oklch(0_0_0/0.8)] view-steps [--view-steps:view-scale] [--view-from:0.08] [--view-to:0.42] [--scale-from:0.72] [--scale-to:1]"
                         >
                             {#if item.image}
-                                <img
+                                <Picture
+                                    box={4 / 3}
+                                    sizes={(zoom) =>
+                                        `(min-width: 80rem) ${zoom * 42}rem, (min-width: 64rem) ${zoom * 66}vw, (min-width: 40rem) ${zoom * 88}vw, ${zoom * 153}vw`}
                                     src={item.image}
                                     alt={item.alt ?? ''}
                                     loading="lazy"

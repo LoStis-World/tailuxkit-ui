@@ -1,9 +1,10 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type GalleryStripImage = {
-        src: string;
+        src: PictureSource;
         alt: string;
         caption?: string;
         orientation?: 'portrait' | 'landscape';
@@ -24,6 +25,7 @@
     import { Button } from '@/components/ui/button';
     import * as Carousel from '@/components/carousel';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -144,12 +146,15 @@
                 <Carousel.Item>
                     <figure>
                         {#if slide.image}
-                            <img
+                            <Picture
+                                box={4 / 3}
+                                sizes={(zoom) =>
+                                    `(min-width: 40rem) ${zoom * 37.5}rem, ${zoom * 99}vw`}
                                 src={slide.image.src}
                                 alt={slide.image.alt}
                                 loading="lazy"
                                 class={cn(
-                                    'h-72 rounded-[calc(var(--radius)*2)] object-cover sm:h-112',
+                                    'h-72 w-auto rounded-[calc(var(--radius)*2)] object-cover sm:h-112',
                                     slide.orientation === 'portrait'
                                         ? 'aspect-3/4'
                                         : 'aspect-4/3',

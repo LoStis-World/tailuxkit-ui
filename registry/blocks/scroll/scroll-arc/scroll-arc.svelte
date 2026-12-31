@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -7,7 +8,7 @@
         title: string;
         category?: string;
         href?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -23,6 +24,7 @@
 <script lang="ts" generics="T extends ScrollArcItem = ScrollArcItem">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -137,7 +139,10 @@
                         {#if media}
                             {@render media(item, i)}
                         {:else if item.image}
-                            <img
+                            <Picture
+                                box={3 / 4}
+                                sizes={(zoom) =>
+                                    `(min-width: 64rem) ${zoom * 29}vw, (min-width: 48rem) ${zoom * 44}vw, ${zoom * 63}vw`}
                                 src={item.image}
                                 alt={item.alt ?? ''}
                                 loading="lazy"

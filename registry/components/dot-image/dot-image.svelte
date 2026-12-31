@@ -1,12 +1,12 @@
 <script lang="ts" module>
-    import type { HTMLImgAttributes } from 'svelte/elements';
+    import type { PictureProps, PictureSource } from '@/components/picture';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type DotImageProps = WithElementRef<
-        HTMLImgAttributes,
+        Omit<PictureProps, 'ref'>,
         HTMLSpanElement
     > & {
-        src: string;
+        src: PictureSource;
         alt: string;
         gap?: number;
         reach?: number;
@@ -16,6 +16,7 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Picture } from '@/components/picture';
     import { dots } from './dots.js';
 
     let {
@@ -40,8 +41,8 @@
     data-ready={ready ? '' : undefined}
     class={cn('group/dots relative block overflow-clip', className)}
 >
-    <img
-        bind:this={image}
+    <Picture
+        bind:ref={image}
         {loading}
         {...restProps}
         {src}

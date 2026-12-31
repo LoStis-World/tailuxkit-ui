@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -7,7 +8,7 @@
         title: string;
         description: string;
         meta?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -29,6 +30,7 @@
 >
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const defaultItems: ScrollHorizontalItem[] = [
         {
@@ -146,7 +148,10 @@
                                 {@render media(item, i)}
                             </div>
                         {:else if item.image}
-                            <img
+                            <Picture
+                                box={4 / 3}
+                                sizes={(zoom) =>
+                                    `(min-width: 80rem) ${zoom * 28}rem, (min-width: 64rem) ${zoom * 44}vw, (min-width: 48rem) ${zoom * 59}vw, ${zoom * 80}vw`}
                                 src={item.image}
                                 alt={item.alt ?? ''}
                                 loading="lazy"

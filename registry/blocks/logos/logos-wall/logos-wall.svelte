@@ -1,11 +1,12 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type LogosWallItem = {
         name: string;
-        src?: string;
+        src?: PictureSource;
     };
 
     export type LogosWallProps<T extends LogosWallItem = LogosWallItem> =
@@ -19,6 +20,7 @@
 <script lang="ts" generics="T extends LogosWallItem = LogosWallItem">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const shapes = [
         'M12 2 22 20H2z',
@@ -77,7 +79,8 @@
                         {@render media(logo, i)}
                     </div>
                 {:else if logo.src}
-                    <img
+                    <Picture
+                        sizes="9rem"
                         src={logo.src}
                         alt={logo.name}
                         loading="lazy"

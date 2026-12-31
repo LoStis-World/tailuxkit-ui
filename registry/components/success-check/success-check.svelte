@@ -1,11 +1,8 @@
 <script lang="ts" module>
     import type { SVGAttributes } from 'svelte/elements';
-    import type { WithElementRef } from '@/lib/utils.js';
 
-    export type SuccessCheckProps = WithElementRef<
-        SVGAttributes<SVGSVGElement>,
-        SVGSVGElement
-    > & {
+    export type SuccessCheckProps = SVGAttributes<SVGSVGElement> & {
+        ref?: SVGSVGElement | null;
         label?: string;
     };
 </script>

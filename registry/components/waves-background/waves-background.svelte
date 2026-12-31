@@ -1,11 +1,9 @@
 <script lang="ts">
-    import { cn, type WithElementRef } from '@/lib/utils.js';
+    import { cn } from '@/lib/utils.js';
     import type { SVGAttributes } from 'svelte/elements';
 
-    type WavesProps = WithElementRef<
-        SVGAttributes<SVGSVGElement>,
-        SVGSVGElement
-    > & {
+    type WavesProps = SVGAttributes<SVGSVGElement> & {
+        ref?: SVGSVGElement | null;
         rows?: number;
         amplitude?: number;
         wavelength?: number;

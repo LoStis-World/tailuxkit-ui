@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -6,7 +7,7 @@
 
     export type PortfolioCasefileDeliverable = {
         title: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -45,6 +46,7 @@
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
     import { MeltImage } from '@/components/melt-image';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -161,7 +163,14 @@
             {#if picture}
                 {@render picture(item, i)}
             {:else if item.image}
-                <img src={item.image} alt={item.alt ?? ''} loading="lazy" />
+                <Picture
+                    box={1.27}
+                    sizes={(zoom) =>
+                        `(min-width: 80rem) ${zoom * 69}rem, (min-width: 40rem) ${zoom * 96}vw, ${zoom * 120}vw`}
+                    src={item.image}
+                    alt={item.alt ?? ''}
+                    loading="lazy"
+                />
             {:else}
                 <div
                     aria-hidden="true"

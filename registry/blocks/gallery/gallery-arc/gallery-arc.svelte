@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -6,7 +7,7 @@
     export type GalleryArcSlide = {
         title: string;
         detail?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
         href?: string;
     };
@@ -27,6 +28,7 @@
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
     import * as Carousel from '@/components/carousel';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -95,7 +97,10 @@
                             {#if slide}
                                 {@render slide(entry, i)}
                             {:else if entry.image}
-                                <img
+                                <Picture
+                                    box={3 / 4}
+                                    sizes={(zoom) =>
+                                        `(min-width: 80rem) ${zoom * 15}rem, (min-width: 64rem) ${zoom * 24}vw, (min-width: 48rem) ${zoom * 32}vw, ${zoom * 46}vw`}
                                     src={entry.image}
                                     alt={entry.alt ?? ''}
                                     loading="lazy"

@@ -1,14 +1,15 @@
 <script lang="ts" module>
     import type { ActionButtonEffect } from '@/components/action-button';
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type HeroGatherLink = { label: string; href: string };
     export type HeroGatherPicture = {
-        image?: string;
+        image?: PictureSource;
         alt?: string;
-        full?: string;
+        full?: PictureSource;
     };
 
     export type HeroGatherProps = WithElementRef<
@@ -19,7 +20,7 @@
         description?: string;
         primary?: HeroGatherLink;
         secondary?: HeroGatherLink | null;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
         pictures?: HeroGatherPicture[];
         openLabel?: string;
@@ -37,6 +38,7 @@
     import { Button } from '@/components/ui/button';
     import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
     import { Gather } from '@/components/gather';
 
     let {
@@ -86,8 +88,11 @@
                     <span class="sr-only">
                         {openLabel}{picture.alt ? `: ${picture.alt}` : ''}
                     </span>
-                    <img
+                    <Picture
                         src={picture.image}
+                        box={3 / 5}
+                        sizes={(zoom) =>
+                            `(min-width: 48rem) ${zoom * 19}vw, ${zoom * 46}vw`}
                         alt=""
                         loading="lazy"
                         decoding="async"
@@ -102,8 +107,9 @@
                         data-tlxk="hero-gather-popover"
                         class="m-auto w-fit max-w-[92vw] overflow-visible border-0 bg-transparent p-0 not-open:scale-96 not-open:opacity-0 backdrop:bg-black/85 not-open:backdrop:opacity-0 motion-safe:transition-[opacity,scale,overlay,display] motion-safe:transition-discrete motion-safe:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-safe:open:duration-[calc(250ms*var(--motion-tempo,1))] motion-safe:backdrop:transition-[opacity,overlay,display] motion-safe:backdrop:transition-discrete motion-safe:backdrop:duration-[calc(150ms*var(--motion-tempo,1))] starting:open:scale-96 starting:open:opacity-0 starting:open:backdrop:opacity-0"
                     >
-                        <img
+                        <Picture
                             src={picture.full ?? picture.image}
+                            sizes={(_, ratio) => `min(92vw, ${ratio * 80}vh)`}
                             alt={picture.alt ?? ''}
                             loading="lazy"
                             class="max-h-[80vh] max-w-full rounded-(--radius)"
@@ -135,7 +141,12 @@
             {#if media}
                 {@render media()}
             {:else if image}
-                <img src={image} {alt} fetchpriority="high" />
+                <Picture
+                    src={image}
+                    {alt}
+                    fetchpriority="high"
+                    sizes={(_, ratio) => `max(100vw, ${ratio * 100}vh)`}
+                />
             {/if}
         </div>
 

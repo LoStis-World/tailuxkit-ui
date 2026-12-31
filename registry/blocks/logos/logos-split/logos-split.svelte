@@ -1,8 +1,9 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
-    export type LogosSplitLogo = { name: string; src?: string };
+    export type LogosSplitLogo = { name: string; src?: PictureSource };
 
     export type LogosSplitProps = WithElementRef<
         HTMLAttributes<HTMLElement>
@@ -18,6 +19,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const shapes = [
         'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z',
@@ -99,7 +101,8 @@
                 class="grid h-36 place-items-center rounded-[calc(var(--radius)*2.5)] bg-muted px-4 view-steps [--move-from:0_3rem] [--move-to:0_0] [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-from:0.08] [--view-steps:view-move] [--view-to:0.46] even:translate-y-12 even:[--move-from:0_0] even:[--move-to:0_3rem] sm:h-44 sm:[--move-from:0_4rem] sm:even:translate-y-16 sm:even:[--move-from:0_0] sm:even:[--move-to:0_4rem]"
             >
                 {#if logo.src}
-                    <img
+                    <Picture
+                        sizes="12rem"
                         src={logo.src}
                         alt={logo.name}
                         loading="lazy"

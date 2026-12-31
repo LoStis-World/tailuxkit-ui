@@ -1,11 +1,16 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { ActionLink } from '@/components/action-button';
     import type { HamburgerIconMorph } from '@/components/hamburger-icon';
     import type { WithElementRef } from '@/lib/utils.js';
 
-    export type HeaderLink = { label: string; href: string; image?: string };
+    export type HeaderLink = {
+        label: string;
+        href: string;
+        image?: PictureSource;
+    };
 
     export type HeaderMorphPosition = 'top' | 'bottom' | 'corner';
 
@@ -33,6 +38,7 @@
     import { buttonVariants } from '@/components/ui/button';
     import { HamburgerBars } from '@/components/hamburger-icon';
     import { ActionButton } from '@/components/action-button';
+    import { Picture } from '@/components/picture';
 
     const defaultLinks: HeaderLink[] = [
         { label: 'Work', href: '#' },
@@ -198,7 +204,10 @@
                                         )}
                                     >
                                         {#if link.image}
-                                            <img
+                                            <Picture
+                                                box={4 / 5}
+                                                sizes={(zoom) =>
+                                                    `${zoom * 16}rem`}
                                                 src={link.image}
                                                 alt=""
                                                 loading="lazy"

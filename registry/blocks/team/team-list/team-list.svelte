@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -8,7 +9,7 @@
     export type TeamPerson = {
         name: string;
         role: string;
-        photo?: string;
+        photo?: PictureSource;
     };
 
     export type TeamListProps<T extends TeamPerson = TeamPerson> =
@@ -25,6 +26,7 @@
 <script lang="ts" generics="T extends TeamPerson = TeamPerson">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const defaultPeople: TeamPerson[] = [
         { name: 'Mara Lindqvist', role: 'Founder' },
@@ -89,7 +91,8 @@
                         {@render media(person, i)}
                     </div>
                 {:else if person.photo}
-                    <img
+                    <Picture
+                        sizes="4.5rem"
                         src={person.photo}
                         alt=""
                         loading="lazy"

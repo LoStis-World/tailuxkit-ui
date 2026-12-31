@@ -1,5 +1,6 @@
 <script lang="ts" module>
     import type { ActionButtonEffect } from '@/components/action-button';
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -8,7 +9,7 @@
     export type GalleryCard = {
         name: string;
         caption?: string;
-        image?: string;
+        image?: PictureSource;
     };
 
     export type HeroGalleryProps<T extends GalleryCard = GalleryCard> =
@@ -29,6 +30,7 @@
     import { cn } from '@/lib/utils.js';
     import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
     import { Marquee } from '@/components/marquee';
 
     const defaultCards: GalleryCard[] = [
@@ -123,8 +125,11 @@
                                 {@render media(card, i)}
                             </div>
                         {:else if card.image}
-                            <img
+                            <Picture
                                 src={card.image}
+                                box={3 / 4}
+                                sizes={(zoom) =>
+                                    `(min-width: 40rem) ${zoom * 18}rem, ${zoom * 13}rem`}
                                 alt=""
                                 class="size-full object-cover"
                             />

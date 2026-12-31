@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -7,7 +8,7 @@
         description: string;
         deliverables: string[];
         duration?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
         href?: string;
     };
@@ -28,6 +29,7 @@
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -128,7 +130,10 @@
                     class="relative aspect-video overflow-clip rounded-[max(0px,calc(var(--round)-0.75rem))]"
                 >
                     {#if item.image}
-                        <img
+                        <Picture
+                            box={1.5}
+                            sizes={(zoom) =>
+                                `(min-width: 80rem) ${zoom * 40}rem, (min-width: 48rem) ${zoom * 55}vw, ${zoom * 86}vw`}
                             src={item.image}
                             alt={item.alt ?? ''}
                             loading="lazy"

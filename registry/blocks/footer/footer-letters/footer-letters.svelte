@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -7,7 +8,7 @@
 
     export type FooterColumn = { title: string; links: FooterLink[] };
 
-    export type FooterLettersImage = { src: string };
+    export type FooterLettersImage = { src: PictureSource };
 
     export type FooterLettersProps = WithElementRef<
         HTMLAttributes<HTMLElement>
@@ -24,6 +25,7 @@
 </script>
 
 <script lang="ts">
+    import { Picture } from '@/components/picture';
     import { cn } from '@/lib/utils.js';
 
     const linkStyles =
@@ -206,7 +208,8 @@
                                     {#if media}
                                         {@render media(i)}
                                     {:else if images.length}
-                                        <img
+                                        <Picture
+                                            sizes="12rem"
                                             src={images[i % images.length].src}
                                             alt=""
                                             loading="lazy"

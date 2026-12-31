@@ -1,5 +1,6 @@
 <script lang="ts" module>
     import type { ActionButtonEffect } from '@/components/action-button';
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -13,8 +14,9 @@
         title?: string;
         description?: string;
         primary?: HeroLink | null;
-        image?: string;
+        image?: PictureSource;
         imageAlt?: string;
+        imageSizes?: string;
         media?: Snippet;
         effect?: ActionButtonEffect;
     };
@@ -24,6 +26,7 @@
     import { cn } from '@/lib/utils.js';
     import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -33,6 +36,7 @@
         primary = { label: 'Plan your trip', href: '#' },
         image,
         imageAlt = '',
+        imageSizes,
         media,
         effect = 'none',
         class: className,
@@ -59,9 +63,12 @@
     {/if}
 
     <div
-        class="mx-auto grid max-w-7xl gap-10 pt-[clamp(2.5rem,10vw,10rem)] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-end"
+        class="mx-auto grid max-w-[clamp(80rem,84vw,100rem)] grid-cols-[var(--tracks,none)] gap-10 pt-[clamp(2.5rem,10vw,10rem)] lg:grid-cols-[var(--tracks,minmax(0,1fr)_auto_minmax(0,1fr))]"
     >
-        <div class="flex flex-col gap-6 lg:order-1 lg:pb-4">
+        <div
+            data-area="title"
+            class="flex flex-col items-start gap-6 lg:order-1 lg:justify-end lg:pt-[calc(clamp(4rem,19vw,22rem)*0.8-clamp(2.5rem,10vw,10rem)-1.5rem)] lg:pb-4"
+        >
             <Heading
                 as="h1"
                 class="mb-0 max-w-[14ch] font-semibold text-balance"
@@ -69,12 +76,7 @@
                 {title}
             </Heading>
             {#if primary}
-                <ActionButton
-                    size="lg"
-                    href={primary.href}
-                    {effect}
-                    class="self-start"
-                >
+                <ActionButton size="lg" href={primary.href} {effect}>
                     {primary.label}{#if effect === 'none'}<svg
                             viewBox="0 0 24 24"
                             fill="none"
@@ -92,13 +94,18 @@
         </div>
 
         <div
-            class="relative order-first mx-auto aspect-3/4 w-[min(24rem,80vw)] overflow-clip rounded-[calc(var(--radius)*3)] bg-muted shadow-2xl shadow-black/25 ring-8 ring-background transition-[translate,rotate] duration-1200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none starting:translate-y-40 starting:rotate-6 lg:order-2 [&_img]:size-full [&_img]:object-cover [&_picture]:contents [&_video]:size-full [&_video]:object-cover"
+            data-area="picture"
+            data-frame
+            class="relative order-first mx-auto aspect-3/4 w-[min(24rem,80vw)] overflow-clip rounded-[calc(var(--radius)*3)] bg-muted shadow-2xl shadow-black/25 ring-8 ring-background transition-[translate,rotate] duration-1200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none starting:translate-y-40 starting:rotate-6 lg:order-2 lg:self-end [&_img]:size-full [&_img]:object-cover [&_picture]:contents [&_video]:size-full [&_video]:object-cover"
         >
             {#if media}
                 {@render media()}
             {:else if image}
-                <img
+                <Picture
                     src={image}
+                    box={3 / 4}
+                    sizes={imageSizes ??
+                        ((zoom) => `min(${zoom * 24}rem, ${zoom * 80}vw)`)}
                     alt={imageAlt}
                     class="size-full object-cover"
                 />
@@ -111,11 +118,14 @@
         </div>
 
         {#if description}
-            <p
-                class="max-w-xs text-pretty text-muted-foreground lg:order-3 lg:justify-self-end lg:pb-4"
+            <div
+                data-area="description"
+                class="flex flex-col lg:order-3 lg:items-end lg:justify-end lg:pt-[calc(clamp(4rem,19vw,22rem)*0.8-clamp(2.5rem,10vw,10rem)-1.5rem)] lg:pb-4"
             >
-                {description}
-            </p>
+                <p class="max-w-xs text-pretty text-muted-foreground">
+                    {description}
+                </p>
+            </div>
         {/if}
     </div>
 </section>

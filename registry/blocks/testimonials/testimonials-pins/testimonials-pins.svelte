@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -15,7 +16,7 @@
     > & {
         eyebrow?: string;
         title?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
         items?: TestimonialsPinsItem[];
     };
@@ -24,6 +25,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -87,7 +89,10 @@
             class="grid gap-8 [--picture:100cqw] @3xl:grid-cols-[var(--picture)_1fr] @3xl:gap-0 @3xl:[--picture:50cqw]"
         >
             {#if image}
-                <img
+                <Picture
+                    box={4 / 5}
+                    sizes={(zoom) =>
+                        `(min-width: 80rem) ${zoom * 38.5}rem, (min-width: 64rem) ${zoom * 48}vw, ${zoom * 94}vw`}
                     src={image}
                     {alt}
                     loading="lazy"

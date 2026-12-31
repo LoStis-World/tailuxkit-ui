@@ -1,10 +1,11 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type GalleryCompareImage = {
-        src: string;
+        src: PictureSource;
         alt: string;
     };
 
@@ -30,6 +31,7 @@
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
     import { CompareSlider } from '@/components/compare-slider';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -80,7 +82,13 @@
             {#if beforeMedia}
                 {@render beforeMedia()}
             {:else if beforeImage}
-                <img src={beforeImage.src} alt={beforeImage.alt} />
+                <Picture
+                    box={1.5}
+                    sizes={(zoom) =>
+                        `(min-width: 80rem) ${zoom * 69}rem, ${zoom * 96}vw`}
+                    src={beforeImage.src}
+                    alt={beforeImage.alt}
+                />
             {:else}
                 <div
                     aria-hidden="true"
@@ -99,7 +107,13 @@
             {#if afterMedia}
                 {@render afterMedia()}
             {:else if afterImage}
-                <img src={afterImage.src} alt={afterImage.alt} />
+                <Picture
+                    box={1.5}
+                    sizes={(zoom) =>
+                        `(min-width: 80rem) ${zoom * 69}rem, ${zoom * 96}vw`}
+                    src={afterImage.src}
+                    alt={afterImage.alt}
+                />
             {:else}
                 <div
                     aria-hidden="true"

@@ -1,5 +1,6 @@
 <script lang="ts" module>
     import type { ActionButtonEffect } from '@/components/action-button';
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -8,7 +9,7 @@
     export type HeroStrip = {
         title: string;
         caption?: string;
-        image?: string;
+        image?: PictureSource;
         href?: string;
     };
 
@@ -31,6 +32,7 @@
     import { Button } from '@/components/ui/button';
     import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const defaultStrips: HeroStrip[] = [
         { title: 'Live sound', caption: 'Festivals and tours', href: '#' },
@@ -122,8 +124,10 @@
                     {#if media}
                         {@render media(strip, i)}
                     {:else if strip.image}
-                        <img
+                        <Picture
                             src={strip.image}
+                            sizes={(_, ratio) =>
+                                `(min-width: 64rem) max(34vw, min(${ratio * 100}vh, ${ratio * 52}rem)), max(60vw, ${ratio * 26}rem)`}
                             alt=""
                             loading="lazy"
                             class="size-full object-cover"

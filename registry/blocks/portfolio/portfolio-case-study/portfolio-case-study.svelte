@@ -1,10 +1,11 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type PortfolioCaseStudyImage = {
-        src: string;
+        src: PictureSource;
         alt: string;
         caption?: string;
     };
@@ -32,6 +33,7 @@
 >
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -79,7 +81,10 @@
             {#if image && media}
                 {@render media(image, index)}
             {:else if image}
-                <img
+                <Picture
+                    box={3 / 4}
+                    sizes={(zoom) =>
+                        `(min-width: 80rem) 69rem, (min-width: 40rem) 96vw, ${zoom * 96}vw`}
                     src={image.src}
                     alt={image.alt}
                     loading={index === 0 ? undefined : 'lazy'}

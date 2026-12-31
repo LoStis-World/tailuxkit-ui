@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -9,7 +10,7 @@
         href: string;
         date: string;
         category?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -27,6 +28,7 @@
 <script lang="ts" generics="T extends BlogFeaturedPost = BlogFeaturedPost">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -93,7 +95,10 @@
                     {@render media(featured, -1)}
                 </div>
             {:else if featured.image}
-                <img
+                <Picture
+                    box={1.6}
+                    sizes={(zoom) =>
+                        `(min-width: 80rem) ${zoom * 39}rem, (min-width: 64rem) ${zoom * 54}vw, ${zoom * 94}vw`}
                     src={featured.image}
                     alt={featured.alt ?? ''}
                     loading="lazy"

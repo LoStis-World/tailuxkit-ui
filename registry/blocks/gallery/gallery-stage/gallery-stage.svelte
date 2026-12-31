@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -6,7 +7,7 @@
         title: string;
         description?: string;
         href?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -24,6 +25,7 @@
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -100,7 +102,8 @@
                 class="absolute right-[calc(1rem+(var(--n)-1-var(--i))*(var(--thumb)+0.5rem))] bottom-6 z-10 h-14 w-(--thumb) cursor-pointer overflow-clip rounded-[calc(var(--radius)*0.75)] opacity-60 ring-1 ring-white/30 [--thumb:min(5rem,calc((100vw-2rem)/var(--n)-0.5rem))] hover:opacity-100 motion-safe:transition-opacity motion-safe:duration-250 sm:right-[calc(2rem+(var(--n)-1-var(--i))*(var(--thumb)+0.5rem))] sm:bottom-8 [:checked+&]:opacity-100 [:checked+&]:ring-2 [:checked+&]:ring-white [:focus-visible+&]:outline-2 [:focus-visible+&]:outline-offset-4 [:focus-visible+&]:outline-white"
             >
                 {#if item.image}
-                    <img
+                    <Picture
+                        sizes="8rem"
                         src={item.image}
                         alt=""
                         loading="lazy"
@@ -122,7 +125,8 @@
                 class="group/slide invisible absolute inset-0 opacity-0 motion-safe:blur-lg motion-safe:transition-[opacity,visibility,filter] motion-safe:duration-900 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] [:checked+label+&]:visible [:checked+label+&]:opacity-100 motion-safe:[:checked+label+&]:blur-none"
             >
                 {#if item.image}
-                    <img
+                    <Picture
+                        sizes={(_, ratio) => `max(100vw, ${ratio * 100}vh)`}
                         src={item.image}
                         alt={item.alt ?? ''}
                         loading={i === 0 ? undefined : 'lazy'}

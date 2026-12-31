@@ -27,6 +27,7 @@ A two-column hero: copy on one side, a week calendar that fills with bookings on
 - shape cuts the media into an arch or a blob. card adds a tilted card over the lower corner that straightens on hover and focus.
 - The bookings drop in once on load with CSS only. They are decoration and hidden from screen readers; the media snippet replaces them.
 - Set effect to one of the Action Button effects, such as swap, to give the main button a hover effect.
+- The columns read --tracks: class="lg:[--tracks:2fr_1fr]" makes the text twice as wide as the media. The page builder sets it for you.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-split.json`
 
@@ -180,6 +181,7 @@ One huge word across the top like a poster, with a picture card standing in fron
 - The large word is decoration and hidden from screen readers. Its size fits about seven letters; for longer words override the class.
 - The picture card stands in front of the word and overlaps it.
 - Set effect to one of the Action Button effects, such as swap, to give the button a hover effect.
+- The columns read --tracks: class="lg:[--tracks:2fr_24rem_1fr]" gives the title twice the room of the description. If you also give the picture a larger width, pass imageSizes so the browser loads a larger file.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/hero-poster.json`
 

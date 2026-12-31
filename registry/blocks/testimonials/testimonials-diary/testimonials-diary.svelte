@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -15,7 +16,7 @@
         title?: string;
         name?: string;
         role?: string;
-        avatar?: string;
+        avatar?: PictureSource;
         entries?: TestimonialsDiaryEntry[];
     };
 </script>
@@ -23,6 +24,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -78,7 +80,8 @@
             </Heading>
             <div class="mt-8 flex items-center gap-4">
                 {#if avatar}
-                    <img
+                    <Picture
+                        sizes="3.5rem"
                         src={avatar}
                         alt=""
                         loading="lazy"

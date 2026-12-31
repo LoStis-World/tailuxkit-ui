@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -10,6 +11,7 @@
         statement?: string;
         email?: string;
         brand?: string;
+        logo?: Snippet;
         links?: FooterStatementLink[];
         legal?: FooterStatementLink[];
         copyright?: string;
@@ -29,6 +31,7 @@
         statement = 'Nine cabins by the fjord, a sauna on the pier and nobody in a hurry. Write to us at',
         email = 'hello@example.com',
         brand = 'Northlight',
+        logo,
         links = [
             { label: 'Cabins', href: '#' },
             { label: 'Sauna', href: '#' },
@@ -68,7 +71,13 @@
         <div
             class="mt-16 flex flex-col gap-6 border-t pt-6 sm:mt-24 md:flex-row md:items-center md:justify-between"
         >
-            <p class="font-semibold">{brand}</p>
+            <p class="font-semibold">
+                {#if logo}
+                    {@render logo()}
+                {:else}
+                    {brand}
+                {/if}
+            </p>
             <nav aria-label={navLabel}>
                 <ul role="list" class="flex flex-wrap gap-x-6 gap-y-2">
                     {#each links as link (link.href + link.label)}

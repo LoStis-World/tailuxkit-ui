@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -7,7 +8,7 @@
         href: string;
         category?: string;
         readTime?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -23,6 +24,7 @@
     import { Button } from '@/components/ui/button';
     import * as Carousel from '@/components/carousel';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -152,7 +154,10 @@
                         <div
                             class="min-h-0 aspect-4/3 overflow-clip rounded-[calc(var(--radius)*2)]"
                         >
-                            <img
+                            <Picture
+                                box={4 / 3}
+                                sizes={(zoom) =>
+                                    `(min-width: 80rem) ${zoom * 22}rem, (min-width: 64rem) ${zoom * 35}vw, (min-width: 48rem) ${zoom * 46}vw, ${zoom * 74}vw`}
                                 src={post.image}
                                 alt={post.alt ?? ''}
                                 loading="lazy"

@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -6,7 +7,7 @@
         name: string;
         price: string;
         href: string;
-        image?: string;
+        image?: PictureSource;
         specs: string[];
         badge?: string;
     };
@@ -26,6 +27,7 @@
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -107,7 +109,10 @@
                     )}
                 >
                     {#if product.image}
-                        <img
+                        <Picture
+                            box={4 / 3}
+                            sizes={(zoom) =>
+                                `(min-width: 80rem) ${zoom * 21.5}rem, (min-width: 48rem) ${zoom * 30}vw, ${zoom * 86}vw`}
                             src={product.image}
                             alt=""
                             loading="lazy"

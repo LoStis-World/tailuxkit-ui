@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -17,6 +18,7 @@
         title?: string;
         channels?: FooterContactChannel[];
         brand?: string;
+        logo?: Snippet;
         links?: FooterContactLink[];
         copyright?: string;
         navLabel?: string;
@@ -53,6 +55,7 @@
             },
         ],
         brand = 'Northlight',
+        logo,
         links = [
             { label: 'Cabins', href: '#' },
             { label: 'Getting here', href: '#' },
@@ -121,7 +124,11 @@
             <p
                 class="font-heading text-xl font-semibold tracking-tight text-foreground"
             >
-                {brand}
+                {#if logo}
+                    {@render logo()}
+                {:else}
+                    {brand}
+                {/if}
             </p>
             <nav aria-label={navLabel}>
                 <ul role="list" class="flex flex-wrap gap-x-6 gap-y-2">

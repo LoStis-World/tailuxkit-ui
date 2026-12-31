@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -16,7 +17,7 @@
         title?: string;
         description?: string;
         stops?: ScrollTravelStop[];
-        image?: string;
+        image?: PictureSource;
         alt?: string;
         media?: Snippet;
     };
@@ -25,6 +26,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -119,7 +121,10 @@
                 {#if media}
                     {@render media()}
                 {:else if image}
-                    <img
+                    <Picture
+                        box={3 / 4}
+                        sizes={(zoom) =>
+                            `(min-width: 80rem) ${zoom * 29}rem, (min-width: 48rem) ${zoom * 60}vw, ${zoom * 53}vw`}
                         src={image}
                         {alt}
                         loading="lazy"

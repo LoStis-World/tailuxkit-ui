@@ -1,11 +1,12 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type GalleryLoomItem = {
         title: string;
         text?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -72,6 +73,9 @@
 >
     <div class="grid gap-10 md:grid-cols-2 md:items-center lg:gap-16">
         <LoomImage
+            box={1}
+            sizes={(zoom) =>
+                `(min-width: 80rem) ${zoom * 32.5}rem, (min-width: 48rem) ${zoom * 45}vw, ${zoom * 92}vw`}
             images={items.map(({ image, alt }, i) => ({
                 src: image || DRAWINGS[i % DRAWINGS.length],
                 alt: alt ?? '',

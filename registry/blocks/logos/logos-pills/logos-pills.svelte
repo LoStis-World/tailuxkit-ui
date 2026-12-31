@@ -1,8 +1,13 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
-    export type LogosPillsLogo = { name: string; src?: string; href?: string };
+    export type LogosPillsLogo = {
+        name: string;
+        src?: PictureSource;
+        href?: string;
+    };
 
     export type LogosPillsProps = WithElementRef<
         HTMLAttributes<HTMLElement>
@@ -16,6 +21,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const shapes = [
         'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z',
@@ -53,7 +59,12 @@
         class="grid size-9 shrink-0 place-items-center overflow-clip rounded-full bg-foreground text-background"
     >
         {#if logo.src}
-            <img src={logo.src} alt="" class="size-full object-cover" />
+            <Picture
+                sizes="3rem"
+                src={logo.src}
+                alt=""
+                class="size-full object-cover"
+            />
         {:else}
             <svg viewBox="0 0 24 24" class="size-4.5 fill-current">
                 <path d={shapes[i % shapes.length]} fill-rule="evenodd" />

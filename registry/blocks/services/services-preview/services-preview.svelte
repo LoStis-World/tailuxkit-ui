@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -6,7 +7,7 @@
         title: string;
         description?: string;
         href?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -22,6 +23,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -66,7 +68,10 @@
 
 {#snippet picture(item: ServicesPreviewItem, i: number)}
     {#if item.image}
-        <img
+        <Picture
+            box={4 / 3}
+            sizes={(zoom) =>
+                `(min-width: 80rem) ${zoom * 26.5}rem, (min-width: 48rem) ${zoom * 37}vw, ${zoom * 5}rem`}
             src={item.image}
             alt={item.alt ?? ''}
             loading="lazy"

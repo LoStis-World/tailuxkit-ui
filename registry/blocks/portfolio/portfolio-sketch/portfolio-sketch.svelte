@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -12,9 +13,9 @@
         description?: string;
         facts?: PortfolioSketchFact[];
         link?: { label: string; href: string } | null;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
-        before?: string;
+        before?: PictureSource;
         beforeAlt?: string;
         edge?: 'straight' | 'wave';
         labels?: { slider: string; before: string; after: string };
@@ -26,6 +27,7 @@
     import { cn } from '@/lib/utils.js';
     import { CompareSlider } from '@/components/compare-slider';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -71,7 +73,10 @@
     >
         {#snippet before()}
             {#if beforeImage || image}
-                <img
+                <Picture
+                    box={1}
+                    sizes={(zoom) =>
+                        `(min-width: 80rem) ${zoom * 35.5}rem, (min-width: 64rem) ${zoom * 49}vw, ${zoom * 94}vw`}
                     src={beforeImage || image}
                     alt={beforeAlt}
                     loading="lazy"
@@ -83,7 +88,14 @@
         {/snippet}
         {#snippet after()}
             {#if image}
-                <img src={image} {alt} loading="lazy" />
+                <Picture
+                    box={1}
+                    sizes={(zoom) =>
+                        `(min-width: 80rem) ${zoom * 35.5}rem, (min-width: 64rem) ${zoom * 49}vw, ${zoom * 94}vw`}
+                    src={image}
+                    {alt}
+                    loading="lazy"
+                />
             {:else}
                 <div aria-hidden="true" class="bg-foreground/5"></div>
             {/if}

@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -7,7 +8,7 @@
         title: string;
         description?: string;
         href?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
         icon?: Snippet;
     };
@@ -25,6 +26,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -112,7 +114,10 @@
                     class="flex w-full flex-col overflow-clip rounded-[calc(var(--radius)*3)] bg-muted text-foreground mask-[radial-gradient(circle_2rem_at_calc(100%-3.5rem)_0,#0000_calc(100%-0.5px),#000)]"
                 >
                     {#if item.image}
-                        <img
+                        <Picture
+                            box={4 / 3}
+                            sizes={(zoom) =>
+                                `(min-width: 80rem) ${zoom * 25}rem, (min-width: 64rem) ${zoom * 31}vw, (min-width: 48rem) ${zoom * 46}vw, ${zoom * 92}vw`}
                             src={item.image}
                             alt={item.alt ?? ''}
                             loading="lazy"

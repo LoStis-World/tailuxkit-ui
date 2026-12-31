@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -7,7 +8,7 @@
         role: string;
         initials: string;
         bio: string;
-        photo?: string;
+        photo?: PictureSource;
         facts?: string[];
     };
 
@@ -24,6 +25,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -114,7 +116,8 @@
                     )}
                 >
                     {#if member.photo}
-                        <img
+                        <Picture
+                            sizes="4rem"
                             src={member.photo}
                             alt=""
                             class="size-full object-cover"
@@ -136,7 +139,10 @@
                     )}
                 >
                     {#if member.photo}
-                        <img
+                        <Picture
+                            box={4 / 5}
+                            sizes={(zoom) =>
+                                `(min-width: 80rem) ${zoom * 24}rem, (min-width: 64rem) ${zoom * 38}vw, (min-width: 48rem) ${zoom * 50}vw, ${zoom * 92}vw`}
                             src={member.photo}
                             alt={member.name}
                             class="size-full object-cover"

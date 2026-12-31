@@ -1,11 +1,12 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type StepsAccordionStep = {
         title: string;
         description: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -21,6 +22,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -115,7 +117,10 @@
                             {step.description}
                         </p>
                         {#if step.image}
-                            <img
+                            <Picture
+                                box={4 / 3}
+                                sizes={(zoom) =>
+                                    `(min-width: 80rem) ${zoom * 29.75}rem, (min-width: 48rem) ${zoom * 41}vw, ${zoom * 92}vw`}
                                 src={step.image}
                                 alt={step.alt ?? ''}
                                 loading="lazy"

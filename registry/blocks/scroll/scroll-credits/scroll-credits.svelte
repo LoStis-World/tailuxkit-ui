@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -14,7 +15,7 @@
         title?: string;
         description?: string;
         name?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
         credits?: ScrollCreditsItem[];
     };
@@ -23,6 +24,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -103,7 +105,10 @@
                     class="min-h-0 aspect-4/5 w-24 shrink-0 overflow-clip rounded-[calc(var(--radius)*1.5)] sm:w-32 md:w-44"
                 >
                     {#if image}
-                        <img
+                        <Picture
+                            box={4 / 5}
+                            sizes={(zoom) =>
+                                `(min-width: 80rem) ${zoom * 11}rem, ${zoom * 25}vw`}
                             src={image}
                             alt={alt ?? ''}
                             loading="lazy"

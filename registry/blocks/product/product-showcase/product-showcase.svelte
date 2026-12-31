@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -9,7 +10,7 @@
     export type ProductVariant = {
         name: string;
         color: string;
-        image?: string;
+        image?: PictureSource;
     };
 
     export type ProductShowcaseProps<
@@ -35,6 +36,7 @@
     import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
     import { Hotspots } from '@/components/hotspots';
+    import { Picture } from '@/components/picture';
 
     const showVariant = [
         'group-has-[[data-variant="0"]:checked]/product:opacity-100',
@@ -223,7 +225,8 @@
                             {@render media(variant, i)}
                         </div>
                     {:else if variant.image}
-                        <img
+                        <Picture
+                            sizes="(min-width: 80rem) 69rem, 96vw"
                             src={variant.image}
                             alt="{title} in {variant.name}"
                             class="size-full object-contain"

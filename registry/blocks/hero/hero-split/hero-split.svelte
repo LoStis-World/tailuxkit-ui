@@ -78,11 +78,17 @@
     data-tlxk="hero-split"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:gap-16',
+        'mx-auto grid max-w-7xl grid-cols-[var(--tracks,none)] items-center gap-14 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[var(--tracks,repeat(2,minmax(0,1fr)))] lg:gap-16',
         className,
     )}
 >
-    <div class={cn('flex flex-col items-start', reverse && 'lg:order-last')}>
+    <div
+        data-area="text"
+        class={cn(
+            'flex flex-col items-start lg:justify-center lg:self-stretch',
+            reverse && 'lg:order-last',
+        )}
+    >
         {#if eyebrow}
             <p class="mb-5 text-sm font-medium text-muted-foreground">
                 {eyebrow}
@@ -115,8 +121,9 @@
         </div>
     </div>
 
-    <div class="relative">
+    <div data-area="picture" class="relative">
         <div
+            data-frame
             data-shape={shape}
             class="group/shape data-[shape=arch]:aspect-4/5 data-[shape=arch]:overflow-clip data-[shape=arch]:rounded-t-full data-[shape=arch]:*:size-full data-[shape=arch]:*:object-cover data-[shape=blob]:aspect-square data-[shape=blob]:overflow-clip data-[shape=blob]:rounded-[58%_42%_52%_48%/46%_56%_44%_54%] data-[shape=blob]:*:size-full data-[shape=blob]:*:object-cover"
         >
@@ -135,7 +142,7 @@
                         {/each}
                     </div>
                     <div
-                        class="grid flex-1 grid-cols-5 grid-rows-8 gap-x-1.5 gap-y-1.5 border-b bg-[linear-gradient(var(--border)_1px,transparent_1px)] bg-[size:100%_calc(100%/8)] py-0.75 sm:gap-x-2"
+                        class="grid min-h-0 flex-1 grid-cols-5 grid-rows-8 gap-x-1.5 gap-y-1.5 border-b bg-[linear-gradient(var(--border)_1px,transparent_1px)] bg-[size:100%_calc(100%/8)] py-0.75 sm:gap-x-2"
                     >
                         {#each bookings as booking, i (i)}
                             <span

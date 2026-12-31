@@ -1,11 +1,12 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type Logo = {
         name: string;
-        src?: string;
+        src?: PictureSource;
         href?: string;
     };
 
@@ -23,6 +24,7 @@
 <script lang="ts" generics="T extends Logo = Logo">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const defaultItems: Logo[] = [
         { name: 'Halden' },
@@ -79,7 +81,8 @@
             {@render media(logo, index)}
         </div>
     {:else if logo.src}
-        <img
+        <Picture
+            sizes="8rem"
             src={logo.src}
             alt={logo.name}
             class="h-7 w-auto max-w-32 object-contain"

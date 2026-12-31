@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -7,7 +8,7 @@
         quote: string;
         name: string;
         role?: string;
-        avatar?: string;
+        avatar?: PictureSource;
     };
 
     export type TestimonialsGridProps<T extends Testimonial = Testimonial> =
@@ -23,6 +24,7 @@
 <script lang="ts" generics="T extends Testimonial = Testimonial">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const defaultItems: Testimonial[] = [
         {
@@ -126,7 +128,8 @@
                                 {@render media(item, i)}
                             </div>
                         {:else if item.avatar}
-                            <img
+                            <Picture
+                                sizes="3rem"
                                 src={item.avatar}
                                 alt=""
                                 class="size-12 shrink-0 rounded-full object-cover"

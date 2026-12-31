@@ -1,5 +1,6 @@
 <script lang="ts" module>
     import type { ActionButtonEffect } from '@/components/action-button';
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -8,7 +9,7 @@
     export type HeroPicture = {
         title: string;
         caption?: string;
-        image?: string;
+        image?: PictureSource;
         href?: string;
     };
 
@@ -32,6 +33,7 @@
     import { Button } from '@/components/ui/button';
     import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const defaultPictures: HeroPicture[] = [
         { title: 'The boathouse', caption: 'Sleeps two', href: '#' },
@@ -119,7 +121,13 @@
                         {#if media}
                             {@render media(picture, i)}
                         {:else if picture.image}
-                            <img src={picture.image} alt="" />
+                            <Picture
+                                src={picture.image}
+                                alt=""
+                                box={4 / 5}
+                                sizes={(zoom) =>
+                                    `(min-width: 80rem) ${zoom * 24.75}rem, (min-width: 40rem) ${zoom * 32}vw, ${zoom * (i ? 46 : 92)}vw`}
+                            />
                         {:else}
                             <div
                                 aria-hidden="true"

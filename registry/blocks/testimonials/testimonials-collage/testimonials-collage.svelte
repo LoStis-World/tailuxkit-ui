@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -7,7 +8,7 @@
         quote: string;
         name: string;
         role?: string;
-        avatar?: string;
+        avatar?: PictureSource;
         rating?: number;
     };
 
@@ -29,6 +30,7 @@
 <script lang="ts" generics="T extends CollageTestimonial = CollageTestimonial">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const defaultItems: CollageTestimonial[] = [
         {
@@ -94,7 +96,8 @@
             {@render media(item, items.indexOf(item))}
         </div>
     {:else if item.avatar}
-        <img
+        <Picture
+            sizes="5rem"
             src={item.avatar}
             alt=""
             class={cn('shrink-0 rounded-full object-cover', size)}

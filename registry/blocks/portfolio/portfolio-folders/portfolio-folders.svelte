@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -8,7 +9,7 @@
         description: string;
         year: string;
         href: string;
-        images?: string[];
+        images?: PictureSource[];
     };
 
     export type PortfolioFoldersProps = WithElementRef<
@@ -26,6 +27,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -134,7 +136,10 @@
                             {#if sheet}
                                 {@render sheet(project, i)}
                             {:else if project.images?.[i]}
-                                <img
+                                <Picture
+                                    box={1}
+                                    sizes={(zoom) =>
+                                        `(min-width: 64rem) ${zoom * 12}rem, (min-width: 40rem) ${zoom * 23}vw, ${zoom * 46}vw`}
                                     src={project.images[i]}
                                     alt=""
                                     loading="lazy"

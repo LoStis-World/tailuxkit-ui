@@ -7,22 +7,23 @@ export function drawCover(
     height: number,
 ): void {
     const { naturalWidth, naturalHeight } = image;
-    const scale = Math.max(width / naturalWidth, height / naturalHeight);
-    const cropWidth = width / scale;
-    const cropHeight = height / scale;
+    const { objectFit, objectPosition } = getComputedStyle(image);
+    const [left, top] = (objectPosition || '50% 50%')
+        .split(' ')
+        .map(parseFloat);
+    const fit = objectFit === 'contain' ? Math.min : Math.max;
+    const scale = fit(width / naturalWidth, height / naturalHeight);
+    const fullWidth = naturalWidth * scale;
+    const fullHeight = naturalHeight * scale;
 
     context.imageSmoothingEnabled = true;
     context.imageSmoothingQuality = 'high';
     context.drawImage(
         image,
-        (naturalWidth - cropWidth) / 2,
-        (naturalHeight - cropHeight) / 2,
-        cropWidth,
-        cropHeight,
-        0,
-        0,
-        width,
-        height,
+        (width - fullWidth) * (left / 100),
+        (height - fullHeight) * (top / 100),
+        fullWidth,
+        fullHeight,
     );
 }
 

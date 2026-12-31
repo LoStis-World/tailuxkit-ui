@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
@@ -9,7 +10,7 @@
         duration: string;
         href: string;
         src?: string;
-        poster?: string;
+        poster?: PictureSource;
         captions?: string;
     };
 
@@ -26,6 +27,7 @@
     import { tick } from 'svelte';
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -143,7 +145,9 @@
                             <video
                                 bind:this={video}
                                 src={clip.src}
-                                poster={clip.poster}
+                                poster={typeof clip.poster === 'object'
+                                    ? clip.poster.img.src
+                                    : clip.poster}
                                 controls
                                 playsinline
                                 preload="none"
@@ -163,7 +167,10 @@
                         {/key}
                     {:else}
                         {#if clip.poster}
-                            <img
+                            <Picture
+                                box={16 / 9}
+                                sizes={(zoom) =>
+                                    `(min-width: 80rem) ${zoom * 49.75}rem, (min-width: 64rem) ${zoom * 61}vw, ${zoom * 94}vw`}
                                 src={clip.poster}
                                 alt=""
                                 class="size-full object-cover"
@@ -223,7 +230,8 @@
                                 class="relative grid aspect-video w-32 shrink-0 place-items-center self-start overflow-clip rounded-[calc(var(--radius)*0.8)] bg-[color-mix(in_oklab,var(--foreground)_var(--shade),var(--background))]"
                             >
                                 {#if entry.poster}
-                                    <img
+                                    <Picture
+                                        sizes="8rem"
                                         src={entry.poster}
                                         alt=""
                                         loading="lazy"

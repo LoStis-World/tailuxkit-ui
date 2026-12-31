@@ -1,11 +1,12 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type GalleryCursorSlide = {
         title: string;
         detail?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -26,6 +27,7 @@
         InteractiveCursor,
         type ActiveDataValue,
     } from '@/components/interactive-cursor';
+    import { Picture } from '@/components/picture';
 
     const uid = $props.id();
 
@@ -97,7 +99,10 @@
                 class="absolute inset-0 scale-105 bg-[color-mix(in_oklab,var(--foreground)_var(--shade),var(--background))] opacity-0 data-active:scale-100 data-active:opacity-100 motion-safe:transition-[opacity,scale] motion-safe:duration-1000 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.22,1,0.36,1))]"
             >
                 {#if slide.image}
-                    <img
+                    <Picture
+                        box={4 / 3}
+                        sizes={(zoom) =>
+                            `(min-width: 80rem) ${zoom * 77}rem, ${zoom * 96}vw`}
                         src={slide.image}
                         alt={slide.alt ?? ''}
                         loading="lazy"

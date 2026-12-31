@@ -1,8 +1,9 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
-    export type LogosFeaturedLogo = { name: string; src?: string };
+    export type LogosFeaturedLogo = { name: string; src?: PictureSource };
 
     export type LogosFeaturedProps = WithElementRef<
         HTMLAttributes<HTMLElement>
@@ -20,6 +21,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     const shapes = [
         'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z',
@@ -54,7 +56,8 @@
 
 {#snippet mark(logo: LogosFeaturedLogo, i: number)}
     {#if logo.src}
-        <img
+        <Picture
+            sizes="10rem"
             src={logo.src}
             alt={logo.name}
             loading="lazy"

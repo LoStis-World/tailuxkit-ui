@@ -1,8 +1,9 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
-    export type GalleryRingsImage = { src: string; alt: string };
+    export type GalleryRingsImage = { src: PictureSource; alt: string };
 
     export type GalleryRingsProps = WithElementRef<
         HTMLAttributes<HTMLElement>
@@ -20,6 +21,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -81,7 +83,8 @@
                 class="absolute inset-0 rotate-[calc(var(--i)*360deg/var(--count))]"
             >
                 {#if tile.src}
-                    <img
+                    <Picture
+                        sizes="12rem"
                         src={tile.src}
                         alt={tile.alt}
                         loading="lazy"

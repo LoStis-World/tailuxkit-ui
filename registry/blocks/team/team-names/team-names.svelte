@@ -1,11 +1,12 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type TeamNamesMember = {
         name: string;
         role: string;
-        photo?: string;
+        photo?: PictureSource;
         href?: string;
     };
 
@@ -20,6 +21,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -67,7 +69,8 @@
             >
                 <span class="relative">
                     {#if member.photo}
-                        <img
+                        <Picture
+                            sizes="6rem"
                             src={member.photo}
                             alt=""
                             loading="lazy"

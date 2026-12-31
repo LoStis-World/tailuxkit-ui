@@ -1,9 +1,10 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type GalleryViewerImage = {
-        src: string;
+        src: PictureSource;
         alt: string;
         caption?: string;
     };
@@ -21,6 +22,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -91,7 +93,10 @@
                 class="row-start-2 mt-1 block cursor-pointer overflow-clip rounded-[calc(var(--radius)*1.25)] opacity-60 ring-offset-2 ring-offset-background transition-opacity duration-300 hover:opacity-100 [:checked+&]:opacity-100 [:checked+&]:ring-2 [:checked+&]:ring-primary [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
             >
                 {#if slide.image}
-                    <img
+                    <Picture
+                        box={1}
+                        sizes={(zoom) =>
+                            `(min-width: 80rem) ${zoom * 11}rem, ${zoom * 15}vw`}
                         src={slide.image.src}
                         alt=""
                         loading="lazy"
@@ -113,7 +118,10 @@
                 class="col-span-full row-start-1 hidden transition-[opacity,filter] duration-900 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:starting:opacity-0 motion-safe:starting:blur-md [:checked+label+&]:block"
             >
                 {#if slide.image}
-                    <img
+                    <Picture
+                        box={1.6}
+                        sizes={(zoom) =>
+                            `(min-width: 80rem) ${zoom * 69}rem, ${zoom * 96}vw`}
                         src={slide.image.src}
                         alt={slide.image.alt}
                         class="aspect-16/10 w-full rounded-[calc(var(--radius)*2.5)] object-cover"

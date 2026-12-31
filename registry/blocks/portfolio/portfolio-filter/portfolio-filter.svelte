@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -8,7 +9,7 @@
         href: string;
         category: string;
         year?: string;
-        image?: string;
+        image?: PictureSource;
         alt?: string;
     };
 
@@ -33,6 +34,7 @@
     import { cn } from '@/lib/utils.js';
     import { filterTransition } from '@/lib/filter-transition.js';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -226,7 +228,10 @@
                                 {@render media(item, i)}
                             </div>
                         {:else if item.image}
-                            <img
+                            <Picture
+                                box={4 / 5}
+                                sizes={(zoom) =>
+                                    `(min-width: 80rem) ${zoom * 17}rem, (min-width: 64rem) ${zoom * 35}vw, (min-width: 48rem) ${zoom * 46}vw, 104vw`}
                                 src={item.image}
                                 alt={item.alt ?? ''}
                                 loading="lazy"

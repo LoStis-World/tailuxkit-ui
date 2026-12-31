@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { PictureSource } from '@/components/picture';
     import type { ActionButtonEffect } from '@/components/action-button';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -8,7 +9,7 @@
         author?: string;
         detail?: string;
         initials?: string;
-        photo?: string;
+        photo?: PictureSource;
         title?: string;
         primary?: { label: string; href: string } | null;
         secondary?: { label: string; href: string } | null;
@@ -21,6 +22,7 @@
     import { Button } from '@/components/ui/button';
     import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
+    import { Picture } from '@/components/picture';
 
     let {
         ref = $bindable(null),
@@ -61,7 +63,8 @@
         </blockquote>
         <figcaption class="mt-10 flex items-center gap-4 sm:mt-14">
             {#if photo}
-                <img
+                <Picture
+                    sizes="3.5rem"
                     src={photo}
                     alt=""
                     class="size-14 rounded-full object-cover"

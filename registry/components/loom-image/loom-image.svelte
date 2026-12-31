@@ -1,14 +1,17 @@
 <script lang="ts" module>
+    import type { PictureProps, PictureSource } from '@/components/picture';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
 
-    export type LoomPicture = { src: string; alt: string };
+    export type LoomPicture = { src: PictureSource; alt: string };
 
     export type LoomImageProps = WithElementRef<
         Omit<HTMLAttributes<HTMLDivElement>, 'children'>,
         HTMLDivElement
     > & {
         images: LoomPicture[];
+        sizes?: PictureProps['sizes'];
+        box?: number;
         index?: number;
         thread?: number;
         duration?: number;
@@ -18,11 +21,14 @@
 <script lang="ts">
     import { on } from 'svelte/events';
     import { cn } from '@/lib/utils.js';
+    import { Picture } from '@/components/picture';
     import { loom } from './loom.js';
 
     let {
         ref = $bindable(null),
         images,
+        sizes,
+        box,
         index = 0,
         thread = 5,
         duration = 1500,
@@ -40,8 +46,12 @@
     class={cn('relative overflow-clip', className)}
 >
     {#each images as image, i (i)}
-        <img
-            bind:this={pictures[i]}
+        <Picture
+            bind:ref={
+                () => pictures[i] ?? null, (picture) => (pictures[i] = picture)
+            }
+            {sizes}
+            {box}
             src={image.src}
             alt={i === index ? image.alt : ''}
             loading="lazy"

@@ -93,7 +93,7 @@
             >
                 <div
                     aria-hidden="true"
-                    class="grid aspect-4/5 w-28 shrink-0 self-start place-items-center overflow-clip bg-muted rounded-[calc(var(--radius)*2)] font-heading text-4xl font-semibold text-foreground/40 transition-opacity duration-500 group-has-[li:hover,a:focus-visible]/people:not-in-[li:hover,li:focus-within]:opacity-50 md:w-full md:rounded-[calc(var(--radius)*2.5)] md:text-7xl"
+                    class="grid aspect-4/5 min-h-0 w-28 shrink-0 grid-rows-[minmax(0,1fr)] self-start place-items-center overflow-clip bg-muted rounded-[calc(var(--radius)*2)] font-heading text-4xl font-semibold text-foreground/40 transition-opacity duration-500 group-has-[li:hover,a:focus-visible]/people:not-in-[li:hover,li:focus-within]:opacity-50 md:w-full md:rounded-[calc(var(--radius)*2.5)] md:text-7xl"
                 >
                     {#if person.photo}
                         <Picture

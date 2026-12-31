@@ -127,7 +127,7 @@
                 class="invisible relative col-start-1 row-start-[calc(var(--count)+1)] mt-3 flex flex-col p-3 before:absolute before:inset-0 before:-z-1 before:rounded-(--round) before:bg-muted has-[~:checked]:[--before:1] motion-safe:transition-[visibility] motion-safe:duration-[calc(600ms*var(--motion-tempo,1))] md:col-start-2 md:row-span-full md:row-start-1 md:mt-0 [:checked+label+&]:visible [:checked+label+&]:[--on:1]"
             >
                 <div
-                    class="relative aspect-video overflow-clip rounded-[max(0px,calc(var(--round)-0.75rem))]"
+                    class="relative aspect-video min-h-0 overflow-clip rounded-[max(0px,calc(var(--round)-0.75rem))]"
                 >
                     {#if item.image}
                         <Picture

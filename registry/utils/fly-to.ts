@@ -2,19 +2,24 @@ export type FlyToOptions = {
     duration?: number;
     scale?: number;
     pulse?: boolean;
+    to?: Pick<DOMRect, 'left' | 'top' | 'width' | 'height'>;
 };
 
 export async function flyTo(
     source: Element,
     target: Element,
-    { duration = 650, scale = 0.2, pulse = true }: FlyToOptions = {},
+    {
+        duration = 650,
+        scale = 0.2,
+        pulse = true,
+        to = target.getBoundingClientRect(),
+    }: FlyToOptions = {},
 ): Promise<void> {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
     }
 
     const from = source.getBoundingClientRect();
-    const to = target.getBoundingClientRect();
     const x = to.left + to.width / 2 - from.left - from.width / 2;
     const y = to.top + to.height / 2 - from.top - from.height / 2;
     const tempo =
@@ -23,13 +28,31 @@ export async function flyTo(
         ) || 1;
     const copy = source.cloneNode(true) as HTMLElement;
 
-    for (const element of [copy, ...copy.querySelectorAll('[id]')]) {
+    for (const element of [copy, ...copy.querySelectorAll('[id], [name]')]) {
         element.removeAttribute('id');
+        element.removeAttribute('name');
     }
+
+    if (
+        source instanceof HTMLImageElement &&
+        copy instanceof HTMLImageElement
+    ) {
+        copy.removeAttribute('srcset');
+        copy.loading = 'eager';
+        copy.src = source.currentSrc;
+    }
+
+    const drawings = source.querySelectorAll('canvas');
+
+    copy.querySelectorAll('canvas').forEach((canvas, i) => {
+        if (drawings[i].width && drawings[i].height) {
+            canvas.getContext('2d')?.drawImage(drawings[i], 0, 0);
+        }
+    });
 
     copy.inert = true;
     copy.setAttribute('aria-hidden', 'true');
-    copy.style.cssText += `;position:fixed;inset:auto;left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px;margin:0;z-index:9999;pointer-events:none;transition:none;translate:var(--arc-x) var(--arc-y)`;
+    copy.style.cssText += `;position:fixed;inset:auto;left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px;margin:0;z-index:9999;pointer-events:none;transition:none;view-transition-name:none;translate:var(--arc-x) var(--arc-y)`;
     (source.closest('dialog[open], [popover]') ?? document.body).append(copy);
 
     const timing = { duration: duration * tempo, fill: 'forwards' as const };
@@ -49,11 +72,12 @@ export async function flyTo(
                 }),
                 copy.animate(
                     [
-                        { scale: 1, opacity: 1 },
-                        { opacity: 1, offset: 0.8 },
+                        { scale: 1, opacity: 1, easing: 'ease-out' },
+                        { scale: Math.sqrt(scale) * 0.8, offset: 0.4 },
+                        { opacity: 1, offset: 0.88 },
                         { scale, opacity: 0 },
                     ],
-                    { ...timing, easing: 'ease-in' },
+                    timing,
                 ),
             ].map(({ finished }) => finished),
         );

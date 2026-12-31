@@ -27,7 +27,7 @@
         {
             title: 'A quote in under a minute',
             description:
-                'Pick the rooms, add the hours, press send. YourProject fills in your details, the materials and the signing link.',
+                'Pick the rooms, add the hours, press send. Crewline fills in your details, the materials and the signing link.',
         },
         {
             title: 'Updates that go out on their own',
@@ -78,7 +78,7 @@
     data-tlxk="scroll-slide-in"
     {...restProps}
     class={cn(
-        'mx-auto max-w-6xl overflow-x-clip px-4 py-16 sm:px-6 sm:py-24',
+        'mx-auto max-w-6xl overflow-x-clip px-4 py-20 sm:px-6 sm:py-28',
         className,
     )}
 >
@@ -88,51 +88,32 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
 
-    <ol class="mt-16 flex flex-col gap-16 sm:mt-24 sm:gap-24">
-        {#each items as item, i (item.title)}
+    <ol role="list" class="mt-14 flex flex-col gap-8 sm:mt-20 sm:gap-12">
+        {#each items as item (item.title)}
             <li
-                class="group/row view-progress grid items-center gap-8 [--slide:4rem] [--view-progress-range:cover_0%_cover_40%] even:[--slide:-4rem] md:grid-cols-2 md:gap-16"
+                class="group/row view-track grid [--view-edge:cover] [--view-from:0.05] [--view-to:0.42] gap-1 [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--slide:3rem] md:[--slide:9rem] md:even:[--slide:-9rem] md:grid-cols-2"
             >
                 <div
-                    class="[opacity:var(--view-progress)] [translate:calc((1-var(--view-progress))*var(--slide)*-1)_0]"
+                    class="flex flex-col justify-end rounded-[calc(var(--radius)*2.5)] bg-muted p-6 view-steps [--move-from:calc(var(--slide)*-1)_0] [--move-to:0_0] [--view-steps:view-fade,view-move] sm:p-10 md:min-h-104"
                 >
-                    <p class="text-sm text-muted-foreground">
-                        {String(i + 1).padStart(2, '0')}
-                    </p>
-                    <Heading as="h3" class="mt-2 mb-0">{item.title}</Heading>
-                    <p class="mt-3 text-pretty text-muted-foreground">
+                    <Heading as="h3" class="mb-0">{item.title}</Heading>
+                    <p class="mt-3 max-w-md text-pretty text-muted-foreground">
                         {item.description}
                     </p>
                 </div>
                 <div
-                    class="[opacity:var(--view-progress)] [translate:calc((1-var(--view-progress))*var(--slide))_0] md:group-even/row:-order-1"
+                    class="grid min-h-0 aspect-4/3 overflow-clip rounded-[calc(var(--radius)*2.5)] view-steps [--move-from:var(--slide)_0] [--move-to:0_0] [--view-steps:view-fade,view-move] md:aspect-auto md:group-even/row:-order-1 [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                 >
                     {#if item.media}
                         {@render item.media()}
                     {:else}
-                        <div
-                            aria-hidden="true"
-                            class="flex aspect-4/3 flex-col justify-end gap-3 rounded-3xl border bg-card p-6"
-                        >
-                            <div
-                                class="h-3 w-2/3 rounded-full bg-foreground/15"
-                            ></div>
-                            <div
-                                class="h-2.5 w-full rounded-full bg-foreground/8"
-                            ></div>
-                            <div
-                                class="h-2.5 w-5/6 rounded-full bg-foreground/8"
-                            ></div>
-                            <div
-                                class="mt-3 h-9 w-28 rounded-full bg-primary"
-                            ></div>
-                        </div>
+                        <div aria-hidden="true" class="bg-foreground/15"></div>
                     {/if}
                 </div>
             </li>

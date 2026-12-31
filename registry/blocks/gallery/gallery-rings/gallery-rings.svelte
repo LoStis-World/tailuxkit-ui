@@ -70,12 +70,15 @@
 {#snippet ring(start: number, count: number, className: string)}
     <div
         style:--count={count}
-        class={cn('absolute top-1/2 left-1/2 rounded-full', className)}
+        class={cn(
+            'view-steps absolute top-1/2 left-1/2 rounded-full [--view-steps:view-turn]',
+            className,
+        )}
     >
         {#each tiles.slice(start, start + count) as tile, i (i)}
             <div
                 style:--i={i}
-                class="absolute inset-0 [rotate:calc(var(--i)*360deg/var(--count))]"
+                class="absolute inset-0 rotate-[calc(var(--i)*360deg/var(--count))]"
             >
                 {#if tile.src}
                     <img
@@ -104,29 +107,31 @@
     data-tlxk="gallery-rings"
     {...restProps}
     class={cn(
-        'view-progress relative grid h-[min(64rem,max(40rem,90vw))] place-items-center overflow-clip [--ring:min(64rem,max(46rem,92vw))]',
+        'view-track relative grid [--view-edge:cover] h-[min(64rem,max(40rem,90vw))] place-items-center overflow-clip [--ring:min(64rem,max(46rem,92vw))]',
         className,
     )}
 >
     {@render ring(
         0,
         OUTER,
-        'size-(--ring) [--tile:12%] [translate:-50%_-50%] [rotate:calc((var(--view-progress)-0.5)*90deg)]',
+        'size-(--ring) [--tile:12%] -translate-1/2 rotate-(--turn-to) [--turn-from:-45deg] [--turn-to:45deg]',
     )}
     {@render ring(
         OUTER,
         INNER,
-        'size-[calc(var(--ring)*0.66)] [--tile:13%] [translate:-50%_-50%] [rotate:calc((0.5-var(--view-progress))*130deg)]',
+        'size-[calc(var(--ring)*0.66)] [--tile:13%] -translate-1/2 rotate-(--turn-to) [--turn-from:65deg] [--turn-to:-65deg]',
     )}
     <div class="relative max-w-[calc(var(--ring)*0.38)] text-center">
         {#if eyebrow}
-            <p class="mb-3 text-sm font-medium text-muted-foreground">
+            <p class="mb-4 text-sm font-medium text-primary">
                 {eyebrow}
             </p>
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-pretty text-muted-foreground">{description}</p>
+            <p class="mt-4 text-pretty text-muted-foreground sm:text-lg">
+                {description}
+            </p>
         {/if}
     </div>
 </section>

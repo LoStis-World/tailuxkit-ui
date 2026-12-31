@@ -70,7 +70,7 @@
 >
     <div
         data-tlxk="gather-stage"
-        class="relative isolate bg-background has-[[data-tlxk=gather-item]_:focus-visible]:[--view-progress-range:contain_-200%_contain_-100%] has-[[data-tlxk=gather-item]_:focus-visible]:[--view-progress:1] has-[[data-tlxk=gather-overlay]_:focus-visible]:[--view-progress-range:contain_200%_contain_300%] has-[[data-tlxk=gather-overlay]_:focus-visible]:[--view-progress:0] motion-safe:sticky motion-safe:top-0 motion-safe:h-(--gather-screen) motion-safe:overflow-clip motion-safe:[container-type:size] motion-reduce:grid motion-reduce:grid-cols-2 motion-reduce:gap-(--gather-gap) motion-reduce:[--view-progress:0] motion-reduce:md:grid-cols-3"
+        class="relative isolate bg-background has-[[data-tlxk=gather-item]_:focus-visible]:[--view-progress-range:contain_-200%_contain_-100%] has-[[data-tlxk=gather-item]_:focus-visible]:[--view-progress:1] has-[[data-tlxk=gather-overlay]_:focus-visible]:[--view-progress-range:contain_200%_contain_300%] has-[[data-tlxk=gather-overlay]_:focus-visible]:[--view-progress:0] motion-safe:sticky motion-safe:top-0 motion-safe:h-(--gather-screen) motion-safe:overflow-clip motion-safe:@container-[size] motion-reduce:grid motion-reduce:grid-cols-2 motion-reduce:gap-(--gather-gap) motion-reduce:[--view-progress:0] motion-reduce:md:grid-cols-3"
     >
         <div
             data-tlxk="gather-center"

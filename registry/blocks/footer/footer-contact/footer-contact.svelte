@@ -26,20 +26,23 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
 
+    const linkStyles =
+        'rounded-sm bg-linear-to-r from-current to-current bg-size-[0_1px] bg-position-[0_100%] bg-no-repeat wrap-anywhere transition-[background-size,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none hover:bg-size-[100%_1px] hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none';
+
     let {
         ref = $bindable(null),
         title = 'Talk to a person',
         channels = [
             {
                 label: 'Visit',
-                value: 'Harbour Street 12, Northport',
+                value: 'Harbor Street 12, Northport',
                 href: '#',
-                detail: 'Monday to Friday, 8:00 to 18:00',
+                detail: 'Reception is open from 8 am to 6 pm',
             },
             {
                 label: 'Call',
-                value: '+00 123 456 789',
-                href: 'tel:+00123456789',
+                value: '+1 555 0100',
+                href: 'tel:+15550100',
                 detail: 'We pick up within three rings',
             },
             {
@@ -49,14 +52,14 @@
                 detail: 'Answered within one working day',
             },
         ],
-        brand = 'YourProject',
+        brand = 'Northlight',
         links = [
-            { label: 'Services', href: '#' },
-            { label: 'Prices', href: '#' },
-            { label: 'Imprint', href: '#' },
+            { label: 'Cabins', href: '#' },
+            { label: 'Getting here', href: '#' },
+            { label: 'Legal notice', href: '#' },
             { label: 'Privacy', href: '#' },
         ],
-        copyright = '© 2026 YourProject',
+        copyright = `© ${new Date().getFullYear()} Northlight`,
         navLabel = 'Footer',
         class: className,
         ...restProps
@@ -67,30 +70,34 @@
     bind:this={ref}
     data-tlxk="footer-contact"
     {...restProps}
-    class={cn('border-t bg-muted/40', className)}
+    class={cn(className)}
 >
-    <div class="mx-auto max-w-6xl px-4 pt-16 pb-8 sm:px-6 sm:pt-20">
-        <p class="font-heading text-2xl font-semibold tracking-tight">
+    <div class="mx-auto max-w-6xl px-4 pt-20 pb-8 sm:px-6 sm:pt-28">
+        <p
+            class="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
+        >
             {title}
         </p>
         <dl
             data-tlxk="footer-contact-channels"
-            class="mt-8 grid gap-px overflow-clip rounded-[calc(var(--radius)*3)] border bg-border md:grid-cols-3"
+            class="mt-10 grid gap-1 overflow-clip rounded-[calc(var(--radius)*2.5)] md:grid-cols-3"
         >
             {#each channels as channel (channel.label)}
                 <div
-                    class="relative flex flex-col bg-card p-6 text-card-foreground has-[a:hover]:bg-accent sm:p-8"
+                    class="group/channel relative flex flex-col bg-muted p-6 transition-colors duration-500 has-[a:hover]:bg-primary has-[a:hover]:text-primary-foreground motion-reduce:transition-none sm:p-8 md:min-h-60"
                 >
-                    <dt class="text-sm text-muted-foreground">
+                    <dt
+                        class="text-sm text-muted-foreground transition-colors duration-500 group-has-[a:hover]/channel:text-primary-foreground motion-reduce:transition-none"
+                    >
                         {channel.label}
                     </dt>
                     <dd
-                        class="mt-2 font-heading text-xl font-medium [overflow-wrap:anywhere] sm:text-2xl"
+                        class="mt-2 font-heading text-xl font-medium text-balance wrap-anywhere"
                     >
                         {#if channel.href}
                             <a
                                 href={channel.href}
-                                class="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50 focus-visible:after:ring-inset"
+                                class="outline-none after:absolute after:inset-0 focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50 focus-visible:after:ring-inset"
                             >
                                 {channel.value}
                             </a>
@@ -99,7 +106,9 @@
                         {/if}
                     </dd>
                     {#if channel.detail}
-                        <dd class="mt-auto pt-6 text-sm text-muted-foreground">
+                        <dd
+                            class="mt-auto pt-8 text-pretty text-muted-foreground transition-colors duration-500 group-has-[a:hover]/channel:text-primary-foreground motion-reduce:transition-none"
+                        >
                             {channel.detail}
                         </dd>
                     {/if}
@@ -107,24 +116,25 @@
             {/each}
         </dl>
         <div
-            class="mt-12 flex flex-col gap-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
+            class="mt-12 flex flex-col gap-4 border-t pt-6 text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
         >
-            <p class="font-semibold text-foreground">{brand}</p>
+            <p
+                class="font-heading text-xl font-semibold tracking-tight text-foreground"
+            >
+                {brand}
+            </p>
             <nav aria-label={navLabel}>
                 <ul role="list" class="flex flex-wrap gap-x-6 gap-y-2">
                     {#each links as item (item.href + item.label)}
                         <li>
-                            <a
-                                href={item.href}
-                                class="rounded-sm underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                            >
+                            <a href={item.href} class={linkStyles}>
                                 {item.label}
                             </a>
                         </li>
                     {/each}
                 </ul>
             </nav>
-            <p>{copyright}</p>
+            <p class="text-sm">{copyright}</p>
         </div>
     </div>
 </footer>

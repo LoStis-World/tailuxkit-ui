@@ -1,6 +1,9 @@
 <script lang="ts" module>
     import type { HTMLAttributes } from 'svelte/elements';
-    import type { ActionLink } from '@/components/action-button';
+    import type {
+        ActionButtonEffect,
+        ActionLink,
+    } from '@/components/action-button';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type PricingSliderBand = {
@@ -27,6 +30,7 @@
         amountLabel?: string;
         averageLabel?: string;
         link?: ActionLink | null;
+        effect?: ActionButtonEffect;
     };
 </script>
 
@@ -59,6 +63,7 @@
         amountLabel = 'Amount',
         averageLabel = '{price} each on average',
         link = { label: 'Start sending', href: '#' },
+        effect = 'none',
         class: className,
         ...restProps
     }: PricingSliderProps = $props();
@@ -92,7 +97,7 @@
     bind:this={ref}
     data-tlxk="pricing-slider"
     {...restProps}
-    class={cn('mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
 >
     <div class="mb-10 max-w-2xl">
         {#if eyebrow}
@@ -100,7 +105,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -113,16 +118,16 @@
             <output class="block">
                 <span
                     data-tlxk="pricing-slider-total"
-                    class="font-heading text-6xl font-semibold tracking-tight tabular-nums sm:text-7xl"
+                    class="block font-heading text-7xl font-semibold tracking-tighter tabular-nums sm:text-8xl"
                 >
                     {money.format(total)}
                 </span>
-                <span class="inline-block text-muted-foreground">
+                <span class="mt-2 block text-muted-foreground">
                     {period}
                 </span>
             </output>
             {#if averageLabel}
-                <p class="mt-3 text-muted-foreground tabular-nums">
+                <p class="text-muted-foreground tabular-nums">
                     {averageLabel.replace(
                         '{price}',
                         money.format(total / Math.max(1, value)),
@@ -131,11 +136,12 @@
             {/if}
             {#if link}
                 <ActionButton
+                    size="lg"
                     href={link.href}
                     variant={link.variant}
-                    effect={link.effect ?? 'none'}
+                    effect={link.effect ?? effect}
                     class={cn(
-                        'mt-8 h-11 rounded-full px-6 font-semibold',
+                        'mt-8 rounded-full font-semibold',
                         !link.variant &&
                             'bg-primary text-primary-foreground hover:bg-primary/90',
                     )}
@@ -144,7 +150,7 @@
                 </ActionButton>
             {/if}
         </div>
-        <table class="w-full text-sm tabular-nums">
+        <table class="w-full tabular-nums">
             <thead class="text-muted-foreground">
                 <tr>
                     <th scope="col" class="pb-3 text-start font-medium">
@@ -164,15 +170,15 @@
                         data-tlxk="pricing-slider-band"
                         data-empty={row.count === 0 || undefined}
                         style:--share={row.share}
-                        class="bg-[linear-gradient(var(--primary)_0_0),linear-gradient(var(--border)_0_0)] bg-size-[calc(var(--share)*100%)_2px,100%_1px] bg-no-repeat data-empty:text-muted-foreground"
+                        class="bg-[linear-gradient(var(--primary)_0_0),linear-gradient(var(--border)_0_0)] bg-size-[calc(var(--share)*100%)_3px,100%_1px] bg-no-repeat data-empty:text-muted-foreground"
                     >
-                        <th scope="row" class="py-3.5 text-start font-medium">
+                        <th scope="row" class="py-4 text-start font-medium">
                             {row.range}
                         </th>
-                        <td class="py-3.5 text-end">
+                        <td class="py-4 text-end">
                             {money.format(row.price)}
                         </td>
-                        <td class="py-3.5 text-end">
+                        <td class="py-4 text-end">
                             {money.format(row.count * row.price)}
                         </td>
                     </tr>

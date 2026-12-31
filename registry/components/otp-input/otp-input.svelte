@@ -110,7 +110,7 @@
         {#each { length }, cell (cell)}
             <span
                 data-tlxk="otp-input-cell"
-                class="h-full w-(--otp-fit) shrink-0 rounded-xl border border-input bg-input/30 transition-[border-color,box-shadow] group-has-focus-visible/otp:border-ring group-has-focus-visible/otp:ring-[3px] group-has-focus-visible/otp:ring-ring/50 group-has-aria-invalid/otp:border-destructive group-has-aria-invalid/otp:ring-destructive/20 group-has-disabled/otp:opacity-50"
+                class="h-full w-(--otp-fit) shrink-0 rounded-xl border border-input bg-card dark:bg-input/30 transition-[border-color,box-shadow] group-has-focus-visible/otp:border-ring group-has-focus-visible/otp:ring-[3px] group-has-focus-visible/otp:ring-ring/50 group-has-aria-invalid/otp:border-destructive group-has-aria-invalid/otp:ring-destructive/20 group-has-disabled/otp:opacity-50"
             ></span>
         {/each}
     </span>

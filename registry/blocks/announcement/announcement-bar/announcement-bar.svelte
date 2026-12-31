@@ -36,7 +36,7 @@
     aria-label={label}
     {...restProps}
     class={cn(
-        'px-4 py-2.5 text-sm sm:px-6',
+        'px-4 py-3 sm:px-6',
         variant === 'solid'
             ? 'bg-primary text-primary-foreground'
             : 'border-b bg-muted text-foreground',
@@ -49,7 +49,7 @@
         {#if badge}
             <span
                 class={cn(
-                    'rounded-full px-2 py-0.5 text-xs font-semibold',
+                    'rounded-full px-2.5 py-0.5 text-sm font-medium',
                     variant === 'solid'
                         ? 'bg-primary-foreground/15'
                         : 'bg-primary text-primary-foreground',
@@ -63,7 +63,7 @@
             <a
                 href={link.href}
                 class={cn(
-                    'inline-flex items-center gap-1 rounded-sm font-semibold underline underline-offset-4 outline-none focus-visible:ring-[3px]',
+                    'group/link inline-flex items-center gap-1.5 rounded-sm font-medium underline underline-offset-4 outline-none focus-visible:ring-[3px]',
                     variant === 'solid'
                         ? 'focus-visible:ring-primary-foreground/60'
                         : 'text-[var(--primary-text,var(--primary))] focus-visible:ring-ring/50',
@@ -78,7 +78,7 @@
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
-                    class="size-4"
+                    class="size-4 transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover/link:translate-x-1"
                 >
                     <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>

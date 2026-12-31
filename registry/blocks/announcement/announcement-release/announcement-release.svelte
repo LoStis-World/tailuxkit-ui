@@ -37,14 +37,14 @@
     data-tlxk="announcement-release"
     aria-label={label}
     {...restProps}
-    class={cn('border-b px-4 py-3 text-sm sm:px-6', className)}
+    class={cn('border-b px-4 py-3.5 sm:px-6', className)}
 >
     <div
         class="mx-auto flex max-w-6xl flex-col gap-x-6 gap-y-2 md:flex-row md:items-center"
     >
         <p class="flex shrink-0 items-center gap-2 font-medium">
             <span
-                class="rounded-md bg-foreground px-1.5 py-0.5 tabular-nums text-xs text-background"
+                class="rounded-md bg-foreground px-2 py-0.5 tabular-nums text-sm text-background"
             >
                 {version}
             </span>
@@ -65,7 +65,7 @@
         {#if link}
             <a
                 href={link.href}
-                class="shrink-0 self-start rounded-sm font-semibold underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 md:self-auto"
+                class="shrink-0 self-start rounded-sm font-medium underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 md:self-auto"
             >
                 {link.label}
             </a>

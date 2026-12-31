@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -22,12 +23,14 @@
         shape?: 'none' | 'blob' | 'arch';
         actions?: Snippet;
         media?: Snippet;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -42,9 +45,32 @@
         shape = 'none',
         actions,
         media,
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroSplitProps = $props();
+
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+    const sources = [
+        { name: 'Website', color: 'bg-primary text-primary-foreground' },
+        { name: 'Email', color: 'bg-foreground text-background' },
+        {
+            name: 'Phone',
+            color: 'bg-[color-mix(in_oklab,var(--primary)_20%,var(--card))] text-foreground dark:bg-[color-mix(in_oklab,var(--primary)_45%,var(--card))]',
+        },
+    ];
+    const bookings = [
+        { day: 1, start: 1, length: 2, source: 0, time: '9:00' },
+        { day: 1, start: 5, length: 2, source: 2, time: '13:00' },
+        { day: 2, start: 2, length: 3, source: 1, time: '10:00' },
+        { day: 2, start: 7, length: 2, source: 0, time: '15:00' },
+        { day: 3, start: 4, length: 2, source: 2, time: '12:00' },
+        { day: 3, start: 1, length: 2, source: 0, time: '9:00' },
+        { day: 4, start: 3, length: 3, source: 0, time: '11:00' },
+        { day: 4, start: 7, length: 2, source: 1, time: '15:00' },
+        { day: 5, start: 1, length: 1, source: 2, time: '9:00' },
+        { day: 5, start: 5, length: 3, source: 0, time: '13:00' },
+    ];
 </script>
 
 <section
@@ -52,25 +78,23 @@
     data-tlxk="hero-split"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:gap-16',
+        'mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:gap-16',
         className,
     )}
 >
     <div class={cn('flex flex-col items-start', reverse && 'lg:order-last')}>
         {#if eyebrow}
-            <p class="mb-5 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-5 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
 
-        <Heading
-            as="h1"
-            display
-            class="mb-0 text-[clamp(2.5rem,1.75rem+3vw,4.25rem)]/[1.02]"
-        >
+        <Heading display as="h1" class="mb-0 text-balance">
             {title}
         </Heading>
 
         {#if description}
-            <p class="mt-6 max-w-xl text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-xl text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -79,9 +103,11 @@
             {#if actions}
                 {@render actions()}
             {:else}
-                <Button href={primary.href} size="lg">{primary.label}</Button>
+                <ActionButton size="lg" href={primary.href} {effect}>
+                    {primary.label}
+                </ActionButton>
                 {#if secondary}
-                    <Button href={secondary.href} size="lg" variant="outline">
+                    <Button size="lg" href={secondary.href} variant="outline">
                         {secondary.label}
                     </Button>
                 {/if}
@@ -99,30 +125,54 @@
             {:else}
                 <div
                     aria-hidden="true"
-                    class="grid aspect-4/3 grid-cols-7 gap-px overflow-clip rounded-2xl border bg-border shadow-sm group-data-[shape=arch]/shape:aspect-auto group-data-[shape=arch]/shape:rounded-none group-data-[shape=arch]/shape:border-0 group-data-[shape=blob]/shape:aspect-auto group-data-[shape=blob]/shape:rounded-none group-data-[shape=blob]/shape:border-0"
+                    class="flex aspect-4/5 flex-col rounded-[calc(var(--radius)*3)] border bg-card p-4 text-card-foreground group-data-[shape=arch]/shape:rounded-none group-data-[shape=arch]/shape:border-0 group-data-[shape=blob]/shape:rounded-none group-data-[shape=blob]/shape:border-0 sm:aspect-square sm:p-6"
                 >
-                    {#each { length: 35 }, i (i)}
-                        <div
-                            class={cn(
-                                'bg-card p-1.5',
-                                [9, 17, 18, 24, 31].includes(i) &&
-                                    'bg-primary/10',
-                            )}
-                        >
-                            {#if [9, 17, 18, 24, 31].includes(i)}
-                                <div
-                                    class="h-1.5 w-3/4 rounded-full bg-primary/50"
-                                ></div>
-                            {/if}
-                        </div>
-                    {/each}
+                    <div
+                        class="grid grid-cols-5 gap-1.5 pb-3 text-sm text-muted-foreground sm:gap-2"
+                    >
+                        {#each days as day (day)}
+                            <span>{day}</span>
+                        {/each}
+                    </div>
+                    <div
+                        class="grid flex-1 grid-cols-5 grid-rows-8 gap-x-1.5 gap-y-1.5 border-b bg-[linear-gradient(var(--border)_1px,transparent_1px)] bg-[size:100%_calc(100%/8)] py-0.75 sm:gap-x-2"
+                    >
+                        {#each bookings as booking, i (i)}
+                            <span
+                                style:grid-column={booking.day}
+                                style:grid-row="{booking.start} / span {booking.length}"
+                                style:transition-delay="{250 + i * 90}ms"
+                                class={cn(
+                                    'min-h-0 overflow-clip rounded-[calc(var(--radius)*0.9)] p-1.5 text-xs font-medium tabular-nums transition-[opacity,translate,scale] duration-900 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:p-2.5 sm:text-sm starting:-translate-y-10 starting:scale-90 starting:opacity-0',
+                                    sources[booking.source].color,
+                                )}
+                            >
+                                {booking.time}
+                            </span>
+                        {/each}
+                    </div>
+                    <div
+                        class="flex flex-wrap order-first gap-x-6 gap-y-2 border-b pb-4 mb-4 text-sm"
+                    >
+                        {#each sources as source (source.name)}
+                            <span class="flex items-center gap-2">
+                                <span
+                                    class={cn(
+                                        'size-3 rounded-full',
+                                        source.color,
+                                    )}
+                                ></span>
+                                {source.name}
+                            </span>
+                        {/each}
+                    </div>
                 </div>
             {/if}
         </div>
 
         {#if card?.title}
             <div
-                class="absolute -bottom-8 left-3 w-[min(17rem,80%)] -rotate-3 rounded-xl border bg-card p-4 text-card-foreground shadow-lg motion-safe:transition-transform motion-safe:duration-300 has-focus-visible:rotate-0 hover:rotate-0 sm:-left-6"
+                class="absolute -bottom-8 left-3 w-[min(17rem,80%)] -rotate-3 rounded-[calc(var(--radius)*2)] border bg-card p-5 text-card-foreground shadow-lg motion-safe:transition-transform motion-safe:duration-600 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] has-focus-visible:rotate-0 hover:rotate-0 sm:-left-6"
             >
                 <p
                     class="flex items-center gap-2 font-semibold before:size-2 before:shrink-0 before:rounded-full before:bg-primary"
@@ -130,7 +180,7 @@
                     {card.title}
                 </p>
                 {#if card.text}
-                    <p class="mt-1 text-sm text-pretty text-muted-foreground">
+                    <p class="mt-1 text-pretty text-muted-foreground">
                         {card.text}
                     </p>
                 {/if}

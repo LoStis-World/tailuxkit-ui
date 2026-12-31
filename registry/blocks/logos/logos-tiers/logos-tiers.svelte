@@ -62,27 +62,33 @@
     bind:this={ref}
     data-tlxk="logos-tiers"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20', className)}
+    class={cn(
+        'view-track mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28',
+        className,
+    )}
 >
     {#if title}
-        <Heading as="h2" class="mb-8 text-2xl font-semibold tracking-tight">
+        <Heading display as="h2" class="mb-12 text-balance sm:mb-20">
             {title}
         </Heading>
     {/if}
     {#each groups as group, g (group.label)}
         <div
             data-tlxk="logos-tiers-group"
-            class="grid gap-4 border-t py-6 md:grid-cols-[12rem_1fr] md:items-center md:gap-8"
+            data-tier={Math.min(g, 2)}
+            style:--view-from={0.05 + (g / groups.length) * 0.12}
+            style:--view-to={0.34 + (g / groups.length) * 0.12}
+            class="group/tier relative grid gap-6 py-10 before:absolute before:inset-x-0 before:top-0 before:h-px before:origin-left before:bg-foreground/20 before:view-steps before:[--scale-from:0_1] before:[--scale-to:1] before:[--view-ease:cubic-bezier(0.3,0.3,0.3,1)] before:[--view-edge:cover] before:[--view-steps:view-scale] data-[tier=0]:py-12 data-[tier=2]:py-8 md:grid-cols-[14rem_1fr] md:items-center md:gap-8 sm:data-[tier=0]:py-16"
         >
             <Heading
                 as="h3"
-                class="mb-0 text-xs font-normal tracking-wide text-muted-foreground uppercase"
+                class="mb-0 text-base font-normal tracking-normal text-muted-foreground"
             >
                 {group.label}
             </Heading>
             <ul
                 role="list"
-                class="flex flex-wrap items-center gap-x-10 gap-y-4"
+                class="flex flex-wrap items-center gap-x-10 gap-y-5 group-data-[tier=0]/tier:gap-x-14 group-data-[tier=0]/tier:gap-y-8"
             >
                 {#each group.logos as logo, i (logo.name)}
                     <li>
@@ -91,16 +97,16 @@
                                 src={logo.src}
                                 alt={logo.name}
                                 loading="lazy"
-                                class="h-7 w-auto max-w-36 object-contain"
+                                class="h-8 w-auto max-w-64 object-contain group-data-[tier=0]/tier:h-10 group-data-[tier=2]/tier:h-6 sm:group-data-[tier=0]/tier:h-12"
                             />
                         {:else}
                             <span
-                                class="inline-flex items-center gap-2 font-heading text-lg font-semibold tracking-tight text-muted-foreground"
+                                class="inline-flex items-center gap-[0.4em] font-heading text-xl font-semibold tracking-tight group-data-[tier=0]/tier:text-3xl group-data-[tier=2]/tier:text-base sm:group-data-[tier=0]/tier:text-4xl"
                             >
                                 <svg
                                     aria-hidden="true"
                                     viewBox="0 0 24 24"
-                                    class="size-5 fill-current"
+                                    class="size-[1.1em] fill-current"
                                 >
                                     <path
                                         d={shapes[(g * 3 + i) % shapes.length]}

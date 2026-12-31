@@ -95,12 +95,12 @@
     bind:this={ref}
     data-tlxk="auth-switch"
     {...restProps}
-    class={cn('grid place-items-center px-4 py-16 sm:py-24', className)}
+    class={cn('grid place-items-center px-4 py-20 sm:py-28', className)}
 >
     <div
-        class="group/auth w-full max-w-sm rounded-3xl border bg-card p-6 text-card-foreground shadow-xs sm:p-8"
+        class="group/auth w-full max-w-md rounded-[calc(var(--radius)*2.5)] bg-muted p-6 sm:p-10"
     >
-        <Heading as="h1" class="mb-6 text-center text-2xl">{title}</Heading>
+        <Heading as="h1" class="mb-6 text-center text-3xl">{title}</Heading>
 
         <SegmentedControl
             label={modeLabel}
@@ -117,16 +117,18 @@
             action={loginAction}
             {method}
             onsubmit={onlogin}
-            class="grid gap-4 group-has-[input[value=register]:checked]/auth:hidden"
+            class="grid gap-5 group-has-[input[value=register]:checked]/auth:hidden"
         >
-            <p class="text-sm text-pretty text-muted-foreground">
+            <p class="text-pretty text-muted-foreground">
                 {loginDescription}
             </p>
             <Field.Field
                 data-invalid={loginErrors.email ? true : undefined}
                 class="gap-2"
             >
-                <Field.Label for="{uid}-email">{emailLabel}</Field.Label>
+                <Field.Label for="{uid}-email">
+                    {emailLabel}
+                </Field.Label>
                 <Input
                     id="{uid}-email"
                     type="email"
@@ -137,7 +139,7 @@
                     aria-describedby={loginErrors.email
                         ? `${uid}-email-error`
                         : undefined}
-                    class="h-10"
+                    class="rounded-[calc(var(--radius)*1.25)] bg-background dark:bg-background"
                 />
                 {@render fieldError(`${uid}-email-error`, loginErrors.email)}
             </Field.Field>
@@ -152,7 +154,7 @@
                     {#if forgot}
                         <a
                             href={forgot.href}
-                            class="rounded-sm text-xs text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                            class="rounded-sm text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
                         >
                             {forgot.label}
                         </a>
@@ -166,7 +168,7 @@
                     aria-describedby={loginErrors.password
                         ? `${uid}-password-error`
                         : undefined}
-                    class="[&_input]:h-10"
+                    class="[&_input]:rounded-[calc(var(--radius)*1.25)] [&_input]:bg-background dark:[&_input]:bg-background"
                 />
                 {@render fieldError(
                     `${uid}-password-error`,
@@ -174,17 +176,12 @@
                 )}
             </Field.Field>
             {#if rememberLabel}
-                <label class="flex items-center gap-2 text-sm">
+                <label class="flex items-center gap-2.5">
                     <Checkbox name="remember" value="1" />
                     {rememberLabel}
                 </label>
             {/if}
-            <Button
-                type="submit"
-                size="lg"
-                disabled={processing}
-                class="w-full"
-            >
+            <Button type="submit" disabled={processing} class="w-full">
                 {loginLabel}
             </Button>
         </form>
@@ -195,14 +192,16 @@
             onsubmit={onregister}
             class="hidden gap-4 group-has-[input[value=register]:checked]/auth:grid"
         >
-            <p class="text-sm text-pretty text-muted-foreground">
+            <p class="text-pretty text-muted-foreground">
                 {registerDescription}
             </p>
             <Field.Field
                 data-invalid={registerErrors.name ? true : undefined}
                 class="gap-2"
             >
-                <Field.Label for="{uid}-name">{nameLabel}</Field.Label>
+                <Field.Label for="{uid}-name">
+                    {nameLabel}
+                </Field.Label>
                 <Input
                     id="{uid}-name"
                     name="name"
@@ -212,7 +211,7 @@
                     aria-describedby={registerErrors.name
                         ? `${uid}-name-error`
                         : undefined}
-                    class="h-10"
+                    class="rounded-[calc(var(--radius)*1.25)] bg-background dark:bg-background"
                 />
                 {@render fieldError(`${uid}-name-error`, registerErrors.name)}
             </Field.Field>
@@ -233,7 +232,7 @@
                     aria-describedby={registerErrors.email
                         ? `${uid}-register-email-error`
                         : undefined}
-                    class="h-10"
+                    class="rounded-[calc(var(--radius)*1.25)] bg-background dark:bg-background"
                 />
                 {@render fieldError(
                     `${uid}-register-email-error`,
@@ -256,7 +255,7 @@
                     aria-describedby={registerErrors.password
                         ? `${uid}-new-password-error`
                         : `${uid}-new-password-hint`}
-                    class="[&_input]:h-10"
+                    class="[&_input]:rounded-[calc(var(--radius)*1.25)] [&_input]:bg-background dark:[&_input]:bg-background"
                 />
                 <Field.Description id="{uid}-new-password-hint">
                     {newPasswordHint}
@@ -266,18 +265,11 @@
                     registerErrors.password,
                 )}
             </Field.Field>
-            <Button
-                type="submit"
-                size="lg"
-                disabled={processing}
-                class="w-full"
-            >
+            <Button type="submit" disabled={processing} class="w-full">
                 {registerLabel}
             </Button>
             {#if terms}
-                <p
-                    class="text-center text-xs text-pretty text-muted-foreground"
-                >
+                <p class="text-center text-pretty text-muted-foreground">
                     {termsText}
                     <a
                         href={terms.href}

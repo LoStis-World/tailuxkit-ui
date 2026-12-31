@@ -65,9 +65,9 @@
     bind:this={ref}
     data-tlxk="steps-accordion"
     {...restProps}
-    class={cn('mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="mb-10">
+    <div class="mb-10 max-w-2xl">
         {#if eyebrow}
             <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
         {/if}
@@ -80,14 +80,14 @@
                     name="{uid}-step"
                     open={i === 0}
                     data-tlxk="steps-accordion-step"
-                    class="group [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-[calc(200ms*var(--motion-tempo,1))] open:details-content:h-auto open:details-content:duration-[calc(300ms*var(--motion-tempo,1))] motion-reduce:details-content:transition-none"
+                    class="group [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-[calc(400ms*var(--motion-tempo,1))] details-content:ease-[cubic-bezier(0.22,1,0.36,1)] open:details-content:h-auto open:details-content:duration-[calc(600ms*var(--motion-tempo,1))] motion-reduce:details-content:transition-none"
                 >
                     <summary
                         class="flex cursor-pointer list-none items-center gap-6 py-6 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
                     >
                         <span
                             aria-hidden="true"
-                            class="font-heading text-4xl font-semibold text-foreground/25 tabular-nums transition-colors group-open:text-[var(--primary-text,var(--primary))] sm:text-5xl"
+                            class="font-heading text-4xl font-semibold text-foreground/25 tabular-nums transition-colors duration-500 group-open:text-[var(--primary-text,var(--primary))] sm:w-20 sm:text-5xl"
                         >
                             {String(i + 1).padStart(2, '0')}
                         </span>
@@ -101,17 +101,17 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.5"
+                            stroke-width="2"
                             stroke-linecap="round"
-                            class="size-5 shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                            class="size-6 shrink-0 transition-[rotate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-45 motion-reduce:transition-none"
                         >
                             <path d="M12 5v14M5 12h14" />
                         </svg>
                     </summary>
                     <div
-                        class="grid gap-6 pb-8 sm:grid-cols-[minmax(0,1fr)_14rem] sm:ps-[4.5rem]"
+                        class="grid gap-6 pb-10 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:gap-12 sm:ps-26"
                     >
-                        <p class="text-lg text-pretty text-muted-foreground">
+                        <p class="max-w-md text-pretty text-muted-foreground">
                             {step.description}
                         </p>
                         {#if step.image}
@@ -119,13 +119,13 @@
                                 src={step.image}
                                 alt={step.alt ?? ''}
                                 loading="lazy"
-                                class="aspect-4/3 w-full rounded-[calc(var(--radius)*1.5)] object-cover"
+                                class="aspect-4/3 w-full rounded-[calc(var(--radius)*2)] object-cover"
                             />
                         {:else}
                             <div
                                 aria-hidden="true"
                                 class={cn(
-                                    'aspect-4/3 w-full rounded-[calc(var(--radius)*1.5)]',
+                                    'aspect-4/3 w-full rounded-[calc(var(--radius)*2)]',
                                     tints[i % tints.length],
                                 )}
                             ></div>

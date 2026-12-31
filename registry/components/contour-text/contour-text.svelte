@@ -49,6 +49,6 @@
                 : undefined}
         aria-hidden="true"
         style:color
-        class="pointer-events-none absolute inset-0 -z-10 size-full [mask-image:linear-gradient(to_right,transparent,#000_15%,#000_85%,transparent),linear-gradient(to_bottom,transparent,#000_20%,#000_80%,transparent)] mask-intersect [transition:color_1ms] print:hidden"
+        class="pointer-events-none absolute inset-0 -z-10 size-full mask-[linear-gradient(to_right,transparent,#000_15%,#000_85%,transparent),linear-gradient(to_bottom,transparent,#000_20%,#000_80%,transparent)] mask-intersect transition-[color] duration-[1ms] print:hidden"
     ></canvas>
 </span>

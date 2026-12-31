@@ -34,7 +34,7 @@
             {
                 name: 'Haze',
                 color: '#a9b1b6',
-                description: 'A cool grey for white and concrete walls.',
+                description: 'A cool gray for white and concrete walls.',
                 href: '#',
             },
             {
@@ -61,39 +61,35 @@
     bind:this={ref}
     data-tlxk="product-colors"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mx-auto max-w-2xl text-center">
         {#if eyebrow}
-            <p
-                class="mb-4 text-sm font-medium tracking-widest text-primary uppercase"
-            >
-                {eyebrow}
-            </p>
+            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
 
-    <ul role="list" class="mt-12 grid gap-6 sm:grid-cols-3">
+    <ul role="list" class="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-3">
         {#each colors as item, i (item.name)}
             <li
-                class="group relative flex flex-col rounded-[calc(var(--radius)*1.5)] outline-offset-4 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
+                class="group relative flex flex-col rounded-[calc(var(--radius)*2.5)] outline-offset-4 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
             >
                 <div
                     style:--swatch={item.color}
-                    class="grid aspect-square place-items-center overflow-clip rounded-[calc(var(--radius)*1.5)] bg-muted [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                    class="grid min-h-0 aspect-square place-items-center overflow-clip rounded-[calc(var(--radius)*2.5)] bg-muted [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                 >
                     {#if media}
                         {@render media(item, i)}
                     {:else}
                         <div
                             aria-hidden="true"
-                            class="relative aspect-[3/4] w-1/2 rounded-md bg-(--swatch) shadow-[inset_0_1px_0_oklch(1_0_0/0.25),0_24px_40px_-18px_oklch(0_0_0/0.5)] transition-transform duration-500 ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] group-hover:-translate-y-1 motion-reduce:transition-none"
+                            class="relative aspect-[3/4] w-1/2 rounded-md bg-(--swatch) shadow-[inset_0_1px_0_oklch(1_0_0/0.25),0_24px_40px_-18px_oklch(0_0_0/0.5)] transition-[translate,rotate,box-shadow] duration-900 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-3 group-hover:-rotate-3 group-hover:shadow-[inset_0_1px_0_oklch(1_0_0/0.25),0_44px_50px_-24px_oklch(0_0_0/0.5)] motion-reduce:transition-none"
                         >
                             <span
                                 class="absolute top-1/2 left-1/2 size-[38%] -translate-1/2 rounded-full bg-(--swatch) shadow-[inset_0_2px_3px_oklch(1_0_0/0.3),0_6px_10px_oklch(0_0_0/0.35)]"
@@ -101,8 +97,8 @@
                         </div>
                     {/if}
                 </div>
-                <div class="mt-4 flex items-baseline justify-between gap-4">
-                    <Heading as="h3" class="mb-0 text-lg font-semibold">
+                <div class="mt-5 flex items-baseline justify-between gap-4">
+                    <Heading as="h3" class="mb-0 text-xl/snug font-semibold">
                         <a
                             href={item.href}
                             class="static outline-none after:absolute after:inset-0"
@@ -112,13 +108,13 @@
                     </Heading>
                     <span
                         aria-hidden="true"
-                        class="text-sm text-muted-foreground underline-offset-4 group-hover:underline"
+                        class="text-muted-foreground bg-linear-to-r from-current to-current bg-size-[0_1px] bg-position-[0_100%] bg-no-repeat transition-[background-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-size-[100%_1px] motion-reduce:transition-none"
                     >
                         {linkLabel} →
                     </span>
                 </div>
                 {#if item.description}
-                    <p class="mt-1 text-sm text-pretty text-muted-foreground">
+                    <p class="mt-1 text-pretty text-muted-foreground">
                         {item.description}
                     </p>
                 {/if}

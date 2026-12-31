@@ -56,8 +56,6 @@
         ...restProps
     }: ContactPeopleProps = $props();
 
-    const tints = ['bg-foreground/10', 'bg-foreground/16', 'bg-foreground/7'];
-
     function initials(name: string): string {
         return name
             .split(/\s+/)
@@ -80,64 +78,56 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
-    <ul role="list" class="grid gap-4 md:grid-cols-3">
-        {#each people as person, i (person.email)}
+    <ul role="list" class="group/people grid gap-x-5 gap-y-12 md:grid-cols-3">
+        {#each people as person, i (i)}
             <li
                 data-tlxk="contact-people-person"
-                class="flex flex-col rounded-[calc(var(--radius)*2.5)] border bg-card p-6"
+                class="flex gap-5 md:flex-col md:gap-6"
             >
-                <div class="flex items-center gap-4">
+                <div
+                    aria-hidden="true"
+                    class="grid aspect-4/5 w-28 shrink-0 self-start place-items-center overflow-clip bg-muted rounded-[calc(var(--radius)*2)] font-heading text-4xl font-semibold text-foreground/40 transition-opacity duration-500 group-has-[li:hover,a:focus-visible]/people:not-in-[li:hover,li:focus-within]:opacity-50 md:w-full md:rounded-[calc(var(--radius)*2.5)] md:text-7xl"
+                >
                     {#if person.photo}
                         <img
                             src={person.photo}
                             alt=""
                             loading="lazy"
-                            class="size-14 rounded-full object-cover"
+                            class="size-full object-cover"
                         />
                     {:else}
-                        <span
-                            aria-hidden="true"
-                            class={cn(
-                                'grid size-14 shrink-0 place-items-center rounded-full text-sm font-semibold text-foreground/60',
-                                tints[i % tints.length],
-                            )}
-                        >
-                            {initials(person.name)}
-                        </span>
+                        {initials(person.name)}
                     {/if}
-                    <div class="min-w-0">
-                        <Heading
-                            as="h3"
-                            class="mb-0 text-lg font-semibold tracking-tight"
-                        >
-                            {person.name}
-                        </Heading>
-                        <p class="text-sm text-muted-foreground">
-                            {person.role}
-                        </p>
-                    </div>
                 </div>
-                <p class="mt-5 mb-6 text-pretty">{person.topics}</p>
-                <div class="mt-auto flex flex-col gap-2 border-t pt-4 text-sm">
-                    <a
-                        href="mailto:{person.email}"
-                        class="w-fit rounded-sm font-medium break-all underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                    >
-                        {person.email}
-                    </a>
-                    {#if person.phone}
+                <div class="flex min-w-0 flex-1 flex-col">
+                    <Heading as="h3" class="mb-0 text-xl/snug">
+                        {person.role}
+                    </Heading>
+                    <p class="text-muted-foreground">{person.name}</p>
+                    <p class="mt-3 text-pretty md:min-h-[2lh]">
+                        {person.topics}
+                    </p>
+                    <div class="mt-4 flex flex-col gap-1">
                         <a
-                            href="tel:{person.phone.replace(/\s+/g, '')}"
-                            class="w-fit rounded-sm text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                            href="mailto:{person.email}"
+                            class="w-fit rounded-sm font-medium [overflow-wrap:anywhere] text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
                         >
-                            {person.phone}
+                            {person.email}
                         </a>
-                    {/if}
+                        {#if person.phone}
+                            <a
+                                href="tel:{person.phone.replace(/[^\d+]/g, '')}"
+                                class="w-fit rounded-sm text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                            >
+                                {person.phone}
+                            </a>
+                        {/if}
+                    </div>
                 </div>
             </li>
         {/each}

@@ -27,9 +27,9 @@
     let {
         ref = $bindable(null),
         eyebrow = 'Side by side',
-        title = 'Spreadsheet or YourProject',
+        title = 'Spreadsheet or Plainboard',
         left = 'Spreadsheet',
-        right = 'YourProject',
+        right = 'Plainboard',
         versus = 'vs',
         rows = [
             {
@@ -67,7 +67,7 @@
     bind:this={ref}
     data-tlxk="comparison-versus"
     {...restProps}
-    class={cn('mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mx-auto mb-12 max-w-2xl text-center">
         {#if eyebrow}
@@ -81,17 +81,17 @@
         class="mb-2 grid grid-cols-[1fr_auto_1fr] items-center gap-4 sm:gap-8"
     >
         <p
-            class="text-end text-lg font-semibold text-muted-foreground sm:text-2xl"
+            class="text-end text-xl font-semibold text-muted-foreground sm:text-3xl"
         >
             {left}
         </p>
         <span
-            class="grid size-12 place-items-center rounded-full border bg-background text-xs text-muted-foreground uppercase"
+            class="grid size-12 place-items-center rounded-full bg-foreground text-sm font-semibold text-background"
         >
             {versus}
         </span>
         <p
-            class="text-lg font-semibold text-[var(--primary-text,var(--primary))] sm:text-2xl"
+            class="text-xl font-semibold text-[var(--primary-text,var(--primary))] sm:text-3xl"
         >
             {right}
         </p>
@@ -103,10 +103,10 @@
         {#each rows as row (row.label)}
             <div
                 data-tlxk="comparison-versus-row"
-                class="relative grid grid-cols-2 gap-x-4 border-b py-5 text-center sm:gap-x-8"
+                class="relative grid grid-cols-2 gap-x-4 border-b py-7 text-center sm:gap-x-8"
             >
                 <dt
-                    class="col-span-2 mb-2 justify-self-center rounded-full bg-muted px-3 py-0.5 text-xs font-medium text-muted-foreground sm:relative sm:z-1"
+                    class="col-span-2 mb-3 justify-self-center rounded-full bg-muted px-4 py-1 text-sm font-medium sm:relative sm:z-1"
                 >
                     {row.label}
                 </dt>

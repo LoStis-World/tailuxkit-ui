@@ -32,6 +32,7 @@ export function carouselEngine(
         kids().filter((child) => !child.hasAttribute('data-clone'));
 
     let period = 0;
+    let inset = 0;
     let home = 0;
     let pointer = 0;
     let frame = 0;
@@ -52,6 +53,7 @@ export function carouselEngine(
         const max = track.scrollWidth - track.clientWidth;
         const left =
             child.offsetLeft -
+            inset -
             track.clientWidth * anchor +
             child.offsetWidth * anchor;
 
@@ -60,6 +62,11 @@ export function carouselEngine(
 
     function measure() {
         const items = reals();
+        const style = getComputedStyle(track);
+        const before = parseFloat(style.scrollPaddingLeft) || 0;
+        const after = parseFloat(style.scrollPaddingRight) || 0;
+
+        inset = before * (1 - anchor) - after * anchor;
 
         if (items.length === 0) {
             period = home = 0;
@@ -141,7 +148,7 @@ export function carouselEngine(
 
     function nearestChild(): number {
         const all = kids();
-        const probe = track.scrollLeft + track.clientWidth * anchor;
+        const probe = track.scrollLeft + inset + track.clientWidth * anchor;
         let best = 0;
         let bestDistance = Infinity;
 
@@ -311,7 +318,10 @@ export function carouselEngine(
     }
 
     function onSettle() {
-        if (track.dataset.drag === 'active') {
+        if (
+            track.dataset.drag === 'active' ||
+            track.dataset.drag === 'gliding'
+        ) {
             return;
         }
 

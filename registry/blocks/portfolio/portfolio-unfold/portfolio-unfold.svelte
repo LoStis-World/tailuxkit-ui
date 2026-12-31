@@ -31,6 +31,7 @@
     generics="T extends PortfolioUnfoldItem = PortfolioUnfoldItem"
 >
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -69,26 +70,17 @@
         class: className,
         ...restProps
     }: PortfolioUnfoldProps<T> = $props();
-
-    const tints = [
-        'bg-foreground/16',
-        'bg-foreground/10',
-        'bg-foreground/13',
-        'bg-foreground/19',
-    ];
 </script>
 
 <section
     bind:this={ref}
     data-tlxk="portfolio-unfold"
     {...restProps}
-    class={cn('py-16 sm:py-24', className)}
+    class={cn('py-20 sm:py-28', className)}
 >
-    <div class="mx-auto mb-12 max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto mb-12 max-w-6xl sm:mb-16 px-4 sm:px-6">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-muted-foreground">
-                {eyebrow}
-            </p>
+            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
     </div>
@@ -97,13 +89,13 @@
         {#each items as item, i (i)}
             <details
                 data-tlxk="portfolio-unfold-item"
-                class="group/unfold border-t [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip open:details-content:h-auto motion-safe:details-content:transition-[height,content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-600 motion-safe:details-content:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))]"
+                class="group/unfold border-t [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip open:details-content:h-auto motion-safe:details-content:transition-[height,content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-[calc(800ms*var(--motion-tempo,1))] motion-safe:details-content:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
             >
                 <summary
                     class="grid cursor-pointer list-none items-stretch outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset md:grid-cols-2 [&::-webkit-details-marker]:hidden"
                 >
                     <div
-                        class="h-48 overflow-clip group-open/unfold:h-[min(60svh,34rem)] motion-safe:transition-[height] motion-safe:duration-600 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] sm:h-56 [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                        class="h-48 overflow-clip group-open/unfold:h-[min(60svh,34rem)] motion-safe:transition-[height] motion-safe:duration-[calc(800ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] sm:h-56 [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                     >
                         {#if media}
                             {@render media(item, i)}
@@ -116,7 +108,7 @@
                         {:else}
                             <div
                                 aria-hidden="true"
-                                class={cn('size-full', tints[i % tints.length])}
+                                class="size-full bg-foreground/10"
                             ></div>
                         {/if}
                     </div>
@@ -126,58 +118,52 @@
                         <div>
                             {#if item.category || item.year}
                                 <p
-                                    class="mb-2 text-sm text-muted-foreground tabular-nums"
+                                    class="mb-1 text-muted-foreground tabular-nums"
                                 >
                                     {[item.category, item.year]
                                         .filter(Boolean)
                                         .join(', ')}
                                 </p>
                             {/if}
-                            <Heading
-                                as="h3"
-                                class="mb-0 text-[clamp(1.75rem,1.1rem+2.6vw,3.5rem)]/[1.05]"
-                            >
-                                {item.title}
-                            </Heading>
+                            <Heading as="h3" class="mb-0">{item.title}</Heading>
                         </div>
                         <span
                             aria-hidden="true"
-                            class="relative size-11 shrink-0 rounded-full border transition-colors group-hover/unfold:bg-muted before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-4 before:-translate-1/2 before:bg-current after:absolute after:top-1/2 after:left-1/2 after:h-4 after:w-px after:-translate-1/2 after:bg-current group-open/unfold:after:scale-y-0 motion-safe:after:transition-[scale] motion-safe:after:duration-250"
+                            class="relative mb-1 size-6 shrink-0 before:absolute before:top-1/2 before:left-1/2 before:h-0.5 before:w-5 before:-translate-1/2 before:bg-current after:absolute after:top-1/2 after:left-1/2 after:h-5 after:w-0.5 after:-translate-1/2 after:bg-current group-open/unfold:after:scale-y-0 motion-safe:after:transition-[scale] motion-safe:after:duration-[calc(800ms*var(--motion-tempo,1))] motion-safe:after:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
                         ></span>
                     </div>
                 </summary>
 
                 <div
                     data-tlxk="portfolio-unfold-content"
-                    class="grid gap-10 px-4 pt-10 pb-16 sm:px-6 md:grid-cols-2 md:gap-x-20 md:px-10 md:pt-16 md:pb-24"
+                    class="grid gap-6 px-4 pt-10 pb-16 sm:px-6 md:grid-cols-2 md:gap-x-20 md:px-10 md:pt-14 md:pb-20"
                 >
                     {#if content}
                         {@render content(item, i)}
                     {:else}
                         {#if item.lead}
-                            <p
-                                class="font-heading text-[clamp(1.375rem,1.1rem+1.1vw,2rem)]/[1.25] font-medium text-pretty"
-                            >
+                            <p class="max-w-prose font-medium text-pretty">
                                 {item.lead}
                             </p>
                         {/if}
                         <div>
                             {#if item.text}
                                 <p
-                                    class="max-w-prose text-lg text-pretty text-muted-foreground"
+                                    class="max-w-prose text-pretty text-muted-foreground"
                                 >
                                     {item.text}
                                 </p>
                             {/if}
                             {#if item.href && action}
-                                <a
+                                <Button
+                                    size="lg"
                                     href={item.href}
-                                    class="mt-6 inline-flex min-h-11 items-center rounded-full bg-foreground px-5 text-sm font-medium text-background transition-opacity outline-none hover:opacity-85 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                                    class="mt-6 bg-foreground text-background hover:bg-foreground/85"
                                 >
                                     {action}<span class="sr-only">
                                         : {item.title}
                                     </span>
-                                </a>
+                                </Button>
                             {/if}
                         </div>
                     {/if}

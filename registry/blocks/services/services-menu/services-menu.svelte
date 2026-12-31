@@ -108,43 +108,40 @@
     >
         <div class="mx-auto max-w-2xl text-center">
             {#if eyebrow}
-                <p
-                    class="mb-4 text-sm font-medium tracking-[0.2em] text-primary uppercase"
-                >
+                <p class="mb-4 text-sm font-medium text-primary">
                     {eyebrow}
                 </p>
             {/if}
             <Heading as="h2" class="mb-0">{title}</Heading>
             {#if description}
-                <p class="mt-4 text-lg text-pretty text-muted-foreground">
+                <p class="mt-4 text-pretty text-muted-foreground">
                     {description}
                 </p>
             {/if}
         </div>
 
-        <div class="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-14 grid gap-x-14 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {#each courses as course (course.title)}
                 <div data-tlxk="services-menu-course">
-                    <Heading
-                        as="h3"
-                        class="mb-6 text-center text-sm font-medium tracking-[0.2em] text-muted-foreground uppercase"
-                    >
+                    <Heading as="h3" class="mb-6 border-b pb-4 text-2xl">
                         {course.title}
                     </Heading>
                     <dl class="space-y-6">
                         {#each course.items as item (item.name)}
                             <div class="flex flex-wrap items-baseline gap-x-2">
                                 <dt
-                                    class="flex min-w-0 flex-1 items-baseline gap-2 font-heading text-lg font-medium after:min-w-6 after:flex-1 after:translate-y-[-0.3em] after:border-b-2 after:border-dotted after:border-foreground/25 after:content-['']"
+                                    class="flex min-w-0 flex-1 items-baseline gap-2 font-medium after:min-w-6 after:flex-1 after:translate-y-[-0.3em] after:border-b-2 after:border-dotted after:border-foreground/25"
                                 >
                                     {item.name}
                                 </dt>
-                                <dd class="font-medium tabular-nums">
+                                <dd
+                                    class="font-medium whitespace-nowrap tabular-nums"
+                                >
                                     {item.price}
                                 </dd>
                                 {#if item.description}
                                     <dd
-                                        class="mt-1 basis-full text-sm text-pretty text-muted-foreground"
+                                        class="mt-1 basis-full text-pretty text-muted-foreground"
                                     >
                                         {item.description}
                                     </dd>
@@ -157,9 +154,7 @@
         </div>
 
         {#if note}
-            <p
-                class="mt-14 border-t pt-6 text-center text-sm text-muted-foreground"
-            >
+            <p class="mt-14 border-t pt-6 text-center text-muted-foreground">
                 {note}
             </p>
         {/if}

@@ -105,15 +105,15 @@
     bind:this={ref}
     data-tlxk="auth-register"
     {...restProps}
-    class={cn('grid place-items-center px-4 py-16 sm:py-24', className)}
+    class={cn('grid place-items-center px-4 py-20 sm:py-28', className)}
 >
     <div
-        class="w-full max-w-md rounded-3xl border bg-card p-6 text-card-foreground shadow-xs sm:p-10"
+        class="w-full max-w-lg rounded-[calc(var(--radius)*2.5)] bg-muted p-6 sm:p-10"
     >
         <header class="mb-8 grid gap-1.5">
-            <Heading as="h1" class="mb-0 text-2xl">{title}</Heading>
+            <Heading as="h1" class="mb-0 text-3xl">{title}</Heading>
             {#if description}
-                <p class="text-sm text-pretty text-muted-foreground">
+                <p class="text-pretty text-muted-foreground">
                     {description}
                 </p>
             {/if}
@@ -126,7 +126,7 @@
                         href={provider.href}
                         class={buttonVariants({
                             variant: 'outline',
-                            class: 'w-full',
+                            class: 'w-full bg-background',
                         })}
                     >
                         {@render providerIcon?.(provider)}
@@ -135,7 +135,7 @@
                 {/each}
             </div>
             <p
-                class="my-6 flex items-center gap-3 text-xs text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border"
+                class="my-6 flex items-center gap-3 text-muted-foreground before:h-px before:flex-1 before:bg-foreground/15 after:h-px after:flex-1 after:bg-foreground/15"
             >
                 {dividerLabel}
             </p>
@@ -146,7 +146,9 @@
                 data-invalid={errors.name ? true : undefined}
                 class="gap-2"
             >
-                <Field.Label for="{uid}-name">{nameLabel}</Field.Label>
+                <Field.Label for="{uid}-name">
+                    {nameLabel}
+                </Field.Label>
                 <Input
                     id="{uid}-name"
                     name="name"
@@ -157,7 +159,7 @@
                     aria-describedby={errors.name
                         ? `${uid}-name-error`
                         : undefined}
-                    class="h-10"
+                    class="rounded-[calc(var(--radius)*1.25)] bg-background dark:bg-background"
                 />
                 {@render fieldError('name')}
             </Field.Field>
@@ -165,7 +167,9 @@
                 data-invalid={errors.email ? true : undefined}
                 class="gap-2"
             >
-                <Field.Label for="{uid}-email">{emailLabel}</Field.Label>
+                <Field.Label for="{uid}-email">
+                    {emailLabel}
+                </Field.Label>
                 <Input
                     id="{uid}-email"
                     type="email"
@@ -177,7 +181,7 @@
                     aria-describedby={errors.email
                         ? `${uid}-email-error`
                         : undefined}
-                    class="h-10"
+                    class="rounded-[calc(var(--radius)*1.25)] bg-background dark:bg-background"
                 />
                 {@render fieldError('email')}
             </Field.Field>
@@ -185,7 +189,9 @@
                 data-invalid={errors.password ? true : undefined}
                 class="gap-3"
             >
-                <Field.Label for="{uid}-password">{passwordLabel}</Field.Label>
+                <Field.Label for="{uid}-password">
+                    {passwordLabel}
+                </Field.Label>
                 <PasswordInput
                     id="{uid}-password"
                     name="password"
@@ -197,7 +203,7 @@
                     aria-describedby="{uid}-strength{errors.password
                         ? ` ${uid}-password-error`
                         : ''}"
-                    class="[&_input]:h-10"
+                    class="[&_input]:rounded-[calc(var(--radius)*1.25)] [&_input]:bg-background dark:[&_input]:bg-background"
                 />
                 <PasswordStrength
                     id="{uid}-strength"
@@ -213,7 +219,7 @@
                 class="gap-2"
             >
                 {#if terms}
-                    <label class="flex items-start gap-2 text-sm">
+                    <label class="flex items-start gap-2.5">
                         <Checkbox
                             name="terms"
                             value="1"
@@ -222,7 +228,6 @@
                             aria-describedby={errors.terms
                                 ? `${uid}-terms-error`
                                 : undefined}
-                            class="mt-0.5"
                         />
                         <span>
                             {termsText}
@@ -237,18 +242,13 @@
                 {/if}
                 {@render fieldError('terms')}
             </Field.Field>
-            <Button
-                type="submit"
-                size="lg"
-                disabled={processing}
-                class="w-full"
-            >
+            <Button type="submit" disabled={processing} class="w-full">
                 {submitLabel}
             </Button>
         </form>
 
         {#if footerLink}
-            <p class="mt-8 text-sm text-muted-foreground">
+            <p class="mt-8 text-muted-foreground">
                 {footerText}
                 <a
                     href={footerLink.href}

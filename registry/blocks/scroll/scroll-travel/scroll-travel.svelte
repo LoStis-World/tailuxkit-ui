@@ -87,20 +87,17 @@
     {...restProps}
     class={cn('bg-background', className)}
 >
-    <div class="mx-auto max-w-3xl px-6 pt-16 text-center sm:pt-24">
+    <div class="mx-auto max-w-3xl px-4 pt-20 text-center sm:px-6 sm:pt-28">
         {#if eyebrow}
-            <p class="mb-3 text-sm font-medium text-muted-foreground">
+            <p class="mb-4 text-sm font-medium text-primary">
                 {eyebrow}
             </p>
         {/if}
-        <Heading
-            as="h2"
-            class="mb-0 text-[clamp(2.25rem,1.4rem+3.6vw,4.5rem)]/[1.05] text-balance"
-        >
+        <Heading display as="h2" class="mb-0 text-balance">
             {title}
         </Heading>
         {#if description}
-            <p class="mt-5 text-lg text-pretty text-muted-foreground">
+            <p class="mt-5 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -113,11 +110,11 @@
         class="view-progress group/travel mx-auto grid max-w-6xl px-6 [--angle:0deg] [--view-progress-range:contain_0%_contain_100%] motion-safe:data-scripted:[--angle:calc(var(--view-progress)*var(--legs)*180deg)] motion-safe:supports-[animation-timeline:view()]:[--angle:calc(var(--view-progress)*var(--legs)*180deg)]"
     >
         <div
-            class="pointer-events-none sticky top-0 z-10 grid h-[44svh] place-items-center self-start bg-background [grid-area:1/1] md:h-svh md:bg-transparent"
+            class="pointer-events-none sticky top-0 z-10 grid h-[44svh] place-items-center self-start bg-background col-start-1 row-start-1 md:h-svh md:bg-transparent"
         >
             <div
                 data-tlxk="scroll-travel-media"
-                class="relative h-[34svh] w-3/5 [translate:calc(cos(var(--angle))*30%)] [rotate:calc(sin(var(--angle))*7deg)] [scale:calc(1-0.18*sin(var(--angle))*sin(var(--angle)))] overflow-clip rounded-3xl bg-muted shadow-xl md:h-[min(66svh,38rem)] md:w-[42%] md:[translate:calc(cos(var(--angle))*66%)]"
+                class="relative h-[34svh] w-3/5 translate-x-[calc(cos(var(--angle))*30%)] rotate-[calc(sin(var(--angle))*7deg)] scale-[calc(1-0.18*sin(var(--angle))*sin(var(--angle)))] overflow-clip rounded-[calc(var(--radius)*2.5)] bg-muted shadow-xl md:h-[min(66svh,38rem)] md:w-[42%] md:translate-x-[calc(cos(var(--angle))*66%)]"
             >
                 {#if media}
                     {@render media()}
@@ -164,7 +161,7 @@
         </div>
 
         <ol
-            class="flex flex-col gap-[24svh] pt-[44svh] [grid-area:1/1] md:gap-[30svh] md:pt-0"
+            class="flex flex-col gap-[24svh] pt-[44svh] col-start-1 row-start-1 md:gap-[30svh] md:pt-0"
         >
             {#each stops as stop, i (i)}
                 <li
@@ -177,16 +174,11 @@
                             {stop.eyebrow}
                         </p>
                     {/if}
-                    <Heading
-                        as="h3"
-                        class="mb-0 text-[clamp(1.75rem,1.2rem+2.2vw,3rem)]/[1.1] text-balance"
-                    >
+                    <Heading as="h3" class="mb-0 text-balance">
                         {stop.title}
                     </Heading>
                     {#if stop.description}
-                        <p
-                            class="mt-4 text-lg text-pretty text-muted-foreground"
-                        >
+                        <p class="mt-4 text-pretty text-muted-foreground">
                             {stop.description}
                         </p>
                     {/if}

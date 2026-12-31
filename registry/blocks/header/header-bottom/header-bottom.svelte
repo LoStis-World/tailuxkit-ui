@@ -76,7 +76,7 @@
     >
         <a
             href="/"
-            class="rounded-md text-lg font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            class="rounded-md font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
             {#if brand}
                 {@render brand()}
@@ -99,20 +99,24 @@
                         <a
                             href={link.href}
                             aria-current={link.current ? 'page' : undefined}
-                            class="flex flex-col items-center gap-1 rounded-md py-2.5 text-[0.6875rem] font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-[current=page]:text-[var(--primary-text,var(--primary))] md:flex-row md:py-1 md:text-sm"
+                            class="group/tab flex flex-col items-center gap-1 rounded-md py-2 text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-[current=page]:text-[var(--primary-text,var(--primary))] md:flex-row md:py-1 md:text-sm"
                         >
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                                class="size-6 md:hidden"
+                            <span
+                                class="grid h-8 w-14 place-items-center rounded-full transition-colors group-hover/tab:bg-foreground/5 group-aria-[current=page]/tab:bg-[color-mix(in_oklab,var(--primary-text,var(--primary))_14%,transparent)] md:hidden"
                             >
-                                <path d={icons[link.icon]} />
-                            </svg>
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                    class="size-5.5"
+                                >
+                                    <path d={icons[link.icon]} />
+                                </svg>
+                            </span>
                             {link.label}
                         </a>
                     </li>

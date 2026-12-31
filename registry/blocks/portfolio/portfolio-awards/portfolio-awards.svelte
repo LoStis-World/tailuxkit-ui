@@ -60,7 +60,7 @@
             },
             {
                 client: 'Pinecast',
-                award: 'Honourable mention',
+                award: 'Honorable mention',
                 project: 'Pinecast listening app',
                 year: '2025',
                 href: '#',
@@ -90,39 +90,35 @@
     {...restProps}
     class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="mb-12 grid gap-4 md:grid-cols-2 md:items-end">
-        <div>
-            {#if eyebrow}
-                <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
-            {/if}
-            <Heading as="h2" class="mb-0">{title}</Heading>
-        </div>
+    <div class="max-w-2xl">
+        {#if eyebrow}
+            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+        {/if}
+        <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="text-lg text-pretty text-muted-foreground md:text-right">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
 
-    <table class="w-full border-collapse text-left">
+    <table class="mt-12 w-full border-collapse text-left sm:mt-16">
         <caption class="sr-only">{caption}</caption>
         <thead>
-            <tr
-                class="border-b text-xs font-medium tracking-wide text-muted-foreground uppercase"
-            >
+            <tr class="border-b text-muted-foreground">
                 <th
                     scope="col"
-                    class="hidden py-3 pr-4 font-medium sm:table-cell"
+                    class="hidden py-3 pr-4 font-normal sm:table-cell"
                 >
                     {labels.client}
                 </th>
-                <th scope="col" class="py-3 pr-4 font-medium">
+                <th scope="col" class="py-3 pr-4 font-normal">
                     {labels.award}
                 </th>
-                <th scope="col" class="py-3 pr-4 font-medium">
+                <th scope="col" class="py-3 pr-4 font-normal">
                     {labels.project}
                 </th>
-                <th scope="col" class="py-3 text-right font-medium">
+                <th scope="col" class="py-3 text-right font-normal">
                     {labels.year}
                 </th>
             </tr>
@@ -131,21 +127,25 @@
             {#each items as item (item.project)}
                 <tr
                     data-tlxk="portfolio-awards-row"
-                    class="group/row relative border-b bg-[linear-gradient(var(--primary),var(--primary))] bg-size-[0%_100%] bg-no-repeat transition-[background-size,color] duration-500 ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] hover:bg-size-[100%_100%] hover:text-primary-foreground has-focus-visible:bg-size-[100%_100%] has-focus-visible:text-primary-foreground motion-reduce:transition-none"
+                    class="group/row relative border-b bg-[linear-gradient(var(--primary),var(--primary))] bg-size-[0%_100%] bg-no-repeat hover:bg-size-[100%_100%] has-focus-visible:bg-size-[100%_100%] motion-safe:transition-[background-size] motion-safe:duration-[calc(700ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
                 >
                     <td
-                        class="hidden py-6 pr-4 pl-0 font-heading text-lg font-semibold tracking-tight sm:table-cell sm:w-1/4"
+                        class="group-hover/row:text-primary-foreground group-has-focus-visible/row:text-primary-foreground motion-safe:transition-[color] motion-safe:duration-[calc(120ms*var(--motion-tempo,1))] motion-safe:delay-[calc(200ms*var(--motion-tempo,1))] motion-safe:group-hover/row:delay-[calc(0ms*var(--motion-tempo,1))] motion-safe:group-has-focus-visible/row:delay-[calc(0ms*var(--motion-tempo,1))] hidden py-6 pr-4 pl-0 font-medium sm:table-cell sm:w-1/4"
                     >
                         <span
-                            class="inline-block transition-transform duration-500 group-hover/row:translate-x-4 group-has-focus-visible/row:translate-x-4 motion-reduce:transition-none"
+                            class="inline-block group-hover/row:translate-x-4 group-has-focus-visible/row:translate-x-4 motion-safe:transition-[translate] motion-safe:duration-[calc(700ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
                         >
                             {item.client}
                         </span>
                     </td>
-                    <td class="py-6 pr-4 text-sm sm:w-1/4 sm:text-base">
+                    <td
+                        class="group-hover/row:text-primary-foreground group-has-focus-visible/row:text-primary-foreground motion-safe:transition-[color] motion-safe:duration-[calc(120ms*var(--motion-tempo,1))] motion-safe:delay-[calc(60ms*var(--motion-tempo,1))] motion-safe:group-hover/row:delay-[calc(10ms*var(--motion-tempo,1))] motion-safe:group-has-focus-visible/row:delay-[calc(10ms*var(--motion-tempo,1))] py-6 pr-4 sm:w-1/4"
+                    >
                         {item.award}
                     </td>
-                    <td class="py-6 pr-4 text-sm sm:text-base">
+                    <td
+                        class="group-hover/row:text-primary-foreground group-has-focus-visible/row:text-primary-foreground motion-safe:transition-[color] motion-safe:duration-[calc(120ms*var(--motion-tempo,1))] motion-safe:delay-[calc(0ms*var(--motion-tempo,1))] motion-safe:group-hover/row:delay-[calc(50ms*var(--motion-tempo,1))] motion-safe:group-has-focus-visible/row:delay-[calc(50ms*var(--motion-tempo,1))] py-6 pr-4"
+                    >
                         {#if item.href}
                             <a
                                 href={item.href}
@@ -156,13 +156,15 @@
                         {:else}
                             <span class="font-medium">{item.project}</span>
                         {/if}
-                        <span class="mt-0.5 block text-xs opacity-70 sm:hidden">
+                        <span class="mt-0.5 block text-sm sm:hidden">
                             {item.client}
                         </span>
                     </td>
-                    <td class="py-6 text-right text-sm tabular-nums">
+                    <td
+                        class="group-hover/row:text-primary-foreground group-has-focus-visible/row:text-primary-foreground motion-safe:transition-[color] motion-safe:duration-[calc(120ms*var(--motion-tempo,1))] motion-safe:delay-[calc(0ms*var(--motion-tempo,1))] motion-safe:group-hover/row:delay-[calc(220ms*var(--motion-tempo,1))] motion-safe:group-has-focus-visible/row:delay-[calc(220ms*var(--motion-tempo,1))] py-6 text-right tabular-nums"
+                    >
                         <span
-                            class="inline-block transition-transform duration-500 group-hover/row:-translate-x-4 group-has-focus-visible/row:-translate-x-4 motion-reduce:transition-none"
+                            class="inline-block group-hover/row:-translate-x-4 group-has-focus-visible/row:-translate-x-4 motion-safe:transition-[translate] motion-safe:duration-[calc(700ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
                         >
                             {item.year}
                         </span>

@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -15,12 +16,14 @@
         secondary?: HeroInvertLink | null;
         size?: number;
         actions?: Snippet;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
     import { InteractiveCursor } from '@/components/interactive-cursor';
 
@@ -35,6 +38,7 @@
         secondary = { label: 'Order a specimen', href: '#' },
         size = 200,
         actions,
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroInvertProps = $props();
@@ -64,7 +68,7 @@
         class="mt-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"
     >
         {#if description}
-            <p class="max-w-md text-lg text-pretty text-muted-foreground">
+            <p class="max-w-md text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -72,9 +76,11 @@
             {#if actions}
                 {@render actions()}
             {:else}
-                <Button href={primary.href} size="lg">{primary.label}</Button>
+                <ActionButton size="lg" href={primary.href} {effect}>
+                    {primary.label}
+                </ActionButton>
                 {#if secondary}
-                    <Button href={secondary.href} size="lg" variant="outline">
+                    <Button size="lg" href={secondary.href} variant="outline">
                         {secondary.label}
                     </Button>
                 {/if}
@@ -85,8 +91,9 @@
     <InteractiveCursor
         area={uid}
         defaultSize={20}
-        duration={350}
-        easing="cubic-bezier(0.16, 1, 0.3, 1)"
+        duration={500}
+        easing="cubic-bezier(0.3, 0.3, 0.3, 1)"
+        sizeDuration={800}
         scaleOnActive={[{ element: 'title', scaleMultiplier: size / 20 }]}
         class="rounded-full bg-white mix-blend-difference"
     />

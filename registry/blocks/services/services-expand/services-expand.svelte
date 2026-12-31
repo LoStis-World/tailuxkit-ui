@@ -57,10 +57,10 @@
     }: ServicesExpandProps = $props();
 
     const tints = [
-        'bg-foreground/10',
-        'bg-foreground/16',
-        'bg-foreground/7',
-        'bg-foreground/13',
+        'bg-foreground/12',
+        'bg-foreground/18',
+        'bg-foreground/9',
+        'bg-foreground/15',
     ];
 </script>
 
@@ -78,13 +78,13 @@
     </div>
     <ul
         role="list"
-        class="group/list flex flex-col gap-3 lg:h-[30rem] lg:flex-row"
+        class="group/list flex flex-col gap-3 lg:h-[34rem] lg:flex-row"
     >
         {#each items as item, i (item.title)}
             <li
                 data-tlxk="services-expand-item"
                 class={cn(
-                    'group/item relative isolate flex min-h-64 min-w-0 flex-col justify-end overflow-clip rounded-[calc(var(--radius)*2.5)] p-6 transition-[flex-grow] duration-500 ease-out has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring motion-reduce:transition-none lg:flex-1 lg:hover:grow-[3] lg:has-focus-visible:grow-[3]',
+                    'group/item relative isolate flex min-h-64 min-w-0 flex-col justify-end overflow-clip rounded-[calc(var(--radius)*2.5)] p-6 transition-[flex-grow] duration-[calc(700ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring motion-reduce:transition-none lg:flex-1 lg:hover:grow-[3] lg:has-focus-visible:grow-[3]',
                     i === 0 &&
                         'lg:group-not-has-[li:hover]/list:group-not-has-[:focus-visible]/list:grow-[3]',
                     tints[i % tints.length],
@@ -106,15 +106,9 @@
                         item.image && 'text-white',
                     )}
                 >
-                    <span
-                        aria-hidden="true"
-                        class="tabular-nums text-xs opacity-70"
-                    >
-                        {String(i + 1).padStart(2, '0')}
-                    </span>
                     <Heading
                         as="h3"
-                        class="mt-2 mb-0 truncate text-2xl font-semibold tracking-tight text-current"
+                        class="mb-0 truncate text-2xl text-current"
                     >
                         <a
                             href={item.href}
@@ -123,15 +117,23 @@
                             {item.title}
                         </a>
                     </Heading>
-                    <p
+                    <div
                         class={cn(
-                            'mt-2 text-pretty opacity-80 transition-opacity duration-150 motion-reduce:transition-none lg:opacity-0 lg:group-hover/item:opacity-80 lg:group-hover/item:delay-150 lg:group-hover/item:duration-300 lg:group-has-focus-visible/item:opacity-80 lg:group-has-focus-visible/item:delay-150 lg:group-has-focus-visible/item:duration-300',
+                            'grid grid-rows-[1fr] transition-[grid-template-rows] duration-[calc(700ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none lg:grid-rows-[0fr] lg:group-hover/item:grid-rows-[1fr] lg:group-has-focus-visible/item:grid-rows-[1fr]',
                             i === 0 &&
-                                'lg:group-not-has-[li:hover]/list:group-not-has-[:focus-visible]/list:opacity-80 lg:group-not-has-[li:hover]/list:group-not-has-[:focus-visible]/list:delay-150 lg:group-not-has-[li:hover]/list:group-not-has-[:focus-visible]/list:duration-300',
+                                'lg:group-not-has-[li:hover]/list:group-not-has-[:focus-visible]/list:grid-rows-[1fr]',
                         )}
                     >
-                        {item.description}
-                    </p>
+                        <p
+                            class={cn(
+                                'min-h-0 overflow-clip text-pretty transition-opacity duration-150 before:block before:h-2 motion-reduce:transition-none lg:opacity-0 lg:group-hover/item:opacity-100 lg:group-hover/item:delay-150 lg:group-hover/item:duration-400 lg:group-has-focus-visible/item:opacity-100 lg:group-has-focus-visible/item:delay-150 lg:group-has-focus-visible/item:duration-400',
+                                i === 0 &&
+                                    'lg:group-not-has-[li:hover]/list:group-not-has-[:focus-visible]/list:opacity-100 lg:group-not-has-[li:hover]/list:group-not-has-[:focus-visible]/list:delay-150 lg:group-not-has-[li:hover]/list:group-not-has-[:focus-visible]/list:duration-400',
+                            )}
+                        >
+                            {item.description}
+                        </p>
+                    </div>
                 </div>
             </li>
         {/each}

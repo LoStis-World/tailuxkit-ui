@@ -49,6 +49,15 @@ the docs. Your project needs Svelte 5.56 or newer. The
 [installation guide](https://tailuxkit.com/docs/installation) covers the setup,
 and Astro has [its own guide](https://tailuxkit.com/docs/astro).
 
+## Updates
+
+The code in your project is yours and does not change on its own. The
+[releases](https://github.com/LoStis-World/tailuxkit-ui/releases) list what is
+new, updated or removed. For a message with each release, choose Watch, Custom
+and Releases at the top of this page. The docs explain
+[how to update an item](https://tailuxkit.com/docs/installation#updating)
+without losing your own changes.
+
 ## One class changes the look
 
 <a href="https://tailuxkit.com/docs/styles/kits">

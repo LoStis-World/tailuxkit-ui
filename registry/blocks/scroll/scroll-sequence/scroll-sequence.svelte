@@ -52,7 +52,11 @@
         ...restProps
     }: ScrollSequenceProps<T> = $props();
 
-    const tints = ['bg-foreground/10', 'bg-foreground/16', 'bg-foreground/7'];
+    const tints = [
+        'bg-[color-mix(in_oklab,var(--foreground)_10%,var(--background))]',
+        'bg-[color-mix(in_oklab,var(--foreground)_18%,var(--background))]',
+        'bg-[color-mix(in_oklab,var(--foreground)_6%,var(--background))]',
+    ];
 
     function scrollFallback(node: HTMLElement) {
         if (CSS.supports('animation-timeline', 'view()')) {
@@ -82,7 +86,7 @@
     style:--n={steps.length}
     {...restProps}
     class={cn(
-        'view-progress relative motion-safe:h-[calc(100vh+var(--n)*70vh)] [--view-progress-range:contain_0%_contain_100%]',
+        'view-track relative motion-safe:h-[calc(100vh+var(--n)*70vh)]',
         className,
     )}
 >
@@ -96,33 +100,36 @@
             {#each steps as step, i (step.title)}
                 <li
                     style:--i={i}
-                    class="grid items-center gap-8 md:grid-cols-[1fr_1.2fr] md:gap-16 motion-safe:[grid-area:1/1] motion-safe:[opacity:clamp(0,min(calc((var(--view-progress)*(var(--n)_-_1)_-_var(--i)_+_0.75)*2),calc((var(--i)_+_0.75_-_var(--view-progress)*(var(--n)_-_1))*2)),1)]"
+                    class="group grid items-center gap-8 motion-safe:max-md:gap-2 md:grid-cols-[1fr_1.2fr] md:gap-16 motion-safe:col-start-1 motion-safe:row-start-1"
                 >
                     <div
-                        class="motion-safe:[opacity:clamp(0,min(calc((var(--view-progress)*(var(--n)_-_1)_-_var(--i)_+_0.5)*5),calc((var(--i)_+_0.5_-_var(--view-progress)*(var(--n)_-_1))*5)),1)]"
+                        class="motion-safe:self-stretch motion-safe:overflow-clip motion-safe:mask-[linear-gradient(transparent,#000_1.5rem,#000_calc(100%-1.5rem),transparent)]"
                     >
-                        <p
-                            class="mb-3 font-heading text-sm font-semibold text-muted-foreground tabular-nums"
+                        <div
+                            class="h-full group-not-last:view-steps [--move-to:0_-100%] [--view-ease:ease-in-out] [--view-from:calc((var(--i)+0.2)/max(1,var(--n)-1))] [--view-steps:view-move] [--view-to:calc((var(--i)+0.8)/max(1,var(--n)-1))]"
                         >
-                            {String(i + 1).padStart(2, '0')} / {String(
-                                steps.length,
-                            ).padStart(2, '0')}
-                        </p>
-                        <Heading
-                            as="h2"
-                            class="mb-0 text-[clamp(2rem,1.2rem+3vw,3.5rem)]/[1.05]"
-                        >
-                            {step.title}
-                        </Heading>
-                        <p
-                            class="mt-4 max-w-md text-lg text-pretty text-muted-foreground"
-                        >
-                            {step.description}
-                        </p>
+                            <div
+                                class="flex h-full flex-col justify-center motion-safe:max-md:py-6 group-not-first:view-steps [--move-from:0_100%] [--move-to:0_0] [--view-from:calc((var(--i)-0.8)/max(1,var(--n)-1))] [--view-to:calc((var(--i)-0.2)/max(1,var(--n)-1))]"
+                            >
+                                <p
+                                    class="mb-3 font-medium text-muted-foreground tabular-nums"
+                                >
+                                    {i + 1} / {steps.length}
+                                </p>
+                                <Heading as="h2" class="mb-0">
+                                    {step.title}
+                                </Heading>
+                                <p
+                                    class="mt-4 min-h-[2lh] max-w-md text-pretty text-muted-foreground"
+                                >
+                                    {step.description}
+                                </p>
+                            </div>
+                        </div>
                     </div>
                     {#if media}
                         <div
-                            class="aspect-4/3 w-full overflow-clip rounded-[calc(var(--radius)*2)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                            class="min-h-0 aspect-4/3 w-full overflow-clip rounded-[calc(var(--radius)*2.5)] bg-background group-not-first:view-steps [--clip-from:inset(100%_0_0)] [--clip-to:inset(0)] [--view-ease:ease-in-out] [--view-from:calc((var(--i)-0.8)/max(1,var(--n)-1))] [--view-steps:view-clip] [--view-to:calc((var(--i)-0.2)/max(1,var(--n)-1))] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                         >
                             {@render media(step, i)}
                         </div>
@@ -131,13 +138,13 @@
                             src={step.image}
                             alt={step.alt ?? ''}
                             loading="lazy"
-                            class="aspect-4/3 w-full rounded-[calc(var(--radius)*2)] object-cover"
+                            class="aspect-4/3 w-full rounded-[calc(var(--radius)*2.5)] object-cover group-not-first:view-steps [--clip-from:inset(100%_0_0)] [--clip-to:inset(0)] [--view-ease:ease-in-out] [--view-from:calc((var(--i)-0.8)/max(1,var(--n)-1))] [--view-steps:view-clip] [--view-to:calc((var(--i)-0.2)/max(1,var(--n)-1))]"
                         />
                     {:else}
                         <div
                             aria-hidden="true"
                             class={cn(
-                                'aspect-4/3 w-full rounded-[calc(var(--radius)*2)]',
+                                'aspect-4/3 w-full rounded-[calc(var(--radius)*2.5)] group-not-first:view-steps [--clip-from:inset(100%_0_0)] [--clip-to:inset(0)] [--view-ease:ease-in-out] [--view-from:calc((var(--i)-0.8)/max(1,var(--n)-1))] [--view-steps:view-clip] [--view-to:calc((var(--i)-0.2)/max(1,var(--n)-1))]',
                                 tints[i % tints.length],
                             )}
                         ></div>

@@ -30,13 +30,13 @@
 
     let {
         ref = $bindable(null),
-        eyebrow = 'Spring programme',
+        eyebrow = 'Spring program',
         title = 'Seven rooms, seven painters',
         description = 'Every room belongs to one artist for three months. Walk past them here first.',
         slides = [
             { title: 'Salt and slate', detail: 'Room 1, Ida Moen' },
             { title: 'The long table', detail: 'Room 2, Jonas Weir' },
-            { title: 'Harbour, 5 am', detail: 'Room 3, Lena Aas' },
+            { title: 'Harbor, 5 am', detail: 'Room 3, Lena Aas' },
             { title: 'Rooms without doors', detail: 'Room 4, Tom Rask' },
             { title: 'Nine kinds of white', detail: 'Room 5, Mira Holt' },
             { title: 'Letters to a lighthouse', detail: 'Room 6, Per Lunde' },
@@ -55,7 +55,7 @@
     bind:this={ref}
     data-tlxk="gallery-arc"
     {...restProps}
-    class={cn('overflow-x-clip py-16 sm:py-24', className)}
+    class={cn('overflow-x-clip py-20 sm:py-28', className)}
 >
     <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
         {#if eyebrow}
@@ -63,7 +63,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -86,11 +86,11 @@
                 >
                     <figure
                         data-tlxk="gallery-arc-slide"
-                        class="relative [transform:translateX(calc(var(--half)/var(--turn)*sin(var(--arc)*1rad)-var(--half)/var(--turn)*var(--arc)))_translateZ(calc(var(--half)/var(--turn)*(1-cos(var(--arc)*1rad))))_rotateY(calc(var(--arc)*-1rad))]"
+                        class="relative translate-x-[calc(var(--half)/var(--turn)*sin(var(--arc)*1rad)-var(--half)/var(--turn)*var(--arc))] translate-z-[calc(var(--half)/var(--turn)*(1-cos(var(--arc)*1rad)))] translate-3d rotate-y-[calc(var(--arc)*-1rad)]"
                     >
                         <div
                             style:--shade="{shades[i % shades.length]}%"
-                            class="aspect-3/4 overflow-hidden rounded-2xl bg-[color-mix(in_oklab,var(--foreground)_var(--shade),var(--background))]"
+                            class="min-h-0 aspect-3/4 overflow-hidden rounded-[calc(var(--radius)*2)] bg-[color-mix(in_oklab,var(--foreground)_var(--shade),var(--background))]"
                         >
                             {#if slide}
                                 {@render slide(entry, i)}
@@ -107,7 +107,7 @@
                         <figcaption
                             class="absolute inset-x-0 top-full pt-5 text-center group-data-[carousel-side=next]/slide:opacity-0 group-data-[carousel-side=prev]/slide:opacity-0 motion-safe:transition-opacity motion-safe:duration-300"
                         >
-                            <span class="block font-medium">
+                            <span class="block leading-snug font-medium">
                                 {#if entry.href}
                                     <a
                                         href={entry.href}
@@ -121,7 +121,7 @@
                             </span>
                             {#if entry.detail}
                                 <span
-                                    class="block text-sm text-muted-foreground"
+                                    class="mt-0.5 block text-muted-foreground"
                                 >
                                     {entry.detail}
                                 </span>
@@ -132,9 +132,9 @@
             {/each}
         </Carousel.Content>
         <div class="flex items-center justify-center gap-5">
-            <Carousel.Previous class="static translate-none" />
+            <Carousel.Previous class="static size-11 translate-none" />
             <Carousel.Dots />
-            <Carousel.Next class="static translate-none" />
+            <Carousel.Next class="static size-11 translate-none" />
         </div>
     </Carousel.Root>
 </section>

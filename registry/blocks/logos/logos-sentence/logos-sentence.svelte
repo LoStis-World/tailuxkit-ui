@@ -19,7 +19,7 @@
 
     let {
         ref = $bindable(null),
-        before = 'Our chairs stand in the canteens of',
+        before = 'The week is already planned at',
         items = [
             { name: 'Halden' },
             { name: 'Quillsby' },
@@ -29,7 +29,7 @@
             { name: 'Marlow' },
         ],
         joiner = 'and',
-        after = 'and in our own kitchen.',
+        after = 'and in our own office.',
         class: className,
         ...restProps
     }: LogosSentenceProps = $props();
@@ -50,7 +50,7 @@
                 this={item.href ? 'a' : 'span'}
                 href={item.href}
                 data-tlxk="logos-sentence-name"
-                class="text-foreground decoration-[0.06em] underline-offset-[0.12em] outline-none [a&]:hover:underline [a&]:focus-visible:underline"
+                class="bg-linear-to-r from-current to-current bg-[size:0%_0.05em] bg-[position:0_94%] bg-no-repeat text-foreground transition-[background-size] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none motion-reduce:transition-none [a&]:hover:bg-[size:100%_0.05em] [a&]:focus-visible:bg-[size:100%_0.05em]"
             >
                 {item.name}
             </svelte:element>{i < items.length - 2 ? ', ' : ' '}

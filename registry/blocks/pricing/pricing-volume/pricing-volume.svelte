@@ -1,6 +1,9 @@
 <script lang="ts" module>
     import type { HTMLAttributes } from 'svelte/elements';
-    import type { ActionLink } from '@/components/action-button';
+    import type {
+        ActionButtonEffect,
+        ActionLink,
+    } from '@/components/action-button';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type PricingVolumeBand = {
@@ -20,6 +23,7 @@
         bands?: PricingVolumeBand[];
         footnote?: string;
         link?: ActionLink | null;
+        effect?: ActionButtonEffect;
     };
 </script>
 
@@ -43,6 +47,7 @@
         ],
         footnote = 'Prices include VAT and delivery within the EU.',
         link = { label: 'Get a quote for your office', href: '#' },
+        effect = 'none',
         class: className,
         ...restProps
     }: PricingVolumeProps = $props();
@@ -63,19 +68,20 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
         {#if link}
             <ActionButton
+                size="lg"
                 href={link.href}
                 variant={link.variant}
-                effect={link.effect ?? 'none'}
+                effect={link.effect ?? effect}
                 class={cn(
-                    'mt-8 h-10 rounded-full px-5 font-semibold',
+                    'mt-8 rounded-full font-semibold',
                     !link.variant &&
-                        'bg-foreground text-background hover:bg-foreground/85',
+                        'bg-foreground text-background [--action-fill:color-mix(in_oklab,var(--foreground)_70%,var(--background))] hover:bg-foreground/85',
                 )}
             >
                 {link.label}
@@ -83,56 +89,50 @@
         {/if}
     </div>
     <div>
-        <table class="w-full text-start">
+        <table class="w-full border-separate border-spacing-y-1 text-start">
             <thead>
-                <tr class="border-b text-sm text-muted-foreground">
-                    <th scope="col" class="py-3 text-start font-medium">
+                <tr class="text-muted-foreground">
+                    <th
+                        scope="col"
+                        class="px-5 pb-2 text-start font-medium sm:px-7"
+                    >
                         {rangeLabel}
                     </th>
-                    <th scope="col" class="py-3 text-end font-medium">
+                    <th
+                        scope="col"
+                        class="px-5 pb-2 text-end font-medium sm:px-7"
+                    >
                         {priceLabel}
                     </th>
                 </tr>
             </thead>
             <tbody>
                 {#each bands as band, i (band.range)}
-                    <tr data-tlxk="pricing-volume-band" class="border-b">
-                        <th
-                            scope="row"
-                            class="py-5 text-start text-lg font-medium"
-                        >
-                            <span class="flex items-center gap-3">
-                                <span
-                                    aria-hidden="true"
-                                    class="flex items-end gap-0.5"
-                                >
-                                    {#each { length: bands.length } as _, bar (bar)}
-                                        <span
-                                            style:height="{(bar + 1) * 4}px"
-                                            class={cn(
-                                                'w-1 rounded-full',
-                                                bar <= i
-                                                    ? 'bg-primary'
-                                                    : 'bg-foreground/15',
-                                            )}
-                                        ></span>
-                                    {/each}
-                                </span>
+                    <tr
+                        data-tlxk="pricing-volume-band"
+                        style:--i={i + 1}
+                        style:--bands={bands.length}
+                        class="*:bg-[color-mix(in_oklab,var(--primary)_calc(var(--i)/var(--bands)*28%),transparent)] *:py-5 *:first:rounded-s-2xl *:last:rounded-e-2xl"
+                    >
+                        <th scope="row" class="ps-5 text-start sm:ps-7">
+                            <span class="block font-medium">
                                 {band.range}
                             </span>
                         </th>
-                        <td class="py-5 text-end">
-                            {#if band.saving}
-                                <span
-                                    class="me-3 rounded-full bg-primary/12 px-2 py-0.5 text-xs font-semibold text-[var(--primary-text,var(--primary))]"
-                                >
-                                    {band.saving}
-                                </span>
-                            {/if}
+                        <td class="pe-5 text-end sm:pe-7">
                             <span
-                                class="font-heading text-3xl font-semibold tracking-tight tabular-nums"
+                                class="flex flex-wrap items-baseline justify-end gap-x-4"
                             >
-                                {band.price}
+                                {#if band.saving}
+                                    <span class="font-medium">
+                                        {band.saving}
+                                    </span>
+                                {/if}
+                                <span
+                                    class="font-heading text-5xl font-semibold tracking-tight tabular-nums"
+                                >
+                                    {band.price}
+                                </span>
                             </span>
                         </td>
                     </tr>

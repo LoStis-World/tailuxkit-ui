@@ -12,7 +12,7 @@
     };
 
     export const lensReelControl = tv({
-        base: 'absolute z-20 grid size-9 place-items-center rounded-full border bg-background/80 text-foreground shadow-sm backdrop-blur-sm transition-colors hover:bg-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 group-data-[orientation=vertical]/lens-reel:left-1/2 group-data-[orientation=vertical]/lens-reel:-translate-x-1/2 group-data-[orientation=vertical]/lens-reel:[&_svg]:rotate-90 [&_svg]:size-4',
+        base: 'not-supports-[scale:mod(3,2)]:hidden absolute z-20 grid size-9 place-items-center rounded-full border bg-background/80 text-foreground shadow-sm backdrop-blur-sm transition-colors hover:bg-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 group-data-[orientation=vertical]/lens-reel:left-1/2 group-data-[orientation=vertical]/lens-reel:-translate-x-1/2 group-data-[orientation=vertical]/lens-reel:[&_svg]:rotate-90 [&_svg]:size-4',
         variants: {
             side: {
                 prev: 'top-1/2 left-3 -translate-y-1/2 group-data-[orientation=vertical]/lens-reel:top-3 group-data-[orientation=vertical]/lens-reel:translate-y-0',

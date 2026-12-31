@@ -54,7 +54,7 @@
     bind:this={ref}
     data-tlxk="gallery-compare"
     {...restProps}
-    class={cn('mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mx-auto mb-12 max-w-2xl text-center">
         {#if eyebrow}
@@ -62,7 +62,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}

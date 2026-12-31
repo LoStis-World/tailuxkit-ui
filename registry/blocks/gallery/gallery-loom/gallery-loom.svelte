@@ -42,8 +42,8 @@
         description = 'Undyed wool from two farms. Pick a pattern to see it on the loom.',
         items = [
             {
-                title: 'Harbour light',
-                text: 'A diamond in three greys, 130 by 180 cm.',
+                title: 'Harbor light',
+                text: 'A diamond in three grays, 130 by 180 cm.',
                 alt: 'Blanket with nested diamonds',
             },
             {
@@ -77,17 +77,17 @@
                 alt: alt ?? '',
             }))}
             index={Math.min(active, items.length - 1)}
-            class="aspect-square w-full rounded-xl"
+            class="aspect-square w-full rounded-[calc(var(--radius)*2.5)]"
         />
         <div>
             {#if eyebrow}
-                <p class="mb-3 text-sm font-medium text-muted-foreground">
+                <p class="mb-4 text-sm font-medium text-primary">
                     {eyebrow}
                 </p>
             {/if}
             <Heading as="h2" class="mb-0 text-balance">{title}</Heading>
             {#if description}
-                <p class="mt-4 text-lg text-pretty text-muted-foreground">
+                <p class="mt-4 text-pretty text-muted-foreground">
                     {description}
                 </p>
             {/if}
@@ -98,17 +98,17 @@
                             type="button"
                             aria-pressed={i === active}
                             onclick={() => (active = i)}
-                            class="group/pick flex w-full cursor-pointer items-center gap-4 rounded-sm py-4 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 before:size-2.5 before:shrink-0 before:rounded-full before:border before:border-muted-foreground before:transition-colors aria-pressed:before:border-primary aria-pressed:before:bg-primary"
+                            class="group/pick flex w-full cursor-pointer items-center gap-4 rounded-sm py-5 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 before:size-3 before:shrink-0 before:rounded-full before:border before:border-muted-foreground before:transition-colors aria-pressed:before:border-primary aria-pressed:before:bg-primary"
                         >
                             <span>
                                 <span
-                                    class="block font-heading text-lg font-medium text-muted-foreground transition-colors group-hover/pick:text-foreground group-aria-pressed/pick:text-foreground"
+                                    class="block font-heading text-xl/snug font-medium text-muted-foreground transition-colors duration-300 group-hover/pick:text-foreground group-aria-pressed/pick:text-foreground"
                                 >
                                     {item.title}
                                 </span>
                                 {#if item.text}
                                     <span
-                                        class="block text-sm text-pretty text-muted-foreground"
+                                        class="block text-pretty text-muted-foreground"
                                     >
                                         {item.text}
                                     </span>

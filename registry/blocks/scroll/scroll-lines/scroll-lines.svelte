@@ -24,7 +24,7 @@
             'No surprises',
             'on your bill.',
         ],
-        description = 'You pay for the months you use YourProject, and you can stop at the end of any of them.',
+        description = 'You pay for the months you use Crewline, and you can stop at the end of any of them.',
         class: className,
         ...restProps
     }: ScrollLinesProps = $props();
@@ -60,16 +60,13 @@
     {#if eyebrow}
         <p class="mb-8 text-sm font-medium text-primary">{eyebrow}</p>
     {/if}
-    <Heading
-        as="h2"
-        class="mb-0 text-[clamp(2.5rem,1.2rem+5.5vw,6.5rem)]/[1] font-semibold tracking-tight"
-    >
+    <Heading display as="h2" class="mb-0 font-semibold">
         {#each lines as line, i (i)}
             <span
                 class="view-progress block overflow-clip pb-[0.1em] [--view-progress-range:cover_5%_cover_35%]"
             >
                 <span
-                    class="block motion-safe:[translate:0_calc((1_-_var(--view-progress))*110%)]"
+                    class="block motion-safe:translate-y-[calc((1_-_var(--view-progress))*110%)]"
                 >
                     {line}{i < lines.length - 1 ? ' ' : ''}
                 </span>
@@ -77,7 +74,7 @@
         {/each}
     </Heading>
     {#if description}
-        <p class="mt-10 max-w-xl text-lg text-pretty text-muted-foreground">
+        <p class="mt-10 max-w-xl text-pretty text-muted-foreground">
             {description}
         </p>
     {/if}

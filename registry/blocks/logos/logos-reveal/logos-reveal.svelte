@@ -33,14 +33,14 @@
         ref = $bindable(null),
         title = 'What our customers got out of it',
         items = [
-            { name: 'Halden', result: '40% fewer no-shows' },
-            { name: 'Quillsby', result: 'Booked out three weeks ahead' },
+            { name: 'Halden', result: '41% fewer double bookings' },
+            { name: 'Quillsby', result: 'The rota done by Thursday' },
             { name: 'Ostra', result: 'Two hours of admin saved a day' },
-            { name: 'Brightfold', result: 'Deposits on every booking' },
+            { name: 'Brightfold', result: 'Shifts swapped without a call' },
             { name: 'Pinecast', result: 'One calendar for five rooms' },
             { name: 'Marlow', result: 'Moved over in an afternoon' },
             { name: 'Tidewell', result: 'Reminders in four languages' },
-            { name: 'Fernhill', result: 'Waitlist fills every gap' },
+            { name: 'Fernhill', result: 'Every gap filled the same day' },
         ],
         class: className,
         ...restProps
@@ -51,10 +51,10 @@
     bind:this={ref}
     data-tlxk="logos-reveal"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     {#if title}
-        <p class="text-center text-sm font-medium text-muted-foreground">
+        <p class="text-center text-muted-foreground">
             {title}
         </p>
     {/if}
@@ -65,10 +65,10 @@
         {#each items as item, i (item.name)}
             <li
                 data-tlxk="logos-reveal-item"
-                class="group/logo relative grid h-36 overflow-clip bg-background text-muted-foreground"
+                class="group/logo relative grid h-40 overflow-clip sm:h-48 bg-background text-muted-foreground"
             >
                 <span
-                    class="grid place-items-center px-4 transition-[translate,opacity] duration-[calc(500ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] [grid-area:1/1] group-focus-within/logo:-translate-y-6 group-hover/logo:-translate-y-6 motion-reduce:transition-none"
+                    class="grid place-items-center px-4 transition-[translate,opacity] duration-[calc(500ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] col-start-1 row-start-1 group-focus-within/logo:-translate-y-6 group-hover/logo:-translate-y-6 motion-reduce:transition-none"
                 >
                     {#if item.src}
                         <img
@@ -78,7 +78,7 @@
                         />
                     {:else}
                         <span
-                            class="inline-flex items-center gap-2 font-heading text-lg font-semibold tracking-tight text-foreground"
+                            class="inline-flex items-center gap-2 font-heading font-semibold tracking-tight text-foreground"
                         >
                             <svg
                                 aria-hidden="true"
@@ -95,7 +95,7 @@
                     {/if}
                 </span>
                 <span
-                    class="self-end px-4 pb-4 text-center text-sm text-pretty transition-[translate,opacity] duration-[calc(500ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] [grid-area:1/1] group-focus-within/logo:translate-y-0 group-focus-within/logo:opacity-100 group-hover/logo:translate-y-0 group-hover/logo:opacity-100 motion-reduce:transition-none [@media(hover:hover)]:translate-y-3 [@media(hover:hover)]:opacity-0"
+                    class="self-end px-4 pb-4 text-center text-balance sm:pb-8 transition-[translate,opacity] duration-[calc(500ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] col-start-1 row-start-1 group-focus-within/logo:translate-y-0 group-focus-within/logo:opacity-100 group-hover/logo:translate-y-0 group-hover/logo:opacity-100 motion-reduce:transition-none [@media(hover:hover)]:translate-y-3 [@media(hover:hover)]:opacity-0"
                 >
                     {#if item.href}
                         <a

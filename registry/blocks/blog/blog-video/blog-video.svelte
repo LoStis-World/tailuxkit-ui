@@ -109,16 +109,14 @@
     bind:this={ref}
     data-tlxk="blog-video"
     {...restProps}
-    class={cn('mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div
-        class="mb-8 flex items-baseline justify-between gap-6 border-t-2 border-foreground pt-4"
-    >
+    <div class="mb-10 flex items-baseline justify-between gap-6">
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if more}
             <a
                 href={more.href}
-                class="rounded-sm text-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                class="shrink-0 rounded-sm font-medium underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
                 {more.label}
             </a>
@@ -137,7 +135,7 @@
             >
                 <div
                     style:--shade="{shades[index % shades.length]}%"
-                    class="relative aspect-video overflow-hidden rounded-xl bg-[color-mix(in_oklab,var(--foreground)_var(--shade),var(--background))]"
+                    class="relative aspect-video overflow-clip rounded-[calc(var(--radius)*2)] bg-[color-mix(in_oklab,var(--foreground)_var(--shade),var(--background))]"
                 >
                     {#if clip.src}
                         {#key index}
@@ -173,7 +171,7 @@
                         {/if}
                         <span
                             aria-hidden="true"
-                            class="absolute bottom-4 left-4 grid size-16 place-items-center rounded-full bg-foreground text-background motion-safe:transition-[scale] motion-safe:duration-300 motion-safe:group-hover/stage:scale-110"
+                            class="absolute bottom-4 left-4 grid size-16 place-items-center rounded-full bg-foreground text-background motion-safe:transition-[scale] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/stage:scale-110"
                         >
                             {@render play('size-7')}
                         </span>
@@ -222,7 +220,7 @@
                             <span
                                 aria-hidden="true"
                                 style:--shade="{shades[i % shades.length]}%"
-                                class="relative grid aspect-video w-28 shrink-0 place-items-center self-start overflow-hidden rounded-md bg-[color-mix(in_oklab,var(--foreground)_var(--shade),var(--background))]"
+                                class="relative grid aspect-video w-32 shrink-0 place-items-center self-start overflow-clip rounded-[calc(var(--radius)*0.8)] bg-[color-mix(in_oklab,var(--foreground)_var(--shade),var(--background))]"
                             >
                                 {#if entry.poster}
                                     <img
@@ -240,7 +238,7 @@
                             </span>
                             <span class="min-w-0">
                                 <span
-                                    class="block leading-snug font-medium text-pretty underline-offset-4 group-hover/clip:underline"
+                                    class="block leading-snug font-medium text-pretty bg-linear-to-r from-current to-current bg-size-[0_1px] bg-position-[0_100%] bg-no-repeat transition-[background-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/clip:bg-size-[100%_1px] motion-reduce:transition-none"
                                 >
                                     {entry.title}
                                 </span>

@@ -55,7 +55,7 @@
     const uid = $props.id();
     const pad = (n: number) => String(n).padStart(2, '0');
     const arrow =
-        'grid size-10 place-items-center rounded-full border transition-colors';
+        'grid size-12 place-items-center rounded-full bg-muted transition-colors duration-300';
 </script>
 
 {#snippet chevron(up: boolean)}
@@ -67,7 +67,7 @@
         stroke-linecap="round"
         stroke-linejoin="round"
         aria-hidden="true"
-        class={cn('size-4', up && 'rotate-180')}
+        class={cn('size-5', up && 'rotate-180')}
     >
         <path d="m6 9 6 6 6-6" />
     </svg>
@@ -88,7 +88,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -120,10 +120,10 @@
             />
             <div
                 data-tlxk="steps-deck-panel"
-                class="invisible relative z-1 flex min-h-72 translate-y-3 flex-col rounded-[calc(var(--radius)*3)] border bg-card p-7 text-card-foreground opacity-0 shadow-sm transition-[opacity,translate,visibility] duration-[calc(500ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] [grid-area:1/1] motion-reduce:transition-none sm:p-9 [:checked+&]:visible [:checked+&]:translate-y-0 [:checked+&]:opacity-100 [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
+                class="invisible relative z-1 flex min-h-80 translate-y-4 flex-col rounded-[calc(var(--radius)*3)] border bg-card p-7 text-card-foreground opacity-0 shadow-sm transition-[opacity,translate,visibility] duration-[calc(700ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] col-start-1 row-start-1 motion-reduce:transition-none sm:p-9 [:checked+&]:visible [:checked+&]:translate-y-0 [:checked+&]:opacity-100 [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
             >
                 <div class="flex items-center justify-between gap-4">
-                    <p class="text-sm text-muted-foreground tabular-nums">
+                    <p class="text-muted-foreground tabular-nums">
                         <span class="text-foreground">{pad(i + 1)}</span>
                         / {pad(items.length)}
                     </p>
@@ -133,7 +133,7 @@
                                 for="{uid}-{i - 1}"
                                 class={cn(
                                     arrow,
-                                    'cursor-pointer hover:bg-muted',
+                                    'cursor-pointer hover:bg-foreground/15',
                                 )}
                             >
                                 {@render chevron(true)}
@@ -148,7 +148,7 @@
                                 for="{uid}-{i + 1}"
                                 class={cn(
                                     arrow,
-                                    'cursor-pointer border-primary bg-primary text-primary-foreground hover:bg-primary/90',
+                                    'cursor-pointer bg-primary text-primary-foreground hover:bg-primary/90',
                                 )}
                             >
                                 {@render chevron(false)}

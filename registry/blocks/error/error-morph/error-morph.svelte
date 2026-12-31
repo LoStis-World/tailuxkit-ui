@@ -67,18 +67,12 @@
             />
         {/if}
 
-        <Heading
-            as="h1"
-            display
-            class="mt-6 mb-0 text-[clamp(2rem,1.6rem+2vw,3.25rem)]/[1.05] text-balance"
-        >
+        <Heading as="h1" class="mt-6 mb-0 text-balance">
             {title}
         </Heading>
 
         {#if description}
-            <p
-                class="mx-auto mt-5 max-w-lg text-lg text-pretty text-muted-foreground"
-            >
+            <p class="mx-auto mt-5 max-w-lg text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -88,8 +82,8 @@
                 {@render actions()}
             {:else}
                 <Button
-                    href={primary.href}
                     size="lg"
+                    href={primary.href}
                     onpointerenter={() => toward(1)}
                     onpointerleave={() => toward(0)}
                     onfocus={() => toward(1)}
@@ -98,7 +92,7 @@
                     {primary.label}
                 </Button>
                 {#if secondary}
-                    <Button href={secondary.href} size="lg" variant="outline">
+                    <Button size="lg" href={secondary.href} variant="outline">
                         {secondary.label}
                     </Button>
                 {/if}

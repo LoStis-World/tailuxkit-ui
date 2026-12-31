@@ -26,6 +26,7 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -99,7 +100,7 @@
 
     <fieldset
         style:--count={items.length}
-        class="grid gap-x-12 md:grid-cols-[16rem_minmax(0,1fr)] md:grid-rows-[repeat(var(--count),auto)_1fr]"
+        class="relative isolate grid [--round:min(calc(var(--radius,0.625rem)*2.4),1.75rem)] [anchor-scope:--services-tabs] before:absolute before:-z-1 before:hidden before:box-content before:h-[anchor-size(--services-tabs_height,0px)] before:rounded-(--round) before:bg-muted before:[inset:anchor(--services-tabs_top,0)_anchor(--services-tabs_right,0)_auto_anchor(--services-tabs_left,0)] supports-[anchor-scope:--a]:before:block motion-safe:before:transition-[top,height] motion-safe:before:duration-[calc(600ms*var(--motion-tempo,1))] motion-safe:before:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] md:[clip-path:inset(0)] md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-rows-[repeat(var(--count),auto)_1fr] md:before:mt-[calc(var(--round)*-1)] md:before:py-(--round) md:before:mr-[calc(var(--round)*-1)] md:before:rounded-none md:before:[background:radial-gradient(circle_at_0_0,transparent_calc(var(--round)-0.5px),var(--muted)_var(--round))_right_calc(var(--round)-1px)_top/calc(var(--round)+1px)_calc(var(--round)+1px)_no-repeat,radial-gradient(circle_at_0_100%,transparent_calc(var(--round)-0.5px),var(--muted)_var(--round))_right_calc(var(--round)-1px)_bottom/calc(var(--round)+1px)_calc(var(--round)+1px)_no-repeat,radial-gradient(closest-side,var(--muted)_calc(100%-0.5px),transparent)_left_top_var(--round)/calc(var(--round)*2)_calc(var(--round)*2)_no-repeat,radial-gradient(closest-side,var(--muted)_calc(100%-0.5px),transparent)_left_bottom_var(--round)/calc(var(--round)*2)_calc(var(--round)*2)_no-repeat,linear-gradient(var(--muted),var(--muted))_left_center/calc(var(--round)*2)_calc(100%-var(--round)*4)_no-repeat,linear-gradient(var(--muted),var(--muted))_right_center/calc(100%-var(--round))_calc(100%-var(--round)*2)_no-repeat,linear-gradient(var(--muted),var(--muted))_right_top/var(--round)_100%_no-repeat]"
     >
         <legend class="sr-only">{legend}</legend>
         {#each items as item, i (item.title)}
@@ -114,66 +115,71 @@
                 for="{uid}-{i}"
                 data-tlxk="services-tabs-tab"
                 style:grid-row={i + 1}
-                class="font-heading flex cursor-pointer items-baseline gap-4 border-s-2 border-border py-3 ps-5 text-2xl font-semibold tracking-tight text-muted-foreground transition-colors hover:text-foreground sm:text-3xl [:checked+&]:border-primary [:checked+&]:text-foreground [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
+                class="cursor-pointer rounded-(--round) px-5 py-3 font-heading text-xl font-semibold tracking-tight text-muted-foreground transition-colors hover:text-foreground md:rounded-e-none md:px-8 md:py-5 md:text-2xl [:checked+&]:text-foreground [:checked+&]:[anchor-name:--services-tabs] not-supports-[anchor-scope:--a]:[:checked+&]:bg-muted md:not-supports-[anchor-scope:--a]:[:checked+&]:shadow-[var(--round)_0_0_var(--muted)] [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50 [:focus-visible+&]:ring-inset"
             >
-                <span class="text-xs font-normal tabular-nums">
-                    {String(i + 1).padStart(2, '0')}
-                </span>
                 {item.title}
             </label>
             <div
                 data-tlxk="services-tabs-panel"
-                class="mt-8 hidden gap-8 md:col-start-2 md:mt-0 md:[grid-row:1/-1] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] [:checked+label+&]:grid"
+                style:--i={i}
+                class="invisible relative col-start-1 row-start-[calc(var(--count)+1)] mt-3 flex flex-col p-3 before:absolute before:inset-0 before:-z-1 before:rounded-(--round) before:bg-muted has-[~:checked]:[--before:1] motion-safe:transition-[visibility] motion-safe:duration-[calc(600ms*var(--motion-tempo,1))] md:col-start-2 md:row-span-full md:row-start-1 md:mt-0 [:checked+label+&]:visible [:checked+label+&]:[--on:1]"
             >
-                <div class="flex flex-col">
-                    <Heading
-                        as="h3"
-                        class="mb-0 text-2xl font-semibold tracking-tight"
-                    >
-                        {item.title}
-                    </Heading>
-                    {#if item.duration}
-                        <p class="mt-1 text-sm text-muted-foreground">
-                            {item.duration}
-                        </p>
-                    {/if}
-                    <p class="mt-4 text-lg text-pretty">{item.description}</p>
-                    <p
-                        class="mt-6 text-xs font-medium tracking-wide text-muted-foreground uppercase"
-                    >
-                        {deliverablesLabel}
-                    </p>
-                    <ul role="list" class="mt-2 flex flex-wrap gap-1.5">
-                        {#each item.deliverables as deliverable (deliverable)}
-                            <li class="rounded-full border px-3 py-1 text-sm">
-                                {deliverable}
-                            </li>
-                        {/each}
-                    </ul>
-                    {#if item.href}
-                        <a
-                            href={item.href}
-                            class="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background outline-none hover:bg-foreground/85 focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                        >
-                            {linkLabel}<span class="sr-only">
-                                : {item.title}
-                            </span>
-                        </a>
+                <div
+                    class="relative aspect-video overflow-clip rounded-[max(0px,calc(var(--round)-0.75rem))]"
+                >
+                    {#if item.image}
+                        <img
+                            src={item.image}
+                            alt={item.alt ?? ''}
+                            loading="lazy"
+                            class="[clip-path:inset(calc((1-max(var(--on,0),var(--before,0)))*100%)_0_0_0)] motion-safe:transition-[clip-path] motion-safe:duration-[calc(600ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] size-full object-cover"
+                        />
+                    {:else}
+                        <div
+                            aria-hidden="true"
+                            class="[clip-path:inset(calc((1-max(var(--on,0),var(--before,0)))*100%)_0_0_0)] motion-safe:transition-[clip-path] motion-safe:duration-[calc(600ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] size-full bg-[color-mix(in_oklab,var(--foreground)_calc(12%+var(--i)*5%),var(--background))] dark:bg-[color-mix(in_oklab,var(--foreground)_calc(22%+var(--i)*5%),var(--background))]"
+                        ></div>
                     {/if}
                 </div>
-                {#if item.image}
-                    <img
-                        src={item.image}
-                        alt={item.alt ?? ''}
-                        loading="lazy"
-                        class="aspect-4/5 w-full rounded-[calc(var(--radius)*2)] object-cover"
-                    />
-                {:else}
-                    <div
-                        aria-hidden="true"
-                        class="aspect-4/5 w-full rounded-[calc(var(--radius)*2)] bg-foreground/10 max-lg:hidden"
-                    ></div>
-                {/if}
+                <div
+                    class="grid grow gap-x-10 gap-y-6 p-5 pt-7 opacity-(--on,0) motion-safe:translate-y-[calc((1-var(--on,0))*(1-2*var(--before,0))*0.75rem)] motion-safe:transition-[translate,opacity] motion-safe:duration-[calc((150ms+350ms*var(--on,0))*var(--motion-tempo,1))] motion-safe:delay-[calc(var(--on,0)*150ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] lg:grid-cols-2"
+                >
+                    <Heading as="h3" class="sr-only">{item.title}</Heading>
+                    <div class="flex flex-col items-start gap-6">
+                        <p class="text-pretty">{item.description}</p>
+                        {#if item.href}
+                            <Button
+                                size="lg"
+                                href={item.href}
+                                class="mt-auto bg-foreground text-background hover:bg-foreground/85"
+                            >
+                                {linkLabel}<span class="sr-only">
+                                    : {item.title}
+                                </span>
+                            </Button>
+                        {/if}
+                    </div>
+                    <div>
+                        <p
+                            class="flex items-baseline justify-between gap-4 pb-3 font-medium"
+                        >
+                            {deliverablesLabel}
+                            {#if item.duration}
+                                <span class="font-normal text-muted-foreground">
+                                    {item.duration}
+                                </span>
+                            {/if}
+                        </p>
+                        <ul
+                            role="list"
+                            class="divide-y divide-foreground/10 border-t border-foreground/10"
+                        >
+                            {#each item.deliverables as deliverable (deliverable)}
+                                <li class="py-3">{deliverable}</li>
+                            {/each}
+                        </ul>
+                    </div>
+                </div>
             </div>
         {/each}
     </fieldset>

@@ -135,7 +135,7 @@
                 inert={depth > 0}
                 style:--depth={Math.min(depth, 3)}
                 style:z-index={items.length - depth}
-                class="origin-top touch-pan-y [grid-area:1/1] [rotate:var(--drag-turn,0deg)] [scale:calc(1-var(--depth)*0.06)] [translate:var(--drag-x,0px)_calc(var(--drag-y,0px)-var(--depth)*0.9rem)] data-drag:cursor-grabbing data-drag:transition-none data-front:cursor-grab data-drag:select-none motion-safe:transition-[translate,rotate,scale,opacity] motion-safe:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] {depth >
+                class="origin-top touch-pan-y col-start-1 row-start-1 rotate-[var(--drag-turn,0deg)] scale-[calc(1-var(--depth)*0.06)] translate-x-[var(--drag-x,0px)] translate-y-[calc(var(--drag-y,0px)-var(--depth)*0.9rem)] data-drag:cursor-grabbing data-drag:transition-none data-front:cursor-grab data-drag:select-none motion-safe:transition-[translate,rotate,scale,opacity] motion-safe:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] {depth >
                 2
                     ? 'opacity-0'
                     : ''}"

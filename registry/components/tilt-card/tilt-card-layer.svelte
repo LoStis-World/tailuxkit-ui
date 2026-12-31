@@ -29,7 +29,7 @@
     style:--tilt-depth="{depth}px"
     {...restProps}
     class={cn(
-        'transform-3d [transform:translate3d(0,0,calc(var(--tilt-lift,0)*var(--tilt-depth,40px)))] transition-transform duration-300 ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none',
+        'transform-3d translate-z-[calc(var(--tilt-lift,0)*var(--tilt-depth,40px))] translate-3d transition-transform duration-300 ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none',
         className,
     )}
 >

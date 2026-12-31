@@ -67,13 +67,13 @@
     data-tlxk="team-founder"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16',
+        'mx-auto grid max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[0.9fr_1.1fr]',
         className,
     )}
 >
     {#if portrait}
         <div
-            class="aspect-4/5 w-full overflow-clip rounded-[calc(var(--radius)*2.5)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+            class="relative aspect-4/5 w-full overflow-clip lg:aspect-auto lg:min-h-144 lg:[&_img]:absolute lg:[&_img]:inset-0 rounded-t-[calc(var(--radius)*2.5)] lg:rounded-s-[calc(var(--radius)*2.5)] lg:rounded-e-none [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
         >
             {@render portrait()}
         </div>
@@ -82,20 +82,25 @@
             src={photo}
             alt=""
             loading="lazy"
-            class="aspect-4/5 w-full rounded-[calc(var(--radius)*2.5)] object-cover"
+            class="aspect-4/5 w-full lg:aspect-auto lg:h-0 lg:min-h-full rounded-t-[calc(var(--radius)*2.5)] object-cover lg:rounded-s-[calc(var(--radius)*2.5)] lg:rounded-e-none"
         />
     {:else}
         <div
             aria-hidden="true"
-            class="grid aspect-4/5 w-full place-items-center rounded-[calc(var(--radius)*2.5)] bg-foreground/10 font-heading text-7xl font-semibold text-foreground/60"
+            class="grid aspect-4/5 w-full lg:aspect-auto lg:min-h-144 place-items-center rounded-t-[calc(var(--radius)*2.5)] lg:rounded-s-[calc(var(--radius)*2.5)] lg:rounded-e-none bg-foreground/10 font-heading text-7xl font-semibold text-foreground/60"
         >
             {initials(name)}
         </div>
     {/if}
 
-    <div>
+    <div
+        class="flex flex-col rounded-b-[calc(var(--radius)*2.5)] bg-muted p-6 sm:p-10 lg:rounded-s-none lg:rounded-e-[calc(var(--radius)*2.5)] lg:p-14"
+    >
         {#if eyebrow}
-            <Heading as="h2" class="mb-6 text-sm font-medium text-primary">
+            <Heading
+                as="h2"
+                class="mb-8 font-sans text-sm font-medium tracking-normal text-primary"
+            >
                 {eyebrow}
             </Heading>
         {/if}
@@ -114,13 +119,15 @@
         </figure>
 
         {#if team.length > 0}
-            <div class="mt-12 flex flex-wrap items-center gap-4 border-t pt-8">
+            <div
+                class="mt-12 flex flex-wrap items-center gap-x-4 gap-y-5 lg:mt-auto lg:pt-12"
+            >
                 <ul role="list" class="flex -space-x-2">
                     {#each team as person, i (person.name)}
                         <li>
                             {#if media}
                                 <div
-                                    class="size-11 overflow-clip rounded-full ring-2 ring-background [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                                    class="size-11 overflow-clip rounded-full ring-2 ring-muted [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                                 >
                                     {@render media(person, i)}
                                 </div>
@@ -129,11 +136,11 @@
                                     src={person.photo}
                                     alt={person.name}
                                     loading="lazy"
-                                    class="size-11 rounded-full object-cover ring-2 ring-background"
+                                    class="size-11 rounded-full object-cover ring-2 ring-muted"
                                 />
                             {:else}
                                 <span
-                                    class="grid size-11 place-items-center rounded-full bg-muted text-sm font-medium text-muted-foreground ring-2 ring-background"
+                                    class="grid size-11 place-items-center rounded-full bg-background text-sm font-medium text-muted-foreground ring-2 ring-muted"
                                     title={person.name}
                                 >
                                     <span aria-hidden="true">
@@ -145,11 +152,11 @@
                         </li>
                     {/each}
                 </ul>
-                <p class="text-sm text-muted-foreground">{teamLabel}</p>
+                <p class="text-muted-foreground">{teamLabel}</p>
                 {#if link}
                     <a
                         href={link.href}
-                        class="ml-auto inline-flex items-center gap-2 rounded-md text-sm font-medium text-[var(--primary-text,var(--primary))] underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                        class="group/link inline-flex h-12 basis-full items-center gap-2 rounded-md font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
                         {link.label}
                         <svg
@@ -160,7 +167,7 @@
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
-                            class="size-4"
+                            class="size-4 transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:translate-x-1 motion-reduce:transition-none"
                         >
                             <path d="M5 12h14M13 6l6 6-6 6" />
                         </svg>

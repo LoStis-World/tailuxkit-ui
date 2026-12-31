@@ -45,7 +45,7 @@
         {
             title: 'Watch sync now covers 40 more models',
             excerpt:
-                'Runs from smaller watch brands now land in YourProject on their own.',
+                'Runs from smaller watch brands now land in Longstride on their own.',
             href: '#',
             date: '2026-11-04',
             category: 'Product',
@@ -86,7 +86,7 @@
     bind:this={ref}
     data-tlxk="blog-cards"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
         <div class="max-w-2xl">
@@ -95,7 +95,7 @@
             {/if}
             <Heading as="h2" class="mb-0">{title}</Heading>
             {#if description}
-                <p class="mt-4 text-lg text-pretty text-muted-foreground">
+                <p class="mt-4 text-pretty text-muted-foreground">
                     {description}
                 </p>
             {/if}
@@ -103,7 +103,7 @@
         {#if link}
             <a
                 href={link.href}
-                class="inline-flex items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                class="group/all inline-flex items-center gap-2 rounded-sm font-medium outline-none hover:underline hover:underline-offset-4 focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
                 {link.label}
                 <svg
@@ -114,7 +114,7 @@
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
-                    class="size-4"
+                    class="size-4 transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/all:translate-x-1 motion-reduce:transition-none"
                 >
                     <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
@@ -126,11 +126,11 @@
         {#each posts as post, i (post.href + post.title)}
             <li>
                 <article
-                    class="group relative flex h-full flex-col rounded-[calc(var(--radius)*1.5)] outline-offset-4 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
+                    class="group relative flex h-full flex-col rounded-[calc(var(--radius)*2)] outline-offset-4 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
                 >
                     {#if media}
                         <div
-                            class="aspect-16/10 w-full overflow-clip rounded-[calc(var(--radius)*1.5)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                            class="min-h-0 aspect-4/5 relative w-full overflow-clip rounded-[calc(var(--radius)*2)] [&_img]:absolute [&_img]:inset-0 [&_img]:size-full [&_img]:object-cover [&_picture]:contents [&_img]:transition-[scale] [&_img]:duration-900 [&_img]:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:[&_img]:scale-104"
                         >
                             {@render media(post, i)}
                         </div>
@@ -139,13 +139,13 @@
                             src={post.image}
                             alt={post.alt ?? ''}
                             loading="lazy"
-                            class="aspect-16/10 w-full rounded-[calc(var(--radius)*1.5)] object-cover"
+                            class="aspect-4/5 w-full rounded-[calc(var(--radius)*2)] object-cover"
                         />
                     {:else}
                         <div
                             aria-hidden="true"
                             class={cn(
-                                'aspect-16/10 w-full rounded-[calc(var(--radius)*1.5)]',
+                                'aspect-4/5 w-full rounded-[calc(var(--radius)*2)]',
                                 tints[i % tints.length],
                             )}
                         ></div>
@@ -163,10 +163,13 @@
                             {formatDate.format(new Date(post.date))}
                         </time>
                     </p>
-                    <Heading as="h3" class="mt-2 mb-0 text-xl/snug">
+                    <Heading
+                        as="h3"
+                        class="mt-2 mb-0 text-xl/snug text-balance"
+                    >
                         <a
                             href={post.href}
-                            class="static outline-none after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4"
+                            class="static outline-none after:absolute after:inset-0 bg-linear-to-r from-current to-current bg-size-[0_1px] bg-position-[0_100%] bg-no-repeat transition-[background-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-size-[100%_1px] motion-reduce:transition-none"
                         >
                             {post.title}
                         </a>

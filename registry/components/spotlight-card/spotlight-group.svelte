@@ -48,7 +48,7 @@
 >
     <div
         aria-hidden="true"
-        class="pointer-events-none absolute -inset-4 -z-1 rounded-[inherit] bg-[radial-gradient(var(--glow-size)_circle_at_calc(var(--spot-x,50%)+1rem)_calc(var(--spot-y,50%)+1rem),var(--glow-color),transparent_60%)] opacity-0 transition-opacity duration-500 in-data-spotlight:opacity-100"
+        class="pointer-events-none absolute -inset-4 -z-1 mask-x-from-[calc(100%-1rem)] mask-y-from-[calc(100%-1rem)] bg-[radial-gradient(var(--glow-size)_circle_at_calc(var(--spot-x,50%)+1rem)_calc(var(--spot-y,50%)+1rem),var(--glow-color),transparent_60%)] opacity-0 transition-opacity duration-500 in-data-spotlight:opacity-100"
         style:--glow-size="{size / 2}px"
         style:--glow-color="color-mix(in oklch, {color} 18%, transparent)"
     ></div>

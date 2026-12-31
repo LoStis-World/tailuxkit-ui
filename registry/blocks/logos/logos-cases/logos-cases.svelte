@@ -47,7 +47,7 @@
             },
             {
                 name: 'Brightfold',
-                value: '−41%',
+                value: '41%',
                 result: 'fewer double-booked rooms',
                 href: '#',
             },
@@ -67,35 +67,42 @@
     bind:this={ref}
     data-tlxk="logos-cases"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="mb-10 max-w-2xl">
+    <div class="mb-12 max-w-4xl sm:mb-16">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-4 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
     </div>
-    <ul role="list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul
+        role="list"
+        class="grid divide-y divide-foreground/20 border-y border-foreground/20 lg:auto-cols-fr lg:grid-flow-col lg:divide-x lg:divide-y-0"
+    >
         {#each items as item, i (item.name)}
             <li
                 data-tlxk="logos-cases-item"
-                class="group relative flex flex-col rounded-[calc(var(--radius)*2)] border bg-card p-6 transition-colors hover:border-foreground/30 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
+                class="group relative isolate flex min-h-80 flex-col p-6 before:absolute before:inset-0 before:-z-1 before:origin-bottom before:scale-y-0 before:bg-foreground before:transition-transform before:duration-600 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:scale-y-100 has-focus-visible:before:scale-y-100 motion-reduce:before:transition-none sm:p-8 lg:min-h-[28rem]"
             >
                 {#if item.src}
                     <img
                         src={item.src}
                         alt={item.name}
                         loading="lazy"
-                        class="h-6 w-auto max-w-32 self-start object-contain"
+                        class="h-7 w-auto max-w-36 self-start object-contain"
                     />
                 {:else}
                     <span
-                        class="inline-flex items-center gap-2 font-heading text-lg font-semibold tracking-tight text-muted-foreground"
+                        class="inline-flex items-center gap-2 font-heading font-semibold tracking-tight transition-colors duration-150 delay-0 group-hover:text-background group-hover:delay-200 group-has-focus-visible:text-background group-has-focus-visible:delay-150 motion-reduce:transition-none"
                     >
                         <svg
                             aria-hidden="true"
                             viewBox="0 0 24 24"
-                            class="size-5 fill-current"
+                            class="size-6 fill-current"
                         >
                             <path
                                 d={shapes[i % shapes.length]}
@@ -106,16 +113,18 @@
                     </span>
                 {/if}
                 <p
-                    class="font-heading mt-12 text-5xl font-semibold tracking-tight tabular-nums"
+                    class="mt-auto pt-16 font-heading text-6xl font-semibold tracking-tighter tabular-nums transition-colors duration-150 delay-75 group-hover:text-background group-hover:delay-0 group-has-focus-visible:text-background group-has-focus-visible:delay-75 motion-reduce:transition-none sm:text-7xl"
                 >
                     {item.value}
                 </p>
-                <p class="mt-2 text-pretty text-muted-foreground">
+                <p
+                    class="mt-3 max-w-64 lg:min-h-[2lh] text-pretty text-muted-foreground transition-colors duration-150 delay-100 group-hover:text-background/75 group-hover:delay-0 group-has-focus-visible:text-background/75 group-has-focus-visible:delay-50 motion-reduce:transition-none"
+                >
                     {item.result}
                 </p>
                 <a
                     href={item.href}
-                    class="mt-8 inline-flex items-center gap-2 text-sm font-medium outline-none after:absolute after:inset-0"
+                    class="mt-8 inline-flex items-center gap-2 font-medium outline-none after:absolute after:inset-0 focus-visible:after:ring-[3px] focus-visible:after:ring-ring focus-visible:after:ring-inset transition-colors duration-150 delay-150 group-hover:text-background group-hover:delay-0 group-has-focus-visible:text-background group-has-focus-visible:delay-0 motion-reduce:transition-none"
                 >
                     {linkLabel}<span class="sr-only">: {item.name}</span>
                     <svg
@@ -126,7 +135,7 @@
                         stroke-width="1.5"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        class="size-4 transition-transform group-hover:translate-x-0.5"
+                        class="size-5 transition-transform duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 motion-reduce:transition-none"
                     >
                         <path d="M5 12h14M13 6l6 6-6 6" />
                     </svg>

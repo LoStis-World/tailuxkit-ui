@@ -2,6 +2,28 @@
     @supports (animation-timeline: view()) {
         [data-tlxk='services-focus-item'] {
             view-timeline-name: --services-focus-row;
+
+            &:not(:has(:focus-visible)) {
+                &,
+                & > [data-tlxk='services-focus-media'] {
+                    animation: services-focus-row linear both;
+                    animation-timeline: --services-focus-row;
+                }
+
+                & > [data-tlxk='services-focus-media'] {
+                    animation-name: services-focus-media;
+                }
+
+                &:last-child,
+                &:last-child > [data-tlxk='services-focus-media'] {
+                    animation-name: services-focus-row-last;
+                    animation-range: entry 0% entry 100%;
+                }
+
+                &:last-child > [data-tlxk='services-focus-media'] {
+                    animation-name: services-focus-media-last;
+                }
+            }
         }
 
         [data-tlxk='services-focus-link'] {
@@ -44,5 +66,62 @@
     }
     100% {
         pointer-events: none;
+    }
+}
+
+@keyframes services-focus-row {
+    0%,
+    100% {
+        filter: blur(12.32px);
+    }
+    0%,
+    24.556%,
+    75.444%,
+    100% {
+        opacity: 0.3;
+    }
+    44%,
+    56% {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes services-focus-row-last {
+    0% {
+        filter: blur(12.32px);
+    }
+    0%,
+    49.111% {
+        opacity: 0.3;
+    }
+    88%,
+    100% {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes services-focus-media {
+    0%,
+    37.75%,
+    62.25%,
+    100% {
+        opacity: 0;
+    }
+    44%,
+    56% {
+        opacity: 1;
+    }
+}
+
+@keyframes services-focus-media-last {
+    0%,
+    75.5% {
+        opacity: 0;
+    }
+    88%,
+    100% {
+        opacity: 1;
     }
 }

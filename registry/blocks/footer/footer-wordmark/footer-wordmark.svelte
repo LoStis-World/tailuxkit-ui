@@ -26,23 +26,26 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+
+    const linkStyles =
+        'rounded-sm bg-linear-to-r from-current to-current bg-size-[0_1px] bg-position-[0_100%] bg-no-repeat wrap-anywhere transition-[background-size,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none hover:bg-size-[100%_1px] hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none';
     import { getRelativePointer } from '@/lib/get-relative-pointer.js';
 
     const defaultColumns: FooterColumn[] = [
         {
-            title: 'Studio',
+            title: 'Stay',
             links: [
-                { label: 'Work', href: '#' },
-                { label: 'About', href: '#' },
-                { label: 'Journal', href: '#' },
+                { label: 'Cabins', href: '#' },
+                { label: 'Sauna', href: '#' },
+                { label: 'Winter rates', href: '#' },
             ],
         },
         {
-            title: 'Services',
+            title: 'Visit',
             links: [
-                { label: 'Brand identity', href: '#' },
-                { label: 'Packaging', href: '#' },
-                { label: 'Websites', href: '#' },
+                { label: 'Getting here', href: '#' },
+                { label: 'Walks nearby', href: '#' },
+                { label: 'Gift cards', href: '#' },
             ],
         },
         {
@@ -52,8 +55,11 @@
                     label: 'hello@example.com',
                     href: 'mailto:hello@example.com',
                 },
+                {
+                    label: '+1 555 0100',
+                    href: 'tel:+15550100',
+                },
                 { label: 'Instagram', href: '#' },
-                { label: 'LinkedIn', href: '#' },
             ],
         },
     ];
@@ -61,14 +67,14 @@
     let {
         ref = $bindable(null),
         brand,
-        tagline = 'A small design studio for companies that make physical things.',
+        tagline = 'Nine cabins by the fjord, open all year.',
         columns = defaultColumns,
         legal = [
             { label: 'Privacy', href: '#' },
             { label: 'Legal notice', href: '#' },
         ],
-        copyright = `© ${new Date().getFullYear()} Northfold`,
-        wordmark = 'Northfold',
+        copyright = `© ${new Date().getFullYear()} Northlight`,
+        wordmark = 'Northlight',
         fill = 'halftone',
         accent = false,
         cut = false,
@@ -77,7 +83,7 @@
     }: FooterWordmarkProps = $props();
 
     const mark =
-        'view-progress pointer-events-none not-supports-[text-fit:grow]:-mb-[0.12em] group-data-[cut=true]/footer:mb-0! group-data-[cut=true]/footer:pt-[0.15em] group-data-[cut=true]/footer:leading-[0.58] bg-[radial-gradient(circle,var(--dot,var(--foreground))_calc(18%+var(--view-progress)*46%),transparent_calc(19%+var(--view-progress)*46%))] bg-size-[round(0.055em,1px)_round(0.055em,1px)] bg-clip-text text-center font-heading text-[length:min(calc(100cqi/(var(--chars)*var(--fit,var(--kit-fit,0.47)))),22rem)] leading-[0.8] font-bold tracking-tighter whitespace-nowrap text-transparent select-none [text-fit:grow] supports-[text-fit:grow]:[--fit:0.72] [--view-progress-range:cover_0%_contain_0%] [grid-area:1/1]';
+        'view-progress pointer-events-none group-data-[descends=true]/footer:pb-[0.24em] not-supports-[text-fit:grow]:-mb-[0.12em] group-data-[cut=true]/footer:mb-0! group-data-[cut=true]/footer:pt-[0.15em] group-data-[cut=true]/footer:leading-[0.58] bg-[radial-gradient(circle,var(--dot,var(--foreground))_calc(18%+var(--view-progress)*46%),transparent_calc(19%+var(--view-progress)*46%))] bg-size-[round(0.055em,1px)_round(0.055em,1px)] bg-clip-text text-center font-heading text-[length:min(calc(100cqi/(var(--chars)*var(--fit,var(--kit-fit,0.47)))),22rem)] leading-[0.8] font-bold tracking-tighter whitespace-nowrap text-transparent select-none [text-fit:grow] supports-[text-fit:grow]:[--fit:0.72] [--view-progress-range:cover_0%_contain_0%] col-start-1 row-start-1';
 
     function followPointer(node: HTMLElement) {
         if (!accent) {
@@ -132,16 +138,20 @@
     data-tlxk="footer-wordmark"
     data-fill={fill}
     data-cut={cut}
+    data-descends={!cut && /[gjpqy]/.test(wordmark)}
     {...restProps}
     class={cn('group/footer overflow-clip border-t', className)}
 >
-    <div class="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
+    <div class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 sm:pt-20">
         <div
             style:--columns={Math.max(columns.length, 1)}
-            class="grid gap-10 lg:grid-cols-[1.5fr_repeat(var(--columns),1fr)]"
+            class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.5fr_repeat(var(--columns),1fr)]"
         >
-            <div class="max-w-xs">
-                <a href="/" class="text-lg font-semibold">
+            <div class="col-span-full max-w-xs lg:col-span-1">
+                <a
+                    href="/"
+                    class="rounded-sm font-heading text-xl font-semibold tracking-tight outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                >
                     {#if brand}
                         {@render brand()}
                     {:else}
@@ -149,22 +159,25 @@
                     {/if}
                 </a>
                 {#if tagline}
-                    <p class="mt-3 text-sm text-pretty text-muted-foreground">
+                    <p class="mt-3 text-pretty text-muted-foreground">
                         {tagline}
                     </p>
                 {/if}
             </div>
 
             {#each columns as column (column.title)}
-                <nav aria-label={column.title}>
-                    <p class="text-sm font-medium">{column.title}</p>
-                    <ul class="mt-4 flex flex-col gap-2.5 text-sm">
+                <nav
+                    aria-label={column.title}
+                    class="max-sm:last:even:col-span-full"
+                >
+                    <p class="text-sm text-muted-foreground">{column.title}</p>
+                    <ul
+                        role="list"
+                        class="mt-4 flex flex-col items-start gap-2.5"
+                    >
                         {#each column.links as link (link.href + link.label)}
                             <li>
-                                <a
-                                    href={link.href}
-                                    class="text-muted-foreground transition-colors hover:text-foreground"
-                                >
+                                <a href={link.href} class={linkStyles}>
                                     {link.label}
                                 </a>
                             </li>
@@ -180,13 +193,10 @@
             <p>{copyright}</p>
             {#if legal.length}
                 <nav aria-label="Legal">
-                    <ul class="flex flex-wrap gap-x-6 gap-y-2">
+                    <ul role="list" class="flex flex-wrap gap-x-6 gap-y-2">
                         {#each legal as link (link.href + link.label)}
                             <li>
-                                <a
-                                    href={link.href}
-                                    class="transition-colors hover:text-foreground"
-                                >
+                                <a href={link.href} class={linkStyles}>
                                     {link.label}
                                 </a>
                             </li>
@@ -218,7 +228,7 @@
                         data-tlxk="footer-wordmark-accent"
                         class={cn(
                             mark,
-                            'opacity-0 transition-opacity duration-300 [--dot:var(--primary)] [mask-image:radial-gradient(circle_9rem_at_var(--accent-x,50%)_var(--accent-y,50%),#000_35%,transparent)] group-data-pointer/mark:opacity-100 group-data-[fill=gradient]/footer:hidden motion-reduce:transition-none',
+                            'opacity-0 transition-opacity duration-300 [--dot:var(--primary)] mask-[radial-gradient(circle_9rem_at_var(--accent-x,50%)_var(--accent-y,50%),#000_35%,transparent)] group-data-pointer/mark:opacity-100 group-data-[fill=gradient]/footer:hidden motion-reduce:transition-none',
                         )}
                     >
                         {wordmark}

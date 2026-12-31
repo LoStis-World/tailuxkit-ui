@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -15,12 +16,14 @@
         curve?: boolean;
         actions?: Snippet;
         screen?: Snippet;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
     import { PhoneMockup } from '@/components/phone-mockup';
 
@@ -35,6 +38,7 @@
         curve = true,
         actions,
         screen,
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroPhoneProps = $props();
@@ -58,7 +62,7 @@
 >
     <div class="mx-auto flex max-w-7xl flex-col items-center">
         {#if eyebrow}
-            <p class="mb-8 rounded-full border px-3 py-1 text-xs font-medium">
+            <p class="mb-8 text-sm font-medium text-muted-foreground">
                 {eyebrow}
             </p>
         {/if}
@@ -70,7 +74,7 @@
                     viewBox="0 0 1440 400"
                     preserveAspectRatio="none"
                     fill="none"
-                    class="absolute top-1/2 left-1/2 h-64 w-screen -translate-1/2 text-primary lg:h-full"
+                    class="absolute top-1/2 left-1/2 h-64 w-screen -translate-1/2 text-primary transition-[clip-path] delay-200 duration-1600 ease-[cubic-bezier(0.22,1,0.36,1)] [clip-path:inset(0)] motion-reduce:transition-none lg:h-full starting:[clip-path:inset(0_100%_0_0)]"
                 >
                     <path
                         d="M-20 300 C 260 300, 420 60, 720 120 S 1180 380, 1460 90"
@@ -91,7 +95,7 @@
 
             <PhoneMockup
                 cutout="island"
-                class="mt-10 h-[30rem] w-60 lg:absolute lg:mt-0 lg:h-[34rem] lg:w-64 lg:-rotate-3"
+                class="mt-10 h-[30rem] w-60 lg:absolute lg:mt-0 lg:h-[34rem] lg:w-64 lg:-rotate-3 dark:*:bg-neutral-600"
             >
                 {#if screen}
                     {@render screen()}
@@ -100,7 +104,7 @@
                         aria-hidden="true"
                         class="flex flex-1 flex-col gap-3 px-4 pt-3 pb-6"
                     >
-                        <p class="text-lg font-semibold">Notes</p>
+                        <p class="font-semibold">Notes</p>
                         <div
                             class="rounded-full bg-muted px-3 py-1.5 text-xs text-muted-foreground"
                         >
@@ -133,7 +137,7 @@
             class="mt-10 flex w-full flex-col items-center gap-6 text-center lg:mt-16 lg:flex-row lg:items-end lg:justify-between lg:text-start"
         >
             {#if description}
-                <p class="max-w-sm text-lg text-pretty text-muted-foreground">
+                <p class="max-w-sm text-pretty text-muted-foreground">
                     {description}
                 </p>
             {/if}
@@ -143,16 +147,16 @@
                 {:else}
                     {#if secondary}
                         <Button
-                            href={secondary.href}
                             size="lg"
+                            href={secondary.href}
                             variant="outline"
                         >
                             {secondary.label}
                         </Button>
                     {/if}
-                    <Button href={primary.href} size="lg">
+                    <ActionButton size="lg" href={primary.href} {effect}>
                         {primary.label}
-                    </Button>
+                    </ActionButton>
                 {/if}
             </div>
         </div>

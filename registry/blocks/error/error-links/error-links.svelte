@@ -64,7 +64,7 @@
                 description: 'Product news and articles from the team.',
             },
             {
-                label: 'Help centre',
+                label: 'Help center',
                 href: '#',
                 description: 'Answers to common questions, or ask us.',
             },
@@ -80,7 +80,7 @@
     bind:this={ref}
     data-tlxk="error-links"
     {...restProps}
-    class={cn('mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn('mx-auto max-w-4xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     {#if status}
         <p class="mb-4 text-sm font-medium text-primary">
@@ -89,16 +89,12 @@
         </p>
     {/if}
 
-    <Heading
-        as="h1"
-        display
-        class="mb-0 text-[clamp(2rem,1.6rem+2vw,3rem)]/[1.1]"
-    >
+    <Heading as="h1" class="mb-0">
         {title}
     </Heading>
 
     {#if description}
-        <p class="mt-4 text-lg text-pretty text-muted-foreground">
+        <p class="mt-4 text-pretty text-muted-foreground">
             {description}
         </p>
     {/if}
@@ -118,9 +114,9 @@
                 type="search"
                 name={search.name ?? 'q'}
                 placeholder={search.placeholder ?? 'Search…'}
-                class="h-10 sm:flex-1"
+                class="rounded-full sm:flex-1"
             />
-            <Button type="submit" size="lg" class="h-10">
+            <Button type="submit" class="rounded-full">
                 {search.submitLabel ?? 'Search'}
             </Button>
         </form>
@@ -131,24 +127,26 @@
             <Heading
                 as="h2"
                 id="error-links-{uid}"
-                class="mb-0 text-sm font-medium text-muted-foreground"
+                class="mb-0 text-xl font-semibold"
             >
                 {linksLabel}
             </Heading>
-            <ul class="mt-3 divide-y border-y">
+            <ul
+                class="mt-4 grid gap-1 overflow-clip rounded-[calc(var(--radius)*2.5)] sm:grid-cols-2"
+            >
                 {#each links as link, i (i)}
-                    <li>
+                    <li class="grid">
                         <a
                             href={link.href}
-                            class="group/link flex items-center gap-4 rounded-sm py-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                            class="group/link flex items-start gap-4 bg-muted p-6 outline-none transition-colors duration-500 hover:bg-foreground/10 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring"
                         >
                             <span class="flex-1">
-                                <span class="block font-medium">
+                                <span class="block leading-snug font-semibold">
                                     {link.label}
                                 </span>
                                 {#if link.description}
                                     <span
-                                        class="mt-0.5 block text-sm text-muted-foreground"
+                                        class="mt-1 block text-pretty text-muted-foreground"
                                     >
                                         {link.description}
                                     </span>
@@ -157,7 +155,7 @@
                             <svg
                                 aria-hidden="true"
                                 viewBox="0 0 16 16"
-                                class="size-4 shrink-0 fill-none stroke-current stroke-[1.5] text-muted-foreground transition-transform group-hover/link:translate-x-0.5 group-hover/link:text-foreground motion-reduce:transition-none"
+                                class="mt-1 size-5 shrink-0 fill-none stroke-current stroke-[1.5] text-muted-foreground transition-[translate,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:translate-x-1 group-hover/link:text-foreground motion-reduce:transition-none"
                             >
                                 <path d="M3 8h10M9 4l4 4-4 4" />
                             </svg>
@@ -173,7 +171,11 @@
             {#if actions}
                 {@render actions()}
             {:else if primary}
-                <Button href={primary.href} variant="outline">
+                <Button
+                    href={primary.href}
+                    variant="outline"
+                    class="rounded-full"
+                >
                     {primary.label}
                 </Button>
             {/if}

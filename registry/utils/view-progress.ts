@@ -45,6 +45,18 @@ function insetProgress(
 }
 
 function readRange(element: HTMLElement): Range {
+    if (element.classList.contains('view-track')) {
+        const edge = getComputedStyle(element)
+            .getPropertyValue('--view-edge')
+            .trim();
+
+        return {
+            timeline: edge === 'cover' || edge === 'entry' ? edge : 'contain',
+            start: 0,
+            end: 1,
+        };
+    }
+
     const value = getComputedStyle(element)
         .getPropertyValue('--view-progress-range')
         .trim();
@@ -61,10 +73,12 @@ function readRange(element: HTMLElement): Range {
     };
 }
 
+const TARGETS = '.view-progress, .view-track';
+
 export function viewProgress(root: HTMLElement): () => void {
     const targets = [
-        ...(root.classList.contains('view-progress') ? [root] : []),
-        ...root.querySelectorAll<HTMLElement>('.view-progress'),
+        ...(root.matches(TARGETS) ? [root] : []),
+        ...root.querySelectorAll<HTMLElement>(TARGETS),
     ];
 
     const handles = targets.map((target) => {

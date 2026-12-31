@@ -50,7 +50,7 @@
                 },
                 grip: {
                     track: housing,
-                    on: 'start-0 grid text-(--switch-lit) opacity-0 [text-shadow:0_0_0.6em_var(--switch-on)] group-has-checked/switch:opacity-100',
+                    on: 'start-0 grid text-(--switch-lit) opacity-0 text-shadow-[0_0_0.6em_var(--switch-on)] group-has-checked/switch:opacity-100',
                     off: 'end-0 grid group-has-checked/switch:opacity-0',
                     thumb: 'top-0 left-0 size-[1em] rounded-full border-[0.1em] border-(--switch-well) bg-linear-to-b from-(--switch-metal-light) to-(--switch-metal) shadow-[0_0_0.15em_var(--switch-shadow)] before:h-[42%] before:w-[36%] before:bg-[repeating-linear-gradient(90deg,var(--switch-well)_0_1.5px,transparent_1.5px_0.12em)] group-has-checked/switch:translate-x-[1em]',
                 },

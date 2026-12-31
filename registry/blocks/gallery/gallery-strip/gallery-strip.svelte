@@ -21,6 +21,8 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
+    import * as Carousel from '@/components/carousel';
     import { Heading } from '@/components/heading';
 
     let {
@@ -38,7 +40,7 @@
         orientation: 'portrait' | 'landscape';
     }[] = [
         { caption: 'Morning ferry', orientation: 'landscape' },
-        { caption: 'Harbour stairs', orientation: 'portrait' },
+        { caption: 'Harbor stairs', orientation: 'portrait' },
         { caption: 'Fish market', orientation: 'landscape' },
         { caption: 'Cliff path', orientation: 'portrait' },
         { caption: 'Rain at noon', orientation: 'portrait' },
@@ -69,70 +71,110 @@
     bind:this={ref}
     data-tlxk="gallery-strip"
     {...restProps}
-    class={cn('py-16 sm:py-24', className)}
+    class={cn('overflow-x-clip py-20 sm:py-28', className)}
 >
-    <div
-        class="mx-auto mb-10 flex max-w-6xl flex-wrap items-end justify-between gap-6 px-4 sm:px-6"
-    >
-        <div class="max-w-2xl">
-            {#if eyebrow}
-                <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+    <Carousel.Root label={title} gap="0.75rem">
+        <div
+            class="mx-auto mb-10 flex max-w-6xl flex-wrap items-end justify-between gap-6 px-4 sm:px-6"
+        >
+            <div class="max-w-2xl">
+                {#if eyebrow}
+                    <p class="mb-4 text-sm font-medium text-primary">
+                        {eyebrow}
+                    </p>
+                {/if}
+                <Heading as="h2" class="mb-0">{title}</Heading>
+            </div>
+            {#if description}
+                <p class="max-w-sm text-pretty text-muted-foreground">
+                    {description}
+                </p>
             {/if}
-            <Heading as="h2" class="mb-0">{title}</Heading>
-        </div>
-        {#if description}
-            <p class="max-w-sm text-pretty text-muted-foreground">
-                {description}
-            </p>
-        {/if}
-    </div>
-    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-    <ul
-        role="list"
-        tabindex="0"
-        aria-label={title}
-        class="flex snap-x snap-mandatory scroll-px-[max(1rem,calc((100vw-72rem)/2+1.5rem))] gap-3 overflow-x-auto px-[max(1rem,calc((100vw-72rem)/2+1.5rem))] pb-4 outline-none [scrollbar-width:thin] focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:gap-4"
-    >
-        {#each slides as slide, i (i)}
-            <li class="shrink-0 snap-start">
-                <figure>
-                    {#if slide.image}
-                        <img
-                            src={slide.image.src}
-                            alt={slide.image.alt}
-                            loading="lazy"
-                            class={cn(
-                                'h-72 rounded-[calc(var(--radius)*1.5)] object-cover sm:h-96',
-                                slide.orientation === 'portrait'
-                                    ? 'aspect-3/4'
-                                    : 'aspect-4/3',
-                            )}
-                        />
-                    {:else}
-                        <div
-                            aria-hidden="true"
-                            class={cn(
-                                'h-72 rounded-[calc(var(--radius)*1.5)] sm:h-96',
-                                slide.orientation === 'portrait'
-                                    ? 'aspect-3/4'
-                                    : 'aspect-4/3',
-                                tints[i % tints.length],
-                            )}
-                        ></div>
-                    {/if}
-                    <figcaption class="mt-3 flex gap-3 text-sm">
-                        <span
-                            aria-hidden="true"
-                            class="text-xs text-muted-foreground tabular-nums"
+            <div class="flex gap-2 not-has-enabled:invisible max-sm:hidden">
+                <Carousel.Previous>
+                    {#snippet child({ props })}
+                        <Button
+                            {...props}
+                            variant="outline"
+                            size="icon-lg"
+                            class="rounded-full"
                         >
-                            {String(i + 1).padStart(2, '0')}
-                        </span>
-                        {#if slide.caption}
-                            <span>{slide.caption}</span>
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.75"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M19 12H5M11 18l-6-6 6-6" />
+                            </svg>
+                        </Button>
+                    {/snippet}
+                </Carousel.Previous>
+                <Carousel.Next>
+                    {#snippet child({ props })}
+                        <Button
+                            {...props}
+                            variant="outline"
+                            size="icon-lg"
+                            class="rounded-full"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.75"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg>
+                        </Button>
+                    {/snippet}
+                </Carousel.Next>
+            </div>
+        </div>
+        <Carousel.Content
+            class="scroll-px-[max(1rem,calc((100vw-72rem)/2+1.5rem))] px-[max(1rem,calc((100vw-72rem)/2+1.5rem))]"
+        >
+            {#each slides as slide, i (i)}
+                <Carousel.Item>
+                    <figure>
+                        {#if slide.image}
+                            <img
+                                src={slide.image.src}
+                                alt={slide.image.alt}
+                                loading="lazy"
+                                class={cn(
+                                    'h-72 rounded-[calc(var(--radius)*2)] object-cover sm:h-112',
+                                    slide.orientation === 'portrait'
+                                        ? 'aspect-3/4'
+                                        : 'aspect-4/3',
+                                )}
+                            />
+                        {:else}
+                            <div
+                                aria-hidden="true"
+                                class={cn(
+                                    'h-72 rounded-[calc(var(--radius)*2)] sm:h-112',
+                                    slide.orientation === 'portrait'
+                                        ? 'aspect-3/4'
+                                        : 'aspect-4/3',
+                                    tints[i % tints.length],
+                                )}
+                            ></div>
                         {/if}
-                    </figcaption>
-                </figure>
-            </li>
-        {/each}
-    </ul>
+                        <figcaption class="mt-3 font-medium">
+                            {#if slide.caption}
+                                <span>{slide.caption}</span>
+                            {/if}
+                        </figcaption>
+                    </figure>
+                </Carousel.Item>
+            {/each}
+        </Carousel.Content>
+    </Carousel.Root>
 </section>

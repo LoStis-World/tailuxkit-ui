@@ -46,7 +46,7 @@
     let {
         ref = $bindable(null),
         title = 'Only the recipes you would cook',
-        description = 'Tick what you like. The number below shows how often we would write.',
+        description = 'Tick what you like. The number shows how often we would write.',
         topicsLabel = 'Topics',
         topics = [
             {
@@ -102,6 +102,9 @@
             ({ value, checked = false }) => changed[value] ?? checked,
         ),
     );
+    const sum = (list: NewsletterTopic[]) =>
+        list.reduce((total, { perMonth }) => total + perMonth, 0);
+    const total = $derived(sum(picked));
 </script>
 
 <section
@@ -109,23 +112,28 @@
     data-tlxk="newsletter-topics"
     aria-labelledby="{uid}-title"
     {...restProps}
-    class={cn('mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <Heading id="{uid}-title" as="h2" class="mb-0">{title}</Heading>
     {#if description}
-        <p class="mt-4 max-w-xl text-lg text-pretty text-muted-foreground">
+        <p class="mt-4 max-w-xl text-pretty text-muted-foreground">
             {description}
         </p>
     {/if}
 
-    <form {action} {method} {onsubmit} class="mt-10">
+    <form
+        {action}
+        {method}
+        {onsubmit}
+        class="mt-12 grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+    >
         <fieldset>
             <legend class="sr-only">{topicsLabel}</legend>
-            <div class="grid gap-3 sm:grid-cols-2">
+            <div class="grid h-full auto-rows-fr gap-3">
                 {#each topics as topic, i (i)}
                     <label
                         data-tlxk="newsletter-topics-topic"
-                        class="flex cursor-pointer gap-3 rounded-[calc(var(--radius)*1.6)] border p-4 transition-colors hover:bg-primary/5 has-checked:border-primary/30 has-checked:bg-primary/5 sm:p-5 dark:has-checked:border-primary/20 dark:has-checked:bg-primary/10"
+                        class="flex cursor-pointer gap-3 rounded-[calc(var(--radius)*1.6)] border p-5 transition-colors duration-300 hover:bg-primary/5 has-checked:border-primary/30 has-checked:bg-primary/5 sm:px-6 dark:has-checked:border-primary/20 dark:has-checked:bg-primary/10"
                     >
                         <Checkbox
                             name={topicsName}
@@ -148,16 +156,18 @@
                             <span
                                 class="flex items-baseline justify-between gap-3"
                             >
-                                <span class="font-medium">{topic.title}</span>
+                                <span class="font-medium">
+                                    {topic.title}
+                                </span>
                                 <span
-                                    class="text-sm text-muted-foreground tabular-nums"
+                                    class="text-muted-foreground tabular-nums"
                                 >
                                     {topic.perMonth}×
                                 </span>
                             </span>
                             {#if topic.description}
                                 <span
-                                    class="mt-1 block text-sm text-pretty text-muted-foreground"
+                                    class="mt-0.5 block text-pretty text-muted-foreground"
                                 >
                                     {topic.description}
                                 </span>
@@ -169,51 +179,58 @@
         </fieldset>
 
         <div
-            class="mt-8 flex flex-col gap-5 md:flex-row md:items-center md:justify-between"
+            data-tlxk="newsletter-topics-total"
+            class="flex flex-col justify-between gap-10 rounded-[calc(var(--radius)*2.5)] bg-muted p-6 sm:p-8"
         >
-            <p aria-live="polite" aria-atomic="true" class="text-sm">
-                {#if picked.length}
-                    <span class="text-muted-foreground">{totalLabel}</span>
-                    <strong
-                        class="mx-1 text-2xl font-semibold tracking-tight tabular-nums"
+            <div>
+                <p aria-live="polite" aria-atomic="true" class="sr-only">
+                    {picked.length
+                        ? `${totalLabel} ${total} ${totalUnit}`
+                        : emptyLabel}
+                </p>
+                <div aria-hidden="true">
+                    <p class={cn(!picked.length && 'invisible')}>
+                        {totalLabel}
+                    </p>
+                    <div
+                        style:--total={total}
+                        class="my-2 h-[1lh] overflow-clip font-heading text-[clamp(6rem,4rem+8vw,10rem)]/[1.05] font-semibold tracking-[-0.05em] tabular-nums mask-y-from-85%"
                     >
-                        {picked.reduce(
-                            (sum, { perMonth }) => sum + perMonth,
-                            0,
-                        )}
-                    </strong>
-                    <span class="text-muted-foreground">{totalUnit}</span>
-                {:else}
-                    {emptyLabel}
-                {/if}
-            </p>
-            <div class="flex flex-col gap-3 sm:flex-row md:w-96">
-                <Label for="{uid}-email" class="sr-only">{label}</Label>
-                <Input
-                    id="{uid}-email"
-                    type="email"
-                    {name}
-                    {placeholder}
-                    autocomplete="email"
-                    required
-                    aria-invalid={error ? 'true' : undefined}
-                    aria-describedby={error ? `${uid}-error` : undefined}
-                    class="h-10 sm:flex-1"
+                        <div
+                            class="translate-y-[calc(var(--total)*-1lh)] motion-safe:transition-[translate] motion-safe:duration-[calc(800ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
+                        >
+                            {#each { length: sum(topics) + 1 }, n (n)}
+                                <p>{n}</p>
+                            {/each}
+                        </div>
+                    </div>
+                    <p>{picked.length ? totalUnit : emptyLabel}</p>
+                </div>
+            </div>
+            <div>
+                <div class="flex flex-col gap-3">
+                    <Label for="{uid}-email" class="sr-only">{label}</Label>
+                    <Input
+                        id="{uid}-email"
+                        type="email"
+                        {name}
+                        {placeholder}
+                        autocomplete="email"
+                        required
+                        aria-invalid={error ? 'true' : undefined}
+                        aria-describedby={error ? `${uid}-error` : undefined}
+                        class="bg-background dark:bg-background"
+                    />
+                    <Button type="submit" disabled={processing}>
+                        {submitLabel}
+                    </Button>
+                </div>
+                <Field.Error
+                    id="{uid}-error"
+                    errors={error ? [{ message: error }] : undefined}
+                    class="mt-3"
                 />
-                <Button
-                    type="submit"
-                    size="lg"
-                    disabled={processing}
-                    class="h-10"
-                >
-                    {submitLabel}
-                </Button>
             </div>
         </div>
-        <Field.Error
-            id="{uid}-error"
-            errors={error ? [{ message: error }] : undefined}
-            class="mt-3"
-        />
     </form>
 </section>

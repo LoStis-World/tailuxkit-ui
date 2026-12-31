@@ -97,15 +97,19 @@
     bind:this={ref}
     data-tlxk="faq-glossary"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-32', className)}
 >
-    <div class="max-w-2xl">
+    <div class="max-w-3xl">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-5 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -134,23 +138,25 @@
         {#each groups as group (group.letter)}
             <div
                 data-tlxk="faq-glossary-group"
-                class="grid gap-4 py-10 sm:grid-cols-[6rem_1fr] sm:gap-8"
+                class="grid gap-6 py-10 sm:grid-cols-[8rem_1fr] sm:gap-8 sm:py-14 lg:grid-cols-[14rem_1fr]"
             >
                 <Heading
                     as="h3"
                     id="{uid}-{group.letter}"
-                    class="mb-0 scroll-mt-24 text-4xl text-muted-foreground sm:text-5xl"
+                    class="mb-0 scroll-mt-24 text-7xl/[0.8] font-medium tracking-tight sm:sticky sm:top-28 sm:self-start sm:text-8xl/[0.8] lg:text-[10rem]/[0.8]"
                 >
                     {group.letter}
                 </Heading>
-                <dl class="grid gap-x-10 gap-y-8 md:grid-cols-2">
+                <dl class="grid gap-y-10">
                     {#each group.entries as entry (entry.term)}
                         <div>
-                            <dt class="font-heading text-lg font-medium">
+                            <dt
+                                class="font-heading text-2xl/tight font-medium tracking-tight"
+                            >
                                 {entry.term}
                             </dt>
                             <dd
-                                class="mt-1.5 text-pretty text-muted-foreground"
+                                class="mt-3 max-w-prose text-pretty text-muted-foreground"
                             >
                                 {entry.definition}
                             </dd>

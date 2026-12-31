@@ -2,170 +2,195 @@
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
+    import type { MeltEffect } from '@/components/melt-image';
 
-    export type PortfolioCasefileProps = WithElementRef<
-        HTMLAttributes<HTMLElement>
-    > & {
+    export type PortfolioCasefileDeliverable = {
+        title: string;
+        image?: string;
+        alt?: string;
+    };
+
+    export type PortfolioCasefileProps<
+        T extends PortfolioCasefileDeliverable = PortfolioCasefileDeliverable,
+    > = WithElementRef<HTMLAttributes<HTMLElement>> & {
         label?: string;
         title?: string;
-        swatches?: string[];
-        labels?: {
-            description: string;
-            deliverables: string;
-            industry: string;
-        };
         description?: string;
-        deliverables?: string[];
+        swatches?: string[];
+        labels?: { deliverables: string; industry: string; year: string };
+        deliverables?: T[];
         industry?: string;
         year?: string;
-        cta?: { label: string; href: string };
-        media?: Snippet;
+        cta?: { label: string; href: string } | null;
+        effect?: MeltEffect;
+        media?: Snippet<[item: T, index: number]>;
     };
+
+    const SHOW = [
+        'group-has-[[value=d0]:checked]/casefile:visible group-has-[[value=d0]:checked]/casefile:opacity-100',
+        'group-has-[[value=d1]:checked]/casefile:visible group-has-[[value=d1]:checked]/casefile:opacity-100',
+        'group-has-[[value=d2]:checked]/casefile:visible group-has-[[value=d2]:checked]/casefile:opacity-100',
+        'group-has-[[value=d3]:checked]/casefile:visible group-has-[[value=d3]:checked]/casefile:opacity-100',
+        'group-has-[[value=d4]:checked]/casefile:visible group-has-[[value=d4]:checked]/casefile:opacity-100',
+        'group-has-[[value=d5]:checked]/casefile:visible group-has-[[value=d5]:checked]/casefile:opacity-100',
+        'group-has-[[value=d6]:checked]/casefile:visible group-has-[[value=d6]:checked]/casefile:opacity-100',
+        'group-has-[[value=d7]:checked]/casefile:visible group-has-[[value=d7]:checked]/casefile:opacity-100',
+    ];
 </script>
 
-<script lang="ts">
+<script
+    lang="ts"
+    generics="T extends PortfolioCasefileDeliverable = PortfolioCasefileDeliverable"
+>
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
+    import { MeltImage } from '@/components/melt-image';
 
     let {
         ref = $bindable(null),
-        label = 'Case 03',
+        label = 'Case study',
         title = 'Ostra, a bakery that outgrew its paper bags',
+        description = 'Three shops, one oven and a name nobody could spell. We kept the warmth of the old shop sign and built a system that works on a bag, a van and a phone screen.',
         swatches = ['#e8d5b5', '#c2410c', '#1c1917', '#f5f5f4'],
         labels = {
-            description: 'Description',
             deliverables: 'Deliverables',
             industry: 'Industry',
+            year: 'Year',
         },
-        description = 'Three shops, one oven and a name nobody could spell. We kept the warmth of the old shop sign and built a system that works on a bag, a van and a phone screen.',
         deliverables = [
-            'Brand identity',
-            'Packaging',
-            'Online ordering',
-            'Shop signage',
-        ],
+            { title: 'Brand identity' },
+            { title: 'Packaging' },
+            { title: 'Online ordering' },
+            { title: 'Shop signage' },
+        ] as T[],
         industry = 'Food and drink',
         year = '2025',
         cta = { label: 'Read the case study', href: '#' },
-        media,
+        effect = 'melt',
+        media: picture,
         class: className,
         ...restProps
-    }: PortfolioCasefileProps = $props();
+    }: PortfolioCasefileProps<T> = $props();
+
+    const uid = $props.id();
+    const shown = $derived(deliverables.slice(0, SHOW.length));
+
+    let active = $state(0);
+
+    const tints = [
+        'bg-foreground/10',
+        'bg-foreground/16',
+        'bg-foreground/7',
+        'bg-foreground/13',
+    ];
 </script>
 
 <section
     bind:this={ref}
     data-tlxk="portfolio-casefile"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn(
+        'group/casefile mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28',
+        className,
+    )}
 >
-    <div class="flex items-center justify-between gap-6 border-b pb-5">
-        <p class="text-sm text-muted-foreground">
-            {label}{#if year}<span aria-hidden="true" class="mx-2">·</span><span
-                    class="sr-only"
-                >
-                    ,
-                </span>{year}{/if}
-        </p>
+    <div class="flex items-center justify-between gap-6">
+        <p class="text-sm font-medium text-primary">{label}</p>
         {#if swatches.length}
-            <ul aria-hidden="true" class="flex -space-x-1.5">
+            <ul aria-hidden="true" class="flex gap-1.5">
                 {#each swatches as color (color)}
                     <li
-                        class="size-6 rounded-full border-2 border-background shadow-sm"
-                        style="background: {color}"
+                        style:background={color}
+                        class="size-6 rounded-full ring-1 ring-foreground/10 ring-inset"
                     ></li>
                 {/each}
             </ul>
         {/if}
     </div>
 
-    <Heading
-        as="h2"
-        class="mt-8 mb-0 max-w-4xl text-[clamp(2.25rem,1.4rem+3.4vw,4.25rem)]/[1.05] text-balance"
-    >
-        {title}
-    </Heading>
-
-    <dl class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
-        <div class="sm:col-span-2 lg:col-span-1">
-            <dt
-                class="text-xs font-medium tracking-wide text-muted-foreground uppercase"
-            >
-                {labels.description}
-            </dt>
-            <dd class="mt-3 max-w-prose text-pretty">{description}</dd>
-        </div>
-        <div>
-            <dt
-                class="text-xs font-medium tracking-wide text-muted-foreground uppercase"
-            >
-                {labels.deliverables}
-            </dt>
-            <dd class="mt-3">
-                <ul role="list" class="grid gap-1.5">
-                    {#each deliverables as item (item)}
-                        <li
-                            class="flex items-center gap-2 before:size-1.5 before:rounded-full before:bg-primary"
-                        >
-                            {item}
-                        </li>
-                    {/each}
-                </ul>
-            </dd>
-        </div>
-        <div>
-            <dt
-                class="text-xs font-medium tracking-wide text-muted-foreground uppercase"
-            >
-                {labels.industry}
-            </dt>
-            <dd class="mt-3">{industry}</dd>
-        </div>
-    </dl>
-    {#if cta}
-        <p class="mt-8">
-            <a
-                href={cta.href}
-                class="group/cta inline-flex items-center gap-2 font-medium underline-offset-4 outline-none hover:underline focus-visible:underline"
-            >
-                {cta.label}
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                    class="size-4 transition-transform group-hover/cta:translate-x-1 motion-reduce:transition-none"
-                >
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-            </a>
-        </p>
-    {/if}
-
     <div
-        data-tlxk="portfolio-casefile-media"
-        class="relative mt-12 aspect-[16/8] overflow-clip rounded-[calc(var(--radius)*3)] bg-[oklch(0.88_0_0)] dark:bg-[oklch(0.3_0_0)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+        class="mt-4 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"
     >
-        {#if media}
-            {@render media()}
-        {:else}
-            <div
-                aria-hidden="true"
-                class="absolute inset-0 grid grid-cols-3 gap-[3%] p-[6%]"
-            >
-                <span
-                    class="rounded-2xl bg-[oklch(0.8_0_0)] dark:bg-[oklch(0.38_0_0)]"
-                ></span>
-                <span
-                    class="translate-y-[12%] rounded-2xl bg-[oklch(0.8_0_0)] dark:bg-[oklch(0.38_0_0)]"
-                ></span>
-                <span
-                    class="rounded-2xl bg-[oklch(0.8_0_0)] dark:bg-[oklch(0.38_0_0)]"
-                ></span>
-            </div>
-        {/if}
+        <div>
+            <Heading as="h2" class="mb-0">{title}</Heading>
+            <p class="mt-4 max-w-2xl text-pretty text-muted-foreground">
+                {description}
+            </p>
+            {#if cta}
+                <a
+                    href={cta.href}
+                    class="group/cta mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                >
+                    {cta.label}
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        class="size-5"
+                    >
+                        <path
+                            d="M5 12h14M13 6l6 6-6 6M-23 12h14M-15 6l6 6-6 6"
+                            class="group-hover/cta:translate-x-7 motion-safe:transition-[translate] motion-safe:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
+                        />
+                    </svg>
+                </a>
+            {/if}
+        </div>
+        <dl class="divide-y self-end border-y">
+            {#each [{ name: labels.industry, value: industry }, { name: labels.year, value: year }].filter(({ value }) => value) as fact (fact.name)}
+                <div class="flex justify-between gap-6 py-4">
+                    <dt class="text-muted-foreground">{fact.name}</dt>
+                    <dd class="text-right font-medium">{fact.value}</dd>
+                </div>
+            {/each}
+        </dl>
     </div>
+
+    <MeltImage
+        items={shown}
+        {active}
+        {effect}
+        layerClass={(i) => SHOW[i]}
+        class="mt-12 aspect-4/3 rounded-[calc(var(--radius)*2.5)] sm:mt-16 sm:aspect-16/9"
+    >
+        {#snippet media(item, i)}
+            {#if picture}
+                {@render picture(item, i)}
+            {:else if item.image}
+                <img src={item.image} alt={item.alt ?? ''} loading="lazy" />
+            {:else}
+                <div
+                    aria-hidden="true"
+                    class={cn('size-full', tints[i % tints.length])}
+                ></div>
+            {/if}
+        {/snippet}
+    </MeltImage>
+
+    <fieldset class="mt-6 min-w-0">
+        <legend class="sr-only">{labels.deliverables}</legend>
+        <div
+            class="grid [anchor-scope:--portfolio-casefile] sm:auto-cols-fr sm:grid-flow-col relative isolate before:pointer-events-none before:absolute before:top-[anchor(--portfolio-casefile_top,0px)] before:left-[anchor(--portfolio-casefile_left,0px)] before:z-1 before:hidden before:h-0.5 before:w-[anchor-size(--portfolio-casefile_width,0px)] before:bg-primary supports-[anchor-scope:--a]:has-checked:before:block motion-safe:before:transition-[top,left] motion-safe:before:duration-[calc(700ms*var(--motion-tempo,1))] motion-safe:before:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
+        >
+            {#each shown as item, i (i)}
+                <label
+                    class="cursor-pointer border-t py-4 pr-4 font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground has-checked:text-foreground has-checked:[anchor-name:--portfolio-casefile] has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-ring not-supports-[anchor-scope:--a]:has-checked:border-t-primary"
+                >
+                    <input
+                        type="radio"
+                        name="{uid}-deliverable"
+                        value="d{i}"
+                        checked={i === 0}
+                        onchange={() => (active = i)}
+                        class="sr-only"
+                    />
+                    {item.title}
+                </label>
+            {/each}
+        </div>
+    </fieldset>
 </section>

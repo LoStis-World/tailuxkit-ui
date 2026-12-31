@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -15,12 +16,13 @@
         primary?: CtaTypeLink;
         secondary?: CtaTypeLink | null;
         actions?: Snippet;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
-    import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -34,6 +36,7 @@
         primary = { label: 'Take the level test', href: '#' },
         secondary = { label: 'Talk to a tutor', href: '#' },
         actions,
+        effect = 'none',
         class: className,
         ...restProps
     }: CtaTypeProps = $props();
@@ -53,10 +56,10 @@
     bind:this={ref}
     data-tlxk="cta-type"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24', className)}
 >
     <div
-        class="@container flex flex-col items-center rounded-[calc(var(--radius)*3)] bg-foreground px-6 py-16 text-center text-background sm:px-12 sm:py-24"
+        class="@container flex flex-col items-center rounded-[calc(var(--radius)*3)] bg-foreground px-6 py-20 text-center text-background sm:px-12 sm:py-28"
     >
         {#if badge}
             <p
@@ -80,7 +83,7 @@
         <Heading
             as="h2"
             style="--chars: {longestWord}"
-            class="mb-0 text-[length:min(clamp(2.25rem,1.2rem+4.5vw,4.5rem),calc(100cqi/(var(--chars)*0.94)))]/[1.05] font-semibold tracking-tight text-background uppercase"
+            class="mb-0 text-[length:min(clamp(2.25rem,1.2rem+5.2vw,6rem),calc(100cqi/(var(--chars)*0.94)))]/[1.05] font-semibold tracking-tight text-background uppercase"
         >
             <span class="block">{title}</span>
             {lead}
@@ -91,7 +94,7 @@
                         data-tlxk="cta-type-word"
                         style:--word-index={i}
                         style:--chars={word.length}
-                        class="relative [grid-area:1/1]"
+                        class="relative opacity-0 col-start-1 row-start-1 last:opacity-100"
                     >
                         <span
                             class="block rounded-[0.12em] bg-action px-[0.1em] whitespace-nowrap text-action-foreground [clip-path:inset(-0.1em_var(--cta-cut)_-0.1em_0)]"
@@ -100,7 +103,7 @@
                         </span>
                         <span
                             data-tlxk="cta-type-caret"
-                            class="absolute inset-y-[0.08em] w-[0.06em] translate-x-full bg-background"
+                            class="absolute inset-y-[0.08em] right-(--cta-cut) hidden w-[0.06em] motion-safe:block translate-x-full bg-background"
                         ></span>
                     </span>
                 {/each}
@@ -108,26 +111,29 @@
         </Heading>
 
         {#if description}
-            <p class="mt-6 max-w-xl text-lg text-pretty text-background/70">
+            <p class="mt-6 max-w-xl text-balance text-background/70">
                 {description}
             </p>
         {/if}
 
-        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <div
+            class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-4"
+        >
             {#if actions}
                 {@render actions()}
             {:else}
-                <Button
-                    href={primary.href}
+                <ActionButton
                     size="lg"
-                    class="bg-action text-action-foreground hover:bg-[color-mix(in_oklab,var(--action),black_12%)]"
+                    href={primary.href}
+                    {effect}
+                    class="bg-action text-action-foreground [--action-fill-text:var(--foreground)] [--action-fill:var(--background)] hover:bg-[color-mix(in_oklab,var(--action),black_12%)]"
                 >
                     {primary.label}
-                </Button>
+                </ActionButton>
                 {#if secondary}
                     <a
                         href={secondary.href}
-                        class="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-background/80 underline-offset-4 outline-none hover:text-background hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                        class="inline-flex items-center gap-1.5 rounded-sm font-medium text-background/80 underline-offset-4 outline-none hover:text-background hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
                         {secondary.label}
                         <svg

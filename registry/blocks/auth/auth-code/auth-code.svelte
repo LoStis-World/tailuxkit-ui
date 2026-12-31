@@ -77,17 +77,17 @@
     bind:this={ref}
     data-tlxk="auth-code"
     {...restProps}
-    class={cn('grid place-items-center px-4 py-16 sm:py-24', className)}
+    class={cn('grid place-items-center px-4 py-20 sm:py-28', className)}
 >
     <div
         data-tlxk="auth-code-card"
         data-processing={processing ? '' : undefined}
         data-verified={verified ? '' : undefined}
-        class="group/code relative grid w-full max-w-sm justify-items-center rounded-3xl border bg-card p-6 text-center text-card-foreground shadow-xs data-verified:*:not-data-[tlxk=auth-code-status]:invisible sm:p-8"
+        class="group/code relative grid w-full max-w-md justify-items-center rounded-[calc(var(--radius)*2.5)] bg-muted p-6 text-center data-verified:*:not-data-[tlxk=auth-code-status]:invisible sm:p-10"
     >
         <span
             aria-hidden="true"
-            class="relative mb-4 grid size-14 place-items-center rounded-[1rem] bg-muted text-foreground transition-[border-radius] duration-200 group-data-processing/code:rounded-[50%] before:absolute before:-inset-1.5 before:rounded-full before:border-2 before:border-primary/20 before:border-t-primary before:opacity-0 before:transition-opacity group-data-processing/code:before:opacity-100 group-data-processing/code:before:delay-150 motion-safe:group-data-processing/code:before:animate-spin"
+            class="relative mb-4 grid size-18 place-items-center rounded-[calc(var(--radius)*2)] bg-primary text-primary-foreground transition-[border-radius] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-processing/code:rounded-[50%] before:absolute before:-inset-1.5 before:rounded-full before:border-2 before:border-primary/20 before:border-t-primary before:opacity-0 before:transition-opacity group-data-processing/code:before:opacity-100 group-data-processing/code:before:delay-150 motion-safe:group-data-processing/code:before:animate-spin"
         >
             <svg
                 viewBox="0 0 24 24"
@@ -96,14 +96,14 @@
                 stroke-width="1.5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                class="size-7"
+                class="size-9"
             >
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path d="m3 7 9 6 9-6" />
             </svg>
         </span>
-        <Heading as="h1" class="mb-1.5 text-2xl">{title}</Heading>
-        <p class="text-sm text-pretty text-muted-foreground">
+        <Heading as="h1" class="mb-2 text-3xl">{title}</Heading>
+        <p class="text-pretty text-muted-foreground">
             {description}
             {#if email}
                 <span class="font-medium break-all text-foreground">
@@ -122,7 +122,7 @@
                 data-invalid={invalid ? true : undefined}
                 class="items-center gap-3"
             >
-                <Field.Label for="{uid}-code" class="justify-center">
+                <Field.Label for="{uid}-code" class="justify-center ">
                     {codeLabel}
                 </Field.Label>
                 <OtpInput
@@ -133,6 +133,7 @@
                     required
                     aria-invalid={invalid ? 'true' : undefined}
                     aria-describedby={invalid ? `${uid}-code-error` : undefined}
+                    class="**:data-[tlxk=otp-input-cell]:bg-background dark:**:data-[tlxk=otp-input-cell]:bg-background"
                 />
                 <Field.Error
                     id="{uid}-code-error"
@@ -141,8 +142,8 @@
                 />
             </Field.Field>
             <Button
-                type="submit"
                 size="lg"
+                type="submit"
                 disabled={processing}
                 class="w-full"
             >
@@ -155,7 +156,7 @@
                 action={resendAction}
                 {method}
                 onsubmit={onresend}
-                class="mt-6 text-sm text-muted-foreground"
+                class="mt-6 text-muted-foreground"
             >
                 {resendText}
                 <button
@@ -173,7 +174,7 @@
         {#if change}
             <a
                 href={change.href}
-                class="mt-4 rounded-sm text-xs text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                class="mt-4 rounded-sm text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
                 {change.label}
             </a>
@@ -203,7 +204,7 @@
                     <p class="font-heading text-2xl font-semibold">
                         {verifiedTitle}
                     </p>
-                    <p class="text-sm text-pretty text-muted-foreground">
+                    <p class="text-pretty text-muted-foreground">
                         {verifiedDescription}
                     </p>
                 </div>

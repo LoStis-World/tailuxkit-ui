@@ -71,7 +71,7 @@
     <span
         aria-hidden="true"
         data-tlxk="glide-menu-indicator"
-        class="pointer-events-none absolute inset-x-0 top-[calc(100%/var(--glide-count)*var(--glide-index))] bottom-[calc(100%/var(--glide-count)*(var(--glide-count)-1-var(--glide-index)))] -z-10 rounded-[calc(var(--radius)*0.75)] bg-foreground/8 motion-safe:transition-[top,bottom] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.65,0,0.35,1)] motion-safe:group-data-[direction=down]/glide:[transition-delay:90ms,0ms] motion-safe:group-data-[direction=up]/glide:[transition-delay:0ms,90ms]"
+        class="pointer-events-none absolute inset-x-0 top-[calc(100%/var(--glide-count)*var(--glide-index))] bottom-[calc(100%/var(--glide-count)*(var(--glide-count)-1-var(--glide-index)))] -z-10 rounded-[calc(var(--radius)*0.75)] bg-foreground/8 motion-safe:transition-[top,bottom] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.65,0,0.35,1)] motion-safe:group-data-[direction=down]/glide:delay-[90ms,0ms] motion-safe:group-data-[direction=up]/glide:delay-[0ms,90ms]"
     ></span>
     {#each options as option (option.value)}
         <label

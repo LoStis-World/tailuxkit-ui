@@ -75,15 +75,11 @@
     bind:this={ref}
     data-tlxk="steps-tabs"
     {...restProps}
-    class={cn('mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="max-w-2xl">
         {#if eyebrow}
-            <p
-                class="mb-4 flex items-center gap-3 text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase before:h-px before:w-8 before:bg-primary"
-            >
-                {eyebrow}
-            </p>
+            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
         {/if}
         <Heading as="h2" display class="mb-0">
             {title}
@@ -107,11 +103,11 @@
             <label
                 for="{uid}-{i}"
                 data-tlxk="steps-tabs-tab"
-                class="inline-flex cursor-pointer items-center gap-2.5 rounded-full border py-1.5 ps-1.5 pe-4 text-sm font-medium transition-colors hover:bg-muted [:checked+&]:border-transparent [:checked+&]:bg-primary [:checked+&]:text-primary-foreground [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
+                class="inline-flex cursor-pointer items-center gap-3 rounded-full bg-muted py-1.5 ps-1.5 pe-5 font-medium transition-colors duration-300 hover:bg-foreground/12 [:checked+&]:bg-primary [:checked+&]:text-primary-foreground [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
             >
                 <span
                     aria-hidden="true"
-                    class="grid size-7 place-items-center rounded-full bg-muted text-xs text-foreground tabular-nums"
+                    class="grid size-9 place-items-center rounded-full bg-background text-sm text-foreground tabular-nums"
                 >
                     {i + 1}
                 </span>
@@ -119,7 +115,7 @@
             </label>
             <div
                 data-tlxk="steps-tabs-panel"
-                class="order-1 mt-6 hidden basis-full gap-8 [:checked+label+&]:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-end lg:gap-12"
+                class="order-1 mt-8 hidden basis-full transition-[opacity,translate] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:starting:translate-x-6 motion-safe:starting:opacity-0 gap-8 [:checked+label+&]:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-end lg:gap-12"
             >
                 <div class="flex flex-col items-start md:pb-4">
                     <Heading as="h3" class="mb-0">{step.title}</Heading>
@@ -128,17 +124,23 @@
                     </p>
                     {#if step.link}
                         <Button
+                            size="lg"
                             href={step.link.href}
-                            class="mt-6 rounded-full px-4"
+                            class="group/link mt-7 rounded-full"
                         >
                             {step.link.label}
-                            <span aria-hidden="true">→</span>
+                            <span
+                                aria-hidden="true"
+                                class="transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:translate-x-1 motion-reduce:transition-none"
+                            >
+                                →
+                            </span>
                         </Button>
                     {/if}
                 </div>
                 <div
                     style:background-color="oklch({30 + (i % 4) * 5}% 0 0)"
-                    class="aspect-16/9 overflow-clip rounded-[calc(var(--radius)*2)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                    class="min-h-0 aspect-16/9 overflow-clip rounded-[calc(var(--radius)*2.5)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                 >
                     {@render media?.(step, i)}
                 </div>

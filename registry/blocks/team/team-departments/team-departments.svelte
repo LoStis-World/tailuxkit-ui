@@ -91,80 +91,61 @@
     {...restProps}
     class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="mb-12 max-w-2xl">
+    <div class="mb-14 max-w-2xl">
         {#if eyebrow}
             <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
 
-    <div class="flex flex-col">
+    <div
+        class="grid gap-1 overflow-clip rounded-[calc(var(--radius)*2.5)] md:auto-cols-fr md:grid-flow-col"
+    >
         {#each departments as department (department.name)}
             <div
                 data-tlxk="team-departments-group"
-                class="grid gap-6 border-t py-8 md:grid-cols-[16rem_1fr] md:gap-10"
+                class="flex flex-col bg-muted p-6 sm:p-8"
             >
-                <div>
-                    <Heading
-                        as="h3"
-                        class="mb-0 flex items-baseline gap-2 text-xl font-semibold tracking-tight"
-                    >
-                        {department.name}
-                        <span class="text-xs font-normal text-muted-foreground">
-                            {department.members.length}
-                        </span>
-                    </Heading>
-                    {#if department.description}
-                        <p
-                            class="mt-2 text-sm text-pretty text-muted-foreground"
-                        >
-                            {department.description}
-                        </p>
-                    {/if}
-                </div>
-                <ul
-                    role="list"
-                    class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
-                >
+                <Heading as="h3" class="mb-0 text-xl font-semibold">
+                    {department.name}
+                </Heading>
+                {#if department.description}
+                    <p class="mt-2 text-pretty text-muted-foreground">
+                        {department.description}
+                    </p>
+                {/if}
+                <ul role="list" class="mt-auto grid gap-5 pt-12">
                     {#each department.members as member, i (member.name)}
-                        <li
-                            class="flex items-center gap-3 rounded-full border bg-card py-1.5 ps-1.5 pe-4"
-                        >
+                        <li class="flex items-center gap-4">
                             {#if member.photo}
                                 <img
                                     src={member.photo}
                                     alt=""
                                     loading="lazy"
-                                    class="size-10 shrink-0 rounded-full object-cover"
+                                    class="size-14 shrink-0 rounded-full object-cover"
                                 />
                             {:else}
                                 <span
                                     aria-hidden="true"
                                     class={cn(
-                                        'grid size-10 shrink-0 place-items-center rounded-full text-xs font-semibold text-foreground/60',
+                                        'grid size-14 shrink-0 place-items-center rounded-full font-semibold text-foreground/70',
                                         tints[i % tints.length],
                                     )}
                                 >
                                     {initials(member.name)}
                                 </span>
                             {/if}
-                            <span class="min-w-0">
-                                <span
-                                    class="block truncate text-sm font-medium"
-                                >
-                                    {member.name}
-                                </span>
-                                <span
-                                    class="block truncate text-xs text-muted-foreground"
-                                >
+                            <div class="min-w-0">
+                                <p class="font-semibold">{member.name}</p>
+                                <p class="text-muted-foreground">
                                     {member.role}
-                                </span>
-                            </span>
+                                </p>
+                            </div>
                         </li>
                     {/each}
                 </ul>

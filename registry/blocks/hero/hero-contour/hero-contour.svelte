@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -14,12 +15,14 @@
         primary?: HeroLink;
         secondary?: HeroLink | null;
         actions?: Snippet;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { ContourText } from '@/components/contour-text';
     import { Heading } from '@/components/heading';
 
@@ -31,6 +34,7 @@
         primary = { label: 'See the routes', href: '#' },
         secondary = { label: 'Ask a guide', href: '#' },
         actions,
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroContourProps = $props();
@@ -49,14 +53,16 @@
         <ContourText text={title} class="px-4 py-[max(1.7em,9rem)] sm:px-6" />
     </Heading>
     <div
-        class="mx-auto grid max-w-6xl gap-x-12 gap-y-8 px-4 sm:px-6 md:grid-cols-[1fr_auto] md:items-end"
+        class="mx-auto grid max-w-7xl gap-x-12 gap-y-8 px-4 sm:px-6 md:grid-cols-[1fr_auto] md:items-end"
     >
         <div class="max-w-xl">
             {#if eyebrow}
-                <p class="mb-3 text-sm font-medium">{eyebrow}</p>
+                <p class="mb-3 text-sm font-medium text-muted-foreground">
+                    {eyebrow}
+                </p>
             {/if}
             {#if description}
-                <p class="text-lg text-pretty text-muted-foreground">
+                <p class="text-pretty text-muted-foreground">
                     {description}
                 </p>
             {/if}
@@ -65,9 +71,11 @@
             {#if actions}
                 {@render actions()}
             {:else}
-                <Button href={primary.href} size="lg">{primary.label}</Button>
+                <ActionButton size="lg" href={primary.href} {effect}>
+                    {primary.label}
+                </ActionButton>
                 {#if secondary}
-                    <Button href={secondary.href} size="lg" variant="outline">
+                    <Button size="lg" href={secondary.href} variant="outline">
                         {secondary.label}
                     </Button>
                 {/if}

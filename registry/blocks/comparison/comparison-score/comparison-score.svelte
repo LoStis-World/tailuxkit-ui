@@ -32,7 +32,7 @@
         title = 'How the tools stack up',
         description = 'Each team ran the same project for a month and scored what mattered to them.',
         caption = 'Average scores out of five, per tool and criterion',
-        options = ['YourProject', 'Board app', 'Spreadsheet'],
+        options = ['Plainboard', 'Board app', 'Spreadsheet'],
         highlight = 0,
         max = 5,
         outOfLabel = 'out of',
@@ -52,7 +52,7 @@
     bind:this={ref}
     data-tlxk="comparison-score"
     {...restProps}
-    class={cn('mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-10 max-w-2xl">
         {#if eyebrow}
@@ -60,23 +60,24 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
     <div class="relative overflow-x-auto">
-        <table class="w-full min-w-xl border-collapse text-left text-sm">
+        <table class="w-full min-w-2xl border-collapse text-left">
             <caption class="sr-only">{caption}</caption>
             <thead>
-                <tr class="border-b">
+                <tr>
                     <td class="py-3"></td>
                     {#each options as option, o (option)}
                         <th
                             scope="col"
                             class={cn(
-                                'px-3 py-3 font-semibold',
-                                o === highlight && 'text-primary',
+                                'px-5 pt-5 pb-4 font-semibold',
+                                o === highlight &&
+                                    'rounded-t-[calc(var(--radius)*2)] bg-muted text-[var(--primary-text,var(--primary))]',
                             )}
                         >
                             {option}
@@ -86,30 +87,30 @@
             </thead>
             <tbody>
                 {#each rows as row (row.label)}
-                    <tr class="border-b">
+                    <tr class="border-t">
                         <th
                             scope="row"
-                            class="py-4 pr-4 font-normal text-pretty"
+                            class="py-6 pe-4 font-medium text-pretty"
                         >
                             {row.label}
                         </th>
                         {#each row.scores as score, o (o)}
                             <td
                                 class={cn(
-                                    'px-3 py-4',
-                                    o === highlight && 'bg-primary/5',
+                                    'px-5 py-6',
+                                    o === highlight && 'bg-muted',
                                 )}
                             >
                                 <span aria-hidden="true" class="flex gap-1">
                                     {#each Array.from({ length: max }, (_, i) => i) as pip (pip)}
                                         <span
                                             class={cn(
-                                                'h-2 w-4 rounded-full',
+                                                'h-3 w-6 rounded-full',
                                                 pip < score
                                                     ? o === highlight
                                                         ? 'bg-primary'
-                                                        : 'bg-foreground/70'
-                                                    : 'bg-muted-foreground/20',
+                                                        : 'bg-foreground/55'
+                                                    : 'bg-foreground/12',
                                             )}
                                         ></span>
                                     {/each}

@@ -53,7 +53,7 @@
     const uid = $props.id();
     const pad = (n: number) => String(n).padStart(2, '0');
     const arrow =
-        'grid size-11 place-items-center rounded-full border transition-colors';
+        'grid size-14 place-items-center rounded-full border transition-colors duration-300';
 </script>
 
 {#snippet chevron(back: boolean)}
@@ -75,7 +75,7 @@
     bind:this={ref}
     data-tlxk="testimonials-portrait"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div role="radiogroup" aria-label={label} class="grid">
         {#each items as item, i (item.name)}
@@ -90,10 +90,10 @@
             />
             <div
                 data-tlxk="testimonials-portrait-slide"
-                class="invisible grid gap-8 rounded-[calc(var(--radius)*3)] opacity-0 transition-[opacity,visibility] duration-500 [grid-area:1/1] motion-reduce:transition-none md:grid-cols-[minmax(0,2fr)_3fr] md:gap-14 [:checked+&]:visible [:checked+&]:opacity-100 [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50 [:focus-visible+&]:ring-offset-8 [:focus-visible+&]:ring-offset-background"
+                class="invisible grid gap-8 rounded-[calc(var(--radius)*3)] opacity-0 transition-[opacity,visibility] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] col-start-1 row-start-1 motion-reduce:transition-none md:grid-cols-[minmax(0,2fr)_3fr] md:gap-14 [:checked+&]:visible [:checked+&]:opacity-100 [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50 [:focus-visible+&]:ring-offset-8 [:focus-visible+&]:ring-offset-background"
             >
                 <div
-                    class="relative aspect-[4/5] max-h-[32rem] overflow-clip rounded-[calc(var(--radius)*3)] bg-[oklch(0.86_0_0)] dark:bg-[oklch(0.32_0_0)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                    class="relative aspect-[4/5] max-h-[40rem] overflow-clip rounded-[calc(var(--radius)*3)] bg-[oklch(0.86_0_0)] dark:bg-[oklch(0.32_0_0)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                 >
                     {#if media}
                         {@render media(item, i)}
@@ -112,13 +112,13 @@
                 </div>
                 <div class="flex flex-col">
                     {#if eyebrow}
-                        <p class="text-sm font-medium text-primary">
+                        <p class="text-sm font-medium text-muted-foreground">
                             {eyebrow}
                         </p>
                     {/if}
                     <figure>
                         <blockquote
-                            class="mt-6 font-heading text-2xl/snug font-medium tracking-tight text-pretty sm:text-3xl/snug"
+                            class="mt-6 font-heading text-[clamp(1.5rem,1.1rem+1.4vw,2.375rem)]/[1.2] font-medium tracking-tight text-pretty"
                         >
                             <p>{item.quote}</p>
                         </blockquote>

@@ -34,12 +34,12 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Filter (`blog-filter`)
 
-Article cards with topic pills above them. The pills are built from the categories of the posts, each with a count, and switch the grid without JavaScript.
+Article cards with a segmented topic filter above them, built from the categories of the posts. When you pick a topic, the cards that stay glide to their new places. The filter works without JavaScript.
 
-- The topics come from the category of each post, in the order they first appear, after an All pill.
-- The pills are radio buttons in a fieldset, so arrow keys move between topics. Hidden grids are display: none and do not reach screen readers twice.
+- The topics come from the category of each post, in the order they first appear, after All. At most seven topics are used.
+- The filter is a group of radio buttons, so arrow keys move between topics.
 
-JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/blog-filter.json`
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/blog-filter.json`
 
 ### Series (`blog-series`)
 
@@ -62,18 +62,19 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 One article introduced by a large quote from it, with the person quoted, the article title as a link and a tall picture beside it. No JavaScript.
 
-- The article title links and its link covers the quote as well. Pass media for the picture; without it the block shows a flat grey placeholder.
+- The article title links and its link covers the quote as well. Pass media for the picture; without it the block shows a flat gray placeholder.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/blog-quote.json`
 
 ### Rail (`blog-rail`)
 
-A row of article cards that scrolls sideways and snaps to each card, for the end of an article or a crowded home page. CSS scroll snap, no JavaScript.
+A row of article cards that runs to the edge of the screen, for the end of an article or a crowded home page. Grab it with the mouse, swipe it or use the arrow buttons; it comes to rest on a card.
 
-- The row scrolls with touch, trackpad or Shift and the wheel; tabbing through the links scrolls it too.
-- Without image each card shows a flat grey picture field.
+- The arrow buttons sit beside the heading from the sm breakpoint up. On phones the row is swiped.
+- A click on a card opens it; pulling the row over a card does not.
+- Without image each card shows a flat gray picture field.
 
-JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/blog-rail.json`
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/blog-rail.json`
 
 ### Video (`blog-video`)
 
@@ -89,9 +90,9 @@ JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.co
 
 ### Headlines (`blog-headlines`)
 
-Article titles in large type as a numbered list, each with category, date and reading time, and a round arrow that fills on hover. No pictures, no JavaScript.
+Article titles as a plain list, each with category, date and reading time, and a round arrow that fills on hover while the other rows step back. No pictures, no JavaScript.
 
-- The list is an ordered list; the visible numbers are decoration and hidden from screen readers.
+- The list is an ordered list, so screen readers announce the position of each article.
 - Each row is one stretched link on the title. The arrow circle is hidden below the sm breakpoint.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/blog-headlines.json`

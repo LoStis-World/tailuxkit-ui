@@ -51,7 +51,7 @@
                 link: { label: 'Start writing', href: '#' },
             },
             {
-                eyebrow: 'Organise',
+                eyebrow: 'Organize',
                 title: 'Notes that sort themselves',
                 description:
                     'Tags, links and dates are picked up as you type, so no note ends up in the wrong folder.',
@@ -98,31 +98,29 @@
             {#each slides as item, index (index)}
                 <Item class={tones[index % tones.length]}>
                     {#if item.eyebrow}
-                        <p
-                            class="mb-6 text-sm font-medium tracking-wide uppercase opacity-80"
-                        >
+                        <p class="mb-5 text-sm font-medium opacity-80">
                             {item.eyebrow}
                         </p>
                     {/if}
                     <Heading
-                        as={index === 0 ? 'h1' : 'h2'}
                         display
-                        class="mb-0 max-w-[16ch] text-current"
+                        as={index === 0 ? 'h1' : 'h2'}
+                        class="mb-0 max-w-[16ch] text-balance text-current"
                     >
                         {item.title}
                     </Heading>
                     {#if item.description}
-                        <p class="mt-6 max-w-xl text-lg text-pretty opacity-80">
+                        <p class="mt-6 max-w-xl text-pretty opacity-80">
                             {item.description}
                         </p>
                     {/if}
                     {#if item.link}
                         <div class="mt-10">
                             <Button
-                                href={item.link.href}
                                 size="lg"
+                                href={item.link.href}
                                 variant="outline"
-                                class="border-current bg-transparent text-current hover:bg-current/10 hover:text-current"
+                                class="border-current bg-transparent text-current hover:bg-current/10 hover:text-current dark:bg-transparent dark:hover:bg-current/10"
                             >
                                 {item.link.label}
                             </Button>

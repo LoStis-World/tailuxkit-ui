@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -17,12 +18,14 @@
         pictures?: HeroZoomPicture[];
         actions?: Snippet;
         media?: Snippet;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
 
     const CENTER = 4;
@@ -40,6 +43,7 @@
         pictures = [],
         actions,
         media,
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroZoomProps = $props();
@@ -61,7 +65,7 @@
 >
     <div
         data-tlxk="hero-zoom-wall"
-        class="absolute inset-0 -z-10 motion-safe:transition-[scale] motion-safe:delay-700 motion-safe:duration-[1.3s] motion-safe:ease-[var(--ease-swift,cubic-bezier(0.76,0,0.24,1))] motion-safe:starting:scale-[0.32]"
+        class="absolute inset-0 -z-10 motion-safe:transition-[scale] motion-safe:delay-700 motion-safe:duration-[1.8s] motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:starting:scale-[0.32]"
     >
         {#each tiles as shade, tile (tile)}
             <div
@@ -70,8 +74,8 @@
                 style:--row={Math.floor(tile / 3) - 1}
                 style:--shade={shade}
                 class={cn(
-                    'absolute inset-0 bg-[oklch(var(--shade)_0_0)] [translate:calc(var(--column)*104%)_calc(var(--row)*106%)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents [&_video]:size-full [&_video]:object-cover',
-                    'motion-safe:transition-[translate] motion-safe:delay-[calc((var(--column)+1)*90ms)] motion-safe:duration-900 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-safe:starting:[translate:calc(var(--column)*104%)_calc(var(--row)*106%+240%)]',
+                    'absolute inset-0 bg-[oklch(var(--shade)_0_0)] translate-x-[calc(var(--column)*104%)] translate-y-[calc(var(--row)*106%)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents [&_video]:size-full [&_video]:object-cover',
+                    'motion-safe:transition-[translate] motion-safe:delay-[calc((var(--column)+1)*90ms)] motion-safe:duration-900 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-safe:starting:translate-x-[calc(var(--column)*104%)] motion-safe:starting:translate-y-[calc(var(--row)*106%+240%)]',
                     tile !== CENTER && 'motion-reduce:hidden',
                 )}
             >
@@ -99,12 +103,12 @@
             <p class="mb-5 text-sm font-medium text-white/85">{eyebrow}</p>
         {/if}
 
-        <Heading as="h1" display class="mb-0 max-w-4xl text-white">
+        <Heading display as="h1" class="mb-0 max-w-5xl text-balance text-white">
             {title}
         </Heading>
 
         {#if description}
-            <p class="mt-6 max-w-xl text-lg text-pretty text-white/85">
+            <p class="mt-6 max-w-xl text-pretty text-white/85">
                 {description}
             </p>
         {/if}
@@ -113,9 +117,16 @@
             {#if actions}
                 {@render actions()}
             {:else}
-                <Button href={primary.href} size="lg">{primary.label}</Button>
+                <ActionButton
+                    size="lg"
+                    href={primary.href}
+                    {effect}
+                    class="[--action-fill-text:black] [--action-fill:white]"
+                >
+                    {primary.label}
+                </ActionButton>
                 {#if secondary}
-                    <Button href={secondary.href} size="lg" variant="secondary">
+                    <Button size="lg" href={secondary.href} variant="secondary">
                         {secondary.label}
                     </Button>
                 {/if}

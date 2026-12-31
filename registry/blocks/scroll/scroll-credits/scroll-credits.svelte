@@ -74,10 +74,7 @@
     {@attach scrollFallback}
     data-tlxk="scroll-credits"
     {...restProps}
-    class={cn(
-        'view-progress relative [--view-progress-range:contain_0%_contain_100%] motion-safe:h-[250dvh]',
-        className,
-    )}
+    class={cn('view-track relative motion-safe:h-[250dvh]', className)}
 >
     <div
         class="mx-auto grid max-w-6xl content-center gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 md:gap-16 motion-safe:sticky motion-safe:top-0 motion-safe:h-dvh"
@@ -89,15 +86,12 @@
                         {eyebrow}
                     </p>
                 {/if}
-                <Heading
-                    as="h2"
-                    class="mb-0 text-[clamp(2rem,1.2rem+3vw,3.5rem)]/[1.05] text-balance"
-                >
+                <Heading as="h2" class="mb-0 text-balance">
                     {title}
                 </Heading>
                 {#if description}
                     <p
-                        class="mt-4 max-w-md text-lg text-pretty text-muted-foreground max-md:hidden"
+                        class="mt-4 max-w-md text-pretty text-muted-foreground max-md:hidden"
                     >
                         {description}
                     </p>
@@ -106,7 +100,7 @@
 
             <figure class="relative flex items-end gap-4 md:gap-6">
                 <div
-                    class="aspect-4/5 w-24 shrink-0 overflow-clip rounded-[calc(var(--radius)*1.5)] sm:w-32 md:w-44"
+                    class="min-h-0 aspect-4/5 w-24 shrink-0 overflow-clip rounded-[calc(var(--radius)*1.5)] sm:w-32 md:w-44"
                 >
                     {#if image}
                         <img
@@ -129,7 +123,7 @@
                     >
                         {name}
                     </span>
-                    <span class="mt-3 block text-sm text-muted-foreground">
+                    <span class="mt-2 block text-muted-foreground">
                         <span class="sr-only">{name}, </span>on every credit
                     </span>
                 </figcaption>
@@ -137,20 +131,18 @@
         </div>
 
         <div
-            class="motion-safe:h-[42dvh] motion-safe:overflow-clip motion-safe:[mask-image:linear-gradient(to_bottom,transparent,#000_20%,#000_80%,transparent)] md:motion-safe:h-[70dvh]"
+            class="motion-safe:h-[42dvh] motion-safe:overflow-clip motion-safe:mask-[linear-gradient(to_bottom,transparent,#000_20%,#000_80%,transparent)] md:motion-safe:h-[70dvh]"
         >
             <dl
-                class="flex flex-col gap-6 text-center motion-safe:pt-[25dvh] motion-safe:[translate:0_calc(var(--view-progress)*(21dvh-100%))] md:motion-safe:pt-[42dvh] md:motion-safe:[translate:0_calc(var(--view-progress)*(35dvh-100%))]"
+                class="flex flex-col gap-6 text-center motion-safe:pt-[25dvh] view-steps [--view-steps:view-move] [--move-from:0_0] [--move-to:0_calc(21dvh-100%)] md:motion-safe:pt-[42dvh] md:[--move-to:0_calc(35dvh-100%)]"
             >
                 {#each credits as credit, i (i)}
                     <div>
-                        <dt
-                            class="text-xs font-medium tracking-widest text-muted-foreground uppercase"
-                        >
+                        <dt class="text-muted-foreground">
                             {credit.role}
                         </dt>
                         <dd
-                            class="mt-1 font-heading text-[clamp(1.25rem,1rem+1vw,1.75rem)] font-semibold"
+                            class="mt-0.5 font-heading text-[clamp(1.375rem,1rem+1.4vw,2.125rem)]/tight font-semibold"
                         >
                             {credit.name ?? name}
                         </dd>

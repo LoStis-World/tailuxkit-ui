@@ -29,6 +29,7 @@
 
 <script lang="ts" generics="T extends ScrollSwapItem = ScrollSwapItem">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -63,7 +64,7 @@
     }: ScrollSwapProps<T> = $props();
 
     const wipe =
-        'motion-safe:absolute motion-safe:inset-0 motion-safe:[--swap:clamp(0,calc((var(--view-progress)*(var(--n)-1)-var(--i)+0.8)/0.6),1)] motion-safe:[clip-path:polygon(0_calc((1-var(--swap))*(100%+var(--slant))),100%_calc((1-var(--swap))*(100%+var(--slant))-var(--slant)),100%_100%,0_100%)]';
+        'motion-safe:absolute motion-safe:inset-0 view-steps [--view-steps:view-clip] [--view-from:calc((var(--i)-0.8)/max(1,var(--n)-1))] [--view-to:calc((var(--i)-0.2)/max(1,var(--n)-1))] [--clip-from:polygon(0_calc(100%+var(--slant)),100%_100%,100%_100%,0_100%)] [--clip-to:polygon(0_0,100%_calc(var(--slant)*-1),100%_100%,0_100%)]';
 
     function scrollFallback(node: HTMLElement) {
         if (CSS.supports('animation-timeline', 'view()')) {
@@ -133,7 +134,7 @@
     style:--n={items.length}
     {...restProps}
     class={cn(
-        'view-progress relative text-white [--slant:clamp(2rem,10vw,10rem)] [--view-progress-range:contain_0%_contain_100%] motion-safe:h-[calc(var(--n)*100svh)]',
+        'view-track relative text-white [--slant:clamp(2rem,10vw,10rem)] motion-safe:h-[calc(var(--n)*100svh)]',
         className,
     )}
 >
@@ -158,7 +159,7 @@
                     <div
                         class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/65 to-transparent px-4 pt-32 pb-10 sm:px-8 sm:pb-12 lg:px-12"
                     >
-                        <p class="mb-3 text-sm text-white/85 tabular-nums">
+                        <p class="mb-3 font-medium text-white/85 tabular-nums">
                             {i + 1} / {items.length}{#if item.category}<span
                                     class="ml-4"
                                 >
@@ -166,21 +167,23 @@
                                 </span>{/if}
                         </p>
                         <Heading
+                            display
                             as="h2"
-                            class="mb-0 max-w-[12ch] text-[clamp(2.5rem,1.2rem+5.5vw,6rem)]/[0.98] tracking-tight text-white"
+                            class="mb-0 max-w-[12ch] text-white"
                         >
                             {item.title}
                         </Heading>
                         {#if item.href && action}
-                            <a
+                            <Button
+                                size="lg"
                                 href={item.href}
                                 onfocus={(event) => showFocused(event, i)}
-                                class="mt-6 inline-flex min-h-11 items-center rounded-full bg-white px-5 text-sm font-medium text-neutral-950 transition-colors outline-none hover:bg-white/85 focus-visible:ring-3 focus-visible:ring-white/60"
+                                class="mt-6 bg-white text-neutral-950 hover:bg-white/85 focus-visible:ring-white/60"
                             >
                                 {action}<span class="sr-only">
                                     : {item.title}
                                 </span>
-                            </a>
+                            </Button>
                         {/if}
                     </div>
                 </li>
@@ -191,7 +194,7 @@
                 aria-hidden="true"
                 inert
                 data-tlxk="scroll-swap-frame"
-                class="pointer-events-none absolute inset-0 z-10 [clip-path:inset(var(--frame-y)_calc(100%-var(--frame-x)-var(--frame-w))_calc(100%-var(--frame-y)-var(--frame-h))_var(--frame-x)_round_var(--radius))] motion-reduce:hidden"
+                class="pointer-events-none absolute inset-0 z-10 [clip-path:inset(var(--frame-y)_calc(100%-var(--frame-x)-var(--frame-w))_calc(100%-var(--frame-y)-var(--frame-h))_var(--frame-x)_round_calc(var(--radius)*2))] motion-reduce:hidden"
             >
                 {#each items.slice(1) as item, i (i)}
                     <div style:--i={i} class={wipe}>

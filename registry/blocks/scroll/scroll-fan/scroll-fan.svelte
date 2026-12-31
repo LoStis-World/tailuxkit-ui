@@ -69,10 +69,7 @@
     {@attach scrollFallback}
     data-tlxk="scroll-fan"
     {...restProps}
-    class={cn(
-        'view-progress relative h-[220vh] [--view-progress-range:contain_0%_contain_70%] motion-reduce:h-auto',
-        className,
-    )}
+    class={cn('view-track relative h-[220vh] motion-reduce:h-auto', className)}
 >
     <div
         class="sticky top-0 flex h-dvh flex-col items-center justify-center gap-12 overflow-clip px-4 motion-reduce:static motion-reduce:h-auto motion-reduce:py-24"
@@ -84,35 +81,32 @@
             <Heading as="h2" class="mb-0">{title}</Heading>
         </div>
 
-        <ul role="list" class="grid">
+        <ul
+            role="list"
+            style:--n={cards.length}
+            class="grid w-full max-w-md max-lg:pb-[calc((var(--n)-1)*min(5.5rem,11dvh))] lg:w-auto lg:max-w-none"
+        >
             {#each cards as card, i (card.title)}
                 <li
                     style:--o={i - middle}
-                    style:z-index={cards.length -
-                        Math.round(Math.abs(i - middle))}
+                    style:--i={i}
+                    style:--z={cards.length - Math.round(Math.abs(i - middle))}
                     class={cn(
-                        'flex aspect-3/4 w-[clamp(8rem,22vw,13rem)] flex-col justify-between rounded-[calc(var(--radius)*2)] border p-4 shadow-[0_20px_40px_-20px_oklch(0_0_0/0.45)] [grid-area:1/1] sm:p-5',
-                        'motion-safe:[translate:calc(var(--o)*min(17vw,11rem)*var(--view-progress))_calc(var(--o)*var(--o)*0.9rem*var(--view-progress))] motion-safe:[rotate:calc(var(--o)*7deg*var(--view-progress))]',
-                        'motion-reduce:[translate:calc(var(--o)*min(17vw,11rem))_calc(var(--o)*var(--o)*0.9rem)] motion-reduce:[rotate:calc(var(--o)*7deg)]',
+                        'z-(--i) col-start-1 row-start-1 flex h-36 flex-col gap-1 rounded-[calc(var(--radius)*2)] border p-5 text-start shadow-[0_20px_40px_-20px_oklch(0_0_0/0.45)] lg:z-(--z) lg:aspect-3/4 lg:h-auto lg:w-[min(17vw,13.5rem)] lg:justify-between lg:gap-4',
+                        'view-steps [--view-steps:view-move,view-turn] [--view-to:0.7] [--move-from:0_0] [--move-to:0_calc(var(--i)*min(5.5rem,11dvh))] lg:[--move-to:calc(var(--o)*min(14rem,(100vw-17rem)/max(1,var(--n)-1)))_calc(var(--o)*var(--o)*0.9rem)] [--turn-from:0deg] [--turn-to:calc(var(--o)*-1deg)] lg:[--turn-to:calc(var(--o)*5deg)]',
+                        '[translate:var(--move-to)] rotate-(--turn-to)',
                         surfaces[i % surfaces.length],
                     )}
                 >
-                    <span
-                        class="font-heading text-sm font-semibold tabular-nums"
+                    <Heading
+                        as="h3"
+                        class="mb-0 text-xl/snug wrap-break-word hyphens-auto text-current lg:text-2xl/snug"
                     >
-                        {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <div>
-                        <Heading
-                            as="h3"
-                            class="mb-0 text-base/snug wrap-break-word hyphens-auto text-current sm:text-lg/snug"
-                        >
-                            {card.title}
-                        </Heading>
-                        <p class="mt-1 text-sm text-pretty">
-                            {card.description}
-                        </p>
-                    </div>
+                        {card.title}
+                    </Heading>
+                    <p class="text-pretty">
+                        {card.description}
+                    </p>
                 </li>
             {/each}
         </ul>

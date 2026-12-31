@@ -216,7 +216,7 @@ export const surface = tv({
         {
             material: 'console',
             level: 'flat',
-            class: 'data-active:bg-[oklch(from_var(--background)_calc(l_-_0.1)_c_h)] dark:data-active:bg-[oklch(from_var(--background)_calc(l_-_0.1)_c_h)] surface-on:bg-[oklch(from_var(--background)_calc(l_-_0.1)_c_h)] surface-on:text-[var(--primary-text,var(--primary))] surface-on:shadow-[inset_0_1px_3px_oklch(0_0_0/0.5)] surface-on:[text-shadow:0_0_8px_color-mix(in_oklab,currentColor_55%,transparent)]',
+            class: 'data-active:bg-[oklch(from_var(--background)_calc(l_-_0.1)_c_h)] dark:data-active:bg-[oklch(from_var(--background)_calc(l_-_0.1)_c_h)] surface-on:bg-[oklch(from_var(--background)_calc(l_-_0.1)_c_h)] surface-on:text-[var(--primary-text,var(--primary))] surface-on:shadow-[inset_0_1px_3px_oklch(0_0_0/0.5)] surface-on:text-shadow-[0_0_8px_color-mix(in_oklab,currentColor_55%,transparent)]',
         },
         {
             material: 'console',

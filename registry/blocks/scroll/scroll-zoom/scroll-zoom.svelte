@@ -55,7 +55,7 @@
     {@attach scrollFallback}
     data-tlxk="scroll-zoom"
     {...restProps}
-    class={cn('pt-16 sm:pt-24', className)}
+    class={cn('pt-20 sm:pt-28', className)}
 >
     <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
         {#if eyebrow}
@@ -63,7 +63,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -76,7 +76,7 @@
             class="sticky top-0 flex h-dvh items-center justify-center p-4 sm:p-6 motion-reduce:static motion-reduce:h-auto motion-reduce:py-16"
         >
             <figure
-                class="relative size-full overflow-clip rounded-[calc(1rem+(1-var(--view-progress))*2rem)] bg-background [scale:calc(0.6+0.4*var(--view-progress))] motion-reduce:aspect-video motion-reduce:h-auto"
+                class="relative size-full overflow-clip rounded-[calc(1rem+(1-var(--view-progress))*2rem)] bg-background scale-[calc(0.6+0.4*var(--view-progress))] motion-reduce:aspect-video motion-reduce:h-auto"
             >
                 {#if media}
                     {@render media()}
@@ -116,7 +116,7 @@
                 {/if}
                 {#if caption}
                     <figcaption
-                        class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/50 to-transparent p-6 text-lg font-medium text-white [opacity:clamp(0,calc((var(--view-progress)-0.75)*4),1)] sm:p-8"
+                        class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/50 to-transparent p-6 font-medium text-white opacity-[clamp(0,calc((var(--view-progress)-0.75)*4),1)] sm:p-8"
                     >
                         {caption}
                     </figcaption>

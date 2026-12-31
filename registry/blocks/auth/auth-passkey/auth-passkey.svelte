@@ -90,15 +90,15 @@
     bind:this={ref}
     data-tlxk="auth-passkey"
     {...restProps}
-    class={cn('grid place-items-center px-4 py-16 sm:py-24', className)}
+    class={cn('grid place-items-center px-4 py-20 sm:py-28', className)}
 >
     <div
-        class="w-full max-w-sm rounded-3xl border bg-card p-6 text-card-foreground shadow-xs sm:p-8"
+        class="w-full max-w-md rounded-[calc(var(--radius)*2.5)] bg-muted p-6 sm:p-10"
     >
         <header class="grid justify-items-center gap-1.5 text-center">
             <span
                 aria-hidden="true"
-                class="mb-3 grid size-14 place-items-center rounded-2xl bg-primary text-primary-foreground"
+                class="mb-4 grid size-20 place-items-center rounded-[calc(var(--radius)*2)] bg-primary text-primary-foreground"
             >
                 <svg
                     viewBox="0 0 24 24"
@@ -107,7 +107,7 @@
                     stroke-width="1.5"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    class="size-7"
+                    class="size-11"
                 >
                     <path d="M18.9 7a8 8 0 0 1 1.1 5v1a6 6 0 0 0 .8 3" />
                     <path d="M8 11a4 4 0 0 1 8 0v1a10 10 0 0 0 2 6" />
@@ -118,9 +118,9 @@
                     />
                 </svg>
             </span>
-            <Heading as="h1" class="mb-0 text-2xl">{title}</Heading>
+            <Heading as="h1" class="mb-0 text-3xl">{title}</Heading>
             {#if description}
-                <p class="text-sm text-pretty text-muted-foreground">
+                <p class="text-pretty text-muted-foreground">
                     {description}
                 </p>
             {/if}
@@ -129,7 +129,6 @@
         <div class="mt-6 grid gap-2 [@media(scripting:none)]:hidden">
             <Button
                 type="button"
-                size="lg"
                 disabled={processing}
                 onclick={() => onpasskey?.()}
                 aria-describedby="{uid}-passkey-hint"
@@ -139,7 +138,7 @@
             </Button>
             <p
                 id="{uid}-passkey-hint"
-                class="text-center text-xs text-pretty text-muted-foreground"
+                class="text-center text-pretty text-muted-foreground"
             >
                 {passkeyHint}
             </p>
@@ -153,10 +152,10 @@
 
         <details
             bind:open
-            class="group/other mt-6 border-t pt-4 [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-300 open:details-content:h-auto motion-reduce:details-content:transition-none"
+            class="group/other mt-6 border-t border-foreground/12 pt-5 [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-600 details-content:ease-[cubic-bezier(0.22,1,0.36,1)] open:details-content:h-auto motion-reduce:details-content:transition-none"
         >
             <summary
-                class="flex cursor-pointer list-none items-center justify-between gap-2 rounded-md text-sm font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
+                class="flex cursor-pointer list-none items-center justify-between gap-2 rounded-md font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
             >
                 {otherLabel}
                 <svg
@@ -167,13 +166,13 @@
                     stroke-width="2"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    class="size-4 shrink-0 text-muted-foreground group-open/other:rotate-180 motion-safe:transition-transform"
+                    class="size-4 shrink-0 text-muted-foreground transition-[rotate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-open/other:rotate-180 motion-reduce:transition-none"
                 >
                     <path d="m6 9 6 6 6-6" />
                 </svg>
             </summary>
 
-            <div class="grid gap-4 pt-4">
+            <div class="grid gap-5 pt-4">
                 {#if providers.length}
                     <div class="grid gap-2">
                         {#each providers as provider (provider.label)}
@@ -181,7 +180,7 @@
                                 href={provider.href}
                                 class={buttonVariants({
                                     variant: 'outline',
-                                    class: 'w-full',
+                                    class: 'w-full bg-background',
                                 })}
                             >
                                 {@render providerIcon?.(provider)}
@@ -191,7 +190,7 @@
                     </div>
                 {/if}
 
-                <form {action} {method} {onsubmit} class="grid gap-4">
+                <form {action} {method} {onsubmit} class="grid gap-5">
                     <Field.Field
                         data-invalid={errors.email ? true : undefined}
                         class="gap-2"
@@ -209,7 +208,7 @@
                             aria-describedby={errors.email
                                 ? `${uid}-email-error`
                                 : undefined}
-                            class="h-10"
+                            class="rounded-[calc(var(--radius)*1.25)] bg-background dark:bg-background"
                         />
                         {@render fieldError('email')}
                     </Field.Field>
@@ -224,7 +223,7 @@
                             {#if forgot}
                                 <a
                                     href={forgot.href}
-                                    class="rounded-sm text-xs text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                                    class="rounded-sm text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
                                 >
                                     {forgot.label}
                                 </a>
@@ -238,12 +237,12 @@
                             aria-describedby={errors.password
                                 ? `${uid}-password-error`
                                 : undefined}
-                            class="[&_input]:h-10"
+                            class="[&_input]:rounded-[calc(var(--radius)*1.25)] [&_input]:bg-background dark:[&_input]:bg-background"
                         />
                         {@render fieldError('password')}
                     </Field.Field>
                     {#if rememberLabel}
-                        <label class="flex items-center gap-2 text-sm">
+                        <label class="flex items-center gap-2.5">
                             <Checkbox name="remember" value="1" />
                             {rememberLabel}
                         </label>
@@ -251,7 +250,6 @@
                     <Button
                         type="submit"
                         variant="outline"
-                        size="lg"
                         disabled={processing}
                         class="w-full"
                     >
@@ -262,7 +260,7 @@
         </details>
 
         {#if footerLink}
-            <p class="mt-6 text-center text-sm text-muted-foreground">
+            <p class="mt-6 text-center text-muted-foreground">
                 {footerText}
                 <a
                     href={footerLink.href}

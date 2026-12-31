@@ -57,7 +57,7 @@
             )
             .join(', ')}
         class={cn(
-            'pointer-events-none relative z-1 -mb-(--footer-radius) hidden h-0 [--footer-cover:calc(var(--footer-height,0px)-var(--footer-radius))] [--footer-reach:min(var(--footer-cover),calc(100svh-var(--footer-top,0px)))] [animation-range:calc(100%-var(--footer-cover))_calc(100%-var(--footer-cover)+var(--footer-reach))] [animation-timeline:scroll(nearest)] [animation:view-progress_linear_both] before:absolute before:inset-x-0 before:bottom-0 before:h-screen before:rounded-b-(--footer-radius) before:[box-shadow:var(--footer-strips)] before:transition-[box-shadow] before:duration-[calc(900ms*var(--motion-tempo,1))] before:ease-[cubic-bezier(0.25,0.5,0.3,1)] has-[+_*_:focus-visible]:before:hidden motion-safe:supports-[animation-timeline:scroll()]:block print:hidden!',
+            'pointer-events-none relative z-1 -mb-(--footer-radius) hidden h-0 [--footer-cover:calc(var(--footer-height,0px)-var(--footer-radius))] [--footer-reach:min(var(--footer-cover),calc(100svh-var(--footer-top,0px)))] [animation-range:calc(100%-var(--footer-cover))_calc(100%-var(--footer-cover)+var(--footer-reach))] [animation-timeline:scroll(nearest)] [animation:view-progress_linear_both] before:absolute before:inset-x-0 before:bottom-0 before:h-screen before:rounded-b-(--footer-radius) before:shadow-(--footer-strips) before:transition-[box-shadow] before:duration-[calc(900ms*var(--motion-tempo,1))] before:ease-[cubic-bezier(0.25,0.5,0.3,1)] has-[+_*_:focus-visible]:before:hidden motion-safe:supports-[animation-timeline:scroll()]:block print:hidden!',
             className,
         )}
     ></div>

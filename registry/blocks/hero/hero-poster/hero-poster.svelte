@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -15,11 +16,13 @@
         image?: string;
         imageAlt?: string;
         media?: Snippet;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -31,6 +34,7 @@
         image,
         imageAlt = '',
         media,
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroPosterProps = $props();
@@ -60,34 +64,35 @@
         <div class="flex flex-col gap-6 lg:order-1 lg:pb-4">
             <Heading
                 as="h1"
-                class="mb-0 max-w-[14ch] text-[clamp(2rem,1.2rem+2.4vw,3.25rem)]/[1.05] font-semibold tracking-[-0.03em] text-balance"
+                class="mb-0 max-w-[14ch] font-semibold text-balance"
             >
                 {title}
             </Heading>
             {#if primary}
-                <a
+                <ActionButton
+                    size="lg"
                     href={primary.href}
-                    class="inline-flex h-12 items-center gap-2 self-start rounded-full bg-foreground px-6 text-sm font-medium text-background outline-none transition-opacity hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    {effect}
+                    class="self-start"
                 >
-                    {primary.label}
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                        class="size-4"
-                    >
-                        <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                </a>
+                    {primary.label}{#if effect === 'none'}<svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            class="-me-[0.2rem] size-4"
+                        >
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>{/if}
+                </ActionButton>
             {/if}
         </div>
 
         <div
-            class="relative order-first mx-auto aspect-3/4 w-[min(24rem,80vw)] overflow-clip rounded-[1.5rem] bg-muted shadow-2xl shadow-black/25 ring-8 ring-background lg:order-2 [&_img]:size-full [&_img]:object-cover [&_picture]:contents [&_video]:size-full [&_video]:object-cover"
+            class="relative order-first mx-auto aspect-3/4 w-[min(24rem,80vw)] overflow-clip rounded-[calc(var(--radius)*3)] bg-muted shadow-2xl shadow-black/25 ring-8 ring-background transition-[translate,rotate] duration-1200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none starting:translate-y-40 starting:rotate-6 lg:order-2 [&_img]:size-full [&_img]:object-cover [&_picture]:contents [&_video]:size-full [&_video]:object-cover"
         >
             {#if media}
                 {@render media()}
@@ -107,7 +112,7 @@
 
         {#if description}
             <p
-                class="max-w-xs text-pretty text-muted-foreground sm:text-lg lg:order-3 lg:justify-self-end lg:pb-4"
+                class="max-w-xs text-pretty text-muted-foreground lg:order-3 lg:justify-self-end lg:pb-4"
             >
                 {description}
             </p>

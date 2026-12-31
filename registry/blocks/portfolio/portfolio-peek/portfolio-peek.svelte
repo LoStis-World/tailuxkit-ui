@@ -99,12 +99,12 @@
     bind:this={ref}
     data-tlxk="portfolio-peek"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     {#if eyebrow}
         <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
     {/if}
-    <Heading as="h2" class="mb-12 max-w-2xl">{title}</Heading>
+    <Heading as="h2" class="mb-12 max-w-2xl sm:mb-16">{title}</Heading>
 
     <ul
         role="list"
@@ -115,29 +115,25 @@
             <li
                 data-interactive-cursor="project"
                 onpointerenter={() => remember(i)}
-                class="relative flex items-center gap-4 max-[22.5rem]:gap-3 border-b py-5 motion-safe:transition-opacity motion-safe:duration-300 lg:gap-8 lg:py-7 lg:group-has-[a:hover]/list:not-has-[a:hover]:opacity-40"
+                class="relative grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 max-[22.5rem]:gap-x-3 lg:flex border-b py-6 motion-safe:transition-opacity motion-safe:duration-300 lg:gap-8 lg:py-8 lg:group-has-[a:hover]/list:not-has-[a:hover]:opacity-40"
             >
                 {@render picture(
                     project,
                     i,
-                    'aspect-4/3 w-20 max-[22.5rem]:w-16 shrink-0 overflow-hidden rounded-lg lg:motion-safe:pointer-fine:hidden',
+                    'row-span-2 aspect-4/3 w-20 max-[22.5rem]:w-16 shrink-0 overflow-clip rounded-[calc(var(--radius)*1.25)] lg:motion-safe:pointer-fine:hidden',
                 )}
-                <Heading
-                    as="h3"
-                    class="me-auto mb-0 text-2xl sm:text-3xl lg:text-5xl"
-                >
+                <Heading as="h3" class="mb-0 self-end lg:me-auto lg:self-auto">
                     <a
                         href={project.href}
-                        class="rounded-sm outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
+                        class="rounded-sm outline-none after:absolute after:inset-0 focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
                     >
                         {project.title}
                     </a>
                 </Heading>
-                <p class="text-end text-sm text-muted-foreground">
-                    {project.kind}
-                    {#if project.year}
-                        <span class="block tabular-nums">{project.year}</span>
-                    {/if}
+                <p
+                    class="self-start text-muted-foreground tabular-nums lg:self-auto"
+                >
+                    {[project.kind, project.year].filter(Boolean).join(', ')}
                 </p>
             </li>
         {/each}
@@ -153,11 +149,11 @@
         <div
             data-tlxk="portfolio-peek-window"
             data-open={open ? '' : undefined}
-            class="absolute top-1/2 left-1/2 aspect-4/3 w-80 -translate-1/2 scale-75 overflow-hidden rounded-2xl opacity-0 shadow-2xl data-open:scale-100 data-open:opacity-100 motion-safe:transition-[scale,opacity] motion-safe:duration-300"
+            class="absolute top-1/2 left-1/2 aspect-4/3 w-80 -translate-1/2 scale-75 overflow-clip rounded-[calc(var(--radius)*2.5)] opacity-0 shadow-xl data-open:scale-100 data-open:opacity-100 motion-safe:transition-[scale,opacity] motion-safe:duration-[calc(450ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
         >
             <div
                 style:translate="0 {last * -100}%"
-                class="size-full motion-safe:transition-[translate] motion-safe:duration-500 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))]"
+                class="size-full motion-safe:transition-[translate] motion-safe:duration-[calc(700ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
             >
                 {#each projects as project, i (i)}
                     {@render picture(project, i, 'size-full')}
@@ -166,7 +162,7 @@
         </div>
         <span
             data-open={open ? '' : undefined}
-            class="relative grid size-full scale-0 place-items-center rounded-full bg-primary text-sm font-medium text-primary-foreground data-open:scale-100 motion-safe:transition-[scale] motion-safe:duration-300"
+            class="relative grid size-full scale-0 place-items-center rounded-full bg-primary text-sm font-medium text-primary-foreground data-open:scale-100 motion-safe:transition-[scale] motion-safe:duration-[calc(450ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
         >
             {openLabel}
         </span>

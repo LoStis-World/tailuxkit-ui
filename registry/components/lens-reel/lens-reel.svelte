@@ -272,7 +272,7 @@
     style:--lens-reel-play={waiting ? 'paused' : undefined}
     {...restProps}
     class={cn(
-        'group/lens-reel has-[[data-lens-reel-pause]:checked]:[--lens-reel-play:paused]!',
+        'group/lens-reel relative isolate data-[mode=glide]:[--lens-reel-active:calc(var(--lens-reel-progress,0)*max(1,var(--lr-count,1)))] supports-[scale:mod(3,2)]:grid has-[[data-lens-reel-pause]:checked]:[--lens-reel-play:paused]!',
         play === 'hover' &&
             '[--lens-reel-play:paused] hover:[--lens-reel-play:running]',
         pauseOnHover && play !== 'hover' && 'hover:[--lens-reel-play:paused]',
@@ -386,13 +386,22 @@
             </feMerge>
         </filter>
     </svg>
-    <div data-tlxk="lens-reel-track" style:--lr-lens="url(#lens-reel-{uid})">
+    <div
+        data-tlxk="lens-reel-track"
+        style:--lr-lens="url(#lens-reel-{uid})"
+        class={cn(
+            'supports-[scale:mod(3,2)]:grid supports-[scale:mod(3,2)]:place-items-center supports-[scale:mod(3,2)]:overflow-clip supports-[scale:mod(3,2)]:filter-(--lr-lens) supports-[scale:mod(3,2)]:py-[calc(var(--lens-reel-bulge,64px)/2_+_1rem)]',
+            'group-data-[orientation=vertical]/lens-reel:supports-[scale:mod(3,2)]:px-[calc(var(--lens-reel-bulge,64px)/2_+_1rem)] group-data-[orientation=vertical]/lens-reel:supports-[scale:mod(3,2)]:py-0',
+            'not-supports-[scale:mod(3,2)]:flex not-supports-[scale:mod(3,2)]:snap-x not-supports-[scale:mod(3,2)]:snap-mandatory not-supports-[scale:mod(3,2)]:gap-(--lens-reel-gap) not-supports-[scale:mod(3,2)]:overflow-x-auto',
+            'group-data-[orientation=vertical]/lens-reel:not-supports-[scale:mod(3,2)]:h-full group-data-[orientation=vertical]/lens-reel:not-supports-[scale:mod(3,2)]:snap-y group-data-[orientation=vertical]/lens-reel:not-supports-[scale:mod(3,2)]:flex-col group-data-[orientation=vertical]/lens-reel:not-supports-[scale:mod(3,2)]:overflow-x-hidden group-data-[orientation=vertical]/lens-reel:not-supports-[scale:mod(3,2)]:overflow-y-auto',
+        )}
+    >
         {@render children()}
     </div>
     {@render controls?.()}
     {#if pauseButton && (mode === 'glide' || resolvedSpeed > 0)}
         <label
-            class="absolute right-2 bottom-2 z-20 grid size-8 cursor-pointer place-items-center rounded-full border bg-background/85 text-foreground shadow-sm backdrop-blur-sm transition-colors hover:bg-background has-focus-visible:ring-2 has-focus-visible:ring-ring motion-reduce:hidden [&_svg]:size-4"
+            class="not-supports-[scale:mod(3,2)]:hidden absolute right-2 bottom-2 z-20 grid size-8 cursor-pointer place-items-center rounded-full border bg-background/85 text-foreground shadow-sm backdrop-blur-sm transition-colors hover:bg-background has-focus-visible:ring-2 has-focus-visible:ring-ring motion-reduce:hidden [&_svg]:size-4"
         >
             <input
                 type="checkbox"

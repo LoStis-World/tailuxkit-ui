@@ -35,7 +35,7 @@
         yLabel = 'Handles large teams',
         options = [
             {
-                name: 'YourProject',
+                name: 'Plainboard',
                 x: 82,
                 y: 80,
                 summary: 'Set up in an afternoon and used by teams of 200.',
@@ -81,17 +81,17 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
-        <ul role="list" class="mt-8 grid gap-3">
+        <ul role="list" class="mt-8 grid gap-4">
             {#each options as option (option.name)}
-                <li class="flex gap-3 text-sm">
+                <li class="flex gap-3">
                     <span
                         aria-hidden="true"
                         class={cn(
-                            'mt-1 size-3 shrink-0 rounded-full',
+                            'mt-1.5 size-3 shrink-0 rounded-full',
                             option.highlight
                                 ? 'bg-primary'
                                 : 'bg-foreground/60',
@@ -109,20 +109,24 @@
     </div>
     <div aria-hidden="true" class="grid grid-cols-[auto_1fr] gap-3">
         <p
-            class="self-center text-xs font-medium text-muted-foreground [writing-mode:vertical-rl] rotate-180"
+            class="self-center font-medium text-muted-foreground [writing-mode:vertical-rl] rotate-180"
         >
             {yLabel} →
         </p>
         <div>
             <div
                 data-tlxk="comparison-matrix-plot"
-                class="relative aspect-square rounded-[calc(var(--radius)*2.5)] border bg-card"
+                class="relative aspect-square rounded-[calc(var(--radius)*2.5)] bg-muted"
             >
                 <span
-                    class="absolute top-0 right-0 size-1/2 rounded-tr-[inherit] bg-primary/6"
+                    class="absolute top-0 right-0 size-1/2 rounded-tr-[inherit] bg-primary/12"
                 ></span>
-                <span class="absolute inset-y-0 left-1/2 w-px bg-border"></span>
-                <span class="absolute inset-x-0 top-1/2 h-px bg-border"></span>
+                <span
+                    class="absolute inset-y-0 left-1/2 w-1 -translate-x-1/2 bg-background"
+                ></span>
+                <span
+                    class="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 bg-background"
+                ></span>
                 {#each options as option (option.name)}
                     <span
                         style="left: {option.x}%; bottom: {option.y}%"
@@ -130,7 +134,7 @@
                     >
                         <span
                             class={cn(
-                                'size-4 rounded-full ring-4',
+                                'size-5 rounded-full ring-6',
                                 option.highlight
                                     ? 'bg-primary ring-primary/20'
                                     : 'bg-foreground/60 ring-foreground/10',
@@ -138,7 +142,7 @@
                         ></span>
                         <span
                             class={cn(
-                                'rounded-full bg-background px-2 py-0.5 text-xs whitespace-nowrap shadow-sm',
+                                'mt-1 rounded-full bg-background px-3 py-1 text-sm font-medium whitespace-nowrap max-sm:px-2 max-sm:py-0.5 max-sm:text-xs',
                                 option.highlight && 'font-semibold',
                             )}
                         >
@@ -147,9 +151,7 @@
                     </span>
                 {/each}
             </div>
-            <p
-                class="mt-3 text-center text-xs font-medium text-muted-foreground"
-            >
+            <p class="mt-3 text-center font-medium text-muted-foreground">
                 {xLabel} →
             </p>
         </div>

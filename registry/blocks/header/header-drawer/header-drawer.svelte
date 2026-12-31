@@ -1,6 +1,7 @@
 <script lang="ts" module>
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
+    import type { HamburgerIconMorph } from '@/components/hamburger-icon';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type HeaderLink = { label: string; href: string };
@@ -20,12 +21,16 @@
         note?: string;
         menuLabel?: string;
         side?: HeaderDrawerSide;
+        closeLabel?: string;
+        icon?: HamburgerIconMorph;
         position?: HeaderDrawerPosition;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { buttonVariants } from '@/components/ui/button';
+    import { HamburgerBars } from '@/components/hamburger-icon';
     import { dialogMenu } from '@/lib/dialog-menu.js';
 
     let {
@@ -49,6 +54,8 @@
         note = 'Open every day from 7 am to 11 pm.',
         menuLabel = 'Menu',
         side = 'left',
+        closeLabel = 'Close',
+        icon = 'spin',
         position = 'sticky',
         class: className,
         ...restProps
@@ -90,21 +97,12 @@
                 commandfor={menuId}
                 command="show-modal"
                 aria-haspopup="dialog"
-                class="-ml-2 flex h-10 items-center gap-2 rounded-full px-2 text-sm font-medium transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none group-data-[side=right]/drawer:-mr-2 group-data-[side=right]/drawer:ml-0"
+                class={cn(
+                    buttonVariants({ variant: 'ghost', size: 'lg' }),
+                    '-ml-2 hover:bg-muted group-data-[side=right]/drawer:-mr-2 group-data-[side=right]/drawer:ml-0 hover:text-current',
+                )}
             >
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                    class="size-5"
-                >
-                    <path
-                        d="M4 8h16M4 16h10"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                    />
-                </svg>
+                <HamburgerBars morph={icon} class="size-5" />
                 {menuLabel}
             </button>
             {@render actions?.()}
@@ -127,22 +125,16 @@
                     type="button"
                     commandfor={menuId}
                     command="close"
-                    class="-ml-2 flex h-10 items-center gap-2 rounded-full px-2 text-sm font-medium transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none group-data-[side=right]/drawer:-mr-2 group-data-[side=right]/drawer:ml-0"
+                    data-menu-close
+                    class={cn(
+                        buttonVariants({ variant: 'ghost', size: 'lg' }),
+                        '-ml-2 hover:bg-muted group-data-[side=right]/drawer:-mr-2 group-data-[side=right]/drawer:ml-0 hover:text-current',
+                    )}
                 >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
-                        class="size-5"
-                    >
-                        <path
-                            d="M6 6l12 12M18 6L6 18"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                        />
-                    </svg>
-                    Close
+                    <HamburgerBars
+                        morph={icon}
+                        class="size-5 group-open/panel:*:delay-150"
+                    />{closeLabel}
                 </button>
                 <a href="/" class="font-heading text-xl">{@render logo()}</a>
             </div>

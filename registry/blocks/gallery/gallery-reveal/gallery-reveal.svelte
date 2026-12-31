@@ -26,7 +26,7 @@
     import { Heading } from '@/components/heading';
 
     const defaultImages: GalleryRevealImage[] = [
-        { caption: 'Harbour library', detail: 'Bergen, 2025' },
+        { caption: 'Harbor library', detail: 'Bergen, 2025' },
         { caption: 'Timber stairwell', detail: 'Voss, 2024' },
         { caption: 'Reading room', detail: 'Bergen, 2025' },
         { caption: 'Boathouse', detail: 'Os, 2023' },
@@ -38,7 +38,7 @@
         ref = $bindable(null),
         eyebrow = 'Selected work',
         title = 'Buildings by the water',
-        description = 'Six projects from the last five years, from a harbour library to a ferry terminal.',
+        description = 'Six projects from the last five years, from a harbor library to a ferry terminal.',
         images = defaultImages as T[],
         media,
         class: className,
@@ -83,7 +83,7 @@
     bind:this={ref}
     data-tlxk="gallery-reveal"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-12 grid gap-4 md:grid-cols-2 md:items-end">
         <div>
@@ -93,13 +93,13 @@
             <Heading as="h2" class="mb-0">{title}</Heading>
         </div>
         {#if description}
-            <p class="max-w-md text-lg text-pretty text-muted-foreground">
+            <p class="max-w-md text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
 
-    <ul role="list" class="grid gap-x-4 gap-y-8 md:grid-cols-6">
+    <ul role="list" class="grid gap-x-4 gap-y-10 md:grid-cols-6">
         {#each images as image, i (i)}
             {const tile = $derived(tiles[i % tiles.length])}
             <li class={tile.span}>
@@ -107,7 +107,7 @@
                     <div
                         style:--shade="{((i % 5) + 1) * 3 + 4}%"
                         class={cn(
-                            'aspect-4/3 overflow-clip rounded-[calc(var(--radius)*1.5)] bg-[color-mix(in_oklab,var(--foreground)_var(--shade),transparent)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents',
+                            'min-h-0 aspect-4/3 overflow-clip rounded-[calc(var(--radius)*2)] bg-[color-mix(in_oklab,var(--foreground)_var(--shade),transparent)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents',
                             tile.ratio,
                             tile.reveal,
                         )}
@@ -123,7 +123,7 @@
                         {/if}
                     </div>
                     <figcaption
-                        class="flex items-baseline justify-between gap-4 text-sm"
+                        class="flex items-baseline justify-between gap-4"
                     >
                         <span class="font-medium">{image.caption}</span>
                         {#if image.detail}

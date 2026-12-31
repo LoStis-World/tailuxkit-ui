@@ -71,7 +71,7 @@
             {/if}
         </p>
         {#if side.description}
-            <p class="max-w-sm text-lg text-pretty md:min-h-[2lh]">
+            <p class="max-w-sm text-pretty md:min-h-[2lh]">
                 {side.description}
             </p>
         {/if}
@@ -82,12 +82,9 @@
     bind:this={ref}
     data-tlxk="comparison-figures"
     {...restProps}
-    class={cn('py-16 sm:py-24', className)}
+    class={cn('py-20 sm:py-28', className)}
 >
-    <Heading
-        as="h2"
-        class="mb-10 px-4 text-center text-balance sm:mb-14 sm:text-5xl"
-    >
+    <Heading as="h2" class="mb-10 px-4 text-center text-balance sm:mb-14">
         {title}
     </Heading>
     <div class="grid md:grid-cols-2">
@@ -95,7 +92,7 @@
         {@render half(right, 'bg-primary text-primary-foreground')}
     </div>
     {#if note}
-        <p class="mt-6 px-4 text-center text-sm text-muted-foreground">
+        <p class="mt-6 px-4 text-center text-muted-foreground">
             {note}
         </p>
     {/if}

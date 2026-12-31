@@ -49,10 +49,10 @@
             },
             {
                 title: 'Most live around the corner',
-                text: 'The same 640 people, sorted by where they live. More than half walk here from the north side or the harbour.',
+                text: 'The same 640 people, sorted by where they live. More than half walk here from the north side or the harbor.',
                 groups: [
                     { label: 'North side', value: 210, highlight: true },
-                    { label: 'Harbour', value: 180, highlight: true },
+                    { label: 'Harbor', value: 180, highlight: true },
                     { label: 'Old town', value: 150 },
                     { label: 'Elsewhere', value: 100 },
                 ],
@@ -104,7 +104,7 @@
 >
     <div class="max-w-2xl">
         {#if eyebrow}
-            <p class="mb-3 text-sm font-medium text-muted-foreground">
+            <p class="mb-4 text-sm font-medium text-primary">
                 {eyebrow}
             </p>
         {/if}
@@ -128,7 +128,7 @@
                 {/if}
                 {#if unit}
                     <p
-                        class="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground sm:text-sm"
+                        class="mt-4 flex items-center justify-center gap-2 text-muted-foreground"
                     >
                         <span class="size-2 rounded-full bg-muted-foreground/60"
                         ></span>
@@ -146,9 +146,7 @@
                         {step.title}
                     </Heading>
                     {#if step.text}
-                        <p
-                            class="mt-4 text-lg text-pretty text-muted-foreground"
-                        >
+                        <p class="mt-4 text-pretty text-muted-foreground">
                             {step.text}
                         </p>
                     {/if}

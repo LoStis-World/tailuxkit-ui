@@ -56,27 +56,24 @@
     bind:this={ref}
     data-tlxk="scroll-window"
     {...restProps}
-    class={cn('py-16 sm:py-24', className)}
+    class={cn('py-20 sm:py-28', className)}
 >
     <div
         data-tlxk="scroll-window-intro"
-        class="mx-auto grid max-w-6xl gap-6 px-6 md:grid-cols-[3fr_2fr] md:items-end"
+        class="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-[3fr_2fr] md:items-end"
     >
         <div>
             {#if eyebrow}
-                <p class="mb-3 text-sm font-medium text-muted-foreground">
+                <p class="mb-4 text-sm font-medium text-primary">
                     {eyebrow}
                 </p>
             {/if}
-            <Heading
-                as="h2"
-                class="mb-0 text-[clamp(2.25rem,1.4rem+3.6vw,4.5rem)]/[1.05] text-balance"
-            >
+            <Heading display as="h2" class="mb-0 text-balance">
                 {title}
             </Heading>
         </div>
         {#if description}
-            <p class="text-lg text-pretty text-muted-foreground">
+            <p class="text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -88,7 +85,7 @@
         class="view-progress relative mt-12 h-[85svh] min-h-96 overflow-clip bg-[oklch(0.3_0_0)] text-white [--view-progress-range:entry_0%_cover_50%] [clip-path:inset(calc((1-var(--view-progress))*10%)_calc((1-var(--view-progress))*16%)_round_calc((1-var(--view-progress))*36px))] sm:mt-16"
     >
         <div
-            class="absolute inset-0 [scale:calc(1.15-0.15*var(--view-progress))]"
+            class="absolute inset-0 scale-[calc(1.15-0.15*var(--view-progress))]"
         >
             {#if media}
                 {@render media()}
@@ -116,7 +113,7 @@
                 {#if children}
                     {@render children()}
                 {:else}
-                    <p class="max-w-md text-base text-white/90 sm:text-lg">
+                    <p class="max-w-md text-white/90">
                         {caption}
                     </p>
                 {/if}

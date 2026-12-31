@@ -61,7 +61,7 @@
     const track =
         '[--active:0] has-[li:nth-child(2):hover,li:nth-child(2)_:focus-visible]:[--active:1] has-[li:nth-child(3):hover,li:nth-child(3)_:focus-visible]:[--active:2] has-[li:nth-child(4):hover,li:nth-child(4)_:focus-visible]:[--active:3] has-[li:nth-child(5):hover,li:nth-child(5)_:focus-visible]:[--active:4] has-[li:nth-child(6):hover,li:nth-child(6)_:focus-visible]:[--active:5] has-[li:nth-child(7):hover,li:nth-child(7)_:focus-visible]:[--active:6] has-[li:nth-child(8):hover,li:nth-child(8)_:focus-visible]:[--active:7]';
     const glide =
-        'motion-safe:transition-[top,translate] motion-safe:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))]';
+        'motion-safe:transition-[top,translate] motion-safe:duration-[calc(700ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))]';
 </script>
 
 {#snippet picture(item: ServicesPreviewItem, i: number)}
@@ -76,15 +76,9 @@
     {:else}
         <div
             aria-hidden="true"
-            style:--shade="{[10, 16, 7, 13, 19][i % 5]}%"
-            class="grid size-full place-items-center bg-[color-mix(in_oklab,var(--foreground)_var(--shade),transparent)]"
-        >
-            <span
-                class="font-heading text-2xl font-semibold text-foreground/25 tabular-nums md:pointer-fine:text-8xl"
-            >
-                {i + 1}
-            </span>
-        </div>
+            style:--shade="{[14, 22, 11, 18, 26][i % 5]}%"
+            class="size-full bg-[color-mix(in_oklab,var(--foreground)_var(--shade),var(--background))]"
+        ></div>
     {/if}
 {/snippet}
 
@@ -92,12 +86,12 @@
     bind:this={ref}
     data-tlxk="services-preview"
     {...restProps}
-    class={cn('mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
 >
     <div class="max-w-2xl">
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading as="h2" display class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -137,7 +131,7 @@
         >
             {#each items as item, i (item.title)}
                 <li
-                    class="relative flex items-center gap-4 py-4 transition-colors duration-300 hover:text-foreground has-focus-visible:text-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring md:pointer-fine:py-2"
+                    class="relative flex items-center gap-4 py-4 transition-colors duration-300 hover:text-foreground has-focus-visible:text-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring md:pointer-fine:py-5"
                 >
                     <div
                         class="aspect-square w-20 shrink-0 overflow-clip rounded-[calc(var(--radius)*0.75)] md:pointer-fine:hidden"
@@ -145,12 +139,9 @@
                         {@render picture(item, i)}
                     </div>
                     <div
-                        class="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-6"
+                        class="flex min-w-0 flex-1 flex-col gap-x-6 gap-y-1 lg:flex-row lg:items-baseline lg:justify-between"
                     >
-                        <Heading
-                            as="h3"
-                            class="mb-0 text-inherit text-[clamp(2rem,1rem+5vw,5.5rem)]/[1.05] font-semibold tracking-[-0.04em]"
-                        >
+                        <Heading as="h3" class="mb-0 text-inherit">
                             {#if item.href}
                                 <a
                                     href={item.href}
@@ -163,7 +154,7 @@
                             {/if}
                         </Heading>
                         {#if item.description}
-                            <p class="text-sm text-muted-foreground">
+                            <p class="text-muted-foreground">
                                 {item.description}
                             </p>
                         {/if}

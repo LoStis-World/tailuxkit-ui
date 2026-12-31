@@ -75,7 +75,7 @@
             <Heading as="h2" class="mb-0">{title}</Heading>
         </div>
         {#if description}
-            <p class="text-lg text-pretty text-muted-foreground md:text-end">
+            <p class="text-pretty text-muted-foreground md:text-end">
                 {description}
             </p>
         {/if}
@@ -85,13 +85,13 @@
             <div data-tlxk="services-index-group">
                 <Heading
                     as="h3"
-                    class="mb-0 flex items-baseline justify-between border-b-2 border-foreground pb-3 text-sm font-semibold tracking-wide uppercase"
+                    class="mb-0 flex items-baseline justify-between border-b-2 border-foreground pb-4 text-2xl"
                 >
                     {group.discipline}
                     <span
-                        class="text-xs font-normal text-muted-foreground tabular-nums"
+                        class="text-base font-normal text-muted-foreground tabular-nums"
                     >
-                        {String(group.services.length).padStart(2, '0')}
+                        {group.services.length}
                     </span>
                 </Heading>
                 <ul role="list">
@@ -100,7 +100,7 @@
                             {#if service.href}
                                 <a
                                     href={service.href}
-                                    class="group flex items-center justify-between gap-4 py-3 text-xl font-medium tracking-tight outline-none hover:text-[var(--primary-text,var(--primary))] focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                                    class="group flex items-center justify-between gap-4 relative py-4 font-medium outline-none before:absolute before:inset-x-0 before:-bottom-px before:h-px before:origin-right before:scale-x-0 before:bg-current hover:before:origin-left hover:before:scale-x-100 focus-visible:before:origin-left focus-visible:before:scale-x-100 motion-safe:before:transition-transform motion-safe:before:duration-[calc(600ms*var(--motion-tempo,1))] motion-safe:before:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] hover:text-[var(--primary-text,var(--primary))] focus-visible:ring-[3px] focus-visible:ring-ring/50"
                                 >
                                     {service.name}
                                     <svg
@@ -111,15 +111,13 @@
                                         stroke-width="1.5"
                                         stroke-linecap="round"
                                         stroke-linejoin="round"
-                                        class="size-4 shrink-0 -translate-x-1 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                                        class="size-5 shrink-0 -translate-x-1 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
                                     >
                                         <path d="M5 12h14M13 6l6 6-6 6" />
                                     </svg>
                                 </a>
                             {:else}
-                                <span
-                                    class="block py-3 text-xl font-medium tracking-tight"
-                                >
+                                <span class="block py-4 font-medium">
                                     {service.name}
                                 </span>
                             {/if}

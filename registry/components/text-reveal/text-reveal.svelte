@@ -109,7 +109,6 @@
     this={as}
     bind:this={ref}
     data-tlxk="text-reveal"
-    data-flash={flash ? '' : undefined}
     style:--tr-den={Math.max(1, words.length - 1)}
     style:--tr-soft={softness}
     style:--tr-fill={fill}
@@ -117,7 +116,14 @@
     style:--tr-accent={accent}
     style:--tr-flash={flash}
     {...restProps}
-    class={cn(className)}
+    class={cn(
+        '[--tr-accent:var(--tr-fill)] [--tr-dim:color-mix(in_oklab,currentColor_62%,transparent)] [--tr-fill:currentColor]',
+        '*:[--tr-at:calc(var(--tr-i)/var(--tr-den))] *:[--tr-lit:clamp(0,calc((var(--tr-sweep)*(1_+_var(--tr-soft))_-_var(--tr-at))/var(--tr-soft)),1)] *:data-[tr=accent]:[--tr-piece:var(--tr-accent)]',
+        '*:text-[color-mix(in_oklab,var(--tr-piece,var(--tr-fill))_calc(var(--tr-lit)*100%),var(--tr-dim))]',
+        flash &&
+            '*:text-[color-mix(in_oklab,var(--tr-flash)_calc(var(--tr-lit)*(1_-_var(--tr-lit))*400%),color-mix(in_oklab,var(--tr-piece,var(--tr-fill))_calc(var(--tr-lit)*100%),var(--tr-dim)))]',
+        className,
+    )}
 >
     {#each words as word (word.i)}<span
             data-tr={word.accent ? 'accent' : 'word'}

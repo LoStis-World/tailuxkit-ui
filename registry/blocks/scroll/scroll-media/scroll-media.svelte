@@ -67,7 +67,7 @@
             class="relative size-full overflow-clip bg-[oklch(0.3_0_0)] text-white [clip-path:inset(calc((1-var(--view-progress))*12%)_calc((1-var(--view-progress))*38%)_round_calc((1-var(--view-progress))*2rem))] motion-reduce:aspect-video motion-reduce:h-auto motion-reduce:rounded-[calc(var(--radius)*2)]"
         >
             <div
-                class="absolute inset-0 [scale:calc(1.25-0.25*var(--view-progress))]"
+                class="absolute inset-0 scale-[calc(1.25-0.25*var(--view-progress))]"
             >
                 {#if media}
                     {@render media()}
@@ -83,7 +83,7 @@
                 {/if}
             </div>
             <figcaption
-                class="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/60 via-black/10 to-transparent p-6 text-white [opacity:clamp(0,calc((var(--view-progress)-0.7)*4),1)] focus-within:[opacity:1] sm:p-12"
+                class="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/60 via-black/10 to-transparent p-6 text-white opacity-[clamp(0,calc((var(--view-progress)-0.7)*4),1)] focus-within:opacity-100 sm:p-12"
             >
                 {#if children}
                     {@render children()}
@@ -93,16 +93,11 @@
                             {eyebrow}
                         </p>
                     {/if}
-                    <Heading
-                        as="h2"
-                        class="mb-0 text-[clamp(2.25rem,1.2rem+4.5vw,5rem)]/[1.05] text-white"
-                    >
+                    <Heading display as="h2" class="mb-0 text-white">
                         {title}
                     </Heading>
                     {#if caption}
-                        <p
-                            class="mt-4 max-w-xl text-lg text-pretty text-white/85"
-                        >
+                        <p class="mt-4 max-w-xl text-pretty text-white/85">
                             {caption}
                         </p>
                     {/if}

@@ -1,6 +1,9 @@
 <script lang="ts" module>
     import type { HTMLAttributes } from 'svelte/elements';
-    import type { ActionLink } from '@/components/action-button';
+    import type {
+        ActionButtonEffect,
+        ActionLink,
+    } from '@/components/action-button';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type PricingColumnsPlan = {
@@ -18,6 +21,7 @@
         title?: string;
         description?: string;
         plans?: PricingColumnsPlan[];
+        effect?: ActionButtonEffect;
     };
 </script>
 
@@ -61,13 +65,14 @@
                 link: { label: 'Rent the hall', href: '#' },
             },
         ],
+        effect = 'none',
         class: className,
         ...restProps
     }: PricingColumnsProps = $props();
 
     const tones = [
-        'bg-secondary text-secondary-foreground [--button:var(--foreground)] [--button-text:var(--background)]',
-        'bg-foreground text-background [--button:var(--background)] [--button-text:var(--foreground)]',
+        'bg-secondary text-secondary-foreground [--action-fill:color-mix(in_oklab,var(--foreground)_70%,var(--background))] [--button:var(--foreground)] [--button-text:var(--background)]',
+        'bg-foreground text-background [--action-fill:color-mix(in_oklab,var(--foreground)_70%,var(--background))] [--button:var(--background)] [--button-text:var(--foreground)]',
         'bg-primary text-primary-foreground [--button:var(--background)] [--button-text:var(--foreground)]',
     ];
 </script>
@@ -83,11 +88,11 @@
     )}
 >
     <div class="px-4 pb-12 sm:px-8 lg:[grid-area:1/1/auto/var(--plans)]">
-        <Heading as="h2" class="mb-0 max-w-2xl text-balance sm:text-5xl">
+        <Heading as="h2" class="mb-0 max-w-2xl text-balance">
             {title}
         </Heading>
         {#if description}
-            <p class="mt-4 max-w-lg text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 max-w-lg text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -128,15 +133,16 @@
                         {plan.price}
                     </span>
                     {#if plan.period}
-                        <span class="mt-2 block text-lg">{plan.period}</span>
+                        <span class="mt-2 block">{plan.period}</span>
                     {/if}
                 </p>
                 <ActionButton
+                    size="lg"
                     href={plan.link.href}
                     variant={plan.link.variant}
-                    effect={plan.link.effect ?? 'none'}
+                    effect={plan.link.effect ?? effect}
                     class={cn(
-                        'mt-6 h-12 w-full rounded-full px-5 text-base font-semibold focus-visible:ring-current/60',
+                        'mt-6 w-full rounded-full font-semibold focus-visible:ring-current/60',
                         !plan.link.variant &&
                             'bg-(--button) text-(--button-text) hover:bg-(--button)/90',
                     )}

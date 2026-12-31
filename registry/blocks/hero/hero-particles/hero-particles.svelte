@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -14,12 +15,14 @@
         primary?: HeroLink;
         secondary?: HeroLink | null;
         actions?: Snippet;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
     import { ParticleText } from '@/components/particle-text';
 
@@ -31,6 +34,7 @@
         primary = { label: 'Listen to the archive', href: '#' },
         secondary = { label: 'Send a recording', href: '#' },
         actions,
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroParticlesProps = $props();
@@ -62,9 +66,7 @@
         </Heading>
 
         {#if description}
-            <p
-                class="mx-auto max-w-xl text-lg text-pretty text-muted-foreground"
-            >
+            <p class="mx-auto max-w-xl text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -73,9 +75,11 @@
             {#if actions}
                 {@render actions()}
             {:else}
-                <Button href={primary.href} size="lg">{primary.label}</Button>
+                <ActionButton size="lg" href={primary.href} {effect}>
+                    {primary.label}
+                </ActionButton>
                 {#if secondary}
-                    <Button href={secondary.href} size="lg" variant="outline">
+                    <Button size="lg" href={secondary.href} variant="outline">
                         {secondary.label}
                     </Button>
                 {/if}

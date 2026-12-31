@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -25,6 +26,7 @@
         closeLabel?: string;
         actions?: Snippet;
         media?: Snippet;
+        effect?: ActionButtonEffect;
     };
 
     const shades = [0.42, 0.36, 0.5, 0.4, 0.54, 0.34, 0.46, 0.38, 0.48];
@@ -33,6 +35,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
     import { Gather } from '@/components/gather';
 
@@ -50,6 +53,7 @@
         closeLabel = 'Close',
         actions,
         media,
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroGatherProps = $props();
@@ -88,7 +92,7 @@
                         loading="lazy"
                         decoding="async"
                         fetchpriority="low"
-                        class="size-full object-cover transition-[scale] duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                        class="size-full object-cover transition-[scale] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:transition-none"
                     />
                 </button>
                 {#if index < pictures.length}
@@ -108,7 +112,7 @@
                             type="button"
                             popovertarget="{uid}-{index}"
                             popovertargetaction="hide"
-                            class="mx-auto mt-3 block rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-neutral-900 outline-none hover:bg-white/90 focus-visible:ring-[3px] focus-visible:ring-white/60"
+                            class="mx-auto mt-3 block rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-neutral-900 outline-none hover:bg-white/90 focus-visible:ring-[3px] focus-visible:ring-white/60"
                         >
                             {closeLabel}
                         </button>
@@ -146,12 +150,16 @@
                     </p>
                 {/if}
 
-                <Heading as="h1" display class="mb-0 max-w-4xl text-white">
+                <Heading
+                    display
+                    as="h1"
+                    class="mb-0 max-w-5xl text-balance text-white"
+                >
                     {title}
                 </Heading>
 
                 {#if description}
-                    <p class="mt-6 max-w-xl text-lg text-pretty text-white/85">
+                    <p class="mt-6 max-w-xl text-pretty text-white/85">
                         {description}
                     </p>
                 {/if}
@@ -160,13 +168,18 @@
                     {#if actions}
                         {@render actions()}
                     {:else}
-                        <Button href={primary.href} size="lg">
+                        <ActionButton
+                            size="lg"
+                            href={primary.href}
+                            {effect}
+                            class="[--action-fill-text:black] [--action-fill:white]"
+                        >
                             {primary.label}
-                        </Button>
+                        </ActionButton>
                         {#if secondary}
                             <Button
-                                href={secondary.href}
                                 size="lg"
+                                href={secondary.href}
                                 variant="secondary"
                             >
                                 {secondary.label}

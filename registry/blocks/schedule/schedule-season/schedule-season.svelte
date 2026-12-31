@@ -56,7 +56,7 @@
             },
             {
                 title: 'Outdoor tower',
-                description: 'Eighteen metres of real weather.',
+                description: 'Eighteen meters of real weather.',
                 from: 4,
                 to: 10,
             },
@@ -108,7 +108,7 @@
     bind:this={ref}
     data-tlxk="schedule-season"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="max-w-2xl">
         {#if eyebrow}
@@ -116,30 +116,35 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
 
     <div
-        class="mt-12 grid md:grid-cols-[minmax(0,2fr)_minmax(0,5fr)] md:gap-x-10"
+        data-now={current ? '' : undefined}
+        style:--now={current}
+        class="mt-12 grid md:grid-cols-[minmax(0,2fr)_minmax(0,5fr)] md:gap-x-10 md:before:col-start-2 md:before:row-span-2 md:before:row-start-1 md:before:w-1/12 md:before:translate-x-[calc((var(--now)-1)*100%)] md:before:bg-muted md:before:opacity-0 md:data-now:before:opacity-100 motion-safe:md:before:transition-opacity motion-safe:md:before:duration-500"
     >
         <ol
             aria-hidden="true"
-            class="sticky top-0 z-2 grid grid-cols-12 border-b bg-background md:col-start-2"
+            class="sticky top-0 z-2 row-start-1 grid grid-cols-12 border-b bg-background md:col-start-2"
         >
             {#each months as name, i (i)}
                 <li
                     data-now={current === i + 1 ? '' : undefined}
-                    class="relative py-3 text-center text-xs text-muted-foreground data-now:font-semibold data-now:text-foreground data-now:after:absolute data-now:after:inset-x-1 data-now:after:-bottom-px data-now:after:h-0.5 data-now:after:bg-foreground"
+                    class="relative py-3 text-center text-sm text-muted-foreground data-now:font-semibold data-now:text-foreground data-now:after:absolute data-now:after:inset-x-1 data-now:after:-bottom-px data-now:after:h-0.5 data-now:after:bg-foreground"
                 >
                     <span class="sm:hidden">{name.slice(0, 1)}</span>
                     <span class="max-sm:hidden">{name.slice(0, 3)}</span>
                 </li>
             {/each}
         </ol>
-        <ul role="list" class="col-span-full grid md:grid-cols-subgrid">
+        <ul
+            role="list"
+            class="relative col-span-full row-start-2 grid md:grid-cols-subgrid"
+        >
             {#each items as item, i (i)}
                 {const from = $derived(month(item.from))}
                 {const to = $derived(month(item.to))}
@@ -152,16 +157,13 @@
                     data-tlxk="schedule-season-item"
                     data-on={on ? '' : undefined}
                     class={cn(
-                        'group/season relative col-span-full grid gap-y-4 border-b py-6 md:grid-cols-subgrid md:items-center',
+                        'group/season relative col-span-full grid gap-y-4 border-b py-7 md:grid-cols-subgrid md:items-center',
                         item.href &&
                             'has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring/50',
                     )}
                 >
                     <div>
-                        <Heading
-                            as="h3"
-                            class="mb-0 text-lg font-semibold text-pretty"
-                        >
+                        <Heading as="h3" class="mb-0 text-xl text-pretty">
                             {#if item.href}
                                 <a
                                     href={item.href}
@@ -174,9 +176,7 @@
                             {/if}
                         </Heading>
                         {#if item.description}
-                            <p
-                                class="mt-1 text-sm text-pretty text-muted-foreground"
-                            >
+                            <p class="mt-1 text-pretty text-muted-foreground">
                                 {item.description}
                             </p>
                         {/if}
@@ -184,16 +184,16 @@
                     <div>
                         <div
                             aria-hidden="true"
-                            class="grid h-9 grid-cols-12 rounded-[calc(var(--radius)*1.2)] bg-muted"
+                            class="grid h-12 grid-cols-12 rounded-[calc(var(--radius)*1.4)] bg-foreground/6"
                         >
                             {#each spans(from, to) as [start, end] (start)}
                                 <span
                                     style:grid-column="{start} / {end + 1}"
-                                    class="row-start-1 rounded-[inherit] bg-foreground/25 group-data-on/season:bg-primary"
+                                    class="row-start-1 rounded-[inherit] bg-foreground/25 group-data-on/season:bg-primary motion-safe:transition-colors motion-safe:duration-500"
                                 ></span>
                             {/each}
                         </div>
-                        <p class="mt-2 text-sm">
+                        <p class="mt-3 w-fit bg-background pe-3">
                             {#if from === 1 && to === 12}
                                 {allYearLabel}
                             {:else if from === to}
@@ -203,7 +203,7 @@
                             {/if}
                             {#if on}
                                 <span
-                                    class="ms-2 rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground"
+                                    class="ms-2 rounded-full bg-primary px-2.5 py-0.5 text-sm font-medium text-primary-foreground"
                                 >
                                     {nowLabel}
                                 </span>

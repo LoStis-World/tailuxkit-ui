@@ -146,21 +146,23 @@
     const id = $props.id();
 
     const hide = [
-        'group-has-[[data-pick=k0]:checked]/week:hidden',
-        'group-has-[[data-pick=k1]:checked]/week:hidden',
-        'group-has-[[data-pick=k2]:checked]/week:hidden',
-        'group-has-[[data-pick=k3]:checked]/week:hidden',
-        'group-has-[[data-pick=k4]:checked]/week:hidden',
-        'group-has-[[data-pick=k5]:checked]/week:hidden',
+        'group-has-[[data-pick=k0]:checked]/week:invisible group-has-[[data-pick=k0]:checked]/week:grid-rows-[0fr] group-has-[[data-pick=k0]:checked]/week:opacity-0',
+        'group-has-[[data-pick=k1]:checked]/week:invisible group-has-[[data-pick=k1]:checked]/week:grid-rows-[0fr] group-has-[[data-pick=k1]:checked]/week:opacity-0',
+        'group-has-[[data-pick=k2]:checked]/week:invisible group-has-[[data-pick=k2]:checked]/week:grid-rows-[0fr] group-has-[[data-pick=k2]:checked]/week:opacity-0',
+        'group-has-[[data-pick=k3]:checked]/week:invisible group-has-[[data-pick=k3]:checked]/week:grid-rows-[0fr] group-has-[[data-pick=k3]:checked]/week:opacity-0',
+        'group-has-[[data-pick=k4]:checked]/week:invisible group-has-[[data-pick=k4]:checked]/week:grid-rows-[0fr] group-has-[[data-pick=k4]:checked]/week:opacity-0',
+        'group-has-[[data-pick=k5]:checked]/week:invisible group-has-[[data-pick=k5]:checked]/week:grid-rows-[0fr] group-has-[[data-pick=k5]:checked]/week:opacity-0',
     ];
     const show = [
-        'group-has-[[data-pick=k0]:checked]/week:block',
-        'group-has-[[data-pick=k1]:checked]/week:block',
-        'group-has-[[data-pick=k2]:checked]/week:block',
-        'group-has-[[data-pick=k3]:checked]/week:block',
-        'group-has-[[data-pick=k4]:checked]/week:block',
-        'group-has-[[data-pick=k5]:checked]/week:block',
+        'group-has-[[data-pick=k0]:checked]/week:visible group-has-[[data-pick=k0]:checked]/week:grid-rows-[1fr] group-has-[[data-pick=k0]:checked]/week:opacity-100',
+        'group-has-[[data-pick=k1]:checked]/week:visible group-has-[[data-pick=k1]:checked]/week:grid-rows-[1fr] group-has-[[data-pick=k1]:checked]/week:opacity-100',
+        'group-has-[[data-pick=k2]:checked]/week:visible group-has-[[data-pick=k2]:checked]/week:grid-rows-[1fr] group-has-[[data-pick=k2]:checked]/week:opacity-100',
+        'group-has-[[data-pick=k3]:checked]/week:visible group-has-[[data-pick=k3]:checked]/week:grid-rows-[1fr] group-has-[[data-pick=k3]:checked]/week:opacity-100',
+        'group-has-[[data-pick=k4]:checked]/week:visible group-has-[[data-pick=k4]:checked]/week:grid-rows-[1fr] group-has-[[data-pick=k4]:checked]/week:opacity-100',
+        'group-has-[[data-pick=k5]:checked]/week:visible group-has-[[data-pick=k5]:checked]/week:grid-rows-[1fr] group-has-[[data-pick=k5]:checked]/week:opacity-100',
     ];
+    const fold =
+        'grid motion-safe:transition-[grid-template-rows,opacity,visibility] motion-safe:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]';
     const marks = [
         'before:bg-primary',
         'before:border-2 before:border-foreground',
@@ -186,7 +188,7 @@
     data-tlxk="schedule-week"
     {...restProps}
     class={cn(
-        'group/week mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24',
+        'group/week mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28',
         className,
     )}
 >
@@ -197,17 +199,19 @@
             {/if}
             <Heading as="h2" class="mb-0">{title}</Heading>
             {#if description}
-                <p class="mt-4 text-lg text-pretty text-muted-foreground">
+                <p class="mt-4 text-pretty text-muted-foreground">
                     {description}
                 </p>
             {/if}
         </div>
-        <fieldset>
+        <fieldset
+            class="relative isolate rounded-3xl bg-muted p-1 [anchor-scope:--schedule-week] before:absolute before:top-[anchor(--schedule-week_top,0px)] before:left-[anchor(--schedule-week_left,0px)] before:-z-1 before:hidden before:h-[anchor-size(--schedule-week_height,0px)] before:w-[anchor-size(--schedule-week_width,0px)] before:rounded-full before:bg-foreground supports-[anchor-scope:--a]:before:block motion-safe:before:transition-[top,left,width] motion-safe:before:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:before:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
+        >
             <legend class="sr-only">{filterLabel}</legend>
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap">
                 {#each [allLabel, ...kinds] as kind, k (k)}
                     <label
-                        class="flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors hover:border-foreground/40 has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50"
+                        class="flex min-h-11 cursor-pointer items-center rounded-full px-4 font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground has-checked:text-background has-checked:[anchor-name:--schedule-week] has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 not-supports-[anchor-scope:--a]:has-checked:bg-foreground sm:px-5"
                     >
                         <input
                             type="radio"
@@ -223,80 +227,92 @@
         </fieldset>
     </div>
 
-    <ol
-        class="mt-12 grid gap-x-3 gap-y-8 md:grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))]"
-    >
+    <ol role="list" class="mt-12 border-b sm:mt-16">
         {#each days as { day, sessions }, d (d)}
-            <li data-tlxk="schedule-week-day" class="min-w-0">
-                <Heading
-                    as="h3"
-                    class="mb-0 border-b pb-3 text-sm font-semibold"
-                >
-                    {day}
-                </Heading>
-                <ul role="list" class="mt-3 grid gap-2">
+            <li
+                data-tlxk="schedule-week-day"
+                class="grid gap-x-8 gap-y-2 border-t py-5 md:grid-cols-[12rem_minmax(0,1fr)]"
+            >
+                <Heading as="h3" class="mb-0 py-2 text-2xl">{day}</Heading>
+                <ul role="list">
                     {#each [...sessions].sort( (a, b) => a.time.localeCompare(b.time) ) as session, i (i)}
                         <li
+                            data-tlxk="schedule-week-session"
                             class={cn(
-                                'relative grid grid-cols-[3.5rem_1fr] gap-x-3 rounded-[calc(var(--radius)*1.4)] bg-muted p-3 transition-[opacity,translate] duration-300 motion-safe:starting:translate-y-2 starting:opacity-0 md:block',
-                                session.href &&
-                                    'hover:bg-foreground/10 has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring/50',
+                                fold,
+                                'grid-rows-[1fr]',
                                 kinds.map(
                                     (kind, k) =>
                                         kind !== session.kind && hide[k],
                                 ),
                             )}
                         >
-                            <p
-                                class="text-sm font-medium tabular-nums md:text-xs md:text-muted-foreground"
-                            >
-                                {session.time}
-                            </p>
-                            <div class="min-w-0 md:mt-1">
-                                <p class="font-medium text-pretty">
-                                    {#if session.href}
-                                        <a
-                                            href={session.href}
-                                            class="outline-none after:absolute after:inset-0"
-                                        >
-                                            {session.title}
-                                        </a>
-                                    {:else}
-                                        {session.title}
-                                    {/if}
-                                </p>
-                                {#if session.detail}
-                                    <p
-                                        class="mt-0.5 text-sm text-muted-foreground md:text-xs"
-                                    >
-                                        {session.detail}
-                                    </p>
-                                {/if}
-                                <p
+                            <div class="min-h-0 overflow-clip">
+                                <div
                                     class={cn(
-                                        'mt-2 flex items-center gap-1.5 text-xs before:size-2 before:rounded-full',
-                                        marks[kinds.indexOf(session.kind)] ??
-                                            marks[4],
+                                        'relative grid grid-cols-[4rem_minmax(0,1fr)] items-baseline gap-x-4 rounded-[calc(var(--radius)*1.4)] py-3 md:grid-cols-[4rem_minmax(0,1fr)_8rem] lg:grid-cols-[4rem_minmax(0,1fr)_minmax(0,1fr)_8rem] md:px-4',
+                                        session.href &&
+                                            'transition-colors hover:bg-muted has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring/50 has-[a:focus-visible]:ring-inset',
                                     )}
                                 >
-                                    {session.kind}
-                                </p>
+                                    <p
+                                        class="text-muted-foreground tabular-nums"
+                                    >
+                                        {session.time}
+                                    </p>
+                                    <p class="font-medium text-pretty">
+                                        {#if session.href}
+                                            <a
+                                                href={session.href}
+                                                class="outline-none after:absolute after:inset-0"
+                                            >
+                                                {session.title}
+                                            </a>
+                                        {:else}
+                                            {session.title}
+                                        {/if}
+                                    </p>
+                                    {#if session.detail}
+                                        <p
+                                            class="col-start-2 text-muted-foreground lg:col-start-3"
+                                        >
+                                            {session.detail}
+                                        </p>
+                                    {/if}
+                                    <p
+                                        class={cn(
+                                            'col-start-2 mt-1 flex items-center gap-2 before:size-2.5 before:shrink-0 before:rounded-full md:col-start-3 md:row-start-1 md:mt-0 lg:col-start-4',
+                                            marks[
+                                                kinds.indexOf(session.kind)
+                                            ] ?? marks[4],
+                                        )}
+                                    >
+                                        {session.kind}
+                                    </p>
+                                </div>
                             </div>
                         </li>
                     {/each}
                     <li
                         class={cn(
-                            'py-2 text-sm text-muted-foreground',
-                            sessions.length && 'hidden',
-                            kinds.map(
-                                (kind, k) =>
-                                    !sessions.some(
-                                        (session) => session.kind === kind,
-                                    ) && show[k],
-                            ),
+                            fold,
+                            sessions.length
+                                ? 'invisible grid-rows-[0fr] opacity-0'
+                                : 'grid-rows-[1fr]',
+                            sessions.length &&
+                                kinds.map(
+                                    (kind, k) =>
+                                        !sessions.some(
+                                            (session) => session.kind === kind,
+                                        ) && show[k],
+                                ),
                         )}
                     >
-                        {emptyLabel}
+                        <div class="min-h-0 overflow-clip">
+                            <p class="py-3 text-muted-foreground md:px-4">
+                                {emptyLabel}
+                            </p>
+                        </div>
                     </li>
                 </ul>
             </li>

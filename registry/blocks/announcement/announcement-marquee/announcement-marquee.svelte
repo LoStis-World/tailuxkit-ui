@@ -19,10 +19,10 @@
     let {
         ref = $bindable(null),
         messages = [
-            'Free shipping on orders over €50',
-            'Returns within 60 days',
-            'New colors in the linen range',
-            'Gift wrapping on request',
+            'Shared albums now work offline',
+            'Search finds text on signs and menus',
+            'Storage plans start at 50 GB',
+            'Your photos stay in Europe',
         ],
         label = 'Announcements',
         pauseLabel = 'Pause the announcements',
@@ -38,14 +38,14 @@
     aria-label={label}
     {...restProps}
     class={cn(
-        'group/announce flex items-center gap-3 bg-foreground py-2 pr-3 text-sm text-background',
+        'group/announce flex items-center gap-3 bg-foreground py-2.5 pr-3 text-background',
         className,
     )}
 >
     <Marquee
         {duration}
         gap="2.5rem"
-        class="[mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto group-has-[[data-announce-pause]:checked]/announce:*:paused"
+        class="mask-[linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto group-has-[[data-announce-pause]:checked]/announce:*:paused"
     >
         {#each messages as message, i (i)}
             <span
@@ -62,7 +62,7 @@
         {/each}
     </Marquee>
     <label
-        class="grid size-7 shrink-0 cursor-pointer place-items-center rounded-full border border-background/30 text-background/80 transition-colors hover:text-background has-focus-visible:ring-[3px] has-focus-visible:ring-background/60 motion-reduce:hidden"
+        class="grid size-8 shrink-0 cursor-pointer place-items-center rounded-full border border-background/30 text-background/80 transition-colors hover:text-background has-focus-visible:ring-[3px] has-focus-visible:ring-background/60 motion-reduce:hidden"
     >
         <input type="checkbox" class="sr-only" data-announce-pause />
         <span class="sr-only">{pauseLabel}</span>

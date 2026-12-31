@@ -31,7 +31,7 @@
     let {
         ref = $bindable(null),
         eyebrow = 'Training log',
-        title = 'Everything we wrote this autumn',
+        title = 'Everything we wrote this fall',
         months = [
             {
                 label: 'November 2026',
@@ -40,14 +40,14 @@
                         title: 'Running in the dark without losing your pace',
                         href: '#',
                         date: '2026-11-24',
-                        dateLabel: '24 Nov',
+                        dateLabel: 'Nov 24',
                         readingTime: '6 min read',
                     },
                     {
                         title: 'Why your easy runs feel hard after a race',
                         href: '#',
                         date: '2026-11-09',
-                        dateLabel: '9 Nov',
+                        dateLabel: 'Nov 9',
                         readingTime: '4 min read',
                     },
                 ],
@@ -59,21 +59,21 @@
                         title: 'A ten-week plan for your first half marathon',
                         href: '#',
                         date: '2026-10-28',
-                        dateLabel: '28 Oct',
+                        dateLabel: 'Oct 28',
                         readingTime: '9 min read',
                     },
                     {
                         title: 'Shoes, socks or form: what causes blisters',
                         href: '#',
                         date: '2026-10-15',
-                        dateLabel: '15 Oct',
+                        dateLabel: 'Oct 15',
                         readingTime: '5 min read',
                     },
                     {
                         title: 'Heart rate zones explained on one page',
                         href: '#',
                         date: '2026-10-02',
-                        dateLabel: '2 Oct',
+                        dateLabel: 'Oct 2',
                         readingTime: '7 min read',
                     },
                 ],
@@ -88,7 +88,7 @@
     bind:this={ref}
     data-tlxk="blog-timeline"
     {...restProps}
-    class={cn('mx-auto max-w-4xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-12">
         {#if eyebrow}
@@ -100,11 +100,11 @@
         {#each months as month (month.label)}
             <li
                 data-tlxk="blog-timeline-month"
-                class="grid gap-4 sm:grid-cols-[10rem_1fr] sm:gap-8"
+                class="grid gap-4 sm:grid-cols-[1fr_2fr] sm:gap-8"
             >
                 <Heading
                     as="h3"
-                    class="mb-0 text-sm font-semibold text-muted-foreground sm:sticky sm:top-24 sm:self-start"
+                    class="mb-0 pt-4 text-xl font-semibold sm:sticky sm:top-24 sm:self-start"
                 >
                     {month.label}
                 </Heading>
@@ -113,7 +113,7 @@
                         <li
                             class="group/post relative py-4 before:absolute before:top-6.5 before:-left-[calc(1.5rem+4.5px)] before:size-2 before:rounded-full before:border-2 before:border-background before:bg-muted-foreground before:transition-colors hover:before:bg-primary"
                         >
-                            <p class="flex gap-3 text-xs text-muted-foreground">
+                            <p class="flex gap-3 text-sm text-muted-foreground">
                                 <time datetime={post.date}>
                                     {post.dateLabel}
                                 </time>
@@ -124,7 +124,7 @@
                             </p>
                             <a
                                 href={post.href}
-                                class="mt-1 block text-lg font-medium text-pretty underline-offset-4 outline-none group-hover/post:underline focus-visible:underline"
+                                class="mt-1 block w-fit font-medium text-pretty outline-none bg-linear-to-r from-current to-current bg-size-[0_1px] bg-position-[0_100%] bg-no-repeat transition-[background-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/post:bg-size-[100%_1px] motion-reduce:transition-none focus-visible:underline"
                             >
                                 {post.title}
                             </a>

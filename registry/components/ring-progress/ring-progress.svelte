@@ -11,8 +11,8 @@
         variants: {
             variant: {
                 plain: '',
-                glow: 'ring-progress-glow',
-                dashed: 'ring-progress-dashed',
+                glow: '**:data-[tlxk=ring-progress-arc]:drop-shadow-[0_0_6px_var(--ring-progress-color,currentColor)]',
+                dashed: '**:data-[tlxk=ring-progress-track]:[stroke-dasharray:2_3]',
             },
         },
         defaultVariants: { variant: 'plain' },
@@ -24,7 +24,7 @@
     export type RingProgressTrigger = 'value' | 'scroll' | 'in-view';
 
     const TRIGGER_CLASS: Record<RingProgressTrigger, string> = {
-        value: 'ring-progress-value',
+        value: '[stroke-dashoffset:var(--ring-progress-offset,0)] transition-[stroke-dashoffset] duration-600 ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none',
         scroll: 'ring-progress-scroll',
         'in-view': 'ring-progress-in-view',
     };
@@ -99,7 +99,7 @@
         fill="none"
         aria-hidden="true"
         style:rotate="{opening ? 90 + opening / 2 : -90}deg"
-        class="overflow-visible [grid-area:1/1]"
+        class="overflow-visible col-start-1 row-start-1"
     >
         {#if opening}
             <path
@@ -136,7 +136,7 @@
     </svg>
 
     {#if children}
-        <div class="grid place-items-center [grid-area:1/1]">
+        <div class="grid place-items-center col-start-1 row-start-1">
             {@render children({ value: clamped, max })}
         </div>
     {/if}

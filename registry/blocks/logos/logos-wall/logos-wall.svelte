@@ -31,7 +31,7 @@
 
     let {
         ref = $bindable(null),
-        title = 'Trusted by teams at',
+        title = 'Teams that plan their week with us',
         logos = [
             { name: 'Northwind' },
             { name: 'Halcyon' },
@@ -52,25 +52,27 @@
     bind:this={ref}
     data-tlxk="logos-wall"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     {#if title}
-        <Heading
-            as="h2"
-            class="mb-10 text-center text-base font-medium text-muted-foreground"
-        >
+        <Heading as="h2" class="mb-10 text-center text-balance sm:mb-14">
             {title}
         </Heading>
     {/if}
     <ul
         role="list"
-        class="grid grid-cols-2 gap-px overflow-clip rounded-[calc(var(--radius)*2)] border bg-border sm:grid-cols-4"
+        style:--rows={Math.ceil(logos.length / 4)}
+        style:--rows-small={Math.ceil(logos.length / 2)}
+        class="view-track grid grid-cols-2 sm:grid-cols-4"
     >
         {#each logos as logo, i (logo.name)}
-            <li class="grid h-28 place-items-center bg-background px-6 sm:h-32">
+            <li
+                data-tlxk="logos-wall-item"
+                class="relative grid h-32 place-items-center px-4 text-foreground/75 transition-colors duration-500 before:absolute before:top-0 before:left-0 before:h-px before:w-[200%] before:origin-left before:bg-foreground/20 before:[--scale-from:0_1] before:view-steps before:[--scale-to:1] before:[--view-ease:cubic-bezier(0.3,0.3,0.3,1)] before:[--view-edge:cover] before:[--view-from:0.05] before:[--view-steps:view-scale] before:[--view-to:0.4] after:absolute after:top-0 after:left-0 after:h-[calc(var(--rows-small)*100%)] after:w-px after:origin-top after:bg-foreground/20 after:[--scale-from:1_0] after:view-steps after:[--scale-to:1] after:[--view-ease:cubic-bezier(0.3,0.3,0.3,1)] after:[--view-edge:cover] after:[--view-from:0.05] after:[--view-steps:view-scale] after:[--view-to:0.4] hover:text-foreground max-sm:first:before:hidden max-sm:even:before:hidden max-sm:not-nth-[2]:after:hidden sm:h-44 sm:before:w-[400%] sm:first:before:hidden sm:not-nth-[4n+1]:before:hidden sm:after:h-[calc(var(--rows)*100%)] sm:first:after:hidden sm:nth-[n+5]:after:hidden"
+            >
                 {#if media}
                     <div
-                        class="flex h-8 [&_img]:h-full [&_img]:w-auto [&_img]:max-w-36 [&_img]:object-contain [&_picture]:contents"
+                        class="flex h-8 sm:h-10 [&_img]:h-full [&_img]:w-auto [&_img]:max-w-36 [&_img]:object-contain [&_picture]:contents"
                     >
                         {@render media(logo, i)}
                     </div>
@@ -79,16 +81,16 @@
                         src={logo.src}
                         alt={logo.name}
                         loading="lazy"
-                        class="h-8 w-auto max-w-36 object-contain"
+                        class="h-8 w-auto max-w-36 object-contain sm:h-10"
                     />
                 {:else}
                     <span
-                        class="inline-flex items-center gap-2 font-heading text-lg font-semibold tracking-tight text-muted-foreground"
+                        class="inline-flex items-center gap-2.5 font-heading text-lg font-semibold tracking-tight sm:text-2xl"
                     >
                         <svg
                             aria-hidden="true"
                             viewBox="0 0 24 24"
-                            class="size-6 fill-current"
+                            class="size-6 fill-current sm:size-7"
                         >
                             <path
                                 d={shapes[i % shapes.length]}

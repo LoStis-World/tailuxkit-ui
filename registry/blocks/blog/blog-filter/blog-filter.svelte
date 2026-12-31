@@ -23,7 +23,9 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { filterTransition } from '@/lib/filter-transition.js';
     import { Heading } from '@/components/heading';
+    import { SegmentedControl } from '@/components/segmented-control';
 
     let {
         ref = $bindable(null),
@@ -84,93 +86,98 @@
         ...restProps
     }: BlogFilterProps = $props();
 
-    const uid = $props.id();
+    let list: HTMLUListElement;
 
     const formatDate = new Intl.DateTimeFormat('en', {
         dateStyle: 'medium',
         timeZone: 'UTC',
     });
 
-    const groups = $derived([
-        { label: allLabel, posts },
-        ...[...new Set(posts.map((post) => post.category))].map((category) => ({
-            label: category,
-            posts: posts.filter((post) => post.category === category),
-        })),
-    ]);
+    const hide = [
+        'group-has-[label:nth-of-type(2)>input:checked]/filter:hidden',
+        'group-has-[label:nth-of-type(3)>input:checked]/filter:hidden',
+        'group-has-[label:nth-of-type(4)>input:checked]/filter:hidden',
+        'group-has-[label:nth-of-type(5)>input:checked]/filter:hidden',
+        'group-has-[label:nth-of-type(6)>input:checked]/filter:hidden',
+        'group-has-[label:nth-of-type(7)>input:checked]/filter:hidden',
+        'group-has-[label:nth-of-type(8)>input:checked]/filter:hidden',
+    ];
+
+    const topics = $derived(
+        [...new Set(posts.map((post) => post.category))].slice(0, hide.length),
+    );
 </script>
 
 <section
     bind:this={ref}
+    {@attach (node) => filterTransition(node, list)}
     data-tlxk="blog-filter"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn(
+        'group/filter mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28',
+        className,
+    )}
 >
-    <div class="mb-8">
+    <div class="mb-10">
         {#if eyebrow}
             <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
     </div>
-    <fieldset class="flex flex-wrap gap-2">
-        <legend class="sr-only">{legend}</legend>
-        {#each groups as group, g (group.label)}
-            <input
-                type="radio"
-                name="{uid}-topic"
-                id="{uid}-{g}"
-                checked={g === 0}
-                class="sr-only"
-            />
-            <label
-                for="{uid}-{g}"
-                data-tlxk="blog-filter-tab"
-                class="cursor-pointer rounded-full border px-4 py-1.5 text-sm font-medium transition-colors hover:border-foreground/40 [:checked+&]:border-foreground [:checked+&]:bg-foreground [:checked+&]:text-background [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
+    <div
+        class="-mx-4 -my-1 no-scrollbar max-w-[calc(100%+2rem)] overflow-x-auto px-4 py-1 sm:-mx-6 sm:max-w-[calc(100%+3rem)] sm:px-6 md:-mx-1 md:max-w-[calc(100%+0.5rem)] md:px-1"
+    >
+        <SegmentedControl
+            class="min-w-max"
+            options={[
+                { value: '', label: allLabel },
+                ...topics.map((topic) => ({ value: topic, label: topic })),
+            ]}
+            label={legend}
+            value=""
+        />
+    </div>
+    <ul
+        bind:this={list}
+        role="list"
+        aria-live="polite"
+        class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+    >
+        {#each posts as post (post.href + post.title)}
+            <li
+                class={cn(
+                    'group relative flex min-h-64 flex-col rounded-[calc(var(--radius)*2)] bg-muted p-6 transition-colors duration-500 hover:bg-foreground/10 has-focus-visible:outline-2 has-focus-visible:-outline-offset-4 has-focus-visible:outline-ring sm:p-8',
+                    topics.map((topic, k) =>
+                        topic === post.category ? '' : hide[k],
+                    ),
+                )}
             >
-                {group.label}
-                <span class="ms-1 tabular-nums opacity-60">
-                    {group.posts.length}
-                </span>
-            </label>
-            <ul
-                role="list"
-                data-tlxk="blog-filter-panel"
-                class="order-1 mt-8 hidden basis-full gap-4 sm:grid-cols-2 lg:grid-cols-3 [:checked+label+&]:grid"
-            >
-                {#each group.posts as post (post.href + post.title)}
-                    <li
-                        class="group relative flex flex-col rounded-[calc(var(--radius)*2)] border bg-card p-6 transition-colors hover:border-foreground/30 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
+                <p class="text-sm text-muted-foreground">
+                    <span
+                        class="font-medium text-[var(--primary-text,var(--primary))]"
                     >
-                        <p class="text-xs text-muted-foreground">
-                            <span
-                                class="font-medium text-[var(--primary-text,var(--primary))]"
-                            >
-                                {post.category}
-                            </span>
-                            <span aria-hidden="true" class="mx-1">·</span>
-                            <time datetime={post.date}>
-                                {formatDate.format(new Date(post.date))}
-                            </time>
-                        </p>
-                        <Heading
-                            as="h3"
-                            class="mt-3 mb-0 text-lg/snug font-semibold"
-                        >
-                            <a
-                                href={post.href}
-                                class="outline-none after:absolute after:inset-0"
-                            >
-                                {post.title}
-                            </a>
-                        </Heading>
-                        <p
-                            class="mt-2 text-sm text-pretty text-muted-foreground"
-                        >
-                            {post.excerpt}
-                        </p>
-                    </li>
-                {/each}
-            </ul>
+                        {post.category}
+                    </span>
+                    <span aria-hidden="true" class="mx-1">·</span>
+                    <time datetime={post.date}>
+                        {formatDate.format(new Date(post.date))}
+                    </time>
+                </p>
+                <Heading
+                    as="h3"
+                    class="mt-auto mb-0 pt-10 text-xl/snug font-semibold text-balance"
+                >
+                    <a
+                        href={post.href}
+                        class="outline-none after:absolute after:inset-0"
+                    >
+                        {post.title}
+                    </a>
+                </Heading>
+                <p class="mt-2 text-pretty text-muted-foreground">
+                    {post.excerpt}
+                </p>
+            </li>
         {/each}
-    </fieldset>
+    </ul>
 </section>

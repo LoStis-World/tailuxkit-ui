@@ -1,0 +1,24 @@
+@keyframes hero-edge-write {
+    from {
+        clip-path: var(--edge-start);
+    }
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@keyframes hero-edge-erase {
+    from {
+        clip-path: inset(0);
+    }
+    to {
+        clip-path: var(--edge-end);
+    }
+}
+
+@keyframes hero-edge-drift {
+    from {
+        translate: var(--edge-drift) 0;
+        scale: 1.12;
+    }
+}

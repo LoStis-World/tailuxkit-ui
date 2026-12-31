@@ -23,7 +23,7 @@
             {
                 title: 'Bring what you have',
                 description:
-                    'Rust, flat tyres and missing pedals are fine. The frame is what counts.',
+                    'Rust, flat tires and missing pedals are fine. The frame is what counts.',
             },
             {
                 title: 'Choose how it rides',
@@ -51,11 +51,11 @@
     bind:this={ref}
     data-tlxk="steps-slabs"
     {...restProps}
-    class={cn('pt-16 sm:pt-24', className)}
+    class={cn('pt-20 sm:pt-28', className)}
 >
     <Heading
         as="h2"
-        class="mx-auto mb-10 max-w-7xl px-4 text-balance sm:mb-14 sm:px-6 sm:text-5xl"
+        class="mx-auto mb-10 max-w-7xl px-4 text-balance sm:mb-14 sm:px-6"
     >
         {title}
     </Heading>

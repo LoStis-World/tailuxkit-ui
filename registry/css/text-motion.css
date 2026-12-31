@@ -1,0 +1,213 @@
+@media (prefers-reduced-motion: no-preference) {
+    [data-tlxk='text-motion-part'] {
+        animation-name: var(--text-motion);
+        animation-duration: var(--text-motion-duration, 700ms);
+        animation-timing-function: var(
+            --text-motion-ease,
+            cubic-bezier(0.16, 1, 0.3, 1)
+        );
+        animation-delay: calc(
+            var(--text-motion-delay, 0ms) + var(--part, 0) *
+                var(--text-motion-step, 40ms)
+        );
+        animation-fill-mode: backwards;
+    }
+
+    [data-tlxk='text-motion'][data-state='wait']
+        [data-tlxk='text-motion-part'] {
+        animation-play-state: paused;
+    }
+
+    @supports not (animation-trigger: --text-motion play-forwards) {
+        [data-tlxk='text-motion'][data-trigger='view']:not([data-state])
+            [data-tlxk='text-motion-part'] {
+            animation-name: none;
+        }
+    }
+
+    @supports (animation-trigger: --text-motion play-forwards) {
+        [data-tlxk='text-motion'][data-trigger='view'] {
+            trigger-scope: --text-motion;
+            timeline-trigger: --text-motion view() entry 60% exit 100%;
+
+            & [data-tlxk='text-motion-part'] {
+                animation-trigger: --text-motion play-forwards;
+            }
+        }
+    }
+
+    @supports not (animation-timeline: view()) {
+        [data-tlxk='text-motion'][data-trigger='scroll']:not([data-state])
+            [data-tlxk='text-motion-part'] {
+            animation-name: none;
+        }
+    }
+
+    @supports (animation-timeline: view()) {
+        [data-tlxk='text-motion'][data-trigger='scroll'] {
+            view-timeline: --text-motion block;
+
+            & [data-tlxk='text-motion-part'] {
+                animation-duration: auto;
+                animation-delay: 0s;
+                animation-timeline: --text-motion;
+                animation-range: cover
+                    calc(12% + 22% * var(--part, 0) / var(--parts, 1)) cover
+                    calc(28% + 22% * var(--part, 0) / var(--parts, 1));
+            }
+
+            &:is([data-effect='bar'], [data-effect='fill'])
+                [data-tlxk='text-motion-part'] {
+                animation-timing-function: linear;
+                animation-range: cover 5% cover 50%;
+            }
+        }
+    }
+}
+
+@keyframes text-motion-bar {
+    0% {
+        background-position:
+            0 50%,
+            0 0;
+        background-size:
+            0 min(100%, 1lh),
+            0 100%;
+        -webkit-text-fill-color: transparent;
+    }
+    50% {
+        background-position:
+            0 50%,
+            0 0;
+        background-size:
+            100% min(100%, 1lh),
+            0 100%;
+        -webkit-text-fill-color: transparent;
+    }
+    50.01% {
+        background-position:
+            100% 50%,
+            0 0;
+        background-size:
+            100% min(100%, 1lh),
+            0 100%;
+        -webkit-text-fill-color: transparent;
+    }
+    100% {
+        background-position:
+            100% 50%,
+            0 0;
+        background-size:
+            0 min(100%, 1lh),
+            100% 100%;
+        -webkit-text-fill-color: transparent;
+    }
+}
+
+@keyframes text-motion-rise {
+    from {
+        translate: 0 130%;
+    }
+}
+
+@keyframes text-motion-punch {
+    from {
+        opacity: 0;
+        scale: 1.7;
+    }
+}
+
+@keyframes text-motion-close {
+    from {
+        opacity: 0;
+        translate: calc(var(--spread, 0) * 0.18em) 0;
+        filter: blur(0.12em);
+    }
+}
+
+@keyframes text-motion-drop {
+    from {
+        opacity: 0;
+        translate: 0 -1.1em;
+    }
+    20% {
+        opacity: 1;
+    }
+}
+
+@keyframes text-motion-focus {
+    from {
+        opacity: 0;
+        filter: blur(0.35em);
+    }
+}
+
+@keyframes text-motion-wave {
+    from {
+        opacity: 0;
+        translate: 0 0.55em;
+        rotate: 9deg;
+    }
+    45% {
+        opacity: 1;
+        translate: 0 -0.2em;
+        rotate: -4deg;
+    }
+    75% {
+        translate: 0 0.05em;
+        rotate: 1deg;
+    }
+}
+
+@keyframes text-motion-echo {
+    from {
+        opacity: 0;
+        translate: 0 1.2em;
+    }
+    35% {
+        opacity: 1;
+    }
+}
+
+@keyframes text-motion-trail {
+    from {
+        opacity: 0;
+        translate: 0 1.2em;
+    }
+    30% {
+        opacity: var(--trail);
+    }
+}
+
+@keyframes text-motion-fill {
+    from,
+    to {
+        mask-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 4' preserveAspectRatio='none'%3E%3Cpath d='M0 2C7-.6 13-.6 20 2s13 2.6 20 0v2H0Z'/%3E%3C/svg%3E"),
+            linear-gradient(#000 0 0);
+        mask-repeat: repeat-x, no-repeat;
+    }
+    from {
+        mask-position:
+            left 0 bottom 0,
+            left 0 bottom 0;
+        mask-size:
+            3em 0.3em,
+            100% 1px;
+    }
+    to {
+        mask-position:
+            left 9em bottom 125%,
+            left 0 bottom 0;
+        mask-size:
+            3em 0.3em,
+            100% calc(125% - 0.375em + 1px);
+    }
+}
+
+@keyframes text-motion-outline {
+    from,
+    75% {
+        opacity: 1;
+    }
+}

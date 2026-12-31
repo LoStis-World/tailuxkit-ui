@@ -148,7 +148,7 @@
     data-tlxk="product-split"
     {...restProps}
     class={cn(
-        'group/product mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2',
+        'group/product mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2',
         className,
     )}
 >
@@ -158,7 +158,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -167,10 +167,12 @@
             <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t pt-6">
                 {#each specs as spec (spec.label)}
                     <div>
-                        <dt class="text-sm text-muted-foreground">
+                        <dt class="text-muted-foreground">
                             {spec.label}
                         </dt>
-                        <dd class="mt-1 font-medium">{spec.value}</dd>
+                        <dd class="mt-0.5 leading-snug font-medium">
+                            {spec.value}
+                        </dd>
                     </div>
                 {/each}
             </dl>
@@ -178,12 +180,10 @@
 
         {#if variants.length > 1}
             <fieldset class="mt-8 flex items-center gap-3">
-                <legend class="mb-3 text-sm text-muted-foreground">
-                    Color
-                </legend>
+                <legend class="mb-3 text-muted-foreground"> Color </legend>
                 {#each variants as variant, i (variant.name)}
                     <label
-                        class="relative grid size-7 cursor-pointer place-items-center rounded-full ring-offset-2 ring-offset-background has-checked:ring-2 has-checked:ring-primary has-focus-visible:ring-2 has-focus-visible:ring-ring"
+                        class="relative grid size-9 cursor-pointer place-items-center rounded-full ring-offset-2 ring-offset-background has-checked:ring-2 has-checked:ring-primary has-focus-visible:ring-2 has-focus-visible:ring-ring"
                         style:background-color={variant.color}
                     >
                         <input
@@ -206,16 +206,21 @@
 
         <div class="mt-8 flex flex-wrap items-center gap-4">
             {#if price}
-                <p class="font-heading text-2xl font-semibold">{price}</p>
+                <p class="font-heading text-3xl font-semibold">{price}</p>
             {/if}
             {#if actions}
                 {@render actions()}
             {:else}
-                <Button href={primary.href} size="lg" class="rounded-full">
+                <Button size="lg" href={primary.href} class="rounded-full">
                     {primary.label}
                 </Button>
                 {#if secondary}
-                    <Button href={secondary.href} size="lg" variant="ghost">
+                    <Button
+                        size="lg"
+                        href={secondary.href}
+                        variant="ghost"
+                        class="rounded-full"
+                    >
                         {secondary.label}
                     </Button>
                 {/if}
@@ -225,7 +230,7 @@
 
     <div
         class={cn(
-            'relative rounded-3xl bg-muted/60 p-4 sm:p-6',
+            'relative rounded-[calc(var(--radius)*2.5)] bg-muted p-4 sm:p-6',
             reverse && 'lg:order-1',
         )}
     >
@@ -233,7 +238,7 @@
             {#each variants as variant, i (variant.name)}
                 <div
                     class={cn(
-                        'absolute inset-0 grid grid-rows-1 place-items-center opacity-0 motion-safe:transition-opacity motion-safe:duration-500',
+                        'absolute inset-0 grid grid-rows-1 place-items-center opacity-0 motion-safe:transition-opacity motion-safe:duration-700',
                         showVariant[i],
                     )}
                 >

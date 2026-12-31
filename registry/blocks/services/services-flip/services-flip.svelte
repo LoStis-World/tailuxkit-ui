@@ -8,6 +8,8 @@
         description: string;
         deliverables?: string[];
         href?: string;
+        image?: string;
+        alt?: string;
     };
 
     export type ServicesFlipProps = WithElementRef<
@@ -23,13 +25,14 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
 
     let {
         ref = $bindable(null),
         eyebrow = 'Services',
         title = 'Four things we do well',
-        description = 'Point at a card, or tab to it, to turn it over.',
+        description = 'From the first workshop to the years after launch.',
         items = [
             {
                 name: 'Strategy',
@@ -72,7 +75,7 @@
                 href: '#',
             },
         ],
-        linkLabel = 'More about {name}',
+        linkLabel = 'See projects',
         class: className,
         ...restProps
     }: ServicesFlipProps = $props();
@@ -93,7 +96,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -107,56 +110,72 @@
             >
                 <div
                     class={cn(
-                        'grid h-full gap-px transition-transform duration-[calc(700ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] transform-3d motion-reduce:transition-none',
-                        '[@media(hover:hover)]:min-h-80 [@media(hover:hover)]:gap-0',
+                        'grid h-full gap-px transition-transform duration-[calc(800ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] transform-3d motion-reduce:transition-none',
+                        '[@media(hover:hover)]:min-h-[27rem] [@media(hover:hover)]:gap-0',
                         flip,
                     )}
                 >
                     <div
                         class={cn(
-                            'flex flex-col rounded-[calc(var(--radius)*3)] border bg-card p-6 text-card-foreground backface-hidden [@media(hover:none)]:rounded-b-none',
-                            '[@media(hover:hover)]:[grid-area:1/1]',
+                            'flex flex-col rounded-[calc(var(--radius)*3)] bg-muted p-3 backface-hidden [@media(hover:none)]:rounded-b-none',
+                            '[@media(hover:hover)]:col-start-1 [@media(hover:hover)]:row-start-1',
                         )}
                     >
-                        <span
-                            aria-hidden="true"
-                            class="text-sm text-muted-foreground tabular-nums"
-                        >
-                            {String(i + 1).padStart(2, '0')}
-                        </span>
-                        <Heading as="h3" class="mt-auto mb-0 pt-10 text-2xl">
-                            {item.name}
-                        </Heading>
-                        <p class="mt-2 text-muted-foreground">{item.teaser}</p>
+                        {#if item.image}
+                            <img
+                                src={item.image}
+                                alt={item.alt ?? ''}
+                                loading="lazy"
+                                class="min-h-40 w-full flex-1 basis-0 rounded-[calc(var(--radius)*2)] object-cover"
+                            />
+                        {:else}
+                            <div
+                                aria-hidden="true"
+                                style:--shade="{14 + (i % 4) * 5}%"
+                                class="min-h-40 flex-1 rounded-[calc(var(--radius)*2)] bg-[color-mix(in_oklab,var(--foreground)_var(--shade),var(--background))]"
+                            ></div>
+                        {/if}
+                        <div class="px-3 pt-5 pb-3">
+                            <Heading as="h3" class="mb-0 text-2xl">
+                                {item.name}
+                            </Heading>
+                            <p class="mt-1 text-muted-foreground">
+                                {item.teaser}
+                            </p>
+                        </div>
                     </div>
                     <div
                         class={cn(
                             'flex flex-col rounded-[calc(var(--radius)*3)] bg-primary p-6 text-primary-foreground backface-hidden',
-                            '[@media(hover:hover)]:[grid-area:1/1] [@media(hover:hover)]:rotate-y-180 [@media(hover:none)]:rounded-t-none',
+                            '[@media(hover:hover)]:col-start-1 [@media(hover:hover)]:row-start-1 [@media(hover:hover)]:rotate-y-180 [@media(hover:none)]:rounded-t-none',
                         )}
                     >
                         <p class="text-pretty">{item.description}</p>
                         {#if item.deliverables?.length}
                             <ul
                                 role="list"
-                                class="mt-5 space-y-1.5 text-sm text-primary-foreground/80"
+                                class="mt-6 divide-y divide-primary-foreground/25 border-t border-primary-foreground/25"
                             >
                                 {#each item.deliverables as deliverable (deliverable)}
-                                    <li class="flex gap-2">
-                                        <span aria-hidden="true">+</span>
-                                        {deliverable}
-                                    </li>
+                                    <li class="py-2.5">{deliverable}</li>
                                 {/each}
                             </ul>
                         {/if}
                         {#if item.href}
-                            <a
-                                href={item.href}
-                                class="mt-auto inline-flex items-center gap-2 self-start rounded-sm pt-6 text-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-primary-foreground/50"
-                            >
-                                {linkLabel.replace('{name}', item.name)}
-                                <span aria-hidden="true">→</span>
-                            </a>
+                            <div class="mt-auto pt-6">
+                                <Button
+                                    size="lg"
+                                    href={item.href}
+                                    class="w-fit bg-primary-foreground text-primary hover:bg-primary-foreground/90 focus-visible:ring-primary-foreground/50"
+                                >
+                                    {linkLabel.replace('{name}', item.name)}
+                                    {#if !linkLabel.includes('{name}')}
+                                        <span class="sr-only">
+                                            : {item.name}
+                                        </span>
+                                    {/if}
+                                </Button>
+                            </div>
                         {/if}
                     </div>
                 </div>

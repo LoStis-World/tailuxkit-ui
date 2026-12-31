@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -13,24 +14,27 @@
         primary?: HeroLink;
         secondary?: HeroLink | null;
         actions?: Snippet;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
     import { DotMorph } from '@/components/dot-morph';
 
     let {
         ref = $bindable(null),
         eyebrow = 'Night run club',
-        title = 'Every Thursday at seven, from the harbour',
+        title = 'Every Thursday at seven, from the harbor',
         description = 'Three routes, one start. Run the short loop or stay for the long one, and the kiosk keeps the coffee warm for everyone.',
         words = ['5 km', '10 km', '21 km'],
         primary = { label: 'Join on Thursday', href: '#' },
         secondary = { label: 'See the routes', href: '#' },
         actions,
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroMorphProps = $props();
@@ -59,7 +63,7 @@
                     class="mx-auto h-full max-h-[60svh] min-h-40 w-full text-primary motion-reduce:aspect-[2/1] motion-reduce:h-auto"
                 />
             {/if}
-            <div class="mx-auto max-w-2xl">
+            <div class="mx-auto max-w-3xl">
                 {#if eyebrow}
                     <p class="text-sm font-medium text-muted-foreground">
                         {eyebrow}
@@ -70,7 +74,7 @@
                 </Heading>
                 {#if description}
                     <p
-                        class="mx-auto mt-5 max-w-xl text-lg text-pretty text-muted-foreground"
+                        class="mx-auto mt-5 max-w-xl text-pretty text-muted-foreground"
                     >
                         {description}
                     </p>
@@ -79,13 +83,13 @@
                     {#if actions}
                         {@render actions()}
                     {:else}
-                        <Button href={primary.href} size="lg">
+                        <ActionButton size="lg" href={primary.href} {effect}>
                             {primary.label}
-                        </Button>
+                        </ActionButton>
                         {#if secondary}
                             <Button
-                                href={secondary.href}
                                 size="lg"
+                                href={secondary.href}
                                 variant="outline"
                             >
                                 {secondary.label}

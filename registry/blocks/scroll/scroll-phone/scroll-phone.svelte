@@ -72,7 +72,7 @@
     style:--n={items.length}
     {...restProps}
     class={cn(
-        'view-progress relative [--t:calc(var(--view-progress)*(var(--n)_-_1))] [--view-progress-range:contain_0%_contain_100%] motion-safe:h-[calc(100dvh+var(--n)*80dvh)]',
+        'view-track relative motion-safe:h-[calc(100dvh+var(--n)*80dvh)]',
         className,
     )}
 >
@@ -82,7 +82,7 @@
     >
         <p
             aria-hidden="true"
-            class="font-heading text-[clamp(2.5rem,1rem+6vw,7.5rem)]/none font-semibold tracking-tighter md:justify-self-end motion-safe:md:translate-x-[calc(var(--view-progress)*-2rem)]"
+            class="font-heading text-[clamp(2.5rem,1rem+6vw,7.5rem)]/none font-semibold tracking-tighter md:justify-self-end md:view-steps [--view-steps:view-move] [--move-from:0_0] [--move-to:-2rem_0]"
         >
             {before}
         </p>
@@ -99,20 +99,20 @@
                 {#each items as item, i (item.title)}
                     <li
                         style:--i={i}
-                        class="relative isolate flex size-full flex-col justify-end overflow-clip p-[7cqw] pb-[10cqw] after:absolute after:inset-x-0 after:bottom-0 after:-z-10 after:h-1/2 after:bg-linear-to-t after:from-black/70 after:to-transparent motion-safe:[grid-area:1/1] motion-safe:[--show:clamp(0,(var(--t)-var(--i)+0.75)*2,1)] motion-safe:[clip-path:inset(calc((1-var(--show))*100%)_0_0_0)] motion-reduce:h-full motion-reduce:shrink-0 motion-reduce:snap-start"
+                        class="relative isolate flex size-full flex-col justify-end overflow-clip p-[7cqw] pb-[10cqw] after:absolute after:inset-x-0 after:bottom-0 after:-z-10 after:h-1/2 after:bg-linear-to-t after:from-black/70 after:to-transparent motion-safe:col-start-1 motion-safe:row-start-1 view-steps [--view-steps:view-clip] [--view-from:calc((var(--i)-0.75)/max(1,var(--n)-1))] [--view-to:calc((var(--i)-0.25)/max(1,var(--n)-1))] [--clip-from:inset(100%_0_0_0)] [--clip-to:inset(0_0_0_0)] motion-reduce:h-full motion-reduce:shrink-0 motion-reduce:snap-start"
                     >
                         {#if item.image}
                             <img
                                 src={item.image}
                                 alt={item.alt ?? ''}
                                 loading="lazy"
-                                class="absolute inset-0 -z-10 size-full object-cover motion-safe:[scale:calc(1.2-0.2*var(--show))]"
+                                class="absolute inset-0 -z-10 size-full object-cover view-steps [--view-steps:view-scale] [--scale-from:1.2] [--scale-to:1]"
                             />
                         {:else}
                             <div
                                 aria-hidden="true"
                                 class={cn(
-                                    'absolute inset-0 -z-10 motion-safe:[scale:calc(1.2-0.2*var(--show))]',
+                                    'absolute inset-0 -z-10 view-steps [--view-steps:view-scale] [--scale-from:1.2] [--scale-to:1]',
                                     tones[i % tones.length],
                                 )}
                             ></div>
@@ -132,7 +132,7 @@
 
         <p
             aria-hidden="true"
-            class="font-heading text-[clamp(2.5rem,1rem+6vw,7.5rem)]/none font-semibold tracking-tighter text-muted-foreground md:justify-self-start motion-safe:md:translate-x-[calc(var(--view-progress)*2rem)]"
+            class="font-heading text-[clamp(2.5rem,1rem+6vw,7.5rem)]/none font-semibold tracking-tighter text-muted-foreground md:justify-self-start md:view-steps [--view-steps:view-move] [--move-from:0_0] [--move-to:2rem_0]"
         >
             {after}
         </p>

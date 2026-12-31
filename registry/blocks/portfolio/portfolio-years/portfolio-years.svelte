@@ -95,52 +95,48 @@
     {...restProps}
     class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="mb-12 max-w-2xl">
+    <div class="max-w-2xl">
         {#if eyebrow}
             <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
     </div>
-    {#each years as group (group.year)}
-        <div
-            data-tlxk="portfolio-years-year"
-            class="grid gap-4 border-t py-8 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8"
-        >
-            <Heading
-                as="h3"
-                class="mb-0 self-start font-heading text-5xl font-semibold tracking-tight text-muted-foreground tabular-nums md:sticky md:top-24"
+
+    <div class="mt-12 border-b sm:mt-16">
+        {#each years as group (group.year)}
+            <div
+                data-tlxk="portfolio-years-year"
+                class="grid gap-4 border-t pt-8 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8"
             >
-                {group.year}
-            </Heading>
-            <ul role="list" class="flex flex-col">
-                {#each group.projects as project (project.href + project.title)}
-                    <li
-                        class="group relative grid gap-1 border-b py-4 first:pt-0 last:border-b-0 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-6"
-                    >
-                        <div>
-                            <p class="text-sm text-muted-foreground">
-                                {project.client}
-                            </p>
-                            <Heading
-                                as="h4"
-                                class="mt-1 mb-0 text-xl font-semibold tracking-tight"
-                            >
+                <Heading
+                    as="h3"
+                    class="mb-0 self-start tabular-nums md:sticky md:top-24 md:pb-8"
+                >
+                    {group.year}
+                </Heading>
+                <ul role="list" class="flex flex-col">
+                    {#each group.projects as project (project.href + project.title)}
+                        <li
+                            class="group relative grid gap-x-8 border-b py-6 first:pt-0 before:absolute before:inset-x-0 before:-bottom-px before:h-px before:origin-left before:scale-x-0 before:bg-foreground last:border-b-transparent hover:before:scale-x-100 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline motion-safe:before:transition-[scale] motion-safe:before:duration-[calc(700ms*var(--motion-tempo,1))] motion-safe:before:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
+                        >
+                            <Heading as="h4" class="mb-0 text-lg">
                                 <a
                                     href={project.href}
-                                    class="outline-none after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4"
+                                    class="outline-none after:absolute after:inset-0"
                                 >
                                     {project.title}
                                 </a>
                             </Heading>
-                        </div>
-                        <span
-                            class="w-fit rounded-full border px-3 py-0.5 text-sm text-muted-foreground"
-                        >
-                            {project.discipline}
-                        </span>
-                    </li>
-                {/each}
-            </ul>
-        </div>
-    {/each}
+                            <p class="text-muted-foreground max-sm:order-last">
+                                {project.discipline}
+                            </p>
+                            <p class="text-muted-foreground">
+                                {project.client}
+                            </p>
+                        </li>
+                    {/each}
+                </ul>
+            </div>
+        {/each}
+    </div>
 </section>

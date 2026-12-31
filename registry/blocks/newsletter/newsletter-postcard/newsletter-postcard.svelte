@@ -64,24 +64,20 @@
     data-tlxk="newsletter-postcard"
     aria-labelledby="{uid}-title"
     {...restProps}
-    class={cn('mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div
-        class="rounded-[var(--radius)] bg-[repeating-linear-gradient(-45deg,var(--primary)_0_1.25rem,var(--card)_0_2rem,color-mix(in_oklab,var(--foreground)_55%,var(--card))_0_3.25rem,var(--card)_0_4rem)] p-2.5 shadow-[0_2rem_4rem_-2rem_oklch(0_0_0/0.45)] transition-[rotate] duration-500 sm:p-3 md:-rotate-1 md:focus-within:rotate-0 md:hover:rotate-0 motion-reduce:transition-none"
+        class="rounded-[var(--radius)] bg-[repeating-linear-gradient(-45deg,var(--primary)_0_1.25rem,var(--card)_0_2rem,color-mix(in_oklab,var(--foreground)_55%,var(--card))_0_3.25rem,var(--card)_0_4rem)] p-2.5 shadow-[0_2rem_4rem_-2rem_oklch(0_0_0/0.45)] transition-[rotate] duration-[calc(700ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] sm:p-3 md:-rotate-1 md:focus-within:rotate-0 md:hover:rotate-0 motion-reduce:transition-none"
     >
         <div
             class="grid rounded-[calc(var(--radius)*0.6)] bg-card text-card-foreground md:grid-cols-2"
         >
             <div class="flex flex-col p-6 sm:p-10">
-                <Heading
-                    id="{uid}-title"
-                    as="h2"
-                    class="mb-0 text-[clamp(1.75rem,1.4rem+1.5vw,2.75rem)]/[1.1] text-balance"
-                >
+                <Heading id="{uid}-title" as="h2" class="mb-0 text-balance">
                     {title}
                 </Heading>
                 {#if description}
-                    <p class="mt-5 text-lg/relaxed text-pretty">
+                    <p class="mt-5 leading-relaxed text-pretty">
                         {description}
                     </p>
                 {/if}
@@ -130,7 +126,7 @@
                         {/if}
                     </svg>
                     <div
-                        class="grid h-30 w-24 place-items-center bg-[color-mix(in_oklab,var(--card),var(--foreground)_14%)] p-2.5 mask-[linear-gradient(#000_0_0),radial-gradient(circle_0.25rem,#0000_calc(100%-0.5px),#000)] [mask-position:center,-0.375rem_-0.375rem] [mask-repeat:no-repeat,repeat] [mask-size:calc(100%-0.5rem)_calc(100%-0.5rem),0.75rem_0.75rem]"
+                        class="grid h-30 w-24 place-items-center bg-[color-mix(in_oklab,var(--card),var(--foreground)_14%)] p-2.5 mask-[linear-gradient(#000_0_0),radial-gradient(circle_0.25rem,#0000_calc(100%-0.5px),#000)] mask-position-[center,-0.375rem_-0.375rem] [mask-repeat:no-repeat,repeat] mask-size-[calc(100%-0.5rem)_calc(100%-0.5rem),0.75rem_0.75rem]"
                     >
                         <div
                             class="grid size-full place-items-center bg-primary font-heading text-4xl font-semibold text-primary-foreground"
@@ -153,7 +149,7 @@
                     <div>
                         <Label
                             for="{uid}-email"
-                            class="text-sm text-muted-foreground"
+                            class="text-base text-muted-foreground"
                         >
                             {label}
                         </Label>
@@ -168,7 +164,7 @@
                             aria-describedby={error
                                 ? `${uid}-error`
                                 : undefined}
-                            class="h-11 rounded-none border-0 border-b border-input bg-transparent px-0 text-lg shadow-none focus-visible:border-ring focus-visible:ring-0 focus-visible:[box-shadow:0_1px_0_var(--ring)] md:text-lg dark:bg-transparent"
+                            class="rounded-none border-0 border-b border-input bg-transparent shadow-none focus-visible:border-ring focus-visible:ring-0 focus-visible:shadow-[0_1px_0_var(--ring)] dark:bg-transparent"
                         />
                         <Field.Error
                             id="{uid}-error"
@@ -180,11 +176,11 @@
                     <div
                         class="flex flex-wrap items-center justify-between gap-3"
                     >
-                        <Button type="submit" size="lg" disabled={processing}>
+                        <Button type="submit" disabled={processing}>
                             {submitLabel}
                         </Button>
                         {#if note}
-                            <p class="text-xs text-muted-foreground">{note}</p>
+                            <p class="text-muted-foreground">{note}</p>
                         {/if}
                     </div>
                 </form>

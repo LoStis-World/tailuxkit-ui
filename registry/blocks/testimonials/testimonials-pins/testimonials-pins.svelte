@@ -70,13 +70,17 @@
     bind:this={ref}
     data-tlxk="testimonials-pins"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="mb-12 max-w-2xl">
+    <div class="mb-12 max-w-4xl sm:mb-16">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-4 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
     </div>
     <div class="@container relative">
         <div
@@ -87,12 +91,12 @@
                     src={image}
                     {alt}
                     loading="lazy"
-                    class="aspect-4/5 w-full rounded-[calc(var(--radius)*2)] object-cover"
+                    class="aspect-4/5 w-full rounded-[calc(var(--radius)*3)] object-cover"
                 />
             {:else}
                 <div
                     aria-hidden="true"
-                    class="aspect-4/5 rounded-[calc(var(--radius)*2)] bg-linear-to-b from-foreground/10 to-foreground/25"
+                    class="aspect-4/5 rounded-[calc(var(--radius)*3)] bg-linear-to-b from-foreground/10 to-foreground/25"
                 ></div>
             {/if}
             <ol role="list" class="grid content-center divide-y @3xl:pl-12">
@@ -105,18 +109,18 @@
                             aria-hidden="true"
                             style:--x={item.x / 100}
                             style:--y={item.y / 100}
-                            class="absolute top-[calc(var(--picture)*1.25*var(--y))] left-[calc(var(--picture)*var(--x))] grid size-8 -translate-1/2 place-items-center rounded-full rounded-bl-none bg-background text-sm font-semibold text-foreground tabular-nums shadow-lg ring-1 ring-foreground/10 transition-[background-color,color,scale] group-hover:bg-primary group-hover:text-primary-foreground motion-safe:group-hover:scale-125"
+                            class="absolute top-[calc(var(--picture)*1.25*var(--y))] left-[calc(var(--picture)*var(--x))] grid size-8 -translate-1/2 place-items-center rounded-full rounded-bl-none bg-background text-sm font-semibold text-foreground tabular-nums shadow-lg ring-1 ring-foreground/10 transition-[background-color,color,scale] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-primary group-hover:text-primary-foreground motion-safe:group-hover:scale-125"
                         >
                             {i + 1}
                         </span>
                         <span
                             aria-hidden="true"
-                            class="grid size-8 shrink-0 place-items-center rounded-full rounded-bl-none border text-sm font-semibold tabular-nums transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                            class="grid size-8 shrink-0 place-items-center rounded-full rounded-bl-none border text-sm font-semibold tabular-nums transition-colors duration-500 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
                         >
                             {i + 1}
                         </span>
                         <figure class="min-w-0">
-                            <blockquote class="text-lg text-pretty">
+                            <blockquote class="text-pretty">
                                 <p>{item.quote}</p>
                             </blockquote>
                             <figcaption class="mt-3 text-sm">

@@ -1,6 +1,9 @@
 <script lang="ts" module>
     import type { HTMLAttributes } from 'svelte/elements';
-    import type { ActionLink } from '@/components/action-button';
+    import type {
+        ActionButtonEffect,
+        ActionLink,
+    } from '@/components/action-button';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type PricingLadderPlan = {
@@ -24,6 +27,7 @@
         stepLabel?: string;
         includesLabel?: string;
         ctaLabel?: string;
+        effect?: ActionButtonEffect;
     };
 </script>
 
@@ -74,6 +78,7 @@
         stepLabel = 'Step',
         includesLabel = 'Everything in {plan}, plus',
         ctaLabel = 'Choose',
+        effect = 'none',
         class: className,
         ...restProps
     }: PricingLadderProps = $props();
@@ -94,70 +99,76 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
-    <ol role="list" class="relative grid gap-4">
+    <ol role="list" class="flex flex-col gap-4">
         {#each plans as plan, i (plan.name)}
             <li
                 data-tlxk="pricing-ladder-plan"
-                style="margin-inline-start: calc({i} * var(--ladder-step, 1.5rem))"
-                class="relative rounded-[calc(var(--radius)*2.5)] border bg-card p-6 text-card-foreground max-sm:!ms-0 sm:p-7"
+                style:--i={i}
+                style:--plans={plans.length}
+                class="rounded-[calc(var(--radius)*2.5)] border bg-card bg-linear-to-r from-[color-mix(in_oklab,var(--primary)_calc(var(--i)/var(--plans)*24%),var(--card))] to-[color-mix(in_oklab,var(--primary)_calc(var(--i)/var(--plans)*24%),var(--card))] px-6 pb-8 text-card-foreground shadow-[0_-8px_24px_rgb(0_0_0/0.06)] sm:ms-[calc(var(--i)*var(--ladder-step,1.5rem))] sm:px-8 lg:[@media(min-height:48rem)]:sticky lg:[@media(min-height:48rem)]:top-[calc(6rem+var(--i)*6rem)] lg:[@media(min-height:48rem)]:mb-[calc((var(--plans)-1-var(--i))*6rem)] lg:[@media(min-height:48rem)]:not-first:mt-[calc((var(--i)-var(--plans))*6rem)] lg:[@media(min-height:48rem)]:first:pb-20"
             >
                 <div
-                    class="flex flex-wrap items-baseline justify-between gap-4"
+                    class="flex min-h-24 flex-wrap items-center gap-x-6 gap-y-2 py-5"
                 >
-                    <div>
-                        <p class="text-xs text-muted-foreground">
+                    <div class="grow">
+                        <p class="text-sm text-muted-foreground">
                             {stepLabel}
                             {i + 1}
                         </p>
-                        <Heading
-                            as="h3"
-                            class="mt-1 mb-0 text-2xl font-semibold"
-                        >
+                        <Heading as="h3" class="mb-0 text-2xl font-semibold">
                             {plan.name}
                         </Heading>
                     </div>
-                    <p class="flex items-baseline gap-1.5">
+                    <p class="flex items-baseline gap-2">
                         <span
-                            class="font-heading text-3xl font-semibold tracking-tight tabular-nums"
+                            class="font-heading text-4xl font-semibold tracking-tight tabular-nums"
                         >
                             {plan.price}
                         </span>
-                        <span class="text-sm text-muted-foreground">
+                        <span class="text-muted-foreground">
                             {plan.period}
                         </span>
                     </p>
+                    <ActionButton
+                        size="lg"
+                        href={plan.href}
+                        variant={plan.variant ||
+                            (i === plans.length - 1 ? 'default' : 'outline')}
+                        effect={plan.effect || effect}
+                        class="max-sm:w-full"
+                    >
+                        {ctaLabel}
+                        <span class="sr-only">{plan.name}</span>
+                    </ActionButton>
                 </div>
-                <p class="mt-2 text-pretty text-muted-foreground">
+                <p class="text-pretty text-muted-foreground">
                     {plan.description}
                 </p>
-                {#if i > 0}
-                    <p class="mt-5 text-sm font-medium">
-                        {includesLabel.replace('{plan}', plans[i - 1].name)}
-                    </p>
-                {/if}
                 <ul
                     role="list"
-                    class={cn(
-                        'grid gap-2 text-sm sm:grid-cols-2',
-                        i > 0 ? 'mt-3' : 'mt-5',
-                    )}
+                    class="mt-6 divide-y divide-foreground/10 border-t border-foreground/10"
                 >
+                    {#if i > 0}
+                        <li class="py-3 font-medium">
+                            {includesLabel.replace('{plan}', plans[i - 1].name)}
+                        </li>
+                    {/if}
                     {#each plan.adds as add (add)}
-                        <li class="flex gap-2.5">
+                        <li class="flex gap-3 py-3">
                             <svg
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="currentColor"
-                                stroke-width="2.25"
+                                stroke-width="2"
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
                                 aria-hidden="true"
-                                class="mt-0.5 size-4 shrink-0 text-primary"
+                                class="mt-1 size-4 shrink-0 text-primary"
                             >
                                 <path d="M12 5v14M5 12h14" />
                             </svg>
@@ -165,16 +176,6 @@
                         </li>
                     {/each}
                 </ul>
-                <ActionButton
-                    href={plan.href}
-                    variant={plan.variant ||
-                        (i === plans.length - 1 ? 'default' : 'outline')}
-                    effect={plan.effect || 'none'}
-                    class="mt-6"
-                >
-                    {ctaLabel}
-                    <span class="sr-only">{plan.name}</span>
-                </ActionButton>
             </li>
         {/each}
     </ol>

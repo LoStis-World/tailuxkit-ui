@@ -10,9 +10,9 @@ All variants with live previews: https://tailuxkit.com/blocks/footer
 
 ### Columns (`footer-columns`)
 
-A footer with brand and tagline, columns of links and a bottom row with copyright and legal links. Each link group is a labelled nav.
+A footer with one large line about you, columns of links and a bottom row with copyright and legal links. Each link group is a labeled nav.
 
-- Each link column and the legal row is its own nav labelled with its title, so screen reader users can tell them apart.
+- Each link column and the legal row is its own nav labeled with its title, so screen reader users can tell them apart.
 - The copyright year is worked out when the page renders; pass copyright to write your own line.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/footer-columns.json`
@@ -27,16 +27,17 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Call to action (`footer-cta`)
 
-A light rounded footer that opens with a call to action, then brand, rating, four link columns and social icons in the bottom row.
+A footer made of two joined surfaces: a large call to action with a rating and a button, then brand, four link columns and social icons.
 
-- Each link column is a nav labelled with its title. Social links are icons only and need a label each.
+- Set effect to one of the Action Button effects, such as swap, to give the button a hover effect.
+- Each link column is a nav labeled with its title. Social links are icons only and need a label each.
 - rating is plain text, so write the score and the source the way you want them shown.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/footer-cta.json`
 
 ### Contact (`footer-contact`)
 
-A footer that leads with three ways to reach you, such as visit, call and write, each a large card with a short note. A slim row with brand, links and copyright below. No JavaScript.
+A footer that leads with the ways to reach you, such as visit, call and write, each on its own surface with a short note. A row with brand, links and copyright below. No JavaScript.
 
 - The channels are a description list. A channel with href links through its value, and the link covers the whole card; use tel: and mailto: links for phone and email.
 
@@ -46,17 +47,19 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Card (`footer-card`)
 
-A dark call-to-action band, the footer as a floating card with brand, social icons, link columns and a legal row, and the brand name set huge and cropped at the bottom.
+A dark panel with a call to action and the brand name set large. The name rises from behind a light card that holds brand, social icons, link columns and a legal row.
 
-- The huge cropped brand name at the bottom is decoration and hidden from screen readers. Set wordmark to your name.
+- Set effect to one of the Action Button effects, such as swap, to give the button a hover effect.
+- The large name is decoration and hidden from screen readers. Set wordmark to your name.
 - Social links are icons only, so each one needs a label; it becomes the link's aria-label.
 
-JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/footer-card.json`
+JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/footer-card.json`
 
 ### Newsletter (`footer-newsletter`)
 
-A newsletter card in the accent color reaching over the top of the footer, with a native form, then link columns and a contact column with tel: and mailto: links.
+A newsletter card in the primary color reaching over the top of the footer, with a native form and room for a picture, then link columns and a contact column with tel: and mailto: links.
 
+- A picture in the media snippet fills the left side of the card, or the top of it on small screens. Without media the card has text and form only.
 - The newsletter card is a native form with a visually hidden label. Set action, method and name for your newsletter service.
 - Phone and email in contact become tel and mailto links.
 - error shows a message under the field and marks it invalid; processing disables the button. With onsubmit you can send the form yourself, for example with Inertia router.post.
@@ -87,6 +90,7 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 A dark, centered footer with one large line and your email as a button, on a fine grid with glowing crossings. A color glow rises from the bottom edge as the footer scrolls into view.
 
+- Set effect to one of the Action Button effects, such as swap, to give the button a hover effect.
 - The glow and the dots use your primary color. Set --rise-glow for another color and --rise-cell for the size of the grid.
 - The footer stays dark in light mode.
 
@@ -119,7 +123,7 @@ Brand, link columns and a legal row above the name in large letters. Each letter
 
 - Letters return after a short delay, so a quick move across the name leaves a trail of photos.
 - Touch screens have no hover. There the name arrives as photos, and the letters roll in one by one once it is fully on screen.
-- images repeat when the name has more letters than pictures. Without images each letter gets a color. The name and its photos are decoration and hidden from screen readers.
+- images repeat when the name has more letters than pictures. Without images the letters turn into your primary color. The name and its photos are decoration and hidden from screen readers.
 
 JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/footer-letters.json`
 

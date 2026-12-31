@@ -81,7 +81,7 @@
                 to: '15:00',
                 title: 'Speed final',
                 room: 'Main wall',
-                description: 'Two lanes, fifteen metres, one bell.',
+                description: 'Two lanes, fifteen meters, one bell.',
             },
             {
                 from: '13:15',
@@ -116,7 +116,7 @@
     bind:this={ref}
     data-tlxk="schedule-program"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="max-w-2xl">
         {#if eyebrow}
@@ -124,7 +124,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -133,13 +133,13 @@
     <div
         style:--rooms={Math.max(rooms.length, 1)}
         style:--slots={Math.max(times.length - 1, 1)}
-        class="relative mt-12 md:grid md:grid-cols-[3.5rem_repeat(var(--rooms),minmax(0,1fr))] md:grid-rows-[auto_repeat(var(--slots),minmax(3.25rem,auto))_auto] md:gap-x-2"
+        class="relative mt-12 md:grid md:grid-cols-[4rem_repeat(var(--rooms),minmax(0,1fr))] md:grid-rows-[auto_repeat(var(--slots),minmax(4.5rem,auto))_auto] md:gap-x-3"
     >
         {#each rooms as room, i (room)}
             <p
                 aria-hidden="true"
                 style:grid-column={i + 2}
-                class="row-start-1 pb-4 text-sm font-semibold max-md:hidden"
+                class="row-start-1 pb-6 font-heading text-xl font-semibold max-md:hidden"
             >
                 {room}
             </p>
@@ -148,9 +148,9 @@
             <p
                 aria-hidden="true"
                 style:grid-row={line(time)}
-                class="col-span-full col-start-1 h-0 border-t border-dashed text-xs text-muted-foreground tabular-nums max-md:hidden"
+                class="col-span-full col-start-1 h-0 border-t border-dashed text-sm text-muted-foreground tabular-nums max-md:hidden"
             >
-                <span class="relative -top-2 inline-block bg-background pe-2">
+                <span class="relative -top-2.5 inline-block bg-background pe-2">
                     {time}
                 </span>
             </p>
@@ -167,14 +167,12 @@
                     )}"
                     style:--column={column < 0 ? '2 / -1' : column + 2}
                     class={cn(
-                        'relative max-md:grid max-md:grid-cols-[3.5rem_1fr] max-md:gap-x-4 max-md:border-b max-md:py-4 md:z-1 md:[grid-column:var(--column)] md:[grid-row:var(--row)] md:my-0.5 md:rounded-[calc(var(--radius)*1.4)] md:border md:bg-card md:p-4 md:data-shared:flex md:data-shared:flex-wrap md:data-shared:items-center md:data-shared:gap-x-4 md:data-shared:border-transparent md:data-shared:bg-muted md:data-shared:py-2',
+                        'relative max-md:grid max-md:grid-cols-[4rem_1fr] max-md:gap-x-4 max-md:border-b max-md:py-5 md:z-1 md:col-(--column) md:row-(--row) md:my-1 md:rounded-[calc(var(--radius)*2)] md:border md:bg-card md:p-5 md:data-shared:flex md:data-shared:flex-wrap md:data-shared:items-center md:data-shared:gap-x-4 md:data-shared:border-transparent md:data-shared:bg-muted md:data-shared:py-3',
                         session.href &&
-                            'has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring/50 md:hover:border-foreground/40',
+                            'has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring/50 transition-colors md:hover:bg-muted',
                     )}
                 >
-                    <p
-                        class="text-sm text-muted-foreground tabular-nums md:text-xs"
-                    >
+                    <p class="text-muted-foreground tabular-nums">
                         {session.from}<span class="max-md:block">
                             <span aria-hidden="true" class="max-md:hidden">
                                 –
@@ -184,7 +182,7 @@
                     <div class="min-w-0">
                         <Heading
                             as="h3"
-                            class="mb-0 text-base/snug font-semibold text-pretty md:mt-1 md:in-data-shared:mt-0"
+                            class="mb-0 text-lg/snug font-semibold text-pretty md:mt-1 md:in-data-shared:mt-0"
                         >
                             {#if session.href}
                                 <a
@@ -198,7 +196,7 @@
                             {/if}
                         </Heading>
                         {#if session.room || session.speaker}
-                            <p class="mt-1 text-sm text-muted-foreground">
+                            <p class="mt-1 text-muted-foreground">
                                 {#if session.room}<span class="md:sr-only">
                                         {session.room}{session.speaker
                                             ? ', '
@@ -207,7 +205,7 @@
                             </p>
                         {/if}
                         {#if session.description}
-                            <p class="mt-2 text-sm text-pretty">
+                            <p class="mt-2 text-pretty">
                                 {session.description}
                             </p>
                         {/if}

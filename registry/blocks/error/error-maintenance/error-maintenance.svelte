@@ -45,69 +45,76 @@
     bind:this={ref}
     data-tlxk="error-maintenance"
     {...restProps}
-    class={cn('mx-auto max-w-xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div
-        class="flex flex-col items-center rounded-3xl border bg-card px-6 py-12 text-center text-card-foreground shadow-sm sm:px-10"
+        class="grid gap-1 overflow-clip rounded-[calc(var(--radius)*2.5)] md:grid-cols-[3fr_2fr]"
     >
         <div
-            aria-hidden="true"
-            class="grid size-14 place-items-center rounded-2xl bg-primary/10 text-primary"
+            class="flex flex-col items-start bg-muted p-6 sm:p-10 md:min-h-112"
         >
-            <svg
-                viewBox="0 0 24 24"
-                class="size-7 fill-none stroke-current stroke-[1.75] [stroke-linecap:round] [stroke-linejoin:round]"
-            >
-                <path
-                    d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.6 5.6a1.4 1.4 0 0 0 2 2l5.6-5.6a4 4 0 0 0 5.4-5.4l-2.5 2.5-2-.5-.5-2Z"
-                />
-            </svg>
+            {#if status}
+                <p
+                    class="text-sm font-medium text-[var(--primary-text,var(--primary))] tabular-nums"
+                >
+                    {status}
+                </p>
+            {/if}
+
+            <Heading as="h1" class="mt-4 mb-0 text-balance">
+                {title}
+            </Heading>
+
+            {#if description}
+                <p class="mt-5 max-w-md text-pretty text-muted-foreground">
+                    {description}
+                </p>
+            {/if}
+
+            {#if actions || primary || secondary}
+                <div class="mt-auto flex flex-wrap gap-3 pt-10">
+                    {#if actions}
+                        {@render actions()}
+                    {:else}
+                        {#if primary}
+                            <Button size="lg" href={primary.href}>
+                                {primary.label}
+                            </Button>
+                        {/if}
+                        {#if secondary}
+                            <Button
+                                size="lg"
+                                href={secondary.href}
+                                variant="outline"
+                            >
+                                {secondary.label}
+                            </Button>
+                        {/if}
+                    {/if}
+                </div>
+            {/if}
         </div>
 
-        {#if status}
-            <p
-                class="mt-6 text-sm font-medium text-muted-foreground tabular-nums"
-            >
-                {status}
-            </p>
-        {/if}
-
-        <Heading
-            as="h1"
-            class="mt-2 mb-0 text-[clamp(1.75rem,1.5rem+1.25vw,2.5rem)]/[1.1]"
-        >
-            {title}
-        </Heading>
-
-        {#if description}
-            <p class="mt-4 text-pretty text-muted-foreground">{description}</p>
-        {/if}
-
         {#if back}
-            <p
-                class="mt-6 rounded-full bg-muted px-4 py-1.5 text-sm font-medium"
+            <div
+                class="relative isolate flex min-h-72 flex-col justify-between gap-10 overflow-clip bg-primary p-6 text-primary-foreground sm:p-10"
             >
-                {backLabel}
-                <time datetime={back.datetime}>{back.label}</time>
-            </p>
-        {/if}
-
-        {#if actions || primary || secondary}
-            <div class="mt-8 flex flex-wrap justify-center gap-3">
-                {#if actions}
-                    {@render actions()}
-                {:else}
-                    {#if primary}
-                        <Button href={primary.href} variant="outline">
-                            {primary.label}
-                        </Button>
-                    {/if}
-                    {#if secondary}
-                        <Button href={secondary.href} variant="ghost">
-                            {secondary.label}
-                        </Button>
-                    {/if}
-                {/if}
+                <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    class="absolute -right-10 -bottom-10 -z-1 size-72 origin-center fill-none stroke-current stroke-[1.25] opacity-15 transition-[rotate] duration-1600 ease-[cubic-bezier(0.22,1,0.36,1)] [stroke-linecap:round] [stroke-linejoin:round] motion-safe:starting:-rotate-60"
+                >
+                    <path
+                        d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.6 5.6a1.4 1.4 0 0 0 2 2l5.6-5.6a4 4 0 0 0 5.4-5.4l-2.5 2.5-2-.5-.5-2Z"
+                    />
+                </svg>
+                <p class="font-medium">{backLabel}</p>
+                <time
+                    datetime={back.datetime}
+                    class="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
+                >
+                    {back.label}
+                </time>
             </div>
         {/if}
     </div>

@@ -50,6 +50,9 @@
         ...restProps
     }: TestimonialsSpotlightProps<T> = $props();
 
+    const control =
+        'grid size-14 place-items-center rounded-full border bg-card text-foreground transition-colors duration-300 outline-none hover:bg-foreground hover:text-background focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-40';
+
     function initials(name: string): string {
         return name
             .split(/\s+/)
@@ -59,113 +62,65 @@
     }
 </script>
 
-{#snippet portrait(item: T, size: string)}
-    {#if media}
-        <div
-            class={cn(
-                'overflow-clip rounded-2xl shadow-lg [&_img]:size-full [&_img]:object-cover [&_picture]:contents',
-                size,
-            )}
-        >
-            {@render media(item, items.indexOf(item))}
-        </div>
-    {:else if item.avatar}
-        <img
-            src={item.avatar}
-            alt=""
-            class={cn('rounded-2xl object-cover shadow-lg', size)}
-        />
-    {:else}
-        <span
-            aria-hidden="true"
-            class={cn(
-                'grid place-items-center rounded-2xl bg-linear-to-br from-primary to-primary/60 font-heading text-2xl font-semibold text-primary-foreground shadow-lg',
-                size,
-            )}
-        >
-            {initials(item.name)}
-        </span>
-    {/if}
-{/snippet}
-
 <section
     bind:this={ref}
     data-tlxk="testimonials-spotlight"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('overflow-x-clip py-20 sm:py-28', className)}
 >
-    <Carousel.Root {label} loop gap="2rem">
+    <Carousel.Root {label} loop align="center" gap="0rem">
         <Carousel.Content>
-            {#each items as item (item.name)}
-                <Carousel.Item class="basis-full">
-                    <div
-                        class="grid items-center gap-8 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-16"
-                    >
+            {#each items as item, i (item.name)}
+                <Carousel.Item
+                    class="view-progress basis-[82%] [--spot:0] [--view-progress-axis:x] motion-safe:supports-[animation-timeline:view()]:[--spot:max(var(--view-progress)-0.5,0.5-var(--view-progress))] md:basis-[44%]"
+                >
+                    <figure class="flex flex-col items-center text-center">
                         <div
-                            aria-hidden="true"
-                            class="hidden grid-cols-3 gap-3 [mask-image:radial-gradient(closest-side,#000_45%,transparent)] md:grid"
+                            class="flex size-[min(58vw,20rem)] scale-[calc(1-var(--spot)*1.7)] items-center justify-center overflow-clip rounded-full bg-muted font-heading text-7xl font-semibold tracking-tight opacity-[calc(1-var(--spot)*1.6)] grayscale-[calc(var(--spot)*3)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                         >
-                            {#each Array.from({ length: 9 }, (_, i) => i) as tile (tile)}
-                                {#if tile === 4}
-                                    {@render portrait(
-                                        item,
-                                        'aspect-square w-full',
-                                    )}
-                                {:else}
-                                    <span
-                                        class="aspect-square rounded-2xl border bg-muted/50"
-                                    ></span>
-                                {/if}
-                            {/each}
+                            {#if media}
+                                {@render media(item, i)}
+                            {:else if item.avatar}
+                                <img src={item.avatar} alt="" />
+                            {:else}
+                                <span aria-hidden="true">
+                                    {initials(item.name)}
+                                </span>
+                            {/if}
                         </div>
-                        <figure>
-                            <span class="md:hidden">
-                                {@render portrait(item, 'mb-6 size-16 text-lg')}
-                            </span>
-                            <svg
-                                viewBox="0 0 32 24"
-                                aria-hidden="true"
-                                class="h-8 w-10 fill-muted-foreground/40"
-                            >
-                                <path
-                                    d="M0 24V13.4C0 5.6 4.5 1.2 12 0l1.3 3.4C9 4.6 7 7.2 6.8 10.6H12V24H0Zm18 0V13.4C18 5.6 22.5 1.2 30 0l1.3 3.4c-4.3 1.2-6.3 3.8-6.5 7.2H30V24H18Z"
-                                />
-                            </svg>
-                            <blockquote
-                                class="font-heading mt-6 text-xl/relaxed text-pretty sm:text-2xl/relaxed"
-                            >
-                                <p>{item.quote}</p>
-                            </blockquote>
-                            <figcaption
-                                class="mt-6 text-sm text-muted-foreground"
-                            >
-                                <span class="font-medium text-foreground">
-                                    {item.name}
-                                </span>{#if item.role}, {item.role}{/if}
-                            </figcaption>
-                        </figure>
-                    </div>
+                        <blockquote
+                            class="mt-10 max-w-2xl px-2 font-heading text-[clamp(1.25rem,1.05rem+0.9vw,1.875rem)]/[1.3] font-medium tracking-tight text-balance opacity-[calc(1-var(--spot)*5)] sm:mt-14"
+                        >
+                            <p>{item.quote}</p>
+                        </blockquote>
+                        <figcaption
+                            class="mt-7 opacity-[calc(1-var(--spot)*5)]"
+                        >
+                            <span class="font-medium">{item.name}</span>
+                            {#if item.role}<span
+                                    class="block text-muted-foreground"
+                                >
+                                    {item.role}
+                                </span>{/if}
+                        </figcaption>
+                    </figure>
                 </Carousel.Item>
             {/each}
         </Carousel.Content>
-
         {#if items.length > 1}
-            <div class="mt-8 flex gap-2 md:ml-[calc(min(20rem,40%)+4rem)]">
+            <div class="mt-10 flex justify-center gap-2">
                 <Carousel.Previous>
                     {#snippet child({ props })}
-                        <button
-                            {...props}
-                            class="grid size-9 place-items-center rounded-full border bg-background transition-colors outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-40"
-                        >
+                        <button {...props} class={control}>
                             <svg
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="currentColor"
-                                stroke-width="2"
+                                stroke-width="1.75"
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
                                 aria-hidden="true"
-                                class="size-4"
+                                class="size-5"
                             >
                                 <path d="M19 12H5M11 18l-6-6 6-6" />
                             </svg>
@@ -174,19 +129,16 @@
                 </Carousel.Previous>
                 <Carousel.Next>
                     {#snippet child({ props })}
-                        <button
-                            {...props}
-                            class="grid size-9 place-items-center rounded-full border bg-background transition-colors outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-40"
-                        >
+                        <button {...props} class={control}>
                             <svg
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="currentColor"
-                                stroke-width="2"
+                                stroke-width="1.75"
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
                                 aria-hidden="true"
-                                class="size-4"
+                                class="size-5"
                             >
                                 <path d="M5 12h14M13 6l6 6-6 6" />
                             </svg>

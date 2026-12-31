@@ -86,7 +86,7 @@
         />
     {:else}
         <span
-            class="inline-flex items-center gap-2 font-heading text-base font-semibold tracking-tight whitespace-nowrap"
+            class="inline-flex items-center gap-2 font-heading font-semibold tracking-tight whitespace-nowrap"
         >
             <svg
                 aria-hidden="true"
@@ -105,17 +105,21 @@
     data-tlxk="logos-scatter"
     {...restProps}
     class={cn(
-        'relative mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:min-h-[38rem] lg:place-items-center',
+        'relative mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:min-h-[44rem] lg:place-items-center',
         className,
     )}
 >
-    <div class="relative z-1 mx-auto max-w-md text-center">
+    <div class="relative z-1 mx-auto max-w-2xl text-center">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-4 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0 text-balance">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -131,7 +135,7 @@
                 style="--x: {spots[i][0]}%; --y: {spots[i][1]}%; --r: {spots[
                     i
                 ][2]}deg"
-                class="group/logo relative flex rotate-(--r) rounded-[calc(var(--radius)*1.6)] border bg-card px-4 py-3 text-muted-foreground shadow-sm transition-[rotate,scale,color,box-shadow] duration-[calc(300ms*var(--motion-tempo,1))] ease-[var(--ease-spring,cubic-bezier(0.34,1.56,0.64,1))] hover:z-1 hover:scale-110 hover:rotate-0 hover:text-foreground hover:shadow-md has-focus-visible:z-1 has-focus-visible:rotate-0 lg:absolute lg:top-(--y) lg:left-(--x) lg:-translate-1/2 motion-reduce:transition-none"
+                class="group/logo relative flex rotate-(--r) rounded-[calc(var(--radius)*1.6)] border bg-card px-5 py-4 shadow-sm transition-[rotate,scale,box-shadow] duration-[calc(600ms*var(--motion-tempo,1))] ease-[cubic-bezier(0.22,1,0.36,1)] hover:z-1 hover:scale-110 hover:rotate-0 hover:shadow-md has-focus-visible:z-1 has-focus-visible:rotate-0 lg:absolute lg:top-(--y) lg:left-(--x) lg:-translate-1/2 motion-reduce:transition-none"
             >
                 {#if logo.href}
                     <a

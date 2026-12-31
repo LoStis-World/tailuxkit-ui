@@ -26,6 +26,7 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -150,7 +151,7 @@
         {/if}
         <Heading id="{uid}-title" as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -164,7 +165,7 @@
             <div class="flex flex-wrap gap-2 md:flex-col md:gap-1">
                 {#each items as item, i (i)}
                     <label
-                        class="group/tab flex cursor-pointer items-baseline gap-4 rounded-full border px-4 py-2 transition-colors has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 md:rounded-none md:border-0 md:border-b md:bg-transparent md:px-0 md:py-4 md:has-checked:border-foreground md:has-checked:bg-transparent md:has-checked:text-foreground"
+                        class="group/tab flex cursor-pointer items-baseline gap-4 rounded-full border min-h-11 px-5 py-2 transition-colors has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 md:rounded-none md:border-0 md:border-b md:bg-transparent md:px-0 md:py-4 md:has-checked:border-foreground md:has-checked:bg-transparent md:has-checked:text-foreground"
                     >
                         <input
                             type="radio"
@@ -174,18 +175,13 @@
                             class="sr-only"
                         />
                         <span
-                            class="text-xs tabular-nums opacity-60 max-md:hidden"
-                        >
-                            {String(i + 1).padStart(2, '0')}
-                        </span>
-                        <span
-                            class="font-heading text-sm font-medium md:text-2xl md:font-semibold md:tracking-tight md:text-muted-foreground md:transition-colors md:group-hover/tab:text-foreground md:group-has-checked/tab:text-foreground"
+                            class="font-heading font-medium md:text-2xl md:font-semibold md:tracking-tight md:text-muted-foreground md:transition-colors md:group-hover/tab:text-foreground md:group-has-checked/tab:text-foreground"
                         >
                             {item.title}
                         </span>
                         {#if item.price}
                             <span
-                                class="ms-auto text-sm text-muted-foreground tabular-nums max-md:hidden"
+                                class="ms-auto text-muted-foreground tabular-nums max-md:hidden"
                             >
                                 {item.price}
                             </span>
@@ -206,7 +202,7 @@
                     aria-hidden={depth > 0 ? 'true' : undefined}
                     style:--depth={Math.min(depth, 3)}
                     style:z-index={items.length - depth}
-                    class="flex origin-top flex-col overflow-hidden rounded-[calc(var(--radius)*2)] border bg-card text-card-foreground shadow-sm [grid-area:1/1] [scale:calc(1-var(--depth)*0.05)] [translate:0_calc(var(--depth)*-0.9rem)] motion-safe:transition-[translate,scale,opacity] motion-safe:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] {depth >
+                    class="flex origin-top flex-col overflow-hidden rounded-[calc(var(--radius)*2)] border bg-card text-card-foreground shadow-sm col-start-1 row-start-1 scale-[calc(1-var(--depth)*0.05)] translate-y-[calc(var(--depth)*-0.9rem)] motion-safe:transition-[translate,scale,opacity] motion-safe:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] {depth >
                     2
                         ? 'opacity-0'
                         : ''}"
@@ -218,6 +214,12 @@
                             loading="lazy"
                             class="aspect-video w-full object-cover"
                         />
+                    {:else}
+                        <div
+                            aria-hidden="true"
+                            style:--shade="{14 + (i % 4) * 5}%"
+                            class="aspect-video bg-[color-mix(in_oklab,var(--foreground)_var(--shade),var(--background))]"
+                        ></div>
                     {/if}
                     <div class="flex flex-1 flex-col p-6 sm:p-8">
                         <div class="flex items-baseline justify-between gap-4">
@@ -229,7 +231,7 @@
                             </Heading>
                             {#if item.price}
                                 <p
-                                    class="shrink-0 text-sm text-muted-foreground tabular-nums"
+                                    class="shrink-0 text-muted-foreground tabular-nums"
                                 >
                                     {item.price}
                                 </p>
@@ -239,25 +241,27 @@
                             <p class="mt-4 text-pretty">{item.description}</p>
                         {/if}
                         {#if item.includes?.length}
-                            <ul role="list" class="mt-6 flex flex-wrap gap-1.5">
+                            <ul
+                                role="list"
+                                class="mt-6 grid gap-x-8 border-t sm:grid-cols-2"
+                            >
                                 {#each item.includes as point (point)}
-                                    <li
-                                        class="rounded-full border px-3 py-1 text-sm"
-                                    >
+                                    <li class="border-b py-3">
                                         {point}
                                     </li>
                                 {/each}
                             </ul>
                         {/if}
                         {#if item.href}
-                            <a
+                            <Button
+                                size="lg"
                                 href={item.href}
-                                class="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background outline-none hover:bg-foreground/85 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                                class="mt-8 w-fit bg-foreground text-background hover:bg-foreground/85"
                             >
                                 {linkLabel}<span class="sr-only">
                                     : {item.title}
                                 </span>
-                            </a>
+                            </Button>
                         {/if}
                     </div>
                 </article>

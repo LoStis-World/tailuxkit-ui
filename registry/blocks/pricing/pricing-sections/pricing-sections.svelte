@@ -1,6 +1,9 @@
 <script lang="ts" module>
     import type { HTMLAttributes } from 'svelte/elements';
-    import type { ActionLink } from '@/components/action-button';
+    import type {
+        ActionButtonEffect,
+        ActionLink,
+    } from '@/components/action-button';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type PricingLink = { label: string; href: string };
@@ -31,6 +34,7 @@
         yearlyHint?: string;
         monthlyNote?: string;
         yearlyNote?: string;
+        effect?: ActionButtonEffect;
     };
 </script>
 
@@ -112,12 +116,45 @@
         monthlyLabel = 'Monthly',
         yearlyLabel = 'Yearly',
         yearlyHint = 'Save 20%',
-        monthlyNote = '/ month',
-        yearlyNote = '/ month, billed yearly',
+        monthlyNote = 'per month',
+        yearlyNote = 'per month, billed yearly',
+        effect = 'none',
         class: className,
         ...restProps
     }: PricingSectionsProps = $props();
 </script>
+
+{#snippet swap(monthly: string, yearly: string | undefined, roll: boolean)}
+    <span
+        class={cn(
+            'grid w-fit *:[grid-area:1/1]',
+            roll && 'overflow-clip mask-y-from-80%',
+        )}
+    >
+        <span
+            class={cn(
+                yearly &&
+                    'motion-safe:transition-[translate,opacity,visibility] motion-safe:duration-[calc(600ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:delay-[calc(var(--i,0)*60ms)] group-has-[[value=yearly]:checked]/pricing:invisible group-has-[[value=yearly]:checked]/pricing:opacity-0',
+                yearly &&
+                    roll &&
+                    'motion-safe:group-has-[[value=yearly]:checked]/pricing:-translate-y-full',
+            )}
+        >
+            {monthly}
+        </span>
+        {#if yearly}
+            <span
+                class={cn(
+                    'invisible opacity-0 motion-safe:transition-[translate,opacity,visibility] motion-safe:duration-[calc(600ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:delay-[calc(var(--i,0)*60ms)] group-has-[[value=yearly]:checked]/pricing:visible group-has-[[value=yearly]:checked]/pricing:opacity-100',
+                    roll &&
+                        'motion-safe:translate-y-full motion-safe:group-has-[[value=yearly]:checked]/pricing:translate-y-0',
+                )}
+            >
+                {yearly}
+            </span>
+        {/if}
+    </span>
+{/snippet}
 
 <section
     bind:this={ref}
@@ -130,15 +167,13 @@
 >
     <div class="mx-auto flex max-w-2xl flex-col items-center text-center">
         {#if eyebrow}
-            <p
-                class="mb-5 rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground"
-            >
+            <p class="mb-4 text-sm font-medium text-primary">
                 {eyebrow}
             </p>
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -159,11 +194,16 @@
         </div>
     </div>
 
-    <ul class="mt-12 grid items-start gap-6 lg:grid-cols-3">
-        {#each tiers as tier (tier.name)}
+    <ul
+        role="list"
+        style:--rows={Math.max(...tiers.map((tier) => tier.groups.length)) + 2}
+        class="mt-12 grid gap-4 sm:mt-16 lg:auto-cols-fr lg:grid-flow-col lg:grid-rows-[repeat(calc(var(--rows)-1),auto)_1fr] lg:gap-y-0"
+    >
+        {#each tiers as tier, i (tier.name)}
             <li
+                style:--i={i}
                 class={cn(
-                    'flex h-full flex-col rounded-3xl border p-2',
+                    'grid content-start rounded-3xl border p-2 lg:row-[span_var(--rows)] lg:grid-rows-subgrid',
                     tier.featured
                         ? 'border-foreground bg-foreground text-background'
                         : 'bg-card text-card-foreground',
@@ -171,25 +211,23 @@
             >
                 <div
                     class={cn(
-                        'rounded-2xl p-6',
-                        tier.featured ? 'bg-background/10' : 'bg-muted/70',
+                        'flex flex-col rounded-2xl p-6',
+                        tier.featured ? 'bg-background/10' : 'bg-muted',
                     )}
                 >
-                    <div class="flex items-center justify-between gap-3">
-                        <Heading as="h3" class="mb-0 text-lg/snug text-current">
+                    <div class="flex items-baseline justify-between gap-3">
+                        <Heading as="h3" class="mb-0 text-xl/snug text-current">
                             {tier.name}
                         </Heading>
                         {#if tier.badge}
-                            <span
-                                class="rounded-full bg-primary px-2.5 py-0.5 text-xs font-medium text-primary-foreground"
-                            >
+                            <span class="text-sm font-medium whitespace-nowrap">
                                 {tier.badge}
                             </span>
                         {/if}
                     </div>
                     <p
                         class={cn(
-                            'mt-1 text-sm text-pretty',
+                            'mt-1 text-pretty',
                             tier.featured
                                 ? 'text-background/70'
                                 : 'text-muted-foreground',
@@ -197,104 +235,65 @@
                     >
                         {tier.tagline}
                     </p>
-                    <p class="mt-6 flex flex-wrap items-baseline gap-x-2">
-                        <span
+                    <p
+                        class="mt-auto pt-6 font-heading text-6xl/[1.3] font-semibold tracking-tight tabular-nums"
+                    >
+                        {@render swap(tier.monthly, tier.yearly, true)}
+                    </p>
+                    {#if tier.yearly}
+                        <p
                             class={cn(
-                                'font-heading text-4xl font-semibold tracking-tight tabular-nums',
-                                tier.yearly &&
-                                    'group-has-[[value=yearly]:checked]/pricing:hidden',
+                                tier.featured
+                                    ? 'text-background/70'
+                                    : 'text-muted-foreground',
                             )}
                         >
-                            {tier.monthly}
-                        </span>
-                        {#if tier.yearly}
-                            <span
-                                class="font-heading hidden text-4xl font-semibold tracking-tight tabular-nums group-has-[[value=yearly]:checked]/pricing:inline"
-                            >
-                                {tier.yearly}
-                            </span>
-                            <span
-                                class={cn(
-                                    'text-sm group-has-[[value=yearly]:checked]/pricing:hidden',
-                                    tier.featured
-                                        ? 'text-background/70'
-                                        : 'text-muted-foreground',
-                                )}
-                            >
-                                {monthlyNote}
-                            </span>
-                            <span
-                                class={cn(
-                                    'hidden text-sm group-has-[[value=yearly]:checked]/pricing:inline',
-                                    tier.featured
-                                        ? 'text-background/70'
-                                        : 'text-muted-foreground',
-                                )}
-                            >
-                                {yearlyNote}
-                            </span>
-                        {/if}
-                    </p>
+                            {@render swap(monthlyNote, yearlyNote, false)}
+                        </p>
+                    {/if}
                 </div>
 
-                <div class="flex flex-1 flex-col gap-6 px-6 pt-6">
-                    {#each tier.groups as group (group.title)}
-                        <div>
-                            <Heading
-                                as="h4"
-                                class={cn(
-                                    'mb-0 font-sans text-xs font-medium tracking-wider uppercase',
-                                    tier.featured
-                                        ? 'text-background/60'
-                                        : 'text-muted-foreground',
-                                )}
-                            >
-                                {group.title}
-                            </Heading>
-                            <ul class="mt-3 flex flex-col gap-2.5 text-sm">
-                                {#each group.items as item (item)}
-                                    <li class="flex gap-3">
-                                        <svg
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                            class={cn(
-                                                'mt-0.5 size-4 shrink-0',
-                                                tier.featured
-                                                    ? 'text-background/70'
-                                                    : 'text-muted-foreground',
-                                            )}
-                                        >
-                                            <path d="M20 6 9 17l-5-5" />
-                                        </svg>
-                                        {item}
-                                    </li>
-                                {/each}
-                            </ul>
-                        </div>
-                    {/each}
-                </div>
+                {#each tier.groups as group (group.title)}
+                    <div class="px-6 pt-8">
+                        <Heading
+                            as="h4"
+                            class="mb-0 border-b border-current/20 pb-3 font-sans text-base font-semibold tracking-normal text-current"
+                        >
+                            {group.title}
+                        </Heading>
+                        <ul role="list" class="mt-3 grid gap-2">
+                            {#each group.items as item (item)}
+                                <li
+                                    class={cn(
+                                        tier.featured
+                                            ? 'text-background/80'
+                                            : 'text-muted-foreground',
+                                    )}
+                                >
+                                    {item}
+                                </li>
+                            {/each}
+                        </ul>
+                    </div>
+                {/each}
 
-                <div class="p-4 pt-8">
+                <div class="self-end p-4 pt-8 lg:row-start-[-2]">
                     <ActionButton
+                        size="lg"
                         href={tier.cta.href}
                         variant={tier.cta.variant}
-                        effect={tier.cta.effect ?? 'none'}
+                        effect={tier.cta.effect ?? effect}
                         class={cn(
-                            'h-11 w-full justify-between rounded-xl px-4',
+                            'w-full justify-start rounded-xl *:last:ms-auto',
                             tier.cta.variant === 'link' && 'text-current',
                             !tier.cta.variant &&
                                 (tier.featured
-                                    ? 'bg-primary text-primary-foreground hover:bg-primary/90'
+                                    ? 'bg-primary text-primary-foreground [--action-fill-text:var(--foreground)] [--action-fill:var(--background)] hover:bg-primary/90'
                                     : 'border-border bg-background text-foreground hover:bg-muted'),
                         )}
                     >
                         {tier.cta
-                            .label}{#if !tier.cta.effect || tier.cta.effect === 'none'}
+                            .label}{#if (tier.cta.effect ?? effect) === 'none'}
                             <svg
                                 viewBox="0 0 24 24"
                                 fill="none"
@@ -303,7 +302,7 @@
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
                                 aria-hidden="true"
-                                class="size-4"
+                                class="size-4 rtl:-scale-x-100"
                             >
                                 <path d="M5 12h14M13 6l6 6-6 6" />
                             </svg>

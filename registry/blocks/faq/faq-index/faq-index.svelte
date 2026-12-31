@@ -55,33 +55,36 @@
 <section
     bind:this={ref}
     data-tlxk="faq-index"
+    style:timeline-scope={items.map((_, i) => `--${uid}-${i}`).join(', ')}
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-32', className)}
 >
-    <div class="mb-14 max-w-2xl">
+    <div class="max-w-3xl">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-5 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-xl text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
 
-    <div class="grid gap-12 lg:grid-cols-[18rem_1fr] lg:gap-16">
+    <div class="mt-16 grid gap-12 sm:mt-24 lg:grid-cols-[17rem_1fr] lg:gap-24">
         <nav aria-label={indexLabel} class="lg:sticky lg:top-24 lg:self-start">
-            <ol class="flex flex-col border-s">
+            <ol class="flex flex-col border-s border-foreground/15">
                 {#each items as item, i (item.question)}
                     <li>
                         <a
                             href="#{uid}-{i}"
-                            class="-ms-px flex gap-3 border-s border-transparent py-2 ps-4 text-sm text-muted-foreground outline-none transition-colors hover:border-foreground hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                            style:--reading="--{uid}-{i}"
+                            class="relative block rounded-e-md py-2.5 ps-5 text-sm text-pretty text-muted-foreground outline-none transition-colors before:absolute before:inset-y-0 before:-left-0.5 before:w-[3px] before:rounded-full before:bg-primary before:opacity-0 supports-[timeline-scope:none]:before:[animation:view-pass-quick_1ms_linear_both] supports-[timeline-scope:none]:before:[animation-timeline:var(--reading)] hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 max-lg:before:hidden"
                         >
-                            <span class="tabular-nums" aria-hidden="true">
-                                {String(i + 1).padStart(2, '0')}
-                            </span>
                             {item.question}
                         </a>
                     </li>
@@ -94,16 +97,14 @@
                 <article
                     id="{uid}-{i}"
                     data-tlxk="faq-index-answer"
-                    class="scroll-mt-24 border-t py-8 first:border-t-0 first:pt-0 target:[&_h3]:text-primary"
+                    style:view-timeline-name="--{uid}-{i}"
+                    class="scroll-mt-12 py-8 [view-timeline-inset:45%] first:scroll-mt-24 first:pt-0 last:pb-0 sm:py-12 target:[&_h3]:text-primary"
                 >
-                    <Heading
-                        as="h3"
-                        class="mb-0 text-xl font-semibold tracking-tight sm:text-2xl"
-                    >
+                    <Heading as="h3" class="mb-0 font-medium text-balance">
                         {item.question}
                     </Heading>
                     <p
-                        class="mt-3 max-w-prose text-pretty text-muted-foreground"
+                        class="mt-5 max-w-prose text-pretty text-muted-foreground"
                     >
                         {item.answer}
                     </p>

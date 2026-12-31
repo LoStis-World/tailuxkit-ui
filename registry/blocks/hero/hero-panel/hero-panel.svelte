@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -26,12 +27,14 @@
         label?: string;
         actions?: Snippet;
         media?: Snippet<[slide: HeroPanelSlide, index: number]>;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
     import * as Carousel from '@/components/carousel';
 
@@ -69,12 +72,13 @@
         label = 'Examples',
         actions,
         media,
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroPanelProps = $props();
 
     const control =
-        'grid size-10 place-items-center rounded-full bg-white/90 text-neutral-950 transition-colors outline-none hover:bg-white focus-visible:ring-[3px] focus-visible:ring-white/60 disabled:opacity-50';
+        'grid size-12 place-items-center rounded-full bg-white text-neutral-950 transition-colors outline-none hover:bg-white/85 focus-visible:ring-[3px] focus-visible:ring-white/60 disabled:opacity-50';
 </script>
 
 <section
@@ -88,22 +92,16 @@
 >
     <div
         data-tlxk="hero-panel-copy"
-        class="flex flex-col justify-between gap-12 rounded-[calc(var(--radius)*2)] bg-foreground p-6 text-background sm:p-10"
+        class="flex flex-col justify-between gap-12 rounded-[calc(var(--radius)*3)] bg-foreground p-6 text-background sm:p-10"
     >
         <div class="flex flex-col items-start">
             {#if eyebrow}
-                <p
-                    class="mb-6 rounded-full border border-background/25 px-3 py-1 text-xs font-medium"
-                >
+                <p class="mb-5 text-sm font-medium text-background/70">
                     {eyebrow}
                 </p>
             {/if}
 
-            <Heading
-                as="h1"
-                display
-                class="mb-0 text-[clamp(2.5rem,1.6rem+3vw,4.5rem)]/[1.02] text-background"
-            >
+            <Heading display as="h1" class="mb-0 text-background">
                 {title}
                 {#if accent}
                     <span class="block text-background/60">{accent}</span>
@@ -111,7 +109,7 @@
             </Heading>
 
             {#if description}
-                <p class="mt-6 max-w-md text-lg text-pretty text-background/75">
+                <p class="mt-6 max-w-md text-pretty text-background/75">
                     {description}
                 </p>
             {/if}
@@ -120,13 +118,18 @@
                 {#if actions}
                     {@render actions()}
                 {:else}
-                    <Button href={primary.href} size="lg">
+                    <ActionButton
+                        size="lg"
+                        href={primary.href}
+                        {effect}
+                        class="[--action-fill-text:var(--foreground)] [--action-fill:var(--background)]"
+                    >
                         {primary.label}
-                    </Button>
+                    </ActionButton>
                     {#if secondary}
                         <Button
-                            href={secondary.href}
                             size="lg"
+                            href={secondary.href}
                             variant="outline"
                             class="border-background/30 bg-transparent text-background hover:bg-background/10 hover:text-background dark:bg-transparent dark:hover:bg-background/10"
                         >
@@ -150,7 +153,7 @@
                                 : 'bg-background/10',
                         )}
                     >
-                        <dt class="text-xs opacity-80">{stat.label}</dt>
+                        <dt class="text-sm opacity-85">{stat.label}</dt>
                         <dd
                             class="font-heading text-2xl font-semibold tracking-tight"
                         >
@@ -166,7 +169,7 @@
         {label}
         loop
         gap="0"
-        class="min-h-[28rem] overflow-clip rounded-[calc(var(--radius)*2)] bg-neutral-700 text-white"
+        class="min-h-[28rem] overflow-clip rounded-[calc(var(--radius)*3)] bg-neutral-700 text-white"
     >
         <Carousel.Content class="h-full focus-visible:ring-offset-0">
             {#each slides as slide, i (slide.title)}
@@ -185,7 +188,7 @@
                         </div>
                         {#if slide.tag}
                             <p
-                                class="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-neutral-950"
+                                class="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-sm font-medium text-neutral-950"
                             >
                                 {slide.tag}
                             </p>
@@ -193,11 +196,13 @@
                         <figcaption
                             class="relative w-full bg-linear-to-t from-black/70 to-transparent p-6 pe-32 pt-24 sm:p-8 sm:pe-36"
                         >
-                            <p class="text-xl font-semibold text-balance">
+                            <p
+                                class="text-2xl font-semibold tracking-tight text-balance"
+                            >
                                 {slide.title}
                             </p>
                             {#if slide.text}
-                                <p class="mt-1 max-w-sm text-sm text-white/85">
+                                <p class="mt-1 max-w-sm text-white/85">
                                     {slide.text}
                                 </p>
                             {/if}
@@ -211,7 +216,7 @@
             <a
                 href={link.href}
                 data-tlxk="hero-panel-link"
-                class="absolute top-4 right-4 inline-flex items-center gap-2 rounded-full bg-action px-4 py-2 text-sm font-medium text-action-foreground outline-none hover:bg-[color-mix(in_oklab,var(--action),black_12%)] focus-visible:ring-[3px] focus-visible:ring-white/60"
+                class="absolute top-4 right-4 inline-flex items-center gap-2 rounded-full bg-action px-5 py-2.5 text-sm font-medium text-action-foreground outline-none hover:bg-[color-mix(in_oklab,var(--action),black_12%)] focus-visible:ring-[3px] focus-visible:ring-white/60"
             >
                 {link.label}
                 <span aria-hidden="true">→</span>

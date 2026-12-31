@@ -26,21 +26,24 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
 
+    const linkStyles =
+        'rounded-sm bg-linear-to-r from-current to-current bg-size-[0_1px] bg-position-[0_100%] bg-no-repeat wrap-anywhere transition-[background-size,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none hover:bg-size-[100%_1px] hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none';
+
     const defaultColumns: FooterColumn[] = [
         {
-            title: 'Studio',
+            title: 'Stay',
             links: [
-                { label: 'Work', href: '#' },
-                { label: 'About', href: '#' },
-                { label: 'Journal', href: '#' },
+                { label: 'Cabins', href: '#' },
+                { label: 'Sauna', href: '#' },
+                { label: 'Winter rates', href: '#' },
             ],
         },
         {
-            title: 'Services',
+            title: 'Visit',
             links: [
-                { label: 'Brand identity', href: '#' },
-                { label: 'Packaging', href: '#' },
-                { label: 'Websites', href: '#' },
+                { label: 'Getting here', href: '#' },
+                { label: 'Walks nearby', href: '#' },
+                { label: 'Gift cards', href: '#' },
             ],
         },
         {
@@ -50,8 +53,11 @@
                     label: 'hello@example.com',
                     href: 'mailto:hello@example.com',
                 },
+                {
+                    label: '+1 555 0100',
+                    href: 'tel:+15550100',
+                },
                 { label: 'Instagram', href: '#' },
-                { label: 'LinkedIn', href: '#' },
             ],
         },
     ];
@@ -59,14 +65,14 @@
     let {
         ref = $bindable(null),
         brand,
-        tagline = 'A small design studio for companies that make physical things.',
+        tagline = 'Nine cabins by the fjord, open all year.',
         columns = defaultColumns,
         legal = [
             { label: 'Privacy', href: '#' },
             { label: 'Legal notice', href: '#' },
         ],
-        copyright = `© ${new Date().getFullYear()} Northfold`,
-        wordmark = 'Northfold',
+        copyright = `© ${new Date().getFullYear()} Northlight`,
+        wordmark = 'Northlight',
         images = [],
         media,
         class: className,
@@ -74,13 +80,6 @@
     }: FooterLettersProps = $props();
 
     const letters = $derived([...wordmark]);
-
-    const tones = [
-        'bg-linear-to-br from-[oklch(0.75_0.14_60)] to-[oklch(0.55_0.18_20)]',
-        'bg-linear-to-br from-[oklch(0.72_0.1_230)] to-[oklch(0.42_0.12_265)]',
-        'bg-linear-to-br from-[oklch(0.82_0.13_95)] to-[oklch(0.6_0.13_150)]',
-        'bg-linear-to-br from-[oklch(0.74_0.12_340)] to-[oklch(0.45_0.15_300)]',
-    ];
 
     function scrollFallback(node: HTMLElement) {
         if (CSS.supports('animation-timeline', 'view()')) {
@@ -110,13 +109,16 @@
     {...restProps}
     class={cn('overflow-clip border-t', className)}
 >
-    <div class="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
+    <div class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 sm:pt-20">
         <div
             style:--columns={Math.max(columns.length, 1)}
-            class="grid gap-10 lg:grid-cols-[1.5fr_repeat(var(--columns),1fr)]"
+            class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.5fr_repeat(var(--columns),1fr)]"
         >
-            <div class="max-w-xs">
-                <a href="/" class="text-lg font-semibold">
+            <div class="col-span-full max-w-xs lg:col-span-1">
+                <a
+                    href="/"
+                    class="rounded-sm font-heading text-xl font-semibold tracking-tight outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                >
                     {#if brand}
                         {@render brand()}
                     {:else}
@@ -124,22 +126,25 @@
                     {/if}
                 </a>
                 {#if tagline}
-                    <p class="mt-3 text-sm text-pretty text-muted-foreground">
+                    <p class="mt-3 text-pretty text-muted-foreground">
                         {tagline}
                     </p>
                 {/if}
             </div>
 
             {#each columns as column (column.title)}
-                <nav aria-label={column.title}>
-                    <p class="text-sm font-medium">{column.title}</p>
-                    <ul class="mt-4 flex flex-col gap-2.5 text-sm">
+                <nav
+                    aria-label={column.title}
+                    class="max-sm:last:even:col-span-full"
+                >
+                    <p class="text-sm text-muted-foreground">{column.title}</p>
+                    <ul
+                        role="list"
+                        class="mt-4 flex flex-col items-start gap-2.5"
+                    >
                         {#each column.links as link (link.href + link.label)}
                             <li>
-                                <a
-                                    href={link.href}
-                                    class="text-muted-foreground transition-colors hover:text-foreground"
-                                >
+                                <a href={link.href} class={linkStyles}>
                                     {link.label}
                                 </a>
                             </li>
@@ -155,13 +160,10 @@
             <p>{copyright}</p>
             {#if legal.length}
                 <nav aria-label="Legal">
-                    <ul class="flex flex-wrap gap-x-6 gap-y-2">
+                    <ul role="list" class="flex flex-wrap gap-x-6 gap-y-2">
                         {#each legal as link (link.href + link.label)}
                             <li>
-                                <a
-                                    href={link.href}
-                                    class="transition-colors hover:text-foreground"
-                                >
+                                <a href={link.href} class={linkStyles}>
                                     {link.label}
                                 </a>
                             </li>
@@ -198,7 +200,7 @@
                                         'absolute inset-x-[0.03em] inset-y-0 translate-y-[105%] overflow-clip rounded-[0.05em] transition-[translate] delay-250 duration-700 ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] group-hover/letter:translate-y-0 group-hover/letter:delay-0 group-hover/letter:duration-350 motion-reduce:transition-none motion-safe:pointer-coarse:translate-y-[calc((1-var(--show))*105%)] motion-safe:pointer-coarse:delay-[calc(150ms+var(--i)*70ms)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents',
                                         !media &&
                                             !images.length &&
-                                            tones[i % tones.length],
+                                            'bg-primary',
                                     )}
                                 >
                                     {#if media}

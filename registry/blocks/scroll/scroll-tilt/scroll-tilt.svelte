@@ -61,21 +61,21 @@
     bind:ref
     data-tlxk="scroll-tilt"
     {...restProps}
-    class={cn('px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div
         class="mx-auto max-w-5xl perspective-[1000px] [--tilt:clamp(0,1-var(--parallax-progress)*2.2,1)] motion-reduce:[--tilt:0]"
     >
         <div
             data-tlxk="scroll-tilt-intro"
-            class="mx-auto max-w-2xl text-center [translate:0_calc(var(--tilt)*4rem)]"
+            class="mx-auto max-w-2xl text-center translate-y-[calc(var(--tilt)*4rem)]"
         >
             {#if eyebrow}
                 <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
             {/if}
             <Heading as="h2" class="mb-0">{title}</Heading>
             {#if description}
-                <p class="mt-4 text-lg text-pretty text-muted-foreground">
+                <p class="mt-4 text-pretty text-muted-foreground">
                     {description}
                 </p>
             {/if}
@@ -83,11 +83,11 @@
 
         <div
             data-tlxk="scroll-tilt-frame"
-            class="mt-12 rounded-[calc(var(--radius)*4)] border-4 border-neutral-700 bg-neutral-900 p-2 shadow-2xl [transform:rotateX(calc(var(--tilt)*24deg))_scale(calc(1-var(--tilt)*0.1))] sm:p-3"
+            class="mt-12 rounded-[calc(var(--radius)*4)] border-4 border-neutral-700 bg-neutral-900 p-2 shadow-2xl rotate-x-[calc(var(--tilt)*24deg)] scale-[calc(1-var(--tilt)*0.1)] sm:p-3"
         >
             <div
                 data-tlxk="scroll-tilt-screen"
-                class="relative aspect-4/5 overflow-hidden rounded-[calc(var(--radius)*3)] bg-background sm:aspect-16/10"
+                class="relative min-h-0 aspect-4/5 overflow-hidden rounded-[calc(var(--radius)*3)] bg-background sm:aspect-16/10"
             >
                 {#if media}
                     {@render media()}
@@ -115,7 +115,7 @@
                                     class="flex flex-col gap-2 rounded-xl bg-background/70 p-3"
                                 >
                                     <p
-                                        class="text-xs font-medium text-muted-foreground"
+                                        class="text-sm font-medium text-muted-foreground"
                                     >
                                         {column.title}
                                     </p>
@@ -125,7 +125,7 @@
                                         >
                                             <p class="font-medium">{job}</p>
                                             <p
-                                                class="mt-0.5 text-xs text-muted-foreground"
+                                                class="mt-0.5 text-sm text-muted-foreground"
                                             >
                                                 {address} · {when}
                                             </p>

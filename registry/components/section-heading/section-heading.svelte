@@ -93,7 +93,7 @@
                         stroke-width="2"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        class="transition-transform group-hover/link:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100"
+                        class="-me-[0.2rem] transition-transform group-hover/link:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100"
                     >
                         <path d="M5 12h14m-6-6 6 6-6 6" />
                     </svg>

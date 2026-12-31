@@ -84,7 +84,7 @@
         {/if}
         <Heading id="{uid}-title" as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -97,44 +97,33 @@
         {#each items as item, i (item.tab)}
             <li
                 style:--i={i}
-                style:--shade="{4 + (i % 4) * 4}%"
+                style:--shade="{9 + (i % 4) * 4}%"
                 class="top-(--folders-top) flex flex-col [--folder:color-mix(in_oklab,var(--card),var(--foreground)_var(--shade))] md:[@media(min-height:44rem)]:sticky"
             >
                 <p
-                    class="relative isolate ml-6 flex h-12 w-fit min-w-36 items-center gap-3 px-7 pt-2 text-sm font-medium text-card-foreground before:absolute before:inset-0 before:-z-1 before:origin-bottom before:[transform:perspective(3rem)_rotateX(14deg)] before:rounded-t-xl before:bg-(--folder) md:ml-[calc(1.5rem+var(--i)*(100%-3rem)/var(--folders))] md:w-[calc((100%-3rem)/var(--folders)-1rem)] md:min-w-0"
+                    class="relative isolate ml-6 flex h-12 w-fit min-w-36 items-center gap-3 px-7 pt-2 font-medium text-card-foreground before:absolute before:inset-0 before:-z-1 before:origin-bottom before:[transform:perspective(3rem)_rotateX(14deg)] before:rounded-t-xl before:bg-(--folder) md:ml-[calc(1.5rem+var(--i)*(100%-3rem)/var(--folders))] md:w-[calc((100%-3rem)/var(--folders)-1rem)] md:min-w-0"
                 >
-                    <span
-                        aria-hidden="true"
-                        class="text-xs tabular-nums opacity-70"
-                    >
-                        {String(i + 1).padStart(2, '0')}
-                    </span>
                     <span class="truncate">{item.tab}</span>
                 </p>
                 <div
                     class="grid flex-1 items-center gap-8 rounded-[calc(var(--radius)*2.5)] bg-(--folder) p-6 text-card-foreground shadow-[0_-1rem_2rem_-1.5rem_oklch(0_0_0/0.35)] sm:p-10 md:min-h-[26rem] md:grid-cols-2"
                 >
                     <div>
-                        <Heading
-                            as="h3"
-                            class="mb-0 text-[clamp(1.5rem,1.1rem+1.6vw,2.5rem)]/[1.1] text-balance"
-                        >
+                        <Heading as="h3" class="mb-0 text-balance">
                             {item.title}
                         </Heading>
                         {#if item.description}
-                            <p class="mt-4 max-w-md text-pretty opacity-80">
+                            <p class="mt-4 max-w-md text-pretty">
                                 {item.description}
                             </p>
                         {/if}
                         {#if item.points?.length}
                             <ul
                                 role="list"
-                                class="mt-8 flex flex-wrap gap-2 text-sm"
+                                class="mt-8 max-w-md divide-y divide-current/15 border-t border-current/15"
                             >
                                 {#each item.points as point (point)}
-                                    <li
-                                        class="rounded-full border border-current/25 px-3 py-1"
-                                    >
+                                    <li class="py-3">
                                         {point}
                                     </li>
                                 {/each}
@@ -152,7 +141,7 @@
                     {:else}
                         <div
                             aria-hidden="true"
-                            class="aspect-4/3 rounded-[calc(var(--radius)*1.5)] bg-foreground/10"
+                            class="aspect-4/3 rounded-[calc(var(--radius)*1.5)] bg-foreground/15"
                         ></div>
                     {/if}
                 </div>

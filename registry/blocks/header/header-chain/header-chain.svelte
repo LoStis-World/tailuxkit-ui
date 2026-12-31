@@ -1,6 +1,7 @@
 <script lang="ts" module>
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
+    import type { HamburgerIconMorph } from '@/components/hamburger-icon';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type HeaderChainLink = { label: string; href: string };
@@ -20,6 +21,8 @@
         goo?: boolean;
         glide?: boolean;
         merge?: boolean;
+        menuLabel?: string;
+        icon?: HamburgerIconMorph;
         position?: HeaderChainPosition;
     };
 </script>
@@ -27,6 +30,8 @@
 <script lang="ts">
     import { Gooey } from '@/components/gooey';
     import { cn } from '@/lib/utils.js';
+    import { detailsMenu } from '@/lib/details-menu.js';
+    import { HamburgerBars } from '@/components/hamburger-icon';
 
     const defaultLinks: HeaderChainLink[] = [
         { label: 'Home', href: '#home' },
@@ -53,6 +58,8 @@
         goo = true,
         glide = true,
         merge = false,
+        menuLabel = 'Menu',
+        icon = 'dots',
         position = 'sticky',
         class: className,
         ...restProps
@@ -230,7 +237,7 @@
             aria-hidden="true"
             data-tlxk="header-chain-shape"
             style:filter={goo ? `url(#${filter})` : undefined}
-            class="pointer-events-none flex items-center gap-(--chain-gap) text-transparent [grid-area:1/1]"
+            class="pointer-events-none flex items-center gap-(--chain-gap) text-transparent col-start-1 row-start-1"
         >
             <span class={cn(pill, shape, parts.brand)}>
                 <span class="invisible flex items-center">
@@ -257,7 +264,7 @@
 
         <div
             data-tlxk="header-chain-row"
-            class="relative flex items-center gap-(--chain-gap) [grid-area:1/1]"
+            class="relative flex items-center gap-(--chain-gap) col-start-1 row-start-1"
         >
             <a href="/" class={cn(pill, parts.brand, focus)}>
                 {@render brandMark()}
@@ -297,7 +304,8 @@
             </nav>
 
             <details
-                class="group/menu motion-safe:details-content:transition-[content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-[calc(150ms*var(--motion-tempo,1))] md:hidden"
+                {@attach detailsMenu}
+                class="group/menu details-content:absolute details-content:top-full details-content:grid details-content:grid-rows-[0fr] details-content:overflow-clip details-content:rounded-[1.75rem] open:details-content:grid-rows-[1fr] details-content:left-1/2 details-content:mt-3 details-content:w-12 details-content:-translate-x-1/2 details-content:justify-center details-content:bg-foreground details-content:shadow-lg open:details-content:w-56 details-content:opacity-0 open:details-content:opacity-100 motion-safe:details-content:transition-[opacity,grid-template-rows,width,content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-[calc(160ms*var(--motion-tempo,1)),calc(380ms*var(--motion-tempo,1)),calc(380ms*var(--motion-tempo,1)),calc(380ms*var(--motion-tempo,1))] motion-safe:details-content:delay-[calc(200ms*var(--motion-tempo,1)),calc(60ms*var(--motion-tempo,1)),calc(60ms*var(--motion-tempo,1)),calc(60ms*var(--motion-tempo,1))] motion-safe:details-content:ease-[cubic-bezier(0.4,0,0.2,1)] motion-safe:open:details-content:duration-[calc(150ms*var(--motion-tempo,1)),calc(500ms*var(--motion-tempo,1)),calc(500ms*var(--motion-tempo,1)),calc(500ms*var(--motion-tempo,1))] motion-safe:open:details-content:delay-0 motion-safe:open:details-content:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] md:hidden"
             >
                 <summary
                     class={cn(
@@ -307,52 +315,51 @@
                         focus,
                     )}
                 >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                        aria-hidden="true"
-                        class="size-5"
-                    >
-                        <path d="M5 8h14M5 16h14" />
-                    </svg>
-                    <span class="sr-only">Toggle menu</span>
+                    <span class="sr-only">{menuLabel}</span>
+                    <HamburgerBars morph={icon} />
                 </summary>
 
-                <nav
-                    aria-label="Primary"
-                    class="absolute inset-x-4 top-full mt-3 flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain gap-1 rounded-3xl bg-foreground p-2 text-sm font-medium shadow-lg group-not-open/menu:-translate-y-1 group-not-open/menu:opacity-0 motion-safe:transition-[translate,opacity] motion-safe:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-safe:group-open/menu:duration-[calc(250ms*var(--motion-tempo,1))] motion-safe:group-open/menu:starting:-translate-y-1 motion-safe:group-open/menu:starting:opacity-0"
+                <div
+                    class="min-h-0 motion-safe:transition-opacity motion-safe:duration-[calc(130ms*var(--motion-tempo,1))] motion-safe:group-not-open/menu:opacity-0"
                 >
-                    {#each links as link (link.href + link.label)}
+                    <nav
+                        aria-label="Primary"
+                        class="flex max-h-[calc(100dvh-7rem)] w-56 flex-col gap-1 overflow-y-auto overscroll-contain p-2 font-medium"
+                    >
+                        {#each links as link, i (link.href + link.label)}
+                            <a
+                                href={link.href}
+                                aria-current={link.href === current
+                                    ? 'page'
+                                    : undefined}
+                                style:--i={i}
+                                class={cn(
+                                    'motion-safe:transition-[translate,opacity] motion-safe:duration-0 motion-safe:delay-[calc(300ms*var(--motion-tempo,1))] motion-safe:group-open/menu:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:group-not-open/menu:translate-y-3 motion-safe:group-not-open/menu:opacity-0 motion-safe:group-open/menu:delay-[calc(var(--i)*40ms+60ms)] motion-safe:group-open/menu:starting:translate-y-3 motion-safe:group-open/menu:starting:opacity-0',
+                                    'rounded-full px-5 py-2.5 text-background/75 hover:bg-background/15 hover:text-background aria-[current=page]:bg-background aria-[current=page]:text-foreground',
+                                    focus,
+                                )}
+                            >
+                                {link.label}
+                            </a>
+                        {/each}
                         <a
-                            href={link.href}
-                            aria-current={link.href === current
-                                ? 'page'
-                                : undefined}
+                            href={cta.href}
+                            style:--i={links.length}
                             class={cn(
-                                'rounded-full px-4 py-2.5 text-background/75 hover:bg-background/15 hover:text-background aria-[current=page]:bg-background aria-[current=page]:text-foreground',
+                                'motion-safe:transition-[translate,opacity] motion-safe:duration-0 motion-safe:delay-[calc(300ms*var(--motion-tempo,1))] motion-safe:group-open/menu:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:group-not-open/menu:translate-y-3 motion-safe:group-not-open/menu:opacity-0 motion-safe:group-open/menu:delay-[calc(var(--i)*40ms+60ms)] motion-safe:group-open/menu:starting:translate-y-3 motion-safe:group-open/menu:starting:opacity-0',
+                                'mt-1 rounded-full bg-action px-4 py-3 text-center text-action-foreground',
                                 focus,
                             )}
                         >
-                            {link.label}
+                            {cta.label}
                         </a>
-                    {/each}
-                    <a
-                        href={cta.href}
-                        class={cn(
-                            'mt-1 rounded-full bg-action px-4 py-2.5 text-center text-action-foreground',
-                            focus,
-                        )}
-                    >
-                        {cta.label}
-                    </a>
-                </nav>
+                    </nav>
+                </div>
             </details>
 
             {#if locales.length}
                 <details
+                    {@attach detailsMenu}
                     class="group/locale relative motion-safe:details-content:transition-[content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-[calc(150ms*var(--motion-tempo,1))] max-md:hidden"
                 >
                     <summary

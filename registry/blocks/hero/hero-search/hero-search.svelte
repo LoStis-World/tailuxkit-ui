@@ -89,28 +89,22 @@
         <div class="flex flex-1 flex-col gap-10 lg:flex-row lg:items-start">
             <div class="flex flex-1 flex-col items-start self-center">
                 {#if eyebrow}
-                    <p
-                        class="mb-6 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-medium backdrop-blur-sm"
-                    >
+                    <p class="mb-5 text-sm font-medium text-white/85">
                         {eyebrow}
                     </p>
                 {/if}
-                <Heading
-                    as="h1"
-                    display
-                    class="mb-0 max-w-3xl text-[clamp(2.75rem,1.6rem+4.4vw,6rem)]/[0.98] text-white"
-                >
+                <Heading display as="h1" class="mb-0 max-w-3xl text-white">
                     {title}
                     {#if accent}
                         <span
-                            class="rounded-[0.12em] bg-primary box-decoration-clone px-[0.12em] text-primary-foreground"
+                            class="bg-linear-to-r from-primary to-primary bg-size-[100%_1.02em] bg-position-[0_85%] bg-no-repeat box-decoration-clone px-[0.12em] text-primary-foreground"
                         >
                             {accent}
                         </span>
                     {/if}
                 </Heading>
                 {#if description}
-                    <p class="mt-6 max-w-lg text-lg text-pretty text-white/85">
+                    <p class="mt-6 max-w-lg text-pretty text-white/85">
                         {description}
                     </p>
                 {/if}
@@ -120,14 +114,14 @@
                 <aside
                     aria-label={stat.label}
                     data-tlxk="hero-search-stat"
-                    class="w-full max-w-60 rounded-[calc(var(--radius)*1.5)] border border-white/20 bg-black/35 p-5 backdrop-blur-md"
+                    class="w-full max-w-60 rounded-[calc(var(--radius)*1.5)] bg-black/60 p-5"
                 >
                     <p
                         class="font-heading text-4xl font-semibold tracking-tight"
                     >
                         {stat.value}
                     </p>
-                    <p class="mt-1 text-sm text-white/80">{stat.label}</p>
+                    <p class="mt-1 text-white/85">{stat.label}</p>
                     {#if stat.progress !== undefined}
                         <div
                             aria-hidden="true"
@@ -155,7 +149,7 @@
                         for="{uid}-{field.name}"
                         class="flex flex-1 flex-col justify-center rounded-[calc(var(--radius)*1.25)] px-4 py-2.5 transition-colors focus-within:bg-muted hover:bg-muted md:min-w-0 md:not-first:rounded-s-none md:not-first:border-s md:not-last-of-type:rounded-e-none"
                     >
-                        <span class="text-xs font-medium text-muted-foreground">
+                        <span class="text-sm font-medium text-muted-foreground">
                             {field.label}
                         </span>
                         <Input
@@ -167,18 +161,14 @@
                         />
                     </label>
                 {/each}
-                <Button
-                    type="submit"
-                    size="lg"
-                    class="h-auto min-h-12 px-6 md:ms-2"
-                >
+                <Button size="lg" type="submit" class="h-auto md:ms-2">
                     {submit}
                 </Button>
             </form>
         {/if}
 
         {#if note}
-            <p class="text-xs tracking-wider text-white/75 uppercase">
+            <p class="text-sm text-white/80">
                 {note}
             </p>
         {/if}

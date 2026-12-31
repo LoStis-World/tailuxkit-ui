@@ -30,7 +30,10 @@
     data-tlxk="wheel-card"
     style:--wheel-index={index}
     {...restProps}
-    class={cn('wheel-card', className)}
+    class={cn(
+        'self-stretch col-start-1 row-start-1 origin-[50%_var(--wheel-r)] translate-y-[calc(50%-var(--wheel-r))] rotate-(--wheel-angle) [--wheel-angle:calc(1turn/var(--sibling-count,var(--wheel-count,1))*(var(--sibling-index,var(--wheel-index,0)_+_1)_-_1))] supports-[order:sibling-index()]:[--wheel-angle:calc(1turn/sibling-count()*(sibling-index()_-_1))]',
+        className,
+    )}
 >
     {@render children()}
 </svelte:element>

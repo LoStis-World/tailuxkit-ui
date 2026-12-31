@@ -55,17 +55,21 @@
     data-tlxk="faq-chat"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-5xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_1.4fr]',
+        'mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-32 lg:grid-cols-[1fr_1.4fr] lg:gap-16',
         className,
     )}
 >
     <div>
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-5 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -74,9 +78,10 @@
     <div
         class="flex flex-col gap-3 rounded-[calc(var(--radius)*2.5)] border bg-card p-4 sm:p-6"
     >
-        {#each items as item (item.question)}
+        {#each items as item, i (item.question)}
             <details
                 data-tlxk="faq-chat-item"
+                open={i === 0}
                 class="group [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-[calc(200ms*var(--motion-tempo,1))] open:details-content:h-auto open:details-content:duration-[calc(300ms*var(--motion-tempo,1))] motion-reduce:details-content:transition-none"
             >
                 <summary

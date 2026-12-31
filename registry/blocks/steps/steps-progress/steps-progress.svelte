@@ -23,6 +23,7 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -74,7 +75,7 @@
     data-tlxk="steps-progress"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16',
+        'mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16',
         className,
     )}
 >
@@ -84,20 +85,20 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
-    <div class="rounded-[calc(var(--radius)*2.5)] border bg-card p-2">
-        <div class="flex items-center gap-4 px-4 pt-4 pb-5">
+    <div class="view-track rounded-[calc(var(--radius)*2.5)] bg-muted p-2">
+        <div class="flex items-center gap-4 px-4 pt-5 pb-6">
             <div
                 aria-hidden="true"
                 style:--progress="{(finished / Math.max(1, steps.length)) *
                     100}%"
-                class="h-2 flex-1 overflow-clip rounded-full bg-foreground/10 before:block before:h-full before:w-(--progress) before:rounded-full before:bg-primary"
+                class="h-2.5 flex-1 overflow-clip rounded-full bg-foreground/10 before:block before:h-full before:w-(--progress) before:rounded-full before:bg-primary before:view-steps before:[--clip-from:inset(0_100%_0_0_round_99px)] before:[--clip-to:inset(0_0_0_0_round_99px)] before:[--view-ease:cubic-bezier(0.3,0.3,0.3,1)] before:[--view-edge:cover] before:[--view-from:0.1] before:[--view-steps:view-clip] before:[--view-to:0.4]"
             ></div>
-            <p class="text-sm font-medium tabular-nums">
+            <p class="font-medium tabular-nums">
                 {finished} / {steps.length}
                 {doneLabel}
             </p>
@@ -108,8 +109,8 @@
                     data-tlxk="steps-progress-step"
                     aria-current={i === current ? 'step' : undefined}
                     class={cn(
-                        'flex items-start gap-4 rounded-[calc(var(--radius)*1.75)] p-4',
-                        i === current && 'bg-muted',
+                        'flex flex-wrap items-start gap-4 rounded-[calc(var(--radius)*2)] p-4 sm:p-5',
+                        i === current && 'bg-background',
                     )}
                 >
                     <span
@@ -137,7 +138,7 @@
                             </svg>
                         {/if}
                     </span>
-                    <div class="min-w-0 flex-1">
+                    <div class="min-w-40 flex-1">
                         <p
                             class={cn(
                                 'font-medium',
@@ -149,24 +150,24 @@
                                     ({doneLabel})
                                 </span>{/if}
                         </p>
-                        <p class="mt-0.5 text-sm text-muted-foreground">
+                        <p class="mt-0.5 text-muted-foreground">
                             {step.description}
                         </p>
                     </div>
                     {#if step.href && !step.done && step.action}
-                        <a
+                        <Button
+                            size="lg"
                             href={step.href}
                             class={cn(
-                                'shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
                                 i === current
                                     ? 'bg-foreground text-background hover:bg-foreground/85'
-                                    : 'border hover:bg-muted',
+                                    : 'bg-foreground/8 text-foreground hover:bg-foreground/15',
                             )}
                         >
                             {step.action}<span class="sr-only">
                                 : {step.title}
                             </span>
-                        </a>
+                        </Button>
                     {/if}
                 </li>
             {/each}

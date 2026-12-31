@@ -1,11 +1,3 @@
-[data-tlxk='hero-reel-word'] {
-    opacity: 0;
-}
-
-[data-tlxk='hero-reel-word']:last-child {
-    opacity: 1;
-}
-
 @media (prefers-reduced-motion: no-preference) {
     [data-tlxk='hero-reel-word'] {
         animation: hero-reel-word var(--hero-reel-step, 1.4s) ease both;

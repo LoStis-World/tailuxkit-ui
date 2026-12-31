@@ -46,40 +46,25 @@
     bind:this={ref}
     data-tlxk="faq-rows"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-32', className)}
 >
-    <div class="mb-12">
-        {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
-        {/if}
-        <Heading
-            as="h2"
-            class="mb-0 text-4xl font-semibold tracking-tight text-balance sm:text-6xl"
-        >
-            {title}
-        </Heading>
-    </div>
+    {#if eyebrow}
+        <p class="mb-3 text-sm font-medium text-muted-foreground">{eyebrow}</p>
+    {/if}
+    <Heading as="h2" class="mb-0">{title}</Heading>
 
-    <dl class="border-t">
-        {#each items as item, i (item.question)}
+    <dl class="mt-12 sm:mt-16">
+        {#each items as item (item.question)}
             <div
                 data-tlxk="faq-rows-item"
-                class="grid gap-3 border-b py-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-8 md:py-10"
+                class="view-track relative grid gap-5 py-10 before:absolute before:inset-x-0 before:top-0 before:h-px before:origin-left before:bg-foreground/25 before:view-steps before:[--scale-from:0.08_1] before:[--scale-to:1] before:[--view-edge:cover] before:[--view-from:0.05] before:[--view-steps:view-scale] before:[--view-to:0.45] md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:items-end md:gap-16 md:py-14"
             >
                 <dt
-                    class="font-heading relative text-2xl font-medium tracking-tight text-balance sm:text-3xl md:ps-16"
+                    class="font-heading text-[clamp(2rem,1rem+4vw,4.5rem)]/[1.02] font-medium tracking-tight text-balance view-steps [--ink-from:var(--muted-foreground)] [--view-edge:cover] [--view-from:0.15] [--view-steps:view-ink] [--view-to:0.45]"
                 >
-                    <span
-                        aria-hidden="true"
-                        class="mb-2 block tabular-nums text-sm font-normal tracking-normal text-muted-foreground md:absolute md:top-2 md:left-0 md:mb-0"
-                    >
-                        {String(i + 1).padStart(2, '0')}
-                    </span>
                     {item.question}
                 </dt>
-                <dd
-                    class="text-pretty text-muted-foreground md:pt-1.5 md:text-lg"
-                >
+                <dd class="text-pretty text-muted-foreground">
                     {item.answer}
                 </dd>
             </div>

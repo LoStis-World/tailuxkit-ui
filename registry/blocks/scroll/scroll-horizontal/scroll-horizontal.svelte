@@ -32,7 +32,7 @@
 
     const defaultItems: ScrollHorizontalItem[] = [
         {
-            title: 'Harbour House',
+            title: 'Harbor House',
             description:
                 'A ferry terminal turned into a library with a reading room above the water.',
             meta: 'Rotterdam · 2025',
@@ -105,7 +105,7 @@
     style:--items={items.length}
     {...restProps}
     class={cn(
-        'group/horizontal view-progress relative h-[calc(100vh+var(--items)*55vh)] [--view-progress-range:contain_0%_contain_100%] motion-reduce:h-auto',
+        'group/horizontal view-track relative h-[calc(100vh+var(--items)*55vh)] motion-reduce:h-auto',
         className,
     )}
 >
@@ -114,7 +114,7 @@
     >
         <ol
             role="list"
-            class="flex w-max items-stretch gap-6 px-4 motion-safe:[translate:min(0px,calc(var(--view-progress)*(100cqw_-_100%)))_0] sm:gap-8 sm:px-6 lg:px-[max(1.5rem,calc((100cqw_-_72rem)/2))]"
+            class="flex w-max items-stretch gap-6 px-4 view-steps [--view-steps:view-move] [--move-from:0_0] [--move-to:min(0px,100cqw_-_100%)_0] sm:gap-8 sm:px-6 lg:px-[max(1.5rem,calc((100cqw_-_72rem)/2))]"
         >
             <li
                 class="flex w-[min(80cqw,24rem)] shrink-0 flex-col justify-center pr-4"
@@ -126,7 +126,7 @@
                 {/if}
                 <Heading as="h2" class="mb-0">{title}</Heading>
                 {#if description}
-                    <p class="mt-4 text-lg text-pretty text-muted-foreground">
+                    <p class="mt-4 text-pretty text-muted-foreground">
                         {description}
                     </p>
                 {/if}
@@ -134,14 +134,14 @@
             {#each items as item, i (item.title)}
                 <li
                     style:--i={i}
-                    class="w-[min(80cqw,26rem)] shrink-0 motion-safe:group-data-[tilt]/horizontal:[transform:perspective(1200px)_rotateY(clamp(-28deg,calc(((var(--i)+1.5)/(var(--items)+1)-var(--view-progress))*-70deg),28deg))]"
+                    class="w-[min(80cqw,28rem)] shrink-0 group-data-tilt/horizontal:view-steps [--at:calc((var(--i)+1.5)/(var(--items)+1))] [--view-steps:view-transform] [--view-from:calc(var(--at)-0.4)] [--view-to:calc(var(--at)+0.4)] [--transform-from:perspective(1200px)_rotateY(-28deg)] [--transform-to:perspective(1200px)_rotateY(28deg)]"
                 >
                     <article
-                        class="flex h-full flex-col overflow-clip rounded-3xl border bg-card text-card-foreground"
+                        class="flex h-full flex-col overflow-clip rounded-[calc(var(--radius)*2.5)] bg-muted"
                     >
                         {#if media}
                             <div
-                                class="aspect-4/3 w-full overflow-clip [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                                class="min-h-0 aspect-4/3 w-full overflow-clip [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                             >
                                 {@render media(item, i)}
                             </div>
@@ -159,21 +159,17 @@
                                     'relative aspect-4/3 w-full',
                                     tints[i % tints.length],
                                 )}
-                            >
-                                <span
-                                    class="absolute bottom-4 left-5 font-heading text-6xl font-semibold text-card-foreground/25 tabular-nums"
-                                >
-                                    {String(i + 1).padStart(2, '0')}
-                                </span>
-                            </div>
+                            ></div>
                         {/if}
-                        <div class="flex flex-1 flex-col gap-2 p-6">
+                        <div class="flex flex-1 flex-col gap-2 p-6 sm:p-8">
                             {#if item.meta}
-                                <p class="text-sm text-muted-foreground">
+                                <p
+                                    class="text-sm font-medium text-[var(--primary-text,var(--primary))]"
+                                >
                                     {item.meta}
                                 </p>
                             {/if}
-                            <Heading as="h3" class="mb-0 text-xl/snug">
+                            <Heading as="h3" class="mb-0 text-2xl/snug">
                                 {item.title}
                             </Heading>
                             <p class="text-pretty text-muted-foreground">

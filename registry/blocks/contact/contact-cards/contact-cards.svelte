@@ -24,17 +24,10 @@
     import { cn } from '@/lib/utils.js';
     import { Heading } from '@/components/heading';
 
-    const icons = [
-        'M3 11l18-7-7 18-2-8-9-3z',
-        'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01',
-        'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5',
-    ];
-
     const defaultChannels: ContactChannel[] = [
         {
             title: 'Sales',
-            description:
-                'Questions about plans, billing or a custom setup for your team.',
+            description: 'What would this cost for a team of twenty?',
             link: {
                 label: 'sales@example.com',
                 href: 'mailto:sales@example.com',
@@ -42,8 +35,7 @@
         },
         {
             title: 'Support',
-            description:
-                'Something not working? Write to us and a person answers, usually within the hour.',
+            description: 'Something stopped working. Can you take a look?',
             link: {
                 label: 'support@example.com',
                 href: 'mailto:support@example.com',
@@ -52,7 +44,7 @@
         {
             title: 'Press',
             description:
-                'Logos, screenshots and a short company profile for articles.',
+                'I am writing about you. Where do I find logos and pictures?',
             link: { label: 'Open the press kit', href: '#' },
         },
     ];
@@ -61,7 +53,7 @@
         ref = $bindable(null),
         eyebrow = 'Contact',
         title = 'Talk to the right person',
-        description = 'Pick the team that fits your question. Each address goes straight to people who can help.',
+        description = 'Find the question that sounds like yours. Each address goes straight to people who can help.',
         channels = defaultChannels,
         class: className,
         ...restProps
@@ -72,65 +64,42 @@
     bind:this={ref}
     data-tlxk="contact-cards"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="mx-auto max-w-2xl text-center">
+    <div class="max-w-2xl">
         {#if eyebrow}
             <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
 
-    <ul class="mt-12 grid gap-6 md:grid-cols-3">
-        {#each channels as channel, i (channel.title)}
+    <ul role="list" class="mt-12 grid gap-x-5 gap-y-12 md:grid-cols-3">
+        {#each channels as channel, i (i)}
             <li
-                class="flex flex-col rounded-3xl border bg-card p-6 text-card-foreground sm:p-8"
+                data-tlxk="contact-cards-channel"
+                class="group/channel relative flex flex-col gap-6"
             >
-                <span
-                    aria-hidden="true"
-                    class="grid size-11 place-items-center rounded-2xl bg-primary/10 text-primary"
+                <p
+                    class="relative isolate flex-1 overflow-clip rounded-[calc(var(--radius)*2.5)] rounded-bl-sm bg-muted p-6 leading-relaxed text-pretty transition-colors duration-200 group-focus-within/channel:text-primary-foreground group-hover/channel:text-primary-foreground before:absolute before:inset-0 before:-z-1 before:bg-primary before:[clip-path:circle(0%_at_0%_100%)] group-focus-within/channel:before:[clip-path:circle(150%_at_0%_100%)] group-hover/channel:before:[clip-path:circle(150%_at_0%_100%)] motion-safe:before:transition-[clip-path] motion-safe:before:duration-[calc(700ms*var(--motion-tempo,1))] motion-safe:before:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] sm:p-8 md:min-h-36"
                 >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="size-5"
-                    >
-                        <path d={icons[i % icons.length]} />
-                    </svg>
-                </span>
-                <Heading as="h3" class="mt-6 mb-0 text-lg/snug text-current">
-                    {channel.title}
-                </Heading>
-                <p class="mt-2 text-sm text-pretty text-muted-foreground">
                     {channel.description}
                 </p>
-                <a
-                    href={channel.link.href}
-                    class="mt-6 inline-flex items-center gap-2 self-start rounded-md text-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                >
-                    {channel.link.label}
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                        class="size-4"
+                <div class="px-1">
+                    <Heading as="h3" class="mb-0 text-lg/snug">
+                        {channel.title}
+                    </Heading>
+                    <a
+                        href={channel.link.href}
+                        class="mt-1 inline-block [overflow-wrap:anywhere] text-muted-foreground underline-offset-4 transition-colors duration-300 outline-none group-hover/channel:text-foreground group-hover/channel:underline after:absolute after:inset-0 after:rounded-[calc(var(--radius)*2.5)] focus-visible:text-foreground focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
                     >
-                        <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                </a>
+                        {channel.link.label}
+                    </a>
+                </div>
             </li>
         {/each}
     </ul>

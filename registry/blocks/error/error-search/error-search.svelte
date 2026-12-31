@@ -57,7 +57,7 @@
     data-tlxk="error-search"
     {...restProps}
     class={cn(
-        'mx-auto flex min-h-[60svh] max-w-2xl flex-col justify-center px-4 py-20 text-center sm:px-6',
+        'mx-auto flex min-h-[60svh] max-w-3xl flex-col justify-center px-4 py-20 text-center sm:px-6',
         className,
     )}
 >
@@ -66,7 +66,7 @@
     {/if}
     <Heading as="h1" class="mt-3 mb-0 text-balance">{title}</Heading>
     {#if description}
-        <p class="mt-4 text-lg text-pretty text-muted-foreground">
+        <p class="mt-4 text-pretty text-muted-foreground">
             {description}
         </p>
     {/if}
@@ -74,11 +74,11 @@
         {action}
         method="get"
         role="search"
-        class="mx-auto mt-8 flex w-full max-w-md gap-2"
+        class="mx-auto mt-10 flex w-full max-w-xl gap-2"
     >
         <Label for="{uid}-q" class="sr-only">{searchLabel}</Label>
-        <InputGroup.Root class="h-11 rounded-full">
-            <InputGroup.Addon class="ps-4">
+        <InputGroup.Root class="rounded-full">
+            <InputGroup.Addon class="ps-3">
                 <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -96,31 +96,31 @@
                 type="search"
                 name={queryName}
                 {placeholder}
-                class="h-full"
             />
             <InputGroup.Addon
                 align="inline-end"
-                class="pe-4 pointer-coarse:hidden"
+                class="pe-3 pointer-coarse:hidden"
             >
                 <Kbd aria-hidden="true">↵</Kbd>
             </InputGroup.Addon>
         </InputGroup.Root>
-        <Button type="submit" size="lg" class="h-11 rounded-full">
+        <Button type="submit" class="rounded-full">
             {submitLabel}
         </Button>
     </form>
     {#if suggestions.length}
         <nav aria-label={suggestionsLabel} class="mt-8">
-            <p class="text-sm text-muted-foreground">{suggestionsLabel}</p>
+            <p class="text-muted-foreground">{suggestionsLabel}</p>
             <ul role="list" class="mt-3 flex flex-wrap justify-center gap-2">
                 {#each suggestions as link (link.href + link.label)}
                     <li>
-                        <a
+                        <Button
+                            size="lg"
                             href={link.href}
-                            class="inline-flex rounded-full border px-3.5 py-1.5 text-sm transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                            class="bg-muted text-foreground hover:bg-foreground/12"
                         >
                             {link.label}
-                        </a>
+                        </Button>
                     </li>
                 {/each}
             </ul>

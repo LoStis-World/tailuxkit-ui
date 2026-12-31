@@ -90,7 +90,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -98,12 +98,12 @@
 
     <ul
         role="list"
-        class="group/list relative border-t lg:min-h-[28rem] lg:pe-[24rem]"
+        class="group/list relative lg:min-h-[27.5rem] lg:pe-[26rem]"
     >
         {#each members as member, i (member.name)}
             <li
                 data-tlxk="team-roster-item"
-                class="group/item flex items-center gap-4 border-b py-5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring sm:py-6"
+                class="group/item flex items-center gap-4 border-b py-6 first:border-t has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring sm:py-7"
             >
                 <span aria-hidden="true" class="shrink-0 lg:hidden">
                     {@render portrait(
@@ -117,7 +117,7 @@
                 >
                     <Heading
                         as="h3"
-                        class="mb-0 text-2xl font-semibold tracking-tight transition-colors sm:text-4xl lg:group-hover/list:text-foreground/35 lg:group-hover/item:text-foreground!"
+                        class="mb-0 text-2xl font-semibold tracking-tight transition-colors duration-500 sm:text-3xl lg:group-hover/list:text-foreground/45 lg:group-hover/item:text-foreground!"
                     >
                         {#if member.href}
                             <a
@@ -130,14 +130,14 @@
                             {member.name}
                         {/if}
                     </Heading>
-                    <p class="text-sm text-muted-foreground">{member.role}</p>
+                    <p class="text-muted-foreground">{member.role}</p>
                 </div>
                 <div
                     aria-hidden="true"
                     class={cn(
-                        'pointer-events-none absolute top-0 right-0 hidden w-[22rem] overflow-clip rounded-[calc(var(--radius)*2)] opacity-0 transition-opacity duration-300 lg:block group-hover/item:opacity-100 group-has-focus-visible/item:opacity-100',
+                        'pointer-events-none absolute top-0 right-0 hidden w-[22rem] overflow-clip rounded-[calc(var(--radius)*2.5)] [clip-path:inset(100%_0_0_0_round_calc(var(--radius)*2.5))] transition-[clip-path] delay-700 duration-0 lg:block group-hover/item:z-2 group-hover/item:[clip-path:inset(0_round_calc(var(--radius)*2.5))] group-hover/item:delay-0 group-hover/item:duration-700 group-hover/item:ease-[cubic-bezier(0.22,1,0.36,1)] group-has-focus-visible/item:z-2 group-has-focus-visible/item:[clip-path:inset(0_round_calc(var(--radius)*2.5))] group-has-focus-visible/item:delay-0 group-has-focus-visible/item:duration-700 group-has-focus-visible/item:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
                         i === 0 &&
-                            'group-not-has-[li:hover]/list:group-not-has-[:focus-visible]/list:opacity-100',
+                            '[clip-path:inset(0_round_calc(var(--radius)*2.5))]',
                     )}
                 >
                     {@render portrait(member, i, 'aspect-4/5 w-full text-6xl')}

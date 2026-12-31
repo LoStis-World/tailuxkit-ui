@@ -20,7 +20,7 @@ JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.co
 
 ### Week (`schedule-week`)
 
-A weekly timetable with a column per day and a filter for the kind of class. Days without a match say so instead of staying blank. On phones the days stack.
+A weekly timetable with a row per day and a filter for the kind of class. Classes that do not match fold away, and days without a match say so instead of staying blank.
 
 - The filter is a native radio group and CSS, so it works without JavaScript and with the arrow keys.
 - The filter covers the first six kinds. The kind is also written on every card, so the mark is not the only hint.
@@ -30,7 +30,7 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Program (`schedule-program`)
 
-The programme of an event with a column per room and the time running down the side. A session that lasts longer is taller, and one without a room spans every column. On phones it becomes one list in order of time.
+The program of an event with a column per room and the time running down the side. A session that lasts longer is taller, and one without a room spans every column. On phones it becomes one list in order of time.
 
 - Columns and rows come from the sessions: every room gets a column, every start and end a line.
 - Two sessions in the same room must not overlap, they would land on top of each other.

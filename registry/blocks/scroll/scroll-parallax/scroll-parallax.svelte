@@ -84,7 +84,7 @@
     data-tlxk="scroll-parallax"
     {...restProps}
     class={cn(
-        'view-progress overflow-clip py-16 [--view-progress-range:cover_0%_cover_100%] sm:py-24',
+        'view-track overflow-clip py-20 [--view-edge:cover] sm:py-28',
         className,
     )}
 >
@@ -94,7 +94,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -104,7 +104,7 @@
         {#each columns as column, c (c)}
             <div
                 class={cn(
-                    'flex flex-col gap-2 sm:gap-6 motion-safe:[translate:0_calc((var(--view-progress)_-_0.5)*var(--speed))]',
+                    'flex flex-col gap-2 sm:gap-6 view-steps [--view-steps:view-move] [--move-from:0_calc(var(--speed)*-0.5)] [--move-to:0_calc(var(--speed)*0.5)]',
                     speeds[c],
                 )}
             >
@@ -112,7 +112,7 @@
                     {const image = $derived(images[index])}
                     {#if image && media}
                         <div
-                            class="w-full overflow-clip rounded-[calc(var(--radius)*1.5)] [&_img]:h-auto [&_img]:w-full [&_picture]:contents"
+                            class="w-full overflow-clip last:grow last:[&_img]:h-full last:[&_img]:object-cover rounded-[calc(var(--radius)*2)] [&_img]:h-auto [&_img]:w-full [&_picture]:contents"
                         >
                             {@render media(image, index)}
                         </div>
@@ -121,13 +121,13 @@
                             src={image.src}
                             alt={image.alt}
                             loading="lazy"
-                            class="w-full rounded-[calc(var(--radius)*1.5)] object-cover"
+                            class="w-full rounded-[calc(var(--radius)*2)] object-cover last:grow"
                         />
                     {:else}
                         <div
                             aria-hidden="true"
                             class={cn(
-                                'w-full rounded-[calc(var(--radius)*1.5)]',
+                                'w-full rounded-[calc(var(--radius)*2)] last:grow',
                                 tints[index % tints.length],
                             )}
                         ></div>

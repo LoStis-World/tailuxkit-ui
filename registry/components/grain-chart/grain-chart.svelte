@@ -87,7 +87,7 @@
             }}
             aria-hidden="true"
             style:caret-color={color}
-            class="pointer-events-none absolute inset-0 size-full text-muted-foreground/60 [transition:color_1ms,caret-color_1ms]"
+            class="pointer-events-none absolute inset-0 size-full text-muted-foreground/60 transition-[color,caret-color] duration-[1ms]"
         ></canvas>
     </div>
     <dl class="grid auto-cols-fr grid-flow-col pt-3 text-center">

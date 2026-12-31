@@ -10,19 +10,19 @@ All variants with live previews: https://tailuxkit.com/blocks/product
 
 ### Showcase (`product-showcase`)
 
-A centered product launch: badge, name, buttons and rating above the product, labelled parts through Hotspots, color swatches that swap the picture with CSS, and the price. Ships with a drawn placeholder product.
+A centered product launch: badge, name, buttons and rating above the product, labeled parts through Hotspots, color swatches that swap the picture with CSS, and the price. Ships with a drawn placeholder product.
 
 - The color swatches are radio buttons that swap the picture with CSS, so they work without JavaScript.
-- The labelled parts come from Hotspots. Give each color an image or pass a media snippet; without either the block draws a placeholder product. Each picture gets the product and color name as alt text.
+- The labeled parts come from Hotspots. Give each color an image or pass a media snippet; without either the block draws a placeholder product. Each picture gets the product and color name as alt text.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/product-showcase.json`
 
 ### Split (`product-split`)
 
-Text, specs, color swatches and price beside the product with labelled parts. The swatches swap the picture with radio buttons and CSS.
+Text, specs, color swatches and price beside the product with labeled parts. The swatches swap the picture with radio buttons and CSS.
 
 - The color swatches are radio buttons that swap the picture with CSS, without JavaScript.
-- The labelled parts come from Hotspots and sit on the picture.
+- The labeled parts come from Hotspots and sit on the picture.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/product-split.json`
 
@@ -37,9 +37,9 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Listings (`product-listings`)
 
-A heading with filter chips on the right and a grid of listing cards below: a picture with an optional tag, the name as a link over the whole card, a detail line and the price. The chips are a native radio group; with JavaScript they hide the cards of other categories. A button below links to the full list.
+A heading with a segmented filter on the right and a grid of listing cards below: a picture with an optional tag, the name as a link over the whole card, a detail line and the price. When you pick a category, the cards that stay glide to their new places. A button below links to the full list.
 
-- Give each listing a category that matches the value of a chip. The chip with the value all shows every card.
+- Give each listing a category that matches the value of a filter. The filter with the value all shows every card. Up to eight filters.
 - value is bindable, so you can read or set the chosen filter from outside.
 
 JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/product-listings.json`
@@ -105,9 +105,9 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Specs (`product-specs`)
 
-Products side by side as cards with picture, price and the same list of specs in the same order, so they can be compared line by line. No JavaScript.
+Products side by side on joined surfaces with picture, price and the same list of specs in the same order, so they can be compared line by line. No JavaScript.
 
 - labels sets the spec names once; each product passes its values in the same order. A missing value shows a dash.
-- Each card has its own link whose text names the product for screen readers.
+- Each product has its own link whose text names the product for screen readers.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/product-specs.json`

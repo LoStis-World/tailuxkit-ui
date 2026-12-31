@@ -1,0 +1,74 @@
+name: release
+
+# Publishes a release with what changed in the registry since the last one, at
+# most once a week, so that people who watch releases get one message instead of
+# one per push. Run it by hand to publish earlier.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'registry/**'
+      - 'registry.json'
+      - '.github/workflows/release.yml'
+  schedule:
+    - cron: '17 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  DAYS_BETWEEN: 7
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          last=$(gh release list --limit 1 --exclude-drafts --json tagName,publishedAt --jq '.[0] // empty')
+          tag=$(jq -r '.tagName // empty' <<< "$last")
+          published=$(jq -r '.publishedAt // empty' <<< "$last")
+
+          if [ -n "$tag" ] && [ "$EVENT" != 'workflow_dispatch' ]; then
+            age=$(( $(date -u +%s) - $(date -u -d "$published" +%s) ))
+            if [ "$age" -lt $(( DAYS_BETWEEN * 86400 )) ]; then
+              echo "The last release, $tag, is less than $DAYS_BETWEEN days old."
+              exit 0
+            fi
+          fi
+
+          next="v$(date -u +%Y.%m.%d)"
+          if [ "$next" = "$tag" ]; then
+            echo "There is already a release for today."
+            exit 0
+          fi
+
+          node .github/scripts/release-notes.mjs ${tag:+"$tag"} > "$RUNNER_TEMP/notes.md"
+          if [ ! -s "$RUNNER_TEMP/notes.md" ]; then
+            echo 'Nothing changed since the last release.'
+            exit 0
+          fi
+
+          gh release create "$next" \
+            --target "$GITHUB_SHA" \
+            --title "$(date -u '+%B %-d, %Y')" \
+            --notes-file "$RUNNER_TEMP/notes.md"

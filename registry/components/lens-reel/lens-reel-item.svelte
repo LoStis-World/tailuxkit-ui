@@ -57,7 +57,14 @@
         ? () => ctx.goto(position)
         : undefined}
     {...restProps}
-    class={cn(ctx.mode === 'step' && !isActive && 'cursor-pointer', className)}
+    class={cn(
+        '*:[--lens-reel-progress:0] *:[--lens-reel-active:0] *:[--lr-offset:0]',
+        'supports-[scale:mod(3,2)]:col-start-1 supports-[scale:mod(3,2)]:row-start-1 supports-[scale:mod(3,2)]:[--lr-span:max(1,var(--lr-count,1))] supports-[scale:mod(3,2)]:[--lr-offset:calc(mod(var(--lr-position,0)_-_var(--lens-reel-active,0)_+_var(--lr-span)/2,var(--lr-span))_-_var(--lr-span)/2)] [--lr-shift:calc(var(--lr-offset)*(100%_+_var(--lens-reel-gap,16px)))] supports-[scale:mod(3,2)]:translate-x-(--lr-shift) supports-[scale:mod(3,2)]:opacity-[clamp(0,var(--lr-span)/2_-_abs(var(--lr-offset)),1)]',
+        'group-data-[orientation=vertical]/lens-reel:supports-[scale:mod(3,2)]:translate-x-0 group-data-[orientation=vertical]/lens-reel:supports-[scale:mod(3,2)]:translate-y-(--lr-shift)',
+        'not-supports-[scale:mod(3,2)]:flex-none not-supports-[scale:mod(3,2)]:snap-center',
+        ctx.mode === 'step' && !isActive && 'cursor-pointer',
+        className,
+    )}
 >
     {@render children()}
 </svelte:element>

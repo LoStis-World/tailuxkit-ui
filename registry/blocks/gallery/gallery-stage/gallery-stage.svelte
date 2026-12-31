@@ -22,6 +22,7 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -51,7 +52,7 @@
             },
             {
                 title: 'Reading bay',
-                description: 'Two metres deep and always taken.',
+                description: 'Two meters deep and always taken.',
                 href: '#reading',
             },
         ],
@@ -118,7 +119,7 @@
             </label>
             <article
                 data-tlxk="gallery-stage-slide"
-                class="group/slide invisible absolute inset-0 opacity-0 motion-safe:blur-lg motion-safe:transition-[opacity,visibility,filter] motion-safe:duration-600 motion-safe:ease-out [:checked+label+&]:visible [:checked+label+&]:opacity-100 motion-safe:[:checked+label+&]:blur-none"
+                class="group/slide invisible absolute inset-0 opacity-0 motion-safe:blur-lg motion-safe:transition-[opacity,visibility,filter] motion-safe:duration-900 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] [:checked+label+&]:visible [:checked+label+&]:opacity-100 motion-safe:[:checked+label+&]:blur-none"
             >
                 {#if item.image}
                     <img
@@ -139,26 +140,22 @@
                 <div
                     class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-4 pt-32 pb-28 sm:px-8 lg:pb-8"
                 >
-                    <Heading
-                        as="h3"
-                        class="mb-0 text-[clamp(2.25rem,1.3rem+3.8vw,5rem)]/[1] text-white"
-                    >
+                    <Heading as="h3" class="mb-0 text-white">
                         {item.title}
                     </Heading>
                     {#if item.description}
-                        <p
-                            class="mt-3 max-w-md text-lg text-pretty text-white/90"
-                        >
+                        <p class="mt-3 max-w-md text-pretty text-white/90">
                             {item.description}
                         </p>
                     {/if}
                     {#if item.href && action}
-                        <a
+                        <Button
+                            size="lg"
                             href={item.href}
-                            class="mt-5 inline-flex min-h-11 items-center rounded-full bg-white px-5 text-sm font-medium text-neutral-950 transition-colors outline-none hover:bg-white/85 focus-visible:ring-3 focus-visible:ring-white/60"
+                            class="mt-5 bg-white text-neutral-950 hover:bg-white/85 focus-visible:ring-white/60"
                         >
                             {action}<span class="sr-only">: {item.title}</span>
-                        </a>
+                        </Button>
                     {/if}
                 </div>
             </article>

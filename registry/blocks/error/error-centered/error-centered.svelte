@@ -45,23 +45,25 @@
     )}
 >
     {#if status}
-        <p
-            class="rounded-full border bg-muted px-3 py-1 text-sm font-medium text-muted-foreground tabular-nums"
-        >
-            {status}
-        </p>
+        <p class="sr-only">{status}</p>
+        <div aria-hidden="true" class="flex gap-1.5 perspective-midrange">
+            {#each String(status) as digit, i (i)}
+                <span
+                    style:--delay="{i * 140}ms"
+                    class="relative grid h-28 w-20 origin-top place-items-center rounded-[calc(var(--radius)*1.5)] bg-foreground font-heading text-7xl font-bold text-background tabular-nums transition-[transform,opacity] delay-(--delay) duration-900 ease-[cubic-bezier(0.22,1,0.36,1)] after:absolute after:inset-x-0 after:top-1/2 after:h-0.5 after:-translate-y-1/2 after:bg-background motion-safe:starting:-rotate-x-90 motion-safe:starting:opacity-0 sm:h-36 sm:w-26 sm:text-8xl"
+                >
+                    {digit}
+                </span>
+            {/each}
+        </div>
     {/if}
 
-    <Heading
-        as="h1"
-        display
-        class="mt-6 mb-0 text-[clamp(2.25rem,1.75rem+2.5vw,3.5rem)]/[1.05]"
-    >
+    <Heading as="h1" class="mt-10 mb-0 text-balance">
         {title}
     </Heading>
 
     {#if description}
-        <p class="mt-5 max-w-lg text-lg text-pretty text-muted-foreground">
+        <p class="mt-5 max-w-lg text-pretty text-muted-foreground">
             {description}
         </p>
     {/if}
@@ -70,9 +72,11 @@
         {#if actions}
             {@render actions()}
         {:else}
-            <Button href={primary.href} size="lg">{primary.label}</Button>
+            <Button size="lg" href={primary.href}>
+                {primary.label}
+            </Button>
             {#if secondary}
-                <Button href={secondary.href} size="lg" variant="outline">
+                <Button size="lg" href={secondary.href} variant="outline">
                     {secondary.label}
                 </Button>
             {/if}

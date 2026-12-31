@@ -78,7 +78,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -87,21 +87,12 @@
     <ul role="list" class="mt-12 border-t">
         {#each items as item, i (item.title)}
             <li
-                class="group/row relative border-b before:absolute before:inset-y-0 before:left-0 before:w-1 before:origin-top before:scale-y-0 before:bg-primary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring motion-safe:before:transition-transform motion-safe:before:duration-300 pointer-fine:hover:bg-muted/50 pointer-fine:hover:before:scale-y-100 pointer-fine:has-[a:focus-visible]:before:scale-y-100"
+                class="group/row relative border-b before:absolute before:inset-y-0 before:left-0 before:w-1 before:origin-top before:scale-y-0 before:bg-primary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring motion-safe:before:transition-transform motion-safe:before:duration-[calc(600ms*var(--motion-tempo,1))] motion-safe:before:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] pointer-fine:hover:bg-muted/50 pointer-fine:hover:before:scale-y-100 pointer-fine:has-[a:focus-visible]:before:scale-y-100"
             >
                 <div
-                    class="grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 px-2 py-6 motion-safe:transition-transform motion-safe:duration-300 sm:px-4 md:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,1fr)_auto] md:gap-x-8 pointer-fine:group-hover/row:translate-x-3 pointer-fine:group-has-[a:focus-visible]/row:translate-x-3"
+                    class="grid grid-cols-[1fr_auto] items-baseline gap-x-4 px-2 py-7 motion-safe:transition-transform motion-safe:duration-[calc(600ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] md:gap-x-8 pointer-fine:group-hover/row:translate-x-3 pointer-fine:group-has-[a:focus-visible]/row:translate-x-3"
                 >
-                    <span
-                        aria-hidden="true"
-                        class="text-sm text-muted-foreground tabular-nums"
-                    >
-                        {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <Heading
-                        as="h3"
-                        class="mb-0 text-[clamp(1.5rem,1.1rem+1.6vw,2.5rem)]/[1.1] font-semibold tracking-[-0.03em]"
-                    >
+                    <Heading as="h3" class="mb-0">
                         {#if item.href}
                             <a
                                 href={item.href}
@@ -115,7 +106,7 @@
                     </Heading>
                     {#if item.description}
                         <p
-                            class="col-start-2 row-start-2 mt-2 text-pretty text-muted-foreground md:col-start-3 md:row-start-1 md:mt-0"
+                            class="col-start-1 row-start-2 mt-2 text-pretty text-muted-foreground md:col-start-2 md:row-start-1 md:mt-0"
                         >
                             {item.description}
                         </p>
@@ -128,21 +119,25 @@
                         stroke-width="1.75"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        class="col-start-3 row-start-1 size-6 self-center text-muted-foreground motion-safe:transition-transform motion-safe:duration-300 md:col-start-4 pointer-fine:group-hover/row:-rotate-45 pointer-fine:group-hover/row:text-primary pointer-fine:group-has-[a:focus-visible]/row:-rotate-45"
+                        class="col-start-2 row-start-1 size-6 self-center text-muted-foreground motion-safe:transition-transform motion-safe:duration-[calc(600ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] md:col-start-3 pointer-fine:group-hover/row:-rotate-45 pointer-fine:group-hover/row:text-primary pointer-fine:group-has-[a:focus-visible]/row:-rotate-45"
                     >
                         <path d="M5 12h14m-6-6 6 6-6 6" />
                     </svg>
 
                     <div
                         class={cn(
-                            'col-span-2 col-start-2 grid grid-rows-[1fr] motion-safe:transition-[grid-template-rows] motion-safe:duration-500 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] md:col-span-3',
+                            'col-span-full grid grid-rows-[1fr] md:col-span-2 motion-safe:transition-[grid-template-rows] motion-safe:duration-[calc(600ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]',
                             item.href &&
                                 'pointer-fine:grid-rows-[0fr] pointer-fine:group-hover/row:grid-rows-[1fr] pointer-fine:group-has-[a:focus-visible]/row:grid-rows-[1fr]',
                         )}
                     >
                         <div class="min-h-0 overflow-hidden">
                             <div
-                                class="grid gap-6 pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-8"
+                                class={cn(
+                                    'grid gap-6 pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8',
+                                    item.href &&
+                                        'motion-safe:transition-opacity motion-safe:duration-150 pointer-fine:opacity-0 pointer-fine:group-hover/row:opacity-100 pointer-fine:group-hover/row:delay-100 pointer-fine:group-hover/row:duration-400 pointer-fine:group-has-[a:focus-visible]/row:opacity-100 pointer-fine:group-has-[a:focus-visible]/row:delay-100 pointer-fine:group-has-[a:focus-visible]/row:duration-400',
+                                )}
                             >
                                 {#if item.details}
                                     <p
@@ -152,7 +147,7 @@
                                     </p>
                                 {/if}
                                 <div
-                                    class="grid grid-cols-3 gap-2 md:col-start-2"
+                                    class="grid grid-cols-3 gap-3 md:col-start-2"
                                 >
                                     {#if item.images?.length}
                                         {#each item.images.slice(0, 3) as image (image.src)}
@@ -161,7 +156,7 @@
                                                 alt={image.alt ?? ''}
                                                 loading="lazy"
                                                 decoding="async"
-                                                class="aspect-4/3 w-full rounded-[calc(var(--radius)*0.75)] object-cover"
+                                                class="aspect-4/3 w-full rounded-[calc(var(--radius)*1.25)] object-cover"
                                             />
                                         {/each}
                                     {:else}
@@ -172,7 +167,7 @@
                                                     1) *
                                                     3 +
                                                     4}%"
-                                                class="aspect-4/3 rounded-[calc(var(--radius)*0.75)] bg-[color-mix(in_oklab,var(--foreground)_var(--shade),transparent)]"
+                                                class="aspect-4/3 rounded-[calc(var(--radius)*1.25)] bg-[color-mix(in_oklab,var(--foreground)_var(--shade),transparent)]"
                                             ></div>
                                         {/each}
                                     {/if}

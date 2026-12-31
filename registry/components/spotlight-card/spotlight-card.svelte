@@ -11,10 +11,12 @@
         children,
         color = 'var(--primary)',
         size = 350,
+        light = 'border',
         ...restProps
     }: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
         color?: string;
         size?: number;
+        light?: 'border' | 'fill';
     } = $props();
 
     let spotX = $state(0);
@@ -46,11 +48,14 @@
     <div
         aria-hidden="true"
         data-tlxk="spotlight-card-light"
-        class="pointer-events-none absolute inset-0 z-1 bg-[radial-gradient(var(--spot-size)_circle_at_var(--spot-x)_var(--spot-y),var(--spot-color),transparent_70%)] opacity-0 transition-opacity duration-250 ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] in-data-spotlight:opacity-100"
+        data-light={light}
+        class="pointer-events-none absolute inset-0 -z-1 rounded-[inherit] bg-[radial-gradient(var(--spot-size)_circle_at_var(--spot-x)_var(--spot-y),var(--spot-color),transparent_70%)] data-[light=border]:p-[1.5px] data-[light=border]:[mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)] opacity-0 transition-opacity duration-250 ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] in-data-spotlight:opacity-100"
         style:--spot-x="{spotX}px"
         style:--spot-y="{spotY}px"
         style:--spot-size="{size}px"
-        style:--spot-color="color-mix(in oklch, {color} 15%, transparent)"
+        style:--spot-color={light === 'fill'
+            ? `color-mix(in oklch, ${color} 15%, transparent)`
+            : `color-mix(in oklab, ${color} 75%, var(--foreground))`}
     ></div>
     {@render children?.()}
 </Card.Root>

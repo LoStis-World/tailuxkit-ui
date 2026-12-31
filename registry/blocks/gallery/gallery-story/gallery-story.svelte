@@ -64,7 +64,7 @@
     bind:this={ref}
     data-tlxk="gallery-story"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mx-auto mb-14 max-w-2xl text-center">
         {#if eyebrow}
@@ -93,7 +93,7 @@
                             alt={entry.image.alt}
                             loading="lazy"
                             class={cn(
-                                'w-full rounded-[calc(var(--radius)*2)] object-cover',
+                                'w-full rounded-[calc(var(--radius)*2.5)] object-cover',
                                 wide
                                     ? 'aspect-4/3 sm:aspect-21/9'
                                     : 'aspect-4/5',
@@ -103,7 +103,7 @@
                         <div
                             aria-hidden="true"
                             class={cn(
-                                'w-full rounded-[calc(var(--radius)*2)]',
+                                'w-full rounded-[calc(var(--radius)*2.5)]',
                                 wide
                                     ? 'aspect-4/3 sm:aspect-21/9'
                                     : 'aspect-4/5',
@@ -112,7 +112,7 @@
                         ></div>
                     {/if}
                     {#if entry.caption}
-                        <figcaption class="mt-3 text-sm text-muted-foreground">
+                        <figcaption class="mt-3 text-muted-foreground">
                             {entry.caption}
                         </figcaption>
                     {/if}
@@ -123,19 +123,13 @@
                         !wide && 'md:pb-10',
                     )}
                 >
-                    <span
-                        aria-hidden="true"
-                        class="text-xs text-muted-foreground tabular-nums"
-                    >
-                        {String(i + 1).padStart(2, '0')}
-                    </span>
                     <Heading
                         as="h3"
-                        class="mt-2 mb-0 text-3xl font-semibold tracking-tight"
+                        class="mb-0 text-3xl font-semibold tracking-tight"
                     >
                         {entry.title}
                     </Heading>
-                    <p class="mt-4 text-lg text-pretty">{entry.text}</p>
+                    <p class="mt-4 text-pretty">{entry.text}</p>
                 </div>
             </article>
         {/each}

@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -17,12 +18,14 @@
         alt?: string;
         actions?: Snippet;
         media?: Snippet;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -36,6 +39,7 @@
         alt = '',
         actions,
         media,
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroShrinkProps = $props();
@@ -67,15 +71,15 @@
     data-tlxk="hero-shrink"
     {...restProps}
     class={cn(
-        'view-progress [--view-progress:0] [--view-progress-range:cover_50%_cover_80%]',
+        'view-track [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-from:0.5] [--view-progress:0] [--view-to:0.8]',
         className,
     )}
 >
     <div
-        class="relative isolate grid h-[max(32rem,min(100dvh,56rem))] items-end overflow-clip bg-foreground text-white [clip-path:inset(calc(var(--view-progress)*clamp(0.75rem,3vw,2.5rem))_round_calc(var(--view-progress)*2rem))] after:absolute after:inset-0 after:-z-10 after:bg-linear-to-t after:from-black/80 after:via-black/35 after:to-black/10"
+        class="relative isolate grid h-[max(32rem,min(100dvh,56rem))] items-end overflow-clip bg-foreground text-white view-steps [--clip-from:inset(0_round_0)] [--clip-to:inset(clamp(0.75rem,3vw,2.5rem)_round_calc(var(--radius)*3))] [--view-steps:view-clip] [clip-path:var(--clip-from)] after:absolute after:inset-0 after:-z-10 after:bg-linear-to-t after:from-black/80 after:via-black/35 after:to-black/10"
     >
         <div
-            class="absolute inset-0 -z-10 [scale:calc(1.08-0.08*var(--view-progress))] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+            class="absolute inset-0 -z-10 view-steps [--scale-from:1.08] [--scale-to:1] [--view-steps:view-scale] scale-(--scale-from) [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
         >
             {#if media}
                 {@render media()}
@@ -95,7 +99,7 @@
         </div>
 
         <div
-            class="mx-auto w-full max-w-6xl px-6 pt-24 pb-14 sm:px-12 sm:pb-20"
+            class="mx-auto w-full max-w-7xl px-6 pt-24 pb-14 sm:px-12 sm:pb-20"
         >
             {#if eyebrow}
                 <p class="mb-5 text-sm font-medium text-white/85">
@@ -103,12 +107,16 @@
                 </p>
             {/if}
 
-            <Heading as="h1" display class="mb-0 max-w-4xl text-white">
+            <Heading
+                display
+                as="h1"
+                class="mb-0 max-w-5xl text-balance text-white"
+            >
                 {title}
             </Heading>
 
             {#if description}
-                <p class="mt-6 max-w-xl text-lg text-pretty text-white/85">
+                <p class="mt-6 max-w-xl text-pretty text-white/85">
                     {description}
                 </p>
             {/if}
@@ -117,13 +125,18 @@
                 {#if actions}
                     {@render actions()}
                 {:else}
-                    <Button href={primary.href} size="lg">
+                    <ActionButton
+                        size="lg"
+                        href={primary.href}
+                        {effect}
+                        class="[--action-fill-text:var(--foreground)] [--action-fill:var(--background)]"
+                    >
                         {primary.label}
-                    </Button>
+                    </ActionButton>
                     {#if secondary}
                         <Button
-                            href={secondary.href}
                             size="lg"
+                            href={secondary.href}
                             variant="secondary"
                         >
                             {secondary.label}

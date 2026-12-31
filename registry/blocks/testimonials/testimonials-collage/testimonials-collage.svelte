@@ -58,7 +58,7 @@
 
     let {
         ref = $bindable(null),
-        eyebrow = 'Testimonials',
+        eyebrow = 'From our customers',
         title = 'Kind words from people who show their work',
         items = defaultItems as T[],
         featured = defaultFeatured as T & { company?: string },
@@ -103,7 +103,7 @@
         <span
             aria-hidden="true"
             class={cn(
-                'grid shrink-0 place-items-center rounded-full bg-muted font-medium text-muted-foreground',
+                'grid shrink-0 place-items-center rounded-full bg-current/10 font-medium',
                 size,
             )}
         >
@@ -127,27 +127,57 @@
     bind:this={ref}
     data-tlxk="testimonials-collage"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="max-w-2xl">
-        {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+    {#if eyebrow}
+        <p class="mb-5 text-sm font-medium text-muted-foreground">
+            {eyebrow}
+        </p>
+    {/if}<Heading display as="h2" class="mb-0 max-w-5xl text-balance">
+        {title}
+    </Heading>
+    <div class="mt-12 sm:mt-16">
+        {#if featured}
+            <figure
+                class="flex flex-col gap-10 rounded-[calc(var(--radius)*3)] bg-primary p-7 pb-28 text-primary-foreground sm:p-12 sm:pb-40"
+            >
+                <blockquote
+                    class="font-heading text-[clamp(1.5rem,1.1rem+1.6vw,2.625rem)]/[1.18] font-medium tracking-tight text-pretty"
+                >
+                    <p>“{featured.quote}”</p>
+                </blockquote>
+                <figcaption class="flex flex-wrap items-center gap-4">
+                    {@render person(featured, 'size-14 text-base')}
+                    <span>
+                        <span class="block font-medium">{featured.name}</span>
+                        {#if featured.role}<span
+                                class="block text-primary-foreground/85"
+                            >
+                                {featured.role}{#if featured.company}, {featured.company}{/if}
+                            </span>{/if}
+                    </span>
+                </figcaption>
+            </figure>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
-    </div>
-
-    <div
-        class="mt-12 grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]"
-    >
-        <ul class="flex flex-col gap-5">
+        <ul
+            role="list"
+            class={cn(
+                'view-track relative grid items-start gap-4 sm:px-10 md:grid-cols-3',
+                featured && '-mt-16 px-4 sm:-mt-24',
+            )}
+        >
             {#each items as item, i (item.name)}
                 {const bubble = $derived(i === items.length - 1)}
-                <li>
+                <li
+                    style:--drift={[9, 14, 6][i % 3]}
+                    style:--tilt="{[-2.5, 1.5, -1][i % 3]}deg"
+                    class="rotate-(--tilt) view-steps [--move-from:0_calc(var(--drift)*1rem)] [--move-to:0_0] [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-from:0] [--view-steps:view-move] [--view-to:0.38]"
+                >
                     <figure
                         class={cn(
-                            'relative flex flex-col gap-4 rounded-2xl border p-5 text-sm',
+                            'relative flex flex-col gap-6 rounded-[calc(var(--radius)*2)] p-6 shadow-xl shadow-black/10',
                             bubble
-                                ? 'border-foreground bg-foreground text-background after:absolute after:top-full after:left-6 after:size-4 after:bg-inherit after:[clip-path:polygon(0_0,100%_0,0_100%)]'
+                                ? 'bg-foreground text-background after:absolute after:top-[calc(100%-1px)] after:left-8 after:size-5 after:bg-inherit after:[clip-path:polygon(0_0,100%_0,0_100%)]'
                                 : 'bg-card text-card-foreground',
                         )}
                     >
@@ -162,67 +192,25 @@
                                         </span>{:else}{part.text}{/if}{/each}
                             </p>
                         </blockquote>
-                        <figcaption class="flex items-center gap-3">
-                            {@render person(item, 'size-8 text-xs')}
-                            <span class="flex min-w-0 flex-1 flex-col">
-                                <span class="font-medium">{item.name}</span>
-                                {#if item.role}
-                                    <span
-                                        class={cn(
-                                            'text-xs',
-                                            bubble
-                                                ? 'text-background/70'
-                                                : 'text-muted-foreground',
-                                        )}
+                        <figcaption class="flex items-center gap-3 text-sm">
+                            {@render person(item, 'size-10 text-xs')}
+                            <span class="min-w-0 flex-1">
+                                <span class="block font-medium">
+                                    {item.name}
+                                </span>
+                                {#if item.role}<span
+                                        class={bubble
+                                            ? 'block text-background/70'
+                                            : 'block text-muted-foreground'}
                                     >
                                         {item.role}
-                                    </span>
-                                {/if}
+                                    </span>{/if}
                             </span>
-                            {#if item.rating}
-                                {@render stars(item.rating)}
-                            {/if}
+                            {#if item.rating}{@render stars(item.rating)}{/if}
                         </figcaption>
                     </figure>
                 </li>
             {/each}
         </ul>
-
-        {#if featured}
-            <figure
-                class="flex flex-col gap-8 rounded-3xl border bg-card p-8 text-card-foreground shadow-xl sm:p-10"
-            >
-                {#if featured.company}
-                    <p
-                        class="flex items-center gap-2 font-heading text-lg font-semibold tracking-tight text-muted-foreground"
-                    >
-                        <svg
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                            class="size-6 fill-current"
-                        >
-                            <path d="M12 2 22 12 12 22 2 12Z" />
-                        </svg>
-                        {featured.company}
-                    </p>
-                {/if}
-                <blockquote
-                    class="font-heading text-2xl/snug font-medium text-pretty sm:text-3xl/snug"
-                >
-                    <p>“{featured.quote}”</p>
-                </blockquote>
-                <figcaption class="mt-auto flex items-center gap-4">
-                    {@render person(featured, 'size-12 text-sm')}
-                    <span class="flex flex-col">
-                        <span class="font-medium">{featured.name}</span>
-                        {#if featured.role}
-                            <span class="text-sm text-muted-foreground">
-                                {featured.role}{#if featured.company}, {featured.company}{/if}
-                            </span>
-                        {/if}
-                    </span>
-                </figcaption>
-            </figure>
-        {/if}
     </div>
 </section>

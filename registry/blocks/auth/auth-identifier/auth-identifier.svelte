@@ -107,31 +107,31 @@
     bind:this={ref}
     data-tlxk="auth-identifier"
     {...restProps}
-    class={cn('grid place-items-center px-4 py-16 sm:py-24', className)}
+    class={cn('grid place-items-center px-4 py-20 sm:py-28', className)}
 >
     <div
-        class="w-full max-w-sm rounded-3xl border bg-card p-6 text-card-foreground shadow-xs sm:p-8"
+        class="w-full max-w-md rounded-[calc(var(--radius)*2.5)] bg-muted p-6 sm:p-10"
     >
         <div class="mb-6 flex items-center gap-3">
             <div aria-hidden="true" class="flex flex-1 gap-1.5">
-                <span class="h-1 flex-1 rounded-full bg-primary"></span>
+                <span class="h-1.5 flex-1 rounded-full bg-primary"></span>
                 <span
                     class={cn(
-                        'h-1 flex-1 rounded-full transition-colors',
-                        step === 'password' ? 'bg-primary' : 'bg-muted',
+                        'h-1.5 flex-1 rounded-full bg-foreground/12 after:block after:h-full after:origin-left after:rounded-full after:bg-primary after:transition-[scale] after:duration-700 after:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:after:transition-none',
+                        step !== 'password' && 'after:scale-x-0',
                     )}
                 ></span>
             </div>
-            <p class="text-xs text-muted-foreground tabular-nums">
+            <p class="text-muted-foreground tabular-nums">
                 {stepLabel}
                 {step === 'password' ? 2 : 1}/2
             </p>
         </div>
 
         <header class="mb-6 grid gap-1.5">
-            <Heading as="h1" class="mb-0 text-2xl">{title}</Heading>
+            <Heading as="h1" class="mb-0 text-3xl">{title}</Heading>
             {#if description}
-                <p class="text-sm text-pretty text-muted-foreground">
+                <p class="text-pretty text-muted-foreground">
                     {description}
                 </p>
             {/if}
@@ -144,14 +144,16 @@
                 : action}
             {method}
             onsubmit={submit}
-            class="grid gap-4"
+            class="grid gap-5"
         >
             {#if step === 'identifier'}
                 <Field.Field
                     data-invalid={errors.email ? true : undefined}
                     class="gap-2"
                 >
-                    <Field.Label for="{uid}-email">{emailLabel}</Field.Label>
+                    <Field.Label for="{uid}-email">
+                        {emailLabel}
+                    </Field.Label>
                     <Input
                         id="{uid}-email"
                         type="email"
@@ -163,20 +165,20 @@
                         aria-describedby={errors.email
                             ? `${uid}-email-error`
                             : undefined}
-                        class="h-10"
+                        class="rounded-[calc(var(--radius)*1.25)] bg-background dark:bg-background"
                     />
                     {@render fieldError('email')}
                 </Field.Field>
-                <Button type="submit" size="lg" class="w-full">
+                <Button type="submit" class="w-full">
                     {continueLabel}
                 </Button>
             {:else}
                 <div
-                    class="flex items-center gap-3 rounded-full border bg-muted/40 py-1.5 ps-1.5 pe-4"
+                    class="flex items-center gap-3 rounded-full bg-background py-1.5 ps-1.5 pe-5"
                 >
                     <span
                         aria-hidden="true"
-                        class="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-xs font-medium text-primary-foreground uppercase"
+                        class="grid size-9 shrink-0 place-items-center rounded-full bg-primary font-medium text-primary-foreground uppercase"
                     >
                         {email.charAt(0) || '@'}
                     </span>
@@ -194,12 +196,12 @@
                         aria-describedby={errors.email
                             ? `${uid}-email-error`
                             : undefined}
-                        class="min-w-0 flex-1 truncate bg-transparent text-sm outline-none"
+                        class="min-w-0 flex-1 truncate bg-transparent outline-none"
                     />
                     <a
                         href={change.href}
                         onclick={back}
-                        class="shrink-0 rounded-sm text-xs font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                        class="shrink-0 rounded-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
                         {change.label}
                     </a>
@@ -216,7 +218,7 @@
                         {#if forgot}
                             <a
                                 href={forgot.href}
-                                class="rounded-sm text-xs text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                                class="rounded-sm text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
                             >
                                 {forgot.label}
                             </a>
@@ -230,29 +232,24 @@
                         aria-describedby={errors.password
                             ? `${uid}-password-error`
                             : undefined}
-                        class="[&_input]:h-10"
+                        class="[&_input]:rounded-[calc(var(--radius)*1.25)] [&_input]:bg-background dark:[&_input]:bg-background"
                     />
                     {@render fieldError('password')}
                 </Field.Field>
                 {#if rememberLabel}
-                    <label class="flex items-center gap-2 text-sm">
+                    <label class="flex items-center gap-2.5">
                         <Checkbox name="remember" value="1" />
                         {rememberLabel}
                     </label>
                 {/if}
-                <Button
-                    type="submit"
-                    size="lg"
-                    disabled={processing}
-                    class="w-full"
-                >
+                <Button type="submit" disabled={processing} class="w-full">
                     {submitLabel}
                 </Button>
             {/if}
         </form>
 
         {#if footerLink}
-            <p class="mt-6 text-sm text-muted-foreground">
+            <p class="mt-6 text-muted-foreground">
                 {footerText}
                 <a
                     href={footerLink.href}

@@ -138,14 +138,14 @@
 </script>
 
 {#snippet option({ label, detail, price }: ProductExtrasOption)}
-    <Field.Title class="w-full justify-between">
+    <Field.Title class="w-full justify-between text-base">
         {label}
         <span class="tabular-nums">
             {price ? money.format(price) : freeLabel}
         </span>
     </Field.Title>
     {#if detail}
-        <Field.Description>{detail}</Field.Description>
+        <Field.Description class="text-base">{detail}</Field.Description>
     {/if}
 {/snippet}
 
@@ -153,7 +153,7 @@
     bind:this={ref}
     data-tlxk="product-extras"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-10">
         {#if eyebrow}
@@ -167,12 +167,15 @@
         {onsubmit}
         style:--symbol="'{symbol}'"
         style:counter-reset="added 0 total {product.price}"
-        class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start [&_:checked]:[counter-increment:added_var(--price)_total_var(--price)]"
+        class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start [&_:checked]:[counter-increment:added_var(--price)_total_var(--price)]"
     >
         <div class="flex min-w-0 flex-col gap-10">
             {#if deliveries.length}
                 <Field.Set class="block">
-                    <Field.Legend variant="label">
+                    <Field.Legend
+                        variant="label"
+                        class="mb-4 data-[variant=label]:text-lg"
+                    >
                         {deliveryLegend}
                     </Field.Legend>
                     <div class="grid gap-3 sm:grid-cols-3">
@@ -191,7 +194,12 @@
             {/if}
             {#if extras.length}
                 <Field.Set class="block">
-                    <Field.Legend variant="label">{extrasLegend}</Field.Legend>
+                    <Field.Legend
+                        variant="label"
+                        class="mb-4 data-[variant=label]:text-lg"
+                    >
+                        {extrasLegend}
+                    </Field.Legend>
                     <div class="grid gap-3 sm:grid-cols-2">
                         {#each extras as item (item.value)}
                             <ChoiceCard
@@ -210,7 +218,7 @@
         </div>
         <div
             data-tlxk="product-extras-summary"
-            class="rounded-[calc(var(--radius)*2.5)] bg-muted p-6"
+            class="rounded-[calc(var(--radius)*2.5)] bg-muted p-6 sm:p-8"
         >
             {#if product.image}
                 <img
@@ -220,7 +228,7 @@
                     class="mb-5 aspect-[4/3] w-full rounded-[calc(var(--radius)*1.5)] object-cover"
                 />
             {/if}
-            <dl class="flex flex-col gap-3 text-sm">
+            <dl class="flex flex-col gap-3">
                 <div class="flex justify-between gap-4">
                     <dt>
                         <span class="font-medium">{product.name}</span>
@@ -240,7 +248,7 @@
                     ></dd>
                 </div>
                 <div
-                    class="mt-1 flex items-baseline justify-between gap-4 border-t pt-4"
+                    class="mt-1 flex items-baseline justify-between gap-4 border-t border-foreground/12 pt-5"
                 >
                     <dt class="font-medium">{totalLabel}</dt>
                     <dd
@@ -250,15 +258,15 @@
                 </div>
             </dl>
             <Button
-                type="submit"
                 size="lg"
+                type="submit"
                 disabled={processing}
-                class="mt-6 w-full"
+                class="mt-7 w-full"
             >
                 {submitLabel}
             </Button>
             {#if note}
-                <p class="mt-3 text-center text-sm text-muted-foreground">
+                <p class="mt-4 text-center text-muted-foreground">
                     {note}
                 </p>
             {/if}

@@ -27,8 +27,9 @@
 </script>
 
 <script lang="ts">
-    import { on } from 'svelte/events';
     import { cn } from '@/lib/utils.js';
+    import { detailsMenu } from '@/lib/details-menu.js';
+    import { HamburgerBars } from '@/components/hamburger-icon';
     import { Heading } from '@/components/heading';
 
     let {
@@ -51,32 +52,6 @@
         class: className,
         ...restProps
     }: HeaderRevealProps = $props();
-
-    function dismiss(node: HTMLElement) {
-        const details = node.querySelector('details');
-
-        if (!details) {
-            return;
-        }
-
-        const offClick = on(document, 'click', (event) => {
-            if (details.open && !node.contains(event.target as Node)) {
-                details.open = false;
-            }
-        });
-
-        const offKey = on(document, 'keydown', (event) => {
-            if (event.key === 'Escape' && details.open) {
-                details.open = false;
-                details.querySelector('summary')?.focus();
-            }
-        });
-
-        return () => {
-            offClick();
-            offKey();
-        };
-    }
 </script>
 
 <div
@@ -90,7 +65,6 @@
     )}
 >
     <header
-        {@attach dismiss}
         data-position={position}
         class="sticky -top-10 z-40 data-[position=static]:relative bg-foreground pt-10"
     >
@@ -102,12 +76,22 @@
             </div>
         {/if}
         <details
+            {@attach detailsMenu}
             class="group/menu [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip open:details-content:h-auto motion-safe:details-content:transition-[height,content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-500"
         >
             <summary
                 class="mx-auto grid size-20 cursor-pointer list-none place-items-center font-heading text-4xl font-bold outline-none transition-colors hover:bg-background hover:text-foreground focus-visible:ring-4 focus-visible:ring-ring/60 group-open/menu:bg-background group-open/menu:text-foreground [&::-webkit-details-marker]:hidden"
             >
-                <span aria-hidden="true">{mark}</span>
+                <span
+                    aria-hidden="true"
+                    class="col-start-1 row-start-1 group-open/menu:scale-50 group-open/menu:opacity-0 motion-safe:transition-[scale,opacity] motion-safe:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
+                >
+                    {mark}
+                </span>
+                <HamburgerBars
+                    morph="plus"
+                    class="col-start-1 row-start-1 size-9 group-not-open/menu:opacity-0 motion-safe:transition-opacity motion-safe:duration-300"
+                />
                 <span class="sr-only">{menuLabel}</span>
             </summary>
 
@@ -164,8 +148,9 @@
                     </p>
                 {/if}
                 <Heading
+                    display
                     as="h1"
-                    class="mb-0 py-[18vh] text-[clamp(3rem,1.5rem+6vw,6.5rem)]/[0.95] font-bold tracking-tighter text-balance"
+                    class="mb-0 py-[18vh] font-bold text-balance"
                 >
                     {title}
                 </Heading>

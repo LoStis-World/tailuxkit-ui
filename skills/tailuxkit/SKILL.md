@@ -39,7 +39,9 @@ When a project has its own conventions, they win. Read nearby components first a
 6. **Give pseudo-elements their border color.** In shadcn-style setups the base rule that sets `border-color` on every element does not reach `::before` and `::after`. Add `before:border-border` (or your token) when a pseudo-element has a border.
 7. **Write class names out in full.** Tailwind finds classes by scanning source text, so a class built at runtime (`` `ease-${name}` ``) is never generated. Map values to complete class strings instead.
 8. **Put class strings that contain single quotes in double quotes.** `"before:content-['→']"` inside a single-quoted JavaScript string breaks parsing.
-9. **Keep styles in classes.** Use a `tv()` recipe from `tailwind-variants` for components with variants. Ship a CSS file only for what classes cannot express, such as `@property`, `@keyframes` for endless or scroll-driven motion, or `@supports` fallbacks, and prefer a shared file over a Svelte `<style>` block that only one component can use.
+9. **What Tailwind can express goes into the component as classes.** Layout, spacing, color, position, transforms, states, container queries and `calc()` with CSS variables all have a class or an arbitrary property (`[clip-path:...]`). Use a `tv()` recipe from `tailwind-variants` for components with variants. This holds for static styles that belong to an animated element, too: only the animation itself moves out. Use the named utility where there is one (`rotate-(--angle)`, `translate-y-[...]`, `scale-x-0`) and an arbitrary property only where there is none.
+10. **What classes cannot express goes into a CSS file.** That is `@property`, `@keyframes`, scroll and view timelines, custom `@utility` rules, and styles for markup you do not write yourself. Put it where the project keeps its CSS: in a file of its own, imported by the main stylesheet, or directly in the main stylesheet. tailuxkit items ship such a file and its `@import`.
+11. **No `<style>` block in a component** unless the user asks for one. It reaches only its own component, while a CSS file can be used anywhere.
 
 ## Accessibility
 
@@ -54,8 +56,9 @@ When a project has its own conventions, they win. Read nearby components first a
 
 1. **No runtime dependency without a reason.** Every package is an install step and bytes for the user. Svelte and the platform cover animation (`svelte/motion`, `svelte/transition`, the Web Animations API, CSS), observers (`IntersectionObserver`, `ResizeObserver`) and drag (`PointerEvent`).
 2. **No layout shift.** Reserve space with `aspect-ratio` or fixed sizes.
-3. **Nothing loads before it is visible:** no eager offscreen images, fonts or scripts.
-4. **Server-render meaningful HTML:** real headings, links with a real `href`, `alt` on informative images and `alt=""` on decorative ones.
+3. **Do not put a value that changes every frame on a large container.** An inherited custom property, such as a scroll progress on a whole section, makes the browser restyle everything inside it on each frame. Animate `transform`, `translate`, `scale`, `opacity` or `clip-path` with `@keyframes` on the element that moves, and tie it to a named `view-timeline` on the section. If the number has to be inherited, reset it on the content that does not read it (`*:[--progress:0]`).
+4. **Nothing loads before it is visible:** no eager offscreen images, fonts or scripts.
+5. **Server-render meaningful HTML:** real headings, links with a real `href`, `alt` on informative images and `alt=""` on decorative ones.
 
 ## Using tailuxkit items
 

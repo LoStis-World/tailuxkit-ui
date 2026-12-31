@@ -2,6 +2,7 @@
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { ActionLink } from '@/components/action-button';
+    import type { HamburgerIconMorph } from '@/components/hamburger-icon';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type HeaderLink = { label: string; href: string };
@@ -15,20 +16,25 @@
         brand?: Snippet;
         actions?: Snippet;
         links?: HeaderLink[];
+        current?: string;
         cta?: ActionLink;
+        menuLabel?: string;
+        icon?: HamburgerIconMorph;
         position?: HeaderMinimalPosition;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { detailsMenu } from '@/lib/details-menu.js';
+    import { HamburgerBars } from '@/components/hamburger-icon';
     import { ActionButton } from '@/components/action-button';
 
     const defaultLinks: HeaderLink[] = [
-        { label: 'Product', href: '#' },
-        { label: 'Features', href: '#' },
-        { label: 'Pricing', href: '#' },
-        { label: 'About', href: '#' },
+        { label: 'Product', href: '#product' },
+        { label: 'Features', href: '#features' },
+        { label: 'Pricing', href: '#pricing' },
+        { label: 'About', href: '#about' },
     ];
 
     let {
@@ -37,7 +43,10 @@
         brand,
         actions,
         links = defaultLinks,
+        current,
         cta = { label: 'Get started', href: '#' },
+        menuLabel = 'Menu',
+        icon = 'pair',
         position = 'sticky',
         class: className,
         ...restProps
@@ -58,7 +67,7 @@
     <div
         class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
     >
-        <a href="/" class="text-lg font-semibold">
+        <a href="/" class="font-semibold">
             {#if brand}
                 {@render brand()}
             {:else}
@@ -68,12 +77,13 @@
 
         <nav
             aria-label="Primary"
-            class="hidden items-center gap-6 text-sm font-medium md:flex"
+            class="group/nav relative hidden self-stretch text-sm font-medium [anchor-scope:--header-minimal] before:absolute before:left-[anchor(--header-minimal_left,0px)] before:hidden before:w-[anchor-size(--header-minimal_width,0px)] before:-bottom-px before:h-0.5 before:bg-foreground supports-[anchor-scope:--a]:has-[a:is(:hover,:focus-visible,[aria-current=page])]:before:block motion-safe:before:transition-[left,width] motion-safe:before:duration-[calc(400ms*var(--motion-tempo,1))] motion-safe:before:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] md:flex"
         >
             {#each links as link (link.href + link.label)}
                 <a
                     href={link.href}
-                    class="text-muted-foreground transition-colors hover:text-foreground"
+                    aria-current={link.href === current ? 'page' : undefined}
+                    class="flex items-center px-3 text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground aria-[current=page]:text-foreground hover:[anchor-name:--header-minimal] focus-visible:[anchor-name:--header-minimal] group-not-has-[a:is(:hover,:focus-visible)]/nav:aria-[current=page]:[anchor-name:--header-minimal]"
                 >
                     {link.label}
                 </a>
@@ -93,49 +103,51 @@
             </div>
 
             <details
-                class="group/menu motion-safe:details-content:transition-[content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-[calc(150ms*var(--motion-tempo,1))] md:hidden"
+                {@attach detailsMenu}
+                class="group/menu details-content:absolute details-content:inset-x-0 details-content:top-full details-content:border-b details-content:border-border details-content:bg-background open:details-content:shadow-lg details-content:grid details-content:grid-rows-[0fr] details-content:overflow-clip open:details-content:grid-rows-[1fr] motion-safe:details-content:transition-[grid-template-rows,box-shadow,content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-[calc(380ms*var(--motion-tempo,1))] motion-safe:details-content:delay-[calc(60ms*var(--motion-tempo,1))] motion-safe:details-content:ease-[cubic-bezier(0.4,0,0.2,1)] motion-safe:open:details-content:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:open:details-content:delay-0 motion-safe:open:details-content:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] md:hidden"
             >
                 <summary
-                    class="grid size-9 list-none place-items-center rounded-md border [&::-webkit-details-marker]:hidden"
+                    class="-me-2.5 grid size-11 place-items-center rounded-full transition-colors hover:bg-foreground/8 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden"
                 >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
-                        class="size-5"
-                    >
-                        <path
-                            d="M4 6h16M4 12h16M4 18h16"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                        />
-                    </svg>
-                    <span class="sr-only">Toggle menu</span>
+                    <span class="sr-only">{menuLabel}</span>
+                    <HamburgerBars morph={icon} class="size-6" />
                 </summary>
 
-                <nav
-                    aria-label="Primary"
-                    class="absolute inset-x-0 top-full flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain gap-1 border-b bg-background px-4 pt-2 pb-4 text-sm font-medium shadow-lg sm:px-6 group-not-open/menu:-translate-y-1 group-not-open/menu:opacity-0 motion-safe:transition-[translate,opacity] motion-safe:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-safe:group-open/menu:duration-[calc(250ms*var(--motion-tempo,1))] motion-safe:group-open/menu:starting:-translate-y-1 motion-safe:group-open/menu:starting:opacity-0"
+                <div
+                    class="min-h-0 motion-safe:transition-opacity motion-safe:duration-[calc(130ms*var(--motion-tempo,1))] motion-safe:group-not-open/menu:opacity-0"
                 >
-                    {#each links as link (link.href + link.label)}
-                        <a
-                            href={link.href}
-                            class="rounded-md px-2 py-2 text-muted-foreground hover:bg-muted hover:text-foreground"
-                        >
-                            {link.label}
-                        </a>
-                    {/each}
-
-                    <ActionButton
-                        href={cta.href}
-                        variant={cta.variant}
-                        effect="none"
-                        class="mt-2 w-full"
+                    <nav
+                        aria-label="Primary"
+                        class="flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain px-4 pt-2 pb-5 font-medium sm:px-6"
                     >
-                        {cta.label}
-                    </ActionButton>
-                </nav>
+                        {#each links as link, i (link.href + link.label)}
+                            <a
+                                href={link.href}
+                                aria-current={link.href === current
+                                    ? 'page'
+                                    : undefined}
+                                style:--i={i}
+                                class="border-b py-4 last-of-type:border-b-0 outline-none hover:text-muted-foreground focus-visible:text-muted-foreground aria-[current=page]:text-muted-foreground motion-safe:transition-[translate,opacity] motion-safe:duration-0 motion-safe:delay-[calc(300ms*var(--motion-tempo,1))] motion-safe:group-open/menu:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:group-not-open/menu:translate-y-3 motion-safe:group-not-open/menu:opacity-0 motion-safe:group-open/menu:delay-[calc(var(--i)*40ms+60ms)] motion-safe:group-open/menu:starting:translate-y-3 motion-safe:group-open/menu:starting:opacity-0"
+                            >
+                                {link.label}
+                            </a>
+                        {/each}
+                        <div
+                            style:--i={links.length}
+                            class="motion-safe:transition-[translate,opacity] motion-safe:duration-0 motion-safe:delay-[calc(300ms*var(--motion-tempo,1))] motion-safe:group-open/menu:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:group-not-open/menu:translate-y-3 motion-safe:group-not-open/menu:opacity-0 motion-safe:group-open/menu:delay-[calc(var(--i)*40ms+60ms)] motion-safe:group-open/menu:starting:translate-y-3 motion-safe:group-open/menu:starting:opacity-0"
+                        >
+                            <ActionButton
+                                size="lg"
+                                href={cta.href}
+                                variant={cta.variant}
+                                effect="none"
+                                class="mt-3 w-full"
+                            >
+                                {cta.label}
+                            </ActionButton>
+                        </div>
+                    </nav>
+                </div>
             </details>
         </div>
     </div>

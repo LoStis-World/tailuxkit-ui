@@ -10,7 +10,7 @@ All variants with live previews: https://tailuxkit.com/blocks/scroll
 
 ### Slide-in features (`scroll-slide-in`)
 
-Numbered rows of text and media that slide in from opposite sides as each row scrolls into view. Every second row mirrors the layout.
+Rows of text and media whose two halves slide in from opposite sides and meet in the middle as each row scrolls into view. Every second row mirrors the layout.
 
 - Each row slides in from both sides as it scrolls into view; every second row mirrors the layout.
 - Without scroll support the rows show in place, so the text is always readable.
@@ -19,7 +19,7 @@ JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.c
 
 ### Sequence (`scroll-sequence`)
 
-A pinned frame where numbered steps with a picture cross-fade one after another while you scroll. A plain list under reduced motion.
+A pinned frame where each numbered step with its picture wipes over the last one from below while you scroll. A plain list under reduced motion.
 
 - The frame is pinned and the section grows by about 70vh per step. With reduced motion the steps are a plain list.
 
@@ -57,7 +57,7 @@ JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.c
 
 ### Side panels (`scroll-panels`)
 
-Full-screen colored panels that swing in from the right, tilted, and stack up while you scroll. The edges of the earlier panels stay visible on the left. A plain list under reduced motion.
+Full-screen colored panels that swing in from the right, tilted, and stack up while you scroll. The edges of the earlier panels stay visible on the left with their titles. A plain list under reduced motion.
 
 - Each panel adds one screen of scrolling. Keep the text short, because a panel does not scroll by itself.
 - The panels use your muted, primary, foreground and card colors in turn.
@@ -190,7 +190,7 @@ JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.c
 
 ### Stacked cards (`scroll-stack`)
 
-Numbered steps as large cards that pin and stack up while you scroll; the covered card steps back. Built on Sticky Stack, so the stacking itself needs no JavaScript.
+Steps as large cards that pin and stack up while you scroll; the covered card steps back. Built on Sticky Stack, so the stacking itself needs no JavaScript.
 
 - Built on Sticky Stack, so the stacking itself is position: sticky. top sets the offset for pages with a fixed header.
 - shrink sets how far a covered card steps back; 0 keeps every card the same size.
@@ -218,7 +218,7 @@ JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.c
 
 ### Card fan (`scroll-fan`)
 
-A pinned stack of cards that fans out into an arc while you scroll, the middle card in the accent color. Fanned from the start under reduced motion.
+A pinned stack of cards that fans out into an arc while you scroll, the middle card in the accent color. Below the lg breakpoint the cards slide down over each other instead. Fanned from the start under reduced motion.
 
 - The middle card uses your primary color. With reduced motion the cards are fanned out from the start.
 
@@ -256,7 +256,7 @@ JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.c
 
 ### Counter (`scroll-counter`)
 
-Figures that count up with the scroll position through CSS counters, with optional prefix and suffix. Whole numbers only; screen readers read the final values.
+Figures that count up with the scroll position through CSS counters, with optional prefix and suffix, and a line above each one that fills along. Whole numbers only; screen readers read the final values.
 
 - The numbers count with CSS counters and no JavaScript, so only whole numbers work. Use prefix and suffix for signs and units such as k, % or +.
 - Screen readers read the final value of each figure, not the moving count.

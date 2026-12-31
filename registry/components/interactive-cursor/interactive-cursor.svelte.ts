@@ -11,6 +11,8 @@ export type InteractiveCursorOptions = {
     scaleOnActive?: ScaleOnActiveElement[];
     duration?: number;
     easing?: string;
+    sizeDuration?: number;
+    sizeEasing?: string;
     useDataElementRect?: string[];
     hideNativeCursor?: boolean;
     onChange?: (isActive: boolean, value: ActiveDataValue) => void;
@@ -55,6 +57,8 @@ export function interactiveCursor(
         scaleOnActive = [],
         duration = 500,
         easing = 'linear',
+        sizeDuration = duration,
+        sizeEasing = easing,
         useDataElementRect = [],
         hideNativeCursor = false,
     } = options;
@@ -80,7 +84,10 @@ export function interactiveCursor(
             activeDataElement: state.activeDataElement,
         });
 
-    let currentAnimation: Animation | undefined;
+    let moveAnimation: Animation | undefined;
+    let sizeAnimation: Animation | undefined;
+    let sizeKey = '';
+    let moveKey = '';
     let rafId: number | undefined;
     let pendingTarget: HTMLElement | null = null;
     const offListeners: Array<() => void> = [];
@@ -137,29 +144,37 @@ export function interactiveCursor(
             notify();
         }
 
-        const keyframe = (): Keyframe => {
-            if (state.isHoveringDataElementRect && state.dataElementRect) {
-                return {
-                    width: `${state.dataElementRect.width}px`,
-                    height: `${state.dataElementRect.height}px`,
-                    transform: `translate3d(${state.dataElementRect.left - cbOffsetX}px, ${state.dataElementRect.top - cbOffsetY}px, 0) scale3d(1,1,1)`,
-                };
-            }
-
-            const mult = scaleByName[state.activeDataName] ?? 1;
-
-            return {
-                width: `${defaultSize}px`,
-                height: `${defaultSize}px`,
-                transform: `translate3d(${state.pointerCoords.x}px, ${state.pointerCoords.y}px, 0) scale3d(${mult},${mult},1)`,
-            };
+        const rect = state.isHoveringDataElementRect
+            ? state.dataElementRect
+            : null;
+        const x = rect ? rect.left - cbOffsetX : state.pointerCoords.x;
+        const y = rect ? rect.top - cbOffsetY : state.pointerCoords.y;
+        const size = {
+            width: `${rect?.width ?? defaultSize}px`,
+            height: `${rect?.height ?? defaultSize}px`,
+            scale: `${rect ? 1 : (scaleByName[state.activeDataName] ?? 1)}`,
         };
+        const nextMoveKey = `${x} ${y}`;
+        const nextSizeKey = Object.values(size).join(' ');
 
-        currentAnimation = cursor.animate([keyframe()], {
-            duration: entering ? 0 : duration,
-            easing,
-            fill: 'forwards',
-        });
+        if (entering || nextMoveKey !== moveKey) {
+            moveKey = nextMoveKey;
+            moveAnimation = cursor.animate([{ translate: `${x}px ${y}px` }], {
+                duration: entering ? 0 : duration,
+                easing,
+                fill: 'forwards',
+            });
+        }
+
+        if (nextSizeKey !== sizeKey) {
+            sizeKey = nextSizeKey;
+            sizeAnimation = cursor.animate([size], {
+                duration: sizeDuration,
+                easing: sizeEasing,
+                fill: 'forwards',
+            });
+        }
+
         entering = false;
     };
 
@@ -192,7 +207,6 @@ export function interactiveCursor(
     };
 
     const stopCursorTracking = () => {
-        state.pointerCoords = { x: 0, y: 0 };
         state.isActive = false;
         state.activeDataElement = null;
         state.activeDataName = '';
@@ -203,8 +217,6 @@ export function interactiveCursor(
             cancelAnimationFrame(rafId);
             rafId = undefined;
         }
-
-        currentAnimation?.cancel();
     };
 
     const invalidateRect = () => {
@@ -261,6 +273,8 @@ export function interactiveCursor(
             }
 
             stopCursorTracking();
+            moveAnimation?.cancel();
+            sizeAnimation?.cancel();
         },
     };
 }

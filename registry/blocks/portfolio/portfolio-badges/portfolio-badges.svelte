@@ -78,31 +78,21 @@
         class: className,
         ...restProps
     }: PortfolioBadgesProps<T> = $props();
-
-    const tints = [
-        'bg-foreground/10',
-        'bg-foreground/16',
-        'bg-foreground/7',
-        'bg-foreground/13',
-        'bg-foreground/19',
-    ];
 </script>
 
 <section
     bind:this={ref}
     data-tlxk="portfolio-badges"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="max-w-2xl">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-muted-foreground">
-                {eyebrow}
-            </p>
+            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -110,7 +100,7 @@
 
     <ul
         role="list"
-        class="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 min-[30rem]:grid-cols-2 lg:grid-cols-3 lg:gap-x-10"
+        class="mt-12 grid grid-cols-1 sm:mt-16 gap-x-6 gap-y-12 min-[30rem]:grid-cols-2 lg:grid-cols-3 lg:gap-x-10"
     >
         {#each items as item, i (i)}
             <li
@@ -126,7 +116,7 @@
                     class="relative grid rounded-[calc(var(--radius)*2.25)] border bg-card p-3 pt-9 shadow-sm has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50"
                 >
                     <div
-                        class="aspect-4/5 overflow-clip [grid-area:1/1] rounded-[calc(var(--radius)*1.25)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                        class="aspect-4/5 overflow-clip col-start-1 row-start-1 rounded-[calc(var(--radius)*1.25)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                     >
                         {#if media}
                             {@render media(item, i)}
@@ -139,12 +129,12 @@
                         {:else}
                             <div
                                 aria-hidden="true"
-                                class={cn('size-full', tints[i % tints.length])}
+                                class="size-full bg-foreground/10"
                             ></div>
                         {/if}
                     </div>
                     <div
-                        class="z-1 m-3 self-end justify-self-start [grid-area:1/1] rounded-[calc(var(--radius)*0.75)] bg-background px-3.5 py-2.5 text-foreground shadow-sm"
+                        class="z-1 m-3 self-end justify-self-start col-start-1 row-start-1 rounded-[calc(var(--radius)*0.75)] bg-background px-3.5 py-2.5 text-foreground shadow-sm"
                     >
                         <Heading as="h3" class="mb-0 text-lg/tight">
                             <a

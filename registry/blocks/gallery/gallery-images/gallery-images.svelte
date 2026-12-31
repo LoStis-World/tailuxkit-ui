@@ -52,7 +52,7 @@
     bind:this={ref}
     data-tlxk="gallery-images"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-12 max-w-2xl">
         {#if eyebrow}
@@ -60,7 +60,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -80,12 +80,12 @@
                 image ? image.caption : placeholder.caption,
             )}
             <li
-                class="relative overflow-clip rounded-[calc(var(--radius)*1.5)] group-data-[layout=columns]/gallery:mb-3 group-data-[layout=columns]/gallery:break-inside-avoid group-data-[layout=grid]/gallery:first:col-span-2 group-data-[layout=grid]/gallery:first:row-span-2 sm:group-data-[layout=columns]/gallery:mb-4"
+                class="group/tile relative overflow-clip rounded-[calc(var(--radius)*2)] group-data-[layout=columns]/gallery:mb-3 group-data-[layout=columns]/gallery:break-inside-avoid group-data-[layout=grid]/gallery:first:col-span-2 group-data-[layout=grid]/gallery:first:row-span-2 sm:group-data-[layout=columns]/gallery:mb-4"
             >
                 <figure class="size-full">
                     {#if image && media}
                         <div
-                            class="w-full group-data-[layout=grid]/gallery:h-full [&_img]:w-full [&_img]:object-cover group-data-[layout=grid]/gallery:[&_img]:h-full [&_picture]:contents"
+                            class="w-full group-data-[layout=grid]/gallery:h-full [&_img]:w-full [&_img]:object-cover [&_img]:transition-[scale] [&_img]:duration-900 [&_img]:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/tile:[&_img]:scale-104 group-data-[layout=grid]/gallery:[&_img]:h-full [&_picture]:contents"
                         >
                             {@render media(image, i)}
                         </div>
@@ -94,7 +94,7 @@
                             src={image.src}
                             alt={image.alt}
                             loading="lazy"
-                            class="w-full object-cover group-data-[layout=grid]/gallery:h-full"
+                            class="w-full object-cover transition-[scale] duration-900 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/tile:scale-104 group-data-[layout=grid]/gallery:h-full"
                         />
                     {:else}
                         <div
@@ -108,7 +108,7 @@
                     {/if}
                     {#if caption}
                         <figcaption
-                            class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/65 to-transparent px-4 pt-10 pb-3 text-sm font-medium text-white"
+                            class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/65 to-transparent px-5 pt-14 pb-4 font-medium text-white"
                         >
                             {caption}
                         </figcaption>

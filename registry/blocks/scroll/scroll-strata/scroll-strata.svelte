@@ -127,13 +127,13 @@
                 {@attach scrollFallback}
                 aria-hidden="true"
                 data-tlxk="scroll-strata-edge"
-                class="view-progress pointer-events-none absolute inset-x-0 bottom-[calc(100%-1px)] h-(--strata-height) [--view-progress-range:cover_25%_cover_100%] [clip-path:inset(-50%_0_0)] motion-reduce:[--view-progress:0.5]"
+                class="view-progress pointer-events-none absolute inset-x-0 bottom-[calc(100%-1px)] h-(--strata-height) [--view-progress-range:cover_25%_cover_100%] after:absolute after:inset-x-0 after:-bottom-1 after:h-2 after:bg-(--floor) motion-reduce:[--view-progress:0.5]"
             >
                 <svg
                     viewBox="0 0 1600 400"
                     preserveAspectRatio="none"
                     style:--flip={i % 2 ? -1 : 1}
-                    class="absolute bottom-0 left-1/2 h-full w-full min-w-[60rem] -translate-x-1/2 scale-x-(--flip) overflow-visible [--fan:calc(4*var(--view-progress)*(1-var(--view-progress)))]"
+                    class="absolute bottom-0 left-1/2 [clip-path:inset(-50%_0_0)] h-full w-full min-w-[60rem] -translate-x-1/2 scale-x-(--flip) overflow-visible [--fan:calc(4*var(--view-progress)*(1-var(--view-progress)))]"
                 >
                     {#each TERRACES as terrace, layer (layer)}
                         <path
@@ -141,7 +141,7 @@
                             style:--i={layer}
                             style:--drift={(layer % 2 ? 1 : -1) *
                                 (90 + layer * 25)}
-                            class="[translate:calc((var(--view-progress)-0.5)*var(--drift)*1px)_calc((var(--i)-4)*var(--fan)*46px)] fill-[oklch(from_var(--strata,var(--primary))_calc(l*(1-0.2*var(--i)))_calc(c*(1-0.1*var(--i)))_h)] group-data-[shade=lighten]/strata:fill-[oklch(from_var(--strata,var(--primary))_calc(l+(0.95-l)*0.27*var(--i))_calc(c*(1-0.2*var(--i)))_h)] last:[translate:none] last:fill-(--floor)!"
+                            class="translate-x-[calc((var(--view-progress)-0.5)*var(--drift)*1px)] translate-y-[calc((var(--i)-4)*var(--fan)*46px)] fill-[oklch(from_var(--strata,var(--primary))_calc(l*(1-0.2*var(--i)))_calc(c*(1-0.1*var(--i)))_h)] group-data-[shade=lighten]/strata:fill-[oklch(from_var(--strata,var(--primary))_calc(l+(0.95-l)*0.27*var(--i))_calc(c*(1-0.2*var(--i)))_h)] last:translate-none last:fill-(--floor)!"
                         />
                     {/each}
                 </svg>
@@ -152,14 +152,11 @@
                         {section.eyebrow}
                     </p>
                 {/if}
-                <Heading
-                    as="h2"
-                    class="mb-0 max-w-3xl text-[clamp(2rem,1.3rem+3vw,4rem)]/[1.05] text-current"
-                >
+                <Heading display as="h2" class="mb-0 max-w-3xl text-current">
                     {section.title}
                 </Heading>
                 {#if section.description}
-                    <p class="mt-6 max-w-2xl text-lg text-pretty opacity-80">
+                    <p class="mt-6 max-w-2xl text-pretty opacity-80">
                         {section.description}
                     </p>
                 {/if}

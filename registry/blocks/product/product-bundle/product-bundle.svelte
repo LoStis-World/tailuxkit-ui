@@ -26,6 +26,7 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -70,7 +71,7 @@
     bind:this={ref}
     data-tlxk="product-bundle"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-10">
         {#if eyebrow}
@@ -78,21 +79,23 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
     </div>
-    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-center">
+    <div
+        class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12 lg:items-center"
+    >
         <ul role="list" class="flex flex-col gap-10 sm:flex-row sm:gap-14">
             {#each items as item, i (item.name)}
                 <li data-tlxk="product-bundle-item" class="relative flex-1">
                     {#if i > 0}
                         <span
                             aria-hidden="true"
-                            class="absolute -top-[2.375rem] left-1/2 z-1 grid size-9 -translate-x-1/2 place-items-center rounded-full border bg-background text-lg sm:top-[calc(50%-3.5rem)] sm:-left-[2.875rem] sm:translate-x-0"
+                            class="absolute -top-[2.375rem] left-1/2 z-1 grid size-9 -translate-x-1/2 place-items-center rounded-full bg-foreground font-medium text-background sm:top-[calc(50%-3.5rem)] sm:-left-[2.875rem] sm:translate-x-0"
                         >
                             +
                         </span>
                     {/if}
                     <div
                         class={cn(
-                            'aspect-square overflow-clip rounded-[calc(var(--radius)*2)]',
+                            'min-h-0 aspect-square overflow-clip rounded-[calc(var(--radius)*2)]',
                             tints[i % tints.length],
                         )}
                     >
@@ -105,16 +108,16 @@
                             />
                         {/if}
                     </div>
-                    <p class="mt-3 font-medium">{item.name}</p>
-                    <p class="text-sm text-muted-foreground">{item.detail}</p>
-                    <p class="mt-1 text-sm tabular-nums">
+                    <p class="mt-4 leading-snug font-semibold">{item.name}</p>
+                    <p class="mt-0.5 text-muted-foreground">{item.detail}</p>
+                    <p class="mt-1.5 font-medium tabular-nums">
                         {money.format(item.price)}
                     </p>
                 </li>
             {/each}
         </ul>
-        <div class="rounded-[calc(var(--radius)*2.5)] bg-muted p-6">
-            <dl class="flex flex-col gap-2 text-sm">
+        <div class="rounded-[calc(var(--radius)*2.5)] bg-muted p-6 sm:p-8">
+            <dl class="flex flex-col gap-3">
                 <div class="flex justify-between">
                     <dt class="text-muted-foreground">{separateLabel}</dt>
                     <dd class="tabular-nums line-through">
@@ -124,7 +127,7 @@
                 <div class="flex items-baseline justify-between">
                     <dt class="font-medium">{bundleLabel}</dt>
                     <dd
-                        class="font-heading text-4xl font-semibold tracking-tight tabular-nums"
+                        class="font-heading text-5xl font-semibold tracking-tight tabular-nums"
                     >
                         {money.format(bundlePrice)}
                     </dd>
@@ -139,12 +142,13 @@
                 </div>
             </dl>
             {#if link}
-                <a
+                <Button
+                    size="lg"
                     href={link.href}
-                    class="mt-6 block rounded-full bg-primary px-5 py-3 text-center text-sm font-semibold text-primary-foreground outline-none hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    class="mt-7 bg-primary text-primary-foreground hover:bg-primary/85"
                 >
                     {link.label}
-                </a>
+                </Button>
             {/if}
         </div>
     </div>

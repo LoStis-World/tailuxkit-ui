@@ -28,7 +28,7 @@
     }: ProgressButtonProps = $props();
 
     const layer =
-        '[grid-area:1/1] inline-flex items-center justify-center gap-[inherit] transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:translate-y-0 motion-reduce:transition-[opacity]';
+        'col-start-1 row-start-1 inline-flex items-center justify-center gap-[inherit] transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:translate-y-0 motion-reduce:transition-[opacity]';
 </script>
 
 <Button

@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -17,6 +18,7 @@
             title?: string;
             description?: string;
             primary?: HeroLink;
+            effect?: ActionButtonEffect;
             secondary?: HeroLink | null;
             actions?: Snippet;
             pictures?: T[];
@@ -28,6 +30,7 @@
 <script lang="ts" generics="T extends HeroPicture = HeroPicture">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
 
     const defaultPictures: HeroPicture[] = [
@@ -42,13 +45,14 @@
         ref = $bindable(null),
         eyebrow = 'Open from May to October',
         title = 'Three cabins by the water',
-        description = 'Wood stoves, rowing boats and no neighbours in sight. Pick a cabin and stay for a weekend or a month.',
+        description = 'Wood stoves, rowing boats and no neighbors in sight. Pick a cabin and stay for a weekend or a month.',
         primary = { label: 'Check dates', href: '#' },
         secondary = { label: 'How to get here', href: '#' },
         actions,
         pictures = defaultPictures as T[],
         media,
         variant = 'steps',
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroTrioProps<T> = $props();
@@ -64,30 +68,32 @@
         className,
     )}
 >
-    <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
+    <div class="mx-auto flex max-w-5xl flex-col items-center text-center">
         {#if eyebrow}
-            <p
-                class="mb-6 rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground"
-            >
+            <p class="mb-5 text-sm font-medium text-muted-foreground">
                 {eyebrow}
             </p>
         {/if}
 
-        <Heading as="h1" display class="mb-0">{title}</Heading>
+        <Heading display as="h1" class="mb-0 text-balance">
+            {title}
+        </Heading>
 
         {#if description}
-            <p class="mt-6 max-w-xl text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-xl text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
 
-        <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <div class="mt-10 flex flex-wrap justify-center gap-3">
             {#if actions}
                 {@render actions()}
             {:else}
-                <Button href={primary.href} size="lg">{primary.label}</Button>
+                <ActionButton size="lg" href={primary.href} {effect}>
+                    {primary.label}
+                </ActionButton>
                 {#if secondary}
-                    <Button href={secondary.href} size="lg" variant="outline">
+                    <Button size="lg" href={secondary.href} variant="outline">
                         {secondary.label}
                     </Button>
                 {/if}
@@ -105,10 +111,10 @@
             >
                 <div
                     style:--intro-delay="{i * 120}ms"
-                    class="aspect-[4/5] overflow-clip rounded-2xl bg-muted intro-wipe-up group-has-[a:focus-visible]/picture:ring-[3px] group-has-[a:focus-visible]/picture:ring-ring/50 group-data-[variant=arch]/trio:rounded-t-[50%_40%] max-sm:group-first/picture:aspect-[4/3] max-sm:group-first/picture:rounded-t-2xl! [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                    class="aspect-[4/5] overflow-clip rounded-[calc(var(--radius)*3)] bg-muted intro-wipe-up group-has-[a:focus-visible]/picture:ring-[3px] group-has-[a:focus-visible]/picture:ring-ring/50 group-data-[variant=arch]/trio:rounded-t-[50%_40%] max-sm:group-first/picture:aspect-[4/3] max-sm:group-first/picture:rounded-t-[calc(var(--radius)*3)]! [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                 >
                     <div
-                        class="size-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-safe:group-has-[a:hover]/picture:scale-105"
+                        class="size-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-has-[a:hover]/picture:scale-105"
                     >
                         {#if media}
                             {@render media(picture, i)}
@@ -123,7 +129,7 @@
                         {/if}
                     </div>
                 </div>
-                <p class="mt-3 font-medium">
+                <p class="mt-4 font-medium tracking-tight">
                     {#if picture.href}
                         <a
                             href={picture.href}
@@ -136,7 +142,7 @@
                     {/if}
                 </p>
                 {#if picture.caption}
-                    <p class="text-sm text-muted-foreground">
+                    <p class="text-muted-foreground">
                         {picture.caption}
                     </p>
                 {/if}

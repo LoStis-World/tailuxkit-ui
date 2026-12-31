@@ -1,6 +1,9 @@
 <script lang="ts" module>
     import type { HTMLAttributes } from 'svelte/elements';
-    import type { ActionLink } from '@/components/action-button';
+    import type {
+        ActionButtonEffect,
+        ActionLink,
+    } from '@/components/action-button';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type CtaCountdownProps = WithElementRef<
@@ -18,6 +21,7 @@
         link?: ActionLink | null;
         endedTitle?: string;
         endedDescription?: string;
+        effect?: ActionButtonEffect;
     };
 </script>
 
@@ -41,6 +45,7 @@
         link = { label: 'Get an early ticket', href: '#' },
         endedTitle = 'Early tickets are gone',
         endedDescription = 'Regular tickets are on sale until the doors open.',
+        effect = 'none',
         class: className,
         ...restProps
     }: CtaCountdownProps = $props();
@@ -80,11 +85,11 @@
     <div
         class="rounded-[calc(var(--radius)*3)] bg-primary p-6 text-primary-foreground sm:p-12"
     >
-        <Heading as="h2" class="mb-0 max-w-2xl text-balance text-current">
+        <Heading as="h2" class="mb-0 max-w-3xl text-balance text-current">
             {left ? title : endedTitle}
         </Heading>
         {#if left ? description : endedDescription}
-            <p class="mt-3 max-w-xl text-lg text-pretty">
+            <p class="mt-4 max-w-xl text-pretty">
                 {left ? description : endedDescription}
             </p>
         {/if}
@@ -101,7 +106,7 @@
                 </p>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-6">
-                <p class="text-lg">
+                <p>
                     {untilLabel}
                     <time datetime={until} class="font-semibold">
                         {new Intl.DateTimeFormat(locale, {
@@ -117,11 +122,12 @@
                 </p>
                 {#if link}
                     <ActionButton
+                        size="lg"
                         href={link.href}
                         variant={link.variant}
-                        effect={link.effect ?? 'none'}
+                        effect={link.effect ?? effect}
                         class={cn(
-                            'h-14 rounded-full px-8 text-lg font-semibold focus-visible:ring-background/60',
+                            'rounded-full font-semibold focus-visible:ring-background/60',
                             !link.variant &&
                                 'bg-background text-foreground hover:bg-background/90',
                         )}

@@ -48,14 +48,14 @@
                 title: 'The long border',
                 place: 'Farmhouse, clay soil',
                 description:
-                    'Forty metres of perennials that are cut back once, in February.',
+                    'Forty meters of perennials that are cut back once, in February.',
                 href: '#border',
             },
             {
                 title: 'Roof meadow',
                 place: 'Office, sixth floor',
                 description:
-                    'Twelve centimetres of soil, wild thyme and a bench out of the wind.',
+                    'Twelve centimeters of soil, wild thyme and a bench out of the wind.',
                 href: '#roof',
             },
             {
@@ -69,7 +69,7 @@
                 title: 'Salt garden',
                 place: 'Summer house, dune edge',
                 description:
-                    'Only plants that were already growing within a kilometre.',
+                    'Only plants that were already growing within a kilometer.',
                 href: '#salt',
             },
         ] as T[],
@@ -80,15 +80,8 @@
         ...restProps
     }: PortfolioSliderProps<T> = $props();
 
-    const tints = [
-        'bg-foreground/10',
-        'bg-foreground/16',
-        'bg-foreground/7',
-        'bg-foreground/13',
-        'bg-foreground/19',
-    ];
     const control =
-        'grid size-11 place-items-center rounded-full border bg-background text-foreground transition-colors outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-40';
+        'grid size-12 place-items-center rounded-full border bg-background text-foreground transition-colors outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-40';
 </script>
 
 {#snippet arrow(path: string)}
@@ -110,18 +103,22 @@
     bind:this={ref}
     data-tlxk="portfolio-slider"
     {...restProps}
-    class={cn('overflow-x-clip py-16 sm:py-24', className)}
+    class={cn('overflow-x-clip py-20 sm:py-28', className)}
 >
     <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-muted-foreground">
-                {eyebrow}
-            </p>
+            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
     </div>
 
-    <Carousel.Root {label} loop align="center" gap="1rem" class="mt-10">
+    <Carousel.Root
+        {label}
+        loop
+        align="center"
+        gap="1rem"
+        class="mt-12 sm:mt-16"
+    >
         <Carousel.Content class="py-2">
             {#each items as item, i (i)}
                 <Carousel.Item
@@ -129,7 +126,7 @@
                 >
                     <article class="flex h-full flex-col text-center">
                         <div
-                            class="aspect-4/3 overflow-clip rounded-[calc(var(--radius)*2)] motion-safe:supports-[animation-timeline:view()]:[scale:calc(1-max(var(--view-progress)-0.5,0.5-var(--view-progress))*0.36)] motion-safe:supports-[animation-timeline:view()]:opacity-[calc(1-max(var(--view-progress)-0.5,0.5-var(--view-progress))*1.1)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                            class="relative aspect-4/3 shrink-0 overflow-clip rounded-[calc(var(--radius)*2.5)] motion-safe:supports-[animation-timeline:view()]:scale-[calc(1-max(var(--view-progress)-0.5,0.5-var(--view-progress))*0.36)] motion-safe:supports-[animation-timeline:view()]:opacity-[calc(1-max(var(--view-progress)-0.5,0.5-var(--view-progress))*1.1)] [&_img]:absolute [&_img]:inset-0 [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                         >
                             {#if media}
                                 {@render media(item, i)}
@@ -142,10 +139,7 @@
                             {:else}
                                 <div
                                     aria-hidden="true"
-                                    class={cn(
-                                        'size-full',
-                                        tints[i % tints.length],
-                                    )}
+                                    class="size-full bg-foreground/10"
                                 ></div>
                             {/if}
                         </div>
@@ -153,7 +147,7 @@
                             class="mx-auto max-w-sm pt-6 motion-safe:supports-[animation-timeline:view()]:opacity-[clamp(0,calc(1.4-max(var(--view-progress)-0.5,0.5-var(--view-progress))*7),1)] motion-safe:supports-[animation-timeline:view()]:focus-within:opacity-100"
                         >
                             {#if item.place}
-                                <p class="mb-1 text-sm text-muted-foreground">
+                                <p class="mb-1 text-muted-foreground">
                                     {item.place}
                                 </p>
                             {/if}
@@ -181,7 +175,7 @@
             {/each}
         </Carousel.Content>
 
-        <div class="mt-6 flex justify-center gap-3">
+        <div class="mt-10 flex justify-center gap-3">
             <Carousel.Previous>
                 {#snippet child({ props })}
                     <button {...props} class={control}>

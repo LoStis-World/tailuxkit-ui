@@ -45,7 +45,7 @@
                 ],
             },
             {
-                name: 'YourProject',
+                name: 'Plainboard',
                 tagline: 'Built for client work',
                 highlight: true,
                 pros: [
@@ -71,7 +71,7 @@
     bind:this={ref}
     data-tlxk="comparison-cards"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mx-auto mb-12 max-w-2xl text-center">
         {#if eyebrow}
@@ -80,27 +80,30 @@
         <Heading as="h2" class="mb-0">{title}</Heading>
     </div>
 
-    <ul role="list" class="grid gap-4 md:grid-cols-3 md:items-center">
+    <ul
+        role="list"
+        class="grid gap-1 overflow-clip rounded-[calc(var(--radius)*2.5)] md:grid-cols-3"
+    >
         {#each options as option (option.name)}
             <li
                 data-tlxk="comparison-cards-option"
                 class={cn(
-                    'rounded-[calc(var(--radius)*2.5)] p-6 sm:p-8',
+                    'p-6 sm:p-8',
                     option.highlight
-                        ? 'bg-foreground text-background md:py-12'
-                        : 'border bg-card',
+                        ? 'bg-foreground text-background'
+                        : 'bg-muted',
                 )}
             >
                 <div class="flex items-start justify-between gap-3">
                     <Heading
                         as="h3"
-                        class="mb-0 text-xl font-semibold tracking-tight text-current"
+                        class="mb-0 text-2xl/snug font-semibold tracking-tight text-current"
                     >
                         {option.name}
                     </Heading>
                     {#if option.highlight && badge}
                         <span
-                            class="rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground"
+                            class="rounded-full bg-primary mt-0.5 shrink-0 px-3 py-1 text-sm font-medium text-primary-foreground"
                         >
                             {badge}
                         </span>
@@ -108,7 +111,7 @@
                 </div>
                 <p
                     class={cn(
-                        'mt-1 text-sm',
+                        'mt-1',
                         option.highlight
                             ? 'opacity-75'
                             : 'text-muted-foreground',
@@ -119,11 +122,11 @@
 
                 <Heading
                     as="h4"
-                    class="mt-6 mb-2 text-xs font-medium tracking-wide text-current uppercase opacity-70"
+                    class="mt-8 mb-3 text-base font-semibold text-current"
                 >
                     {prosLabel}
                 </Heading>
-                <ul role="list" class="flex flex-col gap-2 text-sm">
+                <ul role="list" class="flex flex-col gap-2.5">
                     {#each option.pros as pro (pro)}
                         <li class="flex gap-2.5">
                             <svg
@@ -134,7 +137,7 @@
                                 stroke-width="2"
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
-                                class="mt-0.5 size-4 shrink-0"
+                                class="mt-0.5 size-5 shrink-0"
                             >
                                 <path d="m5 12 5 5 9-10" />
                             </svg>
@@ -145,14 +148,14 @@
 
                 <Heading
                     as="h4"
-                    class="mt-6 mb-2 text-xs font-medium tracking-wide text-current uppercase opacity-70"
+                    class="mt-8 mb-3 text-base font-semibold text-current"
                 >
                     {consLabel}
                 </Heading>
                 <ul
                     role="list"
                     class={cn(
-                        'flex flex-col gap-2 text-sm',
+                        'flex flex-col gap-2.5',
                         option.highlight
                             ? 'opacity-80'
                             : 'text-muted-foreground',
@@ -167,7 +170,7 @@
                                 stroke="currentColor"
                                 stroke-width="2"
                                 stroke-linecap="round"
-                                class="mt-0.5 size-4 shrink-0"
+                                class="mt-0.5 size-5 shrink-0"
                             >
                                 <path d="M7 7l10 10M17 7 7 17" />
                             </svg>

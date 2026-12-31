@@ -1,6 +1,7 @@
 <script lang="ts" module>
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
+    import type { HamburgerIconMorph } from '@/components/hamburger-icon';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type HeaderSlideItem = {
@@ -27,12 +28,16 @@
         title?: string;
         description?: string;
         children?: Snippet;
+        closeLabel?: string;
+        icon?: HamburgerIconMorph;
         position?: HeaderSlidePosition;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { buttonVariants } from '@/components/ui/button';
+    import { HamburgerBars } from '@/components/hamburger-icon';
     import { dialogMenu } from '@/lib/dialog-menu.js';
     import { Heading } from '@/components/heading';
 
@@ -69,6 +74,8 @@
         title = 'Buildings that age well.',
         description = 'We design homes and public spaces in timber, brick and stone, made to last a hundred years.',
         children,
+        closeLabel = 'Close',
+        icon = 'pair',
         position = 'sticky',
         class: className,
         ...restProps
@@ -119,7 +126,7 @@
             >
                 <a
                     href="/"
-                    class="rounded-sm text-lg font-semibold focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                    class="rounded-sm font-semibold focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
                 >
                     {@render logo()}
                 </a>
@@ -135,22 +142,13 @@
                                 '--slide-top',
                                 `${-page.getBoundingClientRect().top}px`,
                             )}
-                        class="flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                        class={cn(
+                            buttonVariants({ variant: 'ghost', size: 'lg' }),
+                            'border-border hover:bg-muted hover:text-current',
+                        )}
                     >
                         {menuLabel}
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            aria-hidden="true"
-                            class="size-4"
-                        >
-                            <path
-                                d="M4 9h16M4 15h10"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                            />
-                        </svg>
+                        <HamburgerBars morph={icon} class="size-4.5" />
                     </button>
                 </div>
             </div>
@@ -166,15 +164,14 @@
                     </p>
                 {/if}
                 <Heading
+                    display
                     as="h1"
-                    class="mb-0 max-w-4xl text-[clamp(2.75rem,1.5rem+5vw,6rem)]/[0.95] font-semibold tracking-tighter text-balance"
+                    class="mb-0 max-w-4xl font-semibold text-balance"
                 >
                     {title}
                 </Heading>
                 {#if description}
-                    <p
-                        class="mt-8 max-w-xl text-lg text-pretty text-muted-foreground"
-                    >
+                    <p class="mt-8 max-w-xl text-pretty text-muted-foreground">
                         {description}
                     </p>
                 {/if}
@@ -188,7 +185,7 @@
         class="group/sheet fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-visible bg-transparent p-0 text-white backdrop:bg-transparent motion-safe:transition-[overlay,display] motion-safe:transition-discrete motion-safe:duration-700 motion-reduce:bg-[var(--slide-menu,oklch(0.22_0.03_265))] motion-reduce:transition-[opacity,overlay,display] motion-reduce:transition-discrete motion-reduce:duration-200 motion-reduce:not-open:opacity-0 motion-reduce:starting:open:opacity-0"
     >
         <div
-            class="absolute inset-y-0 right-0 flex w-(--slide-w) flex-col overflow-y-auto overscroll-contain [mask-image:linear-gradient(to_bottom,#000_calc(100%-3rem),transparent)] [scrollbar-width:none] group-not-open/sheet:overflow-hidden px-6 pb-16 group-data-[side=left]/slide:right-auto group-data-[side=left]/slide:left-0 motion-reduce:w-full sm:px-10"
+            class="absolute inset-y-0 right-0 flex w-(--slide-w) flex-col overflow-y-auto overscroll-contain mask-[linear-gradient(to_bottom,#000_calc(100%-3rem),transparent)] [scrollbar-width:none] group-not-open/sheet:overflow-hidden px-6 pb-16 group-data-[side=left]/slide:right-auto group-data-[side=left]/slide:left-0 motion-reduce:w-full sm:px-10"
         >
             <div
                 class="flex h-16 shrink-0 items-center justify-end group-data-[side=left]/slide:justify-start motion-safe:transition-[opacity,translate] motion-safe:delay-300 motion-safe:duration-300 motion-safe:ease-out motion-safe:starting:opacity-0 motion-safe:group-not-open/sheet:opacity-0 motion-safe:group-not-open/sheet:delay-0 motion-safe:group-not-open/sheet:duration-200"
@@ -197,22 +194,17 @@
                     type="button"
                     commandfor={menuId}
                     command="close"
-                    class="flex h-10 items-center gap-2 rounded-full border border-white/25 px-4 text-sm font-medium transition-colors hover:bg-white/10 focus-visible:ring-[3px] focus-visible:ring-white/60 focus-visible:outline-none"
+                    data-menu-close
+                    class={cn(
+                        buttonVariants({ variant: 'ghost', size: 'lg' }),
+                        'border-white/25 hover:bg-white/10 focus-visible:ring-white/60 hover:text-current',
+                    )}
                 >
-                    Close
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
-                        class="size-4"
-                    >
-                        <path
-                            d="M6 6l12 12M18 6L6 18"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                        />
-                    </svg>
+                    {closeLabel}
+                    <HamburgerBars
+                        morph={icon}
+                        class="size-4.5 group-open/sheet:*:delay-200"
+                    />
                 </button>
             </div>
 

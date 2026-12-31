@@ -23,6 +23,7 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -78,18 +79,17 @@
 {#snippet visual(kind: ServicesBentoVisual)}
     <div
         aria-hidden="true"
-        class="relative h-40 overflow-clip rounded-[calc(var(--radius)*1.5)] bg-muted"
+        class="relative h-48 overflow-clip rounded-[calc(var(--radius)*1.5)] bg-muted"
     >
         {#if kind === 'chart'}
-            <div class="absolute inset-x-6 bottom-0 flex h-28 items-end gap-2">
+            <div class="absolute inset-x-6 bottom-0 flex h-36 items-end gap-2">
                 {#each [38, 54, 46, 70, 62, 88, 76, 100] as height, i (i)}
                     <span
+                        style:--i={i}
                         style:height="{height}%"
                         class={cn(
-                            'flex-1 rounded-t-md transition-[height] duration-500 motion-reduce:transition-none',
-                            i === 5
-                                ? 'bg-primary'
-                                : 'bg-foreground/15 group-hover:bg-foreground/25',
+                            'flex-1 origin-bottom rounded-t-md motion-safe:scale-y-80 motion-safe:transition-transform motion-safe:delay-[calc(var(--i)*30ms*var(--motion-tempo,1))] motion-safe:duration-[calc(700ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:group-hover:scale-y-100 motion-safe:group-has-focus-visible:scale-y-100',
+                            i === 5 ? 'bg-primary' : 'bg-foreground/15',
                         )}
                     ></span>
                 {/each}
@@ -99,7 +99,7 @@
                 class="absolute inset-0 flex items-center justify-between px-6"
             >
                 <span
-                    class="font-heading text-7xl font-semibold tracking-tight transition-transform duration-500 group-hover:-rotate-6 motion-reduce:transition-none"
+                    class="font-heading text-7xl font-semibold tracking-tight transition-transform duration-[calc(700ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] group-hover:-rotate-6 group-has-focus-visible:-rotate-6 motion-reduce:transition-none"
                 >
                     Aa
                 </span>
@@ -112,7 +112,7 @@
             </div>
         {:else if kind === 'screen'}
             <div
-                class="absolute inset-x-6 top-6 -bottom-2 rounded-t-lg border bg-background shadow-sm transition-transform duration-500 group-hover:-translate-y-2 motion-reduce:transition-none"
+                class="absolute inset-x-6 top-6 -bottom-2 rounded-t-lg border bg-background shadow-sm transition-transform duration-[calc(700ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] group-hover:-translate-y-3 group-has-focus-visible:-translate-y-3 motion-reduce:transition-none"
             >
                 <div class="flex gap-1 border-b px-2 py-1.5">
                     <span class="size-1.5 rounded-full bg-foreground/20"></span>
@@ -141,7 +141,7 @@
                     class="absolute start-1/3 end-0 top-1/2 h-0.5 bg-foreground/60"
                 ></span>
                 <span
-                    class="absolute end-4 bottom-3 size-4 rounded-full bg-primary transition-transform duration-500 group-hover:-translate-x-16 motion-reduce:transition-none"
+                    class="absolute end-4 bottom-3 size-4 rounded-full bg-primary transition-transform duration-[calc(700ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] group-hover:-translate-x-16 group-has-focus-visible:-translate-x-16 motion-reduce:transition-none"
                 ></span>
             </div>
         {/if}
@@ -171,10 +171,7 @@
             >
                 {@render visual(item.visual)}
                 <div class="px-3">
-                    <Heading
-                        as="h3"
-                        class="mb-0 text-xl font-semibold tracking-tight"
-                    >
+                    <Heading as="h3" class="mb-0 text-2xl">
                         {#if item.href}
                             <a
                                 href={item.href}
@@ -201,12 +198,13 @@
                 >
                     {cta.title}
                 </p>
-                <a
+                <Button
+                    size="lg"
                     href={cta.href}
-                    class="inline-flex w-fit items-center gap-2 rounded-full bg-background px-4 py-2 text-sm font-semibold text-foreground outline-none hover:bg-background/90 focus-visible:ring-[3px] focus-visible:ring-background/60"
+                    class="w-fit bg-primary-foreground text-primary hover:bg-primary-foreground/90 focus-visible:ring-primary-foreground/60"
                 >
                     {cta.label}
-                </a>
+                </Button>
             </li>
         {/if}
     </ul>

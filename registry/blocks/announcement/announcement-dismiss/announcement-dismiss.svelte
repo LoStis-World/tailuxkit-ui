@@ -57,7 +57,7 @@
     data-closing={closing || undefined}
     {...restProps}
     class={cn(
-        'border-b bg-muted px-4 py-2 text-sm sm:px-6 [interpolate-size:allow-keywords] [&[hidden]]:hidden motion-safe:data-closing:h-0 motion-safe:data-closing:overflow-clip motion-safe:data-closing:border-b-0 motion-safe:data-closing:py-0 motion-safe:data-closing:opacity-0 motion-safe:data-closing:transition-[height,padding,border-width,opacity,display] motion-safe:data-closing:transition-discrete motion-safe:data-closing:duration-[calc(200ms*var(--motion-tempo,1))] motion-safe:data-closing:ease-out',
+        'border-b bg-muted px-4 py-2.5 sm:px-6 [interpolate-size:allow-keywords] [&[hidden]]:hidden motion-safe:data-closing:h-0 motion-safe:data-closing:overflow-clip motion-safe:data-closing:border-b-0 motion-safe:data-closing:py-0 motion-safe:data-closing:opacity-0 motion-safe:data-closing:transition-[height,padding,border-width,opacity,display] motion-safe:data-closing:transition-discrete motion-safe:data-closing:duration-[calc(450ms*var(--motion-tempo,1))] motion-safe:data-closing:ease-[cubic-bezier(0.22,1,0.36,1)]',
         className,
     )}
 >
@@ -69,7 +69,7 @@
             {#if link}
                 <a
                     href={link.href}
-                    class="rounded-sm font-semibold text-[var(--primary-text,var(--primary))] underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    class="rounded-sm font-medium text-[var(--primary-text,var(--primary))] underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                     {link.label}
                 </a>
@@ -79,7 +79,7 @@
             type="button"
             aria-label={closeLabel}
             onclick={dismiss}
-            class="-me-2 grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            class="-me-2 grid size-10 -my-1.5 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
             <svg
                 aria-hidden="true"

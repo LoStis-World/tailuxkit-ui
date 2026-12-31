@@ -10,9 +10,9 @@ All variants with live previews: https://tailuxkit.com/blocks/comparison
 
 ### Without and with (`comparison-split`)
 
-Two cards that set the problems without your product against the same points with it, the second one highlighted. No JavaScript.
+Two joined halves that set the problems without your product against the same points with it, line by line, the second half highlighted. The check marks draw themselves as you scroll. No JavaScript.
 
-- The prop for the highlighted card is called with; the other card is without.
+- The prop for the highlighted half is called with; the other half is without.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/comparison-split.json`
 
@@ -27,10 +27,10 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Cards (`comparison-cards`)
 
-Three options as cards, each with what it is good at and where it falls short. The highlighted one is dark, taller and carries a badge. No JavaScript.
+Three options on joined surfaces, each with what it is good at and where it falls short. The highlighted one is dark and carries a badge. No JavaScript.
 
 - Strengths and weaknesses are two lists under their own small headings, so the meaning does not depend on the check and cross icons.
-- The highlighted card uses the foreground color as its background and turns light in dark mode.
+- The highlighted surface uses the foreground color as its background and turns light in dark mode.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/comparison-cards.json`
 
@@ -69,7 +69,7 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Bars (`comparison-bars`)
 
-A figure compared across options as horizontal bars, one highlighted, with every value written out as text. No JavaScript.
+A figure compared across options as horizontal bars that grow as you scroll, one highlighted, with every value written out as text. No JavaScript.
 
 - Every value is written out as text beside its bar, and the bars are hidden from screen readers.
 - metric names the figure being compared; note explains the source or reading direction.
@@ -99,13 +99,13 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 A segmented switch between two or more ways of working. Each one shows a short summary, a list of tasks with the time they take and a total. Radio buttons and CSS, no JavaScript.
 
 - The switch is a set of radio buttons, so arrow keys move between options. selected picks the one shown first.
-- The grey track behind the options is a pseudo-element on the fieldset that spans exactly the option columns.
+- The gray track behind the options is a pseudo-element on the fieldset that spans exactly the option columns.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/comparison-switch.json`
 
 ### Stack (`comparison-stack`)
 
-The tools your product replaces, each with its monthly price, added up and struck through, then your single price in a dark card with a button. No JavaScript.
+The tools your product replaces, each with its monthly price. As you scroll they are struck through one after another, then comes your single price in a dark card with a button. No JavaScript.
 
 - The total is added up from the tool prices; currency and period are props, the numbers are formatted with Intl.NumberFormat.
 - The crossed-out total is an s element, so it reads as no longer relevant rather than as a second price.
@@ -114,9 +114,9 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Lanes (`comparison-lanes`)
 
-Each option as a lane of segments sized by the hours they take, so the length of the lane shows the total. One lane can be highlighted. No JavaScript.
+Each option as a lane of segments sized by the hours they take, so the length of the lane shows the total. The lanes grow as you scroll, and one can be highlighted. No JavaScript.
 
 - Each lane is as long as its share of the longest one, and each segment as wide as its share of the lane.
-- Segment names are cut off when a segment is narrow; the hours are in hidden text for screen readers, and each lane heading shows its total.
+- Names and hours are listed under each lane, so they stay readable however short a segment is. The bar itself is hidden from screen readers.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/comparison-lanes.json`

@@ -36,16 +36,16 @@ JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.co
 
 ### Event (`announcement-event`)
 
-An upcoming event as a slim card: a calendar tile with month and day, the title, place and time, and a sign-up link that covers the whole card. No JavaScript.
+An upcoming event as a ticket: a stub with month and day, the title, place and time, and a sign-up link that covers the whole ticket. The stub tears off a little under the pointer. No JavaScript.
 
-- The calendar tile is a time element; pass the ISO date as date and the visible month and day separately.
+- The date stub is a time element; pass the ISO date as date and the visible month and day separately.
 - On phones the link shrinks to an arrow, and its label stays for screen readers.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/announcement-event.json`
 
 ### Cards (`announcement-cards`)
 
-A row of small news cards, each with a kind, a date, a title and a line of text, and a link to all news. No JavaScript.
+News on joined surfaces, the first one large in your primary color, each with a kind, a date, a title and a line of text, and a link to all news. No JavaScript.
 
 - Each card links through its title, which covers the card. date is the machine-readable value for the time element, dateLabel what people see.
 
@@ -53,9 +53,9 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Feed (`announcement-feed`)
 
-The last few updates as a small card: date, an optional tag and one line each, every row a link. For a dashboard, a sidebar or the end of a page. No JavaScript.
+The last few updates on one muted panel: date, an optional tag and one line each, every row a link. For a dashboard, a sidebar or the end of a page. No JavaScript.
 
-- The card is an aside named by its own heading, so it shows up as a landmark with that name.
+- The panel is an aside named by its own heading, so it shows up as a landmark with that name.
 - Each row is one stretched link on its text; the date is a time element.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/announcement-feed.json`

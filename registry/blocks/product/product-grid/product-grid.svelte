@@ -78,7 +78,7 @@
     bind:this={ref}
     data-tlxk="product-grid"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-12 max-w-2xl">
         {#if eyebrow}
@@ -86,7 +86,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -99,14 +99,14 @@
         {#each products as product, i (product.href + product.name)}
             <li>
                 <article
-                    class="group relative rounded-[calc(var(--radius)*1.5)] outline-offset-4 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
+                    class="group relative rounded-[calc(var(--radius)*2)] outline-offset-4 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
                 >
                     <div
-                        class="relative aspect-4/5 overflow-clip rounded-[calc(var(--radius)*1.5)] bg-muted"
+                        class="relative min-h-0 aspect-4/5 overflow-clip rounded-[calc(var(--radius)*2)] bg-muted"
                     >
                         {#if media}
                             <div
-                                class="size-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                                class="size-full transition-[scale] duration-900 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-104 motion-reduce:transition-none [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                             >
                                 {@render media(product, i)}
                             </div>
@@ -115,7 +115,7 @@
                                 src={product.image}
                                 alt={product.alt ?? ''}
                                 loading="lazy"
-                                class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+                                class="size-full object-cover transition-[scale] duration-900 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-104 motion-reduce:transition-none"
                             />
                         {:else}
                             <div
@@ -125,16 +125,18 @@
                         {/if}
                         {#if product.tag}
                             <span
-                                class="absolute top-3 left-3 rounded-full bg-background px-2.5 py-1 text-xs font-semibold shadow-xs"
+                                class="absolute top-3 left-3 rounded-full bg-background px-3 py-1 text-sm font-medium"
                             >
                                 {product.tag}
                             </span>
                         {/if}
                     </div>
-                    <div class="mt-4 flex items-start justify-between gap-3">
+                    <div
+                        class="mt-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5"
+                    >
                         <Heading
                             as="h3"
-                            class="mb-0 text-base/snug font-medium"
+                            class="mb-0 text-lg/snug font-semibold max-sm:text-base/snug"
                         >
                             <a
                                 href={product.href}
@@ -152,7 +154,7 @@
                             {#each product.colors as color, c (c)}
                                 <span
                                     aria-hidden="true"
-                                    class="size-3.5 rounded-full ring-1 ring-foreground/15"
+                                    class="size-4.5 rounded-full ring-1 ring-foreground/15"
                                     style:background-color={color}
                                 ></span>
                             {/each}

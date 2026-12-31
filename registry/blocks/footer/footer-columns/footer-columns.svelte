@@ -22,46 +22,54 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
 
+    const linkStyles =
+        'rounded-sm bg-linear-to-r from-current to-current bg-size-[0_1px] bg-position-[0_100%] bg-no-repeat wrap-anywhere transition-[background-size,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none hover:bg-size-[100%_1px] hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none';
+
     const defaultColumns: FooterColumn[] = [
         {
-            title: 'Product',
+            title: 'Stay',
             links: [
-                { label: 'Features', href: '#' },
-                { label: 'Pricing', href: '#' },
-                { label: 'Changelog', href: '#' },
-                { label: 'Integrations', href: '#' },
+                { label: 'Cabins', href: '#' },
+                { label: 'Sauna', href: '#' },
+                { label: 'Winter rates', href: '#' },
             ],
         },
         {
-            title: 'Company',
+            title: 'Visit',
             links: [
-                { label: 'About', href: '#' },
-                { label: 'Jobs', href: '#' },
-                { label: 'Press', href: '#' },
+                { label: 'Getting here', href: '#' },
+                { label: 'Walks nearby', href: '#' },
+                { label: 'Gift cards', href: '#' },
             ],
         },
         {
-            title: 'Help',
+            title: 'Contact',
             links: [
-                { label: 'Docs', href: '#' },
-                { label: 'Contact', href: '#' },
-                { label: 'Status', href: '#' },
+                {
+                    label: 'hello@example.com',
+                    href: 'mailto:hello@example.com',
+                },
+                {
+                    label: '+1 555 0100',
+                    href: 'tel:+15550100',
+                },
+                { label: 'Instagram', href: '#' },
             ],
         },
     ];
 
     let {
         ref = $bindable(null),
-        name = 'YourProject',
+        name = 'Northlight',
         brand,
-        tagline = 'Project boards for small teams, so the work moves and the meetings get shorter.',
+        tagline = 'Nine cabins by the fjord, open all year.',
         columns = defaultColumns,
         legal = [
             { label: 'Privacy', href: '#' },
             { label: 'Terms', href: '#' },
             { label: 'Legal notice', href: '#' },
         ],
-        copyright = `© ${new Date().getFullYear()} YourProject`,
+        copyright = `© ${new Date().getFullYear()} Northlight`,
         class: className,
         ...restProps
     }: FooterColumnsProps = $props();
@@ -73,10 +81,16 @@
     {...restProps}
     class={cn('border-t', className)}
 >
-    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div class="grid gap-10 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
-            <div class="max-w-xs">
-                <a href="/" class="text-lg font-semibold">
+    <div class="mx-auto max-w-6xl px-4 pt-16 pb-8 sm:px-6 sm:pt-20">
+        <div
+            style:--columns={Math.max(columns.length, 1)}
+            class="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-[2.2fr_repeat(var(--columns),1fr)]"
+        >
+            <div class="col-span-full max-w-sm lg:col-span-1">
+                <a
+                    href="/"
+                    class="rounded-sm font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                >
                     {#if brand}
                         {@render brand()}
                     {:else}
@@ -84,22 +98,27 @@
                     {/if}
                 </a>
                 {#if tagline}
-                    <p class="mt-3 text-sm text-pretty text-muted-foreground">
+                    <p
+                        class="mt-5 font-heading text-2xl font-medium tracking-tight text-balance sm:text-3xl"
+                    >
                         {tagline}
                     </p>
                 {/if}
             </div>
 
             {#each columns as column (column.title)}
-                <nav aria-label={column.title}>
-                    <p class="text-sm font-medium">{column.title}</p>
-                    <ul class="mt-4 flex flex-col gap-2.5 text-sm">
+                <nav
+                    aria-label={column.title}
+                    class="max-sm:last:even:col-span-full"
+                >
+                    <p class="text-sm text-muted-foreground">{column.title}</p>
+                    <ul
+                        role="list"
+                        class="mt-4 flex flex-col items-start gap-2.5"
+                    >
                         {#each column.links as link (link.href + link.label)}
                             <li>
-                                <a
-                                    href={link.href}
-                                    class="text-muted-foreground transition-colors hover:text-foreground"
-                                >
+                                <a href={link.href} class={linkStyles}>
                                     {link.label}
                                 </a>
                             </li>
@@ -110,18 +129,15 @@
         </div>
 
         <div
-            class="mt-12 flex flex-col gap-4 border-t pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
+            class="mt-16 flex flex-col gap-4 border-t pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
         >
             <p>{copyright}</p>
             {#if legal.length}
                 <nav aria-label="Legal">
-                    <ul class="flex flex-wrap gap-x-6 gap-y-2">
+                    <ul role="list" class="flex flex-wrap gap-x-6 gap-y-2">
                         {#each legal as link (link.href + link.label)}
                             <li>
-                                <a
-                                    href={link.href}
-                                    class="transition-colors hover:text-foreground"
-                                >
+                                <a href={link.href} class={linkStyles}>
                                     {link.label}
                                 </a>
                             </li>

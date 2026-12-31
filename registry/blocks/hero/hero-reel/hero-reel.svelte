@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -15,12 +16,14 @@
         actions?: Snippet;
         slides?: number;
         slide?: Snippet<[number]>;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -34,6 +37,7 @@
         actions,
         slides = 7,
         slide,
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroReelProps = $props();
@@ -73,16 +77,14 @@
     class={cn('overflow-x-clip py-20 sm:py-28', className)}
 >
     <div
-        class="mx-auto flex max-w-3xl flex-col items-center px-4 text-center sm:px-6"
+        class="mx-auto flex max-w-5xl flex-col items-center px-4 text-center sm:px-6"
     >
         {#if eyebrow}
-            <p
-                class="mb-6 rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground"
-            >
+            <p class="mb-5 text-sm font-medium text-muted-foreground">
                 {eyebrow}
             </p>
         {/if}
-        <Heading as="h1" display class="mb-0">
+        <Heading display as="h1" class="mb-0 text-balance">
             {title}
             <span class="sr-only">{words.at(-1)}</span>
             <span aria-hidden="true" class="relative inline-block align-top">
@@ -91,6 +93,7 @@
                         data-tlxk="hero-reel-word"
                         style:--word-index={i}
                         class={cn(
+                            'opacity-0 last:opacity-100',
                             i < words.length - 1 &&
                                 'absolute inset-x-0 top-0 flex justify-center whitespace-nowrap',
                         )}
@@ -105,7 +108,7 @@
             </span>
         </Heading>
         {#if description}
-            <p class="mt-6 max-w-2xl text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-xl text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -113,9 +116,11 @@
             {#if actions}
                 {@render actions()}
             {:else}
-                <Button href={primary.href} size="lg">{primary.label}</Button>
+                <ActionButton size="lg" href={primary.href} {effect}>
+                    {primary.label}
+                </ActionButton>
                 {#if secondary}
-                    <Button href={secondary.href} size="lg" variant="outline">
+                    <Button size="lg" href={secondary.href} variant="outline">
                         {secondary.label}
                     </Button>
                 {/if}
@@ -130,14 +135,14 @@
         class="view-progress pt-12 pb-16 mask-x-from-85% mask-x-to-100% [--spread:0] [--view-progress-range:cover_50%_cover_100%] supports-[animation-timeline:view()]:motion-safe:[--spread:var(--view-progress)]"
     >
         <div
-            class="grid justify-items-center perspective-[1000px] [--card:9rem] [--step:calc(14deg*(1+var(--spread)*0.5))] sm:[--card:12rem] [--arc:calc((var(--card)+1.25rem)/0.2443)]"
+            class="grid justify-items-center perspective-[1000px] [--card:10rem] [--step:calc(14deg*(1+var(--spread)*0.5))] sm:[--card:15rem] [--arc:calc((var(--card)+1.25rem)/0.2443)]"
         >
             {#each { length: slides }, i (i)}
                 {const pos = $derived(i - (slides - 1) / 2)}
                 <div
                     style:--pos={pos}
                     style:z-index={Math.round(Math.abs(pos))}
-                    class="aspect-3/4 w-(--card) overflow-hidden rounded-2xl shadow-lg ring-1 ring-foreground/10 [grid-area:1/1] [transform:translateY(calc(var(--spread)*-2rem))_translateZ(var(--arc))_rotateY(calc(var(--pos)*-1*var(--step)))_translateZ(calc(var(--arc)*-1))]"
+                    class="aspect-3/4 w-(--card) overflow-clip rounded-[calc(var(--radius)*2)] shadow-lg ring-1 ring-foreground/10 col-start-1 row-start-1 origin-[50%_50%_var(--arc)] translate-y-[calc(var(--spread)*-2rem)] rotate-y-[calc(var(--pos)*-1*var(--step))]"
                 >
                     {#if slide}
                         {@render slide(i)}

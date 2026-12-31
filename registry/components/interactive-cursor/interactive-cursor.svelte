@@ -34,6 +34,8 @@
         defaultSize = 32,
         duration = 500,
         easing = 'linear',
+        sizeDuration = duration,
+        sizeEasing = easing,
         useDataElementRect = [],
         hideNativeCursor = false,
         breakpoint = 1024,
@@ -73,6 +75,8 @@
                 scaleOnActive,
                 duration,
                 easing,
+                sizeDuration,
+                sizeEasing,
                 useDataElementRect,
                 hideNativeCursor,
                 onChange: (active, value) => {
@@ -100,7 +104,7 @@
     style:--interactive-cursor-size="{defaultSize}px"
     {...restProps}
     class={cn(
-        'pointer-events-none invisible fixed top-0 left-0 z-100 size-(--interactive-cursor-size) opacity-0 motion-safe:transition-opacity motion-safe:duration-400',
+        'pointer-events-none invisible fixed top-0 left-0 z-100 size-(--interactive-cursor-size) opacity-0 motion-safe:transition-[opacity,visibility] motion-safe:duration-400',
         'data-[active=true]:visible data-[active=true]:opacity-100',
         className,
     )}

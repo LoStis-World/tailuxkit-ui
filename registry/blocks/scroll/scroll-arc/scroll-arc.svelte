@@ -100,7 +100,7 @@
     style:--n={items.length}
     {...restProps}
     class={cn(
-        'view-progress relative [--card:min(62vw,37svh,21rem)] [--top:22svh] sm:[--top:16svh] [--view-progress-range:contain_0%_contain_100%] motion-safe:h-[calc(100svh+(var(--n)-1)*45svh)]',
+        'view-track relative [--card:min(62vw,37svh,21rem)] [--top:22svh] sm:[--top:16svh] motion-safe:h-[calc(100svh+(var(--n)-1)*45svh)]',
         className,
     )}
 >
@@ -117,7 +117,7 @@
                 {title}
             </Heading>
             {#if description}
-                <p class="mt-6 text-lg text-pretty text-muted-foreground">
+                <p class="mt-6 text-pretty text-muted-foreground">
                     {description}
                 </p>
             {/if}
@@ -129,10 +129,10 @@
             {#each items as item, i (i)}
                 <li
                     style:--i={i}
-                    class="w-(--card) motion-safe:absolute motion-safe:top-(--top) motion-safe:left-1/2 motion-safe:[--u:calc(var(--i)-var(--view-progress)*(var(--n)-1))] motion-safe:[rotate:calc(var(--u)*9deg)] motion-safe:[translate:calc(var(--u)*var(--card)*1.12-50%)_calc(var(--u)*var(--u)*var(--card)*0.13)]"
+                    class="w-(--card) motion-safe:absolute motion-safe:top-(--top) motion-safe:left-1/2 view-steps [--last:calc(var(--n)-1)] [--view-steps:view-move,view-transform] [--view-ease:linear,cubic-bezier(0.3333,0,0.6667,0.3333)] [--move-from:calc(var(--i)*var(--card)*1.12-50%)_calc(var(--i)*var(--i)*var(--card)*0.13)] [--move-to:calc((var(--i)-var(--last))*var(--card)*1.12-50%)_calc((var(--i)-2*var(--last))*var(--i)*var(--card)*0.13)] [--transform-from:translateY(0)] [--transform-to:translateY(calc(var(--last)*var(--last)*var(--card)*0.13))]"
                 >
                     <div
-                        class="relative flex aspect-3/4 flex-col justify-end overflow-clip rounded-[calc(var(--radius)*1.25)] text-white shadow-lg has-focus-visible:ring-[3px] has-focus-visible:ring-ring [&_img]:absolute [&_img]:inset-0 [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                        class="view-steps [--view-ease:linear] [--view-steps:view-turn] [--turn-from:calc(var(--i)*9deg)] [--turn-to:calc((var(--i)-var(--last))*9deg)] relative flex min-h-0 aspect-3/4 flex-col justify-end overflow-clip rounded-[calc(var(--radius)*2)] text-white shadow-lg has-focus-visible:ring-[3px] has-focus-visible:ring-ring [&_img]:absolute [&_img]:inset-0 [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                     >
                         {#if media}
                             {@render media(item, i)}
@@ -172,7 +172,7 @@
                                 {/if}
                             </Heading>
                             {#if item.category}
-                                <p class="mt-1 text-sm text-white/85">
+                                <p class="mt-1 text-white/85">
                                     {item.category}
                                 </p>
                             {/if}

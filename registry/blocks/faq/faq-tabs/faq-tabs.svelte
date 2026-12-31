@@ -87,15 +87,19 @@
     bind:this={ref}
     data-tlxk="faq-tabs"
     {...restProps}
-    class={cn('mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn('mx-auto max-w-4xl px-4 py-20 sm:px-6 sm:py-32', className)}
 >
-    <div class="mb-10 text-center">
+    <div class="mb-12 text-center sm:mb-16">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-5 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 text-balance text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -103,8 +107,8 @@
     <div
         role="radiogroup"
         aria-label={label}
-        style="--topics: {topics.length}"
-        class="grid grid-cols-[repeat(var(--topics),auto)_1fr] gap-x-1.5 max-sm:grid-cols-[repeat(var(--topics),1fr)]"
+        style:--topics={topics.length}
+        class="relative grid grid-cols-[repeat(var(--topics),auto)_1fr] [--folder-r:calc(var(--radius)*1.25)] [--folder:color-mix(in_oklab,var(--foreground)_5%,var(--background))] max-sm:grid-cols-[repeat(var(--topics),auto)]"
     >
         {#each topics as topic, t (topic.label)}
             <input
@@ -116,36 +120,39 @@
             />
             <label
                 for="{uid}-{t}"
-                class="row-start-1 cursor-pointer rounded-full px-4 py-2 max-[22.5rem]:px-2 text-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground [:checked+&]:bg-foreground [:checked+&]:text-background [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
+                class="relative row-start-1 -mb-px cursor-pointer rounded-t-(--folder-r) px-2 pt-3 pb-3.5 text-center text-sm font-medium text-muted-foreground transition-colors before:absolute before:right-full before:bottom-px before:hidden before:size-(--folder-r) before:bg-[radial-gradient(circle_at_0_0,transparent_calc(100%/sqrt(2)-0.5px),var(--folder)_calc(100%/sqrt(2)))] after:absolute after:bottom-px after:left-full after:hidden after:size-(--folder-r) after:bg-[radial-gradient(circle_at_100%_0,transparent_calc(100%/sqrt(2)-0.5px),var(--folder)_calc(100%/sqrt(2)))] first-of-type:ms-[calc(var(--folder-r)*2)] last-of-type:max-sm:me-[calc(var(--folder-r)*2)] hover:text-foreground motion-reduce:transition-none sm:px-6 sm:text-base [:checked+&]:z-1 [:checked+&]:bg-(--folder) [:checked+&]:text-foreground [:checked+&]:before:block [:checked+&]:after:block [:focus-visible+&]:outline-2 [:focus-visible+&]:-outline-offset-4 [:focus-visible+&]:outline-ring"
             >
                 {topic.label}
             </label>
             <div
                 data-tlxk="faq-tabs-panel"
-                class="col-span-full row-start-2 mt-6 hidden divide-y border-y [:checked+label+&]:block"
+                class="col-span-full row-start-2 hidden divide-y divide-foreground/12 rounded-[calc(var(--folder-r)*2)] bg-(--folder) px-5 py-2 sm:px-10 sm:py-4 [:checked+label+&]:block"
             >
-                {#each topic.items as item (item.question)}
+                {#each topic.items as item, i (item.question)}
                     <details
-                        name="{uid}-q"
-                        class="group/faq py-5 [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-300 open:details-content:h-auto motion-reduce:details-content:transition-none"
+                        name="{uid}-q-{t}"
+                        open={i === 0}
+                        class="group/faq [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-300 open:details-content:h-auto motion-reduce:details-content:transition-none"
                     >
                         <summary
-                            class="flex cursor-pointer list-none items-start justify-between gap-4 text-lg font-medium outline-none focus-visible:underline [&::-webkit-details-marker]:hidden"
+                            class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-md py-6 font-heading text-[clamp(1.125rem,1rem+0.6vw,1.5rem)]/snug font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
                         >
                             {item.question}
                             <svg
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="currentColor"
-                                stroke-width="2"
+                                stroke-width="1.75"
                                 stroke-linecap="round"
                                 aria-hidden="true"
-                                class="mt-1.5 size-4 shrink-0 transition-transform group-open/faq:rotate-45 motion-reduce:transition-none"
+                                class="size-5 shrink-0 transition-[rotate] duration-300 group-open/faq:rotate-45 motion-reduce:transition-none"
                             >
                                 <path d="M12 5v14M5 12h14" />
                             </svg>
                         </summary>
-                        <p class="pt-3 text-pretty text-muted-foreground">
+                        <p
+                            class="max-w-prose pb-7 text-pretty text-muted-foreground"
+                        >
                             {item.answer}
                         </p>
                     </details>

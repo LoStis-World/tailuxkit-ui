@@ -125,7 +125,7 @@
     data-tlxk="schedule-hours"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16',
+        'mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16',
         className,
     )}
 >
@@ -135,38 +135,37 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
-        <p class="mt-8 min-h-6 font-medium">
+        <p
+            data-tlxk="schedule-hours-status"
+            data-ready={status ? '' : undefined}
+            data-open={status?.open && !status.exception ? '' : undefined}
+            class="group/status mt-8 grid min-h-24 content-center rounded-[calc(var(--radius)*2)] px-6 py-5 data-ready:bg-muted"
+        >
             {#if status}
                 <span
-                    aria-hidden="true"
-                    class={cn(
-                        'me-2 inline-block size-2.5 rounded-full',
-                        status.open
-                            ? 'bg-primary'
-                            : 'border-2 border-muted-foreground',
-                    )}
-                ></span>{status?.exception
-                    ? todayLabel
-                    : status?.open
-                      ? openLabel
-                      : closedLabel}
-                <span class="font-normal text-muted-foreground">
-                    {statusDetail}
+                    class="flex items-center gap-3 font-heading text-2xl font-semibold before:size-3 before:shrink-0 before:rounded-full before:border-2 before:border-muted-foreground group-data-open/status:before:border-primary group-data-open/status:before:bg-primary"
+                >
+                    {status.exception
+                        ? todayLabel
+                        : status.open
+                          ? openLabel
+                          : closedLabel}
                 </span>
+                <span class="ps-6 text-muted-foreground">{statusDetail}</span>
             {/if}
         </p>
         {#if exceptions.length}
-            <Heading as="h3" class="mt-10 mb-0 text-sm font-medium">
+            <Heading as="h3" class="mt-10 mb-0 text-lg">
                 {exceptionsLabel}
             </Heading>
-            <dl class="mt-3 max-w-sm text-sm">
+            <dl class="mt-3">
                 {#each exceptions as exception, i (i)}
                     <div
-                        class="flex justify-between gap-6 border-t py-2.5 last:border-b"
+                        class="flex justify-between gap-6 border-t py-3 last:border-b"
                     >
                         <dt>{exception.label}</dt>
                         <dd class="text-muted-foreground tabular-nums">
@@ -178,58 +177,68 @@
         {/if}
     </div>
 
-    <dl class="self-center">
-        {#each days as { day, hours }, i (i)}
-            {const today = $derived(status?.today === i)}
-            <div
-                data-tlxk="schedule-hours-day"
-                aria-current={today ? 'date' : undefined}
-                class="group/day grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-2.5 py-3.5"
-            >
-                <dt
-                    class="text-muted-foreground group-aria-[current=date]/day:font-semibold group-aria-[current=date]/day:text-foreground"
+    <div class="self-center">
+        <dl>
+            {#each days as { day, hours }, i (i)}
+                {const today = $derived(status?.today === i)}
+                <div
+                    data-tlxk="schedule-hours-day"
+                    aria-current={today ? 'date' : undefined}
+                    class="group/day grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-3 rounded-[calc(var(--radius)*2)] px-4 py-4 aria-[current=date]:bg-muted sm:px-6"
                 >
-                    {day}
-                </dt>
-                <dd
-                    class="flex flex-wrap justify-end gap-x-4 tabular-nums group-aria-[current=date]/day:font-semibold"
-                >
-                    {#if today && status?.exception}
-                        <span>{status.exception}</span>
-                    {:else}
-                        {#each hours as { from, to }, k (k)}
-                            <span>{from} – {to}</span>
+                    <dt
+                        class="text-muted-foreground group-aria-[current=date]/day:font-semibold group-aria-[current=date]/day:text-foreground"
+                    >
+                        {day}
+                    </dt>
+                    <dd
+                        class="flex flex-wrap justify-end gap-x-4 tabular-nums group-aria-[current=date]/day:font-semibold"
+                    >
+                        {#if today && status?.exception}
+                            <span>{status.exception}</span>
                         {:else}
-                            <span class="text-muted-foreground">
-                                {closedDayLabel}
-                            </span>
+                            {#each hours as { from, to }, k (k)}
+                                <span>{from} – {to}</span>
+                            {:else}
+                                <span class="text-muted-foreground">
+                                    {closedDayLabel}
+                                </span>
+                            {/each}
+                        {/if}
+                    </dd>
+                    <dd
+                        aria-hidden="true"
+                        class="relative col-span-2 h-3 rounded-full bg-muted group-aria-[current=date]/day:bg-background"
+                    >
+                        {#each today && status?.exception ? [] : hours as span, k (k)}
+                            {const [start, end] = $derived(spanMinutes(span))}
+                            {#if end > start}
+                                <span
+                                    style:left={percent(start)}
+                                    style:right={percent(
+                                        1440 - Math.min(end, 1440),
+                                    )}
+                                    class="absolute inset-y-0 rounded-full bg-foreground/25 group-aria-[current=date]/day:bg-primary"
+                                ></span>
+                            {/if}
                         {/each}
-                    {/if}
-                </dd>
-                <dd
-                    aria-hidden="true"
-                    class="relative col-span-2 h-2 rounded-full bg-muted"
-                >
-                    {#each today && status?.exception ? [] : hours as span, k (k)}
-                        {const [start, end] = $derived(spanMinutes(span))}
-                        {#if end > start}
+                        {#if today && status}
                             <span
-                                style:left={percent(start)}
-                                style:right={percent(
-                                    1440 - Math.min(end, 1440),
-                                )}
-                                class="absolute inset-y-0 rounded-full bg-foreground/25 group-aria-[current=date]/day:bg-primary"
+                                style:left={percent(status.minute)}
+                                class="absolute -inset-y-1.5 w-1 -translate-x-1/2 rounded-full bg-foreground ring-3 ring-muted motion-safe:transition-[left] motion-safe:duration-[calc(900ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:starting:left-0!"
                             ></span>
                         {/if}
-                    {/each}
-                    {#if today && status}
-                        <span
-                            style:left={percent(status.minute)}
-                            class="absolute -inset-y-1.5 w-0.5 -translate-x-1/2 rounded-full bg-foreground ring-2 ring-background"
-                        ></span>
-                    {/if}
-                </dd>
-            </div>
-        {/each}
-    </dl>
+                    </dd>
+                </div>
+            {/each}
+        </dl>
+        <p
+            aria-hidden="true"
+            class="mx-4 mt-1 grid grid-cols-4 text-sm text-muted-foreground tabular-nums sm:mx-6"
+        >
+            {#each ['00', '06', '12', '18'] as hour (hour)}
+                <span class="border-s ps-1.5 last:border-e">{hour}</span>
+            {/each}
+        </p>
+    </div>
 </section>

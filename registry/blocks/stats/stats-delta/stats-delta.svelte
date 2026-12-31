@@ -67,62 +67,52 @@
     bind:this={ref}
     data-tlxk="stats-delta"
     {...restProps}
-    class={cn('mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="mb-12 max-w-2xl">
+    <div class="mb-12 max-w-4xl sm:mb-16">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-4 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-lg text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
-    <dl class="border-t">
+    <dl class="border-t border-foreground/20">
         {#each items as item (item.label)}
             <div
                 data-tlxk="stats-delta-row"
-                class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-3 border-b py-6 md:grid-cols-[minmax(0,1fr)_auto_auto]"
+                class="view-track grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-5 border-b border-foreground/20 py-7 md:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)_7rem] md:py-9"
             >
-                <dt class="font-medium md:text-lg">{item.label}</dt>
+                <dt class="font-medium">{item.label}</dt>
                 <dd
-                    class="col-span-2 row-start-2 flex items-center gap-3 md:col-span-1 md:row-start-1 md:col-start-2"
+                    class="col-span-2 row-start-2 grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] items-center gap-6 font-heading tracking-tighter whitespace-nowrap tabular-nums md:col-span-1 md:col-start-2 md:row-start-1"
                 >
                     <span
-                        class="font-heading text-xl text-muted-foreground tabular-nums line-through decoration-1 sm:text-2xl"
+                        class="relative justify-self-start text-3xl text-muted-foreground before:absolute before:top-[54%] before:inset-x-0 before:h-0.5 before:origin-left before:bg-foreground before:view-steps before:[--scale-from:0_1] before:[--scale-to:1] before:[--view-ease:cubic-bezier(0.3,0.3,0.3,1)] before:[--view-edge:cover] before:[--view-from:0.07] before:[--view-steps:view-scale] before:[--view-to:0.17] sm:text-4xl"
                     >
                         <span class="sr-only">{beforeLabel}:</span>
                         {item.before}
                     </span>
-                    <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="size-5 text-muted-foreground"
-                    >
-                        <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                    <span
-                        class="font-heading text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl"
-                    >
-                        <span class="sr-only">{afterLabel}:</span>
-                        {item.after}
+                    <span class="overflow-clip">
+                        <span
+                            class="block text-5xl/[1.15] font-semibold view-steps [--move-from:0_105%] [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-from:0.13] [--view-steps:view-move] [--view-to:0.27] sm:text-7xl/[1.15]"
+                        >
+                            <span class="sr-only">{afterLabel}:</span>
+                            {item.after}
+                        </span>
                     </span>
                 </dd>
                 <dd
-                    class="col-start-2 row-start-1 justify-self-end md:col-start-3"
+                    class="col-start-2 row-start-1 justify-self-end font-medium text-[var(--primary-text,var(--primary))] tabular-nums md:col-start-3"
                 >
-                    <span
-                        class="rounded-full bg-primary px-2.5 py-1 text-sm font-semibold text-primary-foreground tabular-nums"
-                    >
-                        {item.change}
-                    </span>
+                    {item.change}
                 </dd>
             </div>
         {/each}

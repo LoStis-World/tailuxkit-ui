@@ -98,7 +98,7 @@
         <span
             aria-hidden="true"
             data-tlxk="like-button-count"
-            class="grid overflow-clip text-muted-foreground tabular-nums *:transition-[translate] *:duration-350 *:ease-[cubic-bezier(0.23,1,0.32,1)] *:[grid-area:1/1] motion-reduce:*:transition-none"
+            class="grid overflow-clip text-muted-foreground tabular-nums *:transition-[translate] *:duration-350 *:ease-[cubic-bezier(0.23,1,0.32,1)] *:col-start-1 *:row-start-1 motion-reduce:*:transition-none"
         >
             <span class="group-has-checked/like:-translate-y-full">
                 {format(count)}

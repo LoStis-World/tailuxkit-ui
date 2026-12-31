@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -12,12 +13,14 @@
         primary?: CtaTabLink;
         secondary?: CtaTabLink;
         actions?: Snippet;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -28,6 +31,7 @@
         primary = { label: 'Start the free week', href: '#' },
         secondary = { label: 'See the courses', href: '#' },
         actions,
+        effect = 'none',
         class: className,
         ...restProps
     }: CtaTabProps = $props();
@@ -38,25 +42,24 @@
     data-tlxk="cta-tab"
     {...restProps}
     class={cn(
-        'mx-auto max-w-6xl px-4 py-16 [--tab-h:3.25rem] [--tab-r:1rem] [--tab-w:15rem] sm:px-6 sm:py-24',
+        'mx-auto max-w-7xl px-4 py-16 [--tab-h:3.25rem] [--tab-r:1rem] [--tab-w:15rem] sm:px-6 sm:py-24',
         className,
     )}
 >
     <div class="relative">
         <div
             data-tlxk="cta-tab-panel"
-            class="section-tab rounded-[calc(var(--radius)*4)] bg-neutral-950 px-6 pt-24 pb-12 text-center text-white sm:px-12 sm:pt-28 sm:pb-16 dark:bg-neutral-800"
+            class="section-tab rounded-[calc(var(--radius)*4)] bg-neutral-950 px-6 pt-28 pb-14 text-center text-white sm:px-12 sm:pt-36 sm:pb-24 dark:bg-neutral-800"
         >
             <Heading
+                display
                 as="h2"
-                class="mx-auto mb-0 max-w-2xl text-[clamp(2rem,1.3rem+2.8vw,3.5rem)]/[1.08] text-balance text-current"
+                class="mx-auto mb-0 max-w-4xl text-balance text-current"
             >
                 {title}
             </Heading>
             {#if description}
-                <p
-                    class="mx-auto mt-5 max-w-xl text-lg text-pretty text-white/75"
-                >
+                <p class="mx-auto mt-6 max-w-xl text-pretty text-white/75">
                     {description}
                 </p>
             {/if}
@@ -65,16 +68,21 @@
                     {@render actions()}
                 {:else}
                     {#if primary}
-                        <Button href={primary.href} size="lg">
+                        <ActionButton
+                            size="lg"
+                            href={primary.href}
+                            {effect}
+                            class="[--action-fill-text:black] [--action-fill:white]"
+                        >
                             {primary.label}
-                        </Button>
+                        </ActionButton>
                     {/if}
                     {#if secondary}
                         <Button
-                            href={secondary.href}
                             size="lg"
+                            href={secondary.href}
                             variant="outline"
-                            class="border-white/25 bg-transparent text-white hover:bg-white/10 hover:text-white"
+                            class="border-white/25 bg-transparent text-white hover:bg-white/10 hover:text-white dark:bg-transparent dark:hover:bg-white/10"
                         >
                             {secondary.label}
                         </Button>

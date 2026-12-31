@@ -26,21 +26,24 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
 
+    const linkStyles =
+        'rounded-sm bg-linear-to-r from-current to-current bg-size-[0_1px] bg-position-[0_100%] bg-no-repeat wrap-anywhere transition-[background-size,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none hover:bg-size-[100%_1px] hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none';
+
     const defaultColumns: FooterColumn[] = [
         {
-            title: 'Studio',
+            title: 'Stay',
             links: [
-                { label: 'Work', href: '#' },
-                { label: 'About', href: '#' },
-                { label: 'Journal', href: '#' },
+                { label: 'Cabins', href: '#' },
+                { label: 'Sauna', href: '#' },
+                { label: 'Winter rates', href: '#' },
             ],
         },
         {
-            title: 'Services',
+            title: 'Visit',
             links: [
-                { label: 'Brand identity', href: '#' },
-                { label: 'Packaging', href: '#' },
-                { label: 'Websites', href: '#' },
+                { label: 'Getting here', href: '#' },
+                { label: 'Walks nearby', href: '#' },
+                { label: 'Gift cards', href: '#' },
             ],
         },
         {
@@ -50,8 +53,11 @@
                     label: 'hello@example.com',
                     href: 'mailto:hello@example.com',
                 },
+                {
+                    label: '+1 555 0100',
+                    href: 'tel:+15550100',
+                },
                 { label: 'Instagram', href: '#' },
-                { label: 'LinkedIn', href: '#' },
             ],
         },
     ];
@@ -59,14 +65,14 @@
     let {
         ref = $bindable(null),
         brand,
-        tagline = 'A small design studio for companies that make physical things.',
+        tagline = 'Nine cabins by the fjord, open all year.',
         columns = defaultColumns,
         legal = [
             { label: 'Privacy', href: '#' },
             { label: 'Legal notice', href: '#' },
         ],
-        copyright = `© ${new Date().getFullYear()} Northfold`,
-        wordmark = 'Northfold',
+        copyright = `© ${new Date().getFullYear()} Northlight`,
+        wordmark = 'Northlight',
         shape = 'wave',
         stretch = 2,
         class: className,
@@ -104,13 +110,16 @@
     {...restProps}
     class={cn('group/footer overflow-clip border-t', className)}
 >
-    <div class="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
+    <div class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 sm:pt-20">
         <div
             style:--columns={Math.max(columns.length, 1)}
-            class="grid gap-10 lg:grid-cols-[1.5fr_repeat(var(--columns),1fr)]"
+            class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.5fr_repeat(var(--columns),1fr)]"
         >
-            <div class="max-w-xs">
-                <a href="/" class="text-lg font-semibold">
+            <div class="col-span-full max-w-xs lg:col-span-1">
+                <a
+                    href="/"
+                    class="rounded-sm font-heading text-xl font-semibold tracking-tight outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                >
                     {#if brand}
                         {@render brand()}
                     {:else}
@@ -118,22 +127,25 @@
                     {/if}
                 </a>
                 {#if tagline}
-                    <p class="mt-3 text-sm text-pretty text-muted-foreground">
+                    <p class="mt-3 text-pretty text-muted-foreground">
                         {tagline}
                     </p>
                 {/if}
             </div>
 
             {#each columns as column (column.title)}
-                <nav aria-label={column.title}>
-                    <p class="text-sm font-medium">{column.title}</p>
-                    <ul class="mt-4 flex flex-col gap-2.5 text-sm">
+                <nav
+                    aria-label={column.title}
+                    class="max-sm:last:even:col-span-full"
+                >
+                    <p class="text-sm text-muted-foreground">{column.title}</p>
+                    <ul
+                        role="list"
+                        class="mt-4 flex flex-col items-start gap-2.5"
+                    >
                         {#each column.links as link (link.href + link.label)}
                             <li>
-                                <a
-                                    href={link.href}
-                                    class="text-muted-foreground transition-colors hover:text-foreground"
-                                >
+                                <a href={link.href} class={linkStyles}>
                                     {link.label}
                                 </a>
                             </li>
@@ -149,13 +161,10 @@
             <p>{copyright}</p>
             {#if legal.length}
                 <nav aria-label="Legal">
-                    <ul class="flex flex-wrap gap-x-6 gap-y-2">
+                    <ul role="list" class="flex flex-wrap gap-x-6 gap-y-2">
                         {#each legal as link (link.href + link.label)}
                             <li>
-                                <a
-                                    href={link.href}
-                                    class="transition-colors hover:text-foreground"
-                                >
+                                <a href={link.href} class={linkStyles}>
                                     {link.label}
                                 </a>
                             </li>
@@ -174,12 +183,12 @@
                 class="pointer-events-none @container mt-10 pb-6"
             >
                 <p
-                    class="view-progress flex h-[calc(0.72em*(1+var(--stretch)))] justify-between font-heading text-[length:min(calc(100cqi/(max(var(--count),4)*var(--fit,calc(var(--kit-fit,0.47)*1.42)))),16rem)] leading-[0.72] font-bold text-(--wordmark,var(--foreground)) uppercase select-none [--view-progress-range:entry_0%_entry_100%]"
+                    class="view-track flex [--view-edge:entry] h-[calc(0.72em*(1+var(--stretch)))] justify-between font-heading text-[length:min(calc(100cqi/(max(var(--count),4)*var(--fit,calc(var(--kit-fit,0.47)*1.42)))),16rem)] leading-[0.72] font-bold text-(--wordmark,var(--foreground)) uppercase select-none"
                 >
                     {#each letters as letter, i (i)}
                         <span
                             style:--i={i}
-                            class="block h-fit origin-top [scale:1_calc(1+var(--reach)*var(--stretch)*var(--view-progress))] whitespace-pre [text-box:trim-both_cap_alphabetic] group-data-[shape=mixed]/footer:[--reach:mod(var(--i)*0.618+0.4,1)] group-data-[shape=stairs]/footer:[--reach:calc(var(--i)/max(var(--count)-1,1))] group-data-[shape=wave]/footer:[--reach:calc(0.5-0.5*cos(var(--i)/max(var(--count)-1,1)*360deg))]"
+                            class="block h-fit origin-top view-steps [--view-steps:view-scale] [--scale-from:1_1] [--scale-to:1_calc(1+var(--reach)*var(--stretch))] scale-(--scale-to) whitespace-pre [text-box:trim-both_cap_alphabetic] group-data-[shape=mixed]/footer:[--reach:mod(var(--i)*0.618+0.4,1)] group-data-[shape=stairs]/footer:[--reach:calc(var(--i)/max(var(--count)-1,1))] group-data-[shape=wave]/footer:[--reach:calc(0.5-0.5*cos(var(--i)/max(var(--count)-1,1)*360deg))]"
                         >
                             {letter}
                         </span>

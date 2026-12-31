@@ -96,7 +96,7 @@
     bind:this={ref}
     data-tlxk="comparison-table"
     {...restProps}
-    class={cn('mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mx-auto mb-12 max-w-2xl text-center">
         {#if eyebrow}
@@ -104,7 +104,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -115,9 +115,9 @@
         role="region"
         aria-label={title}
         tabindex="0"
-        class="relative overflow-x-auto rounded-[calc(var(--radius)*1.5)] border outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        class="relative overflow-x-auto rounded-[calc(var(--radius)*1.5)] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
     >
-        <table class="w-full min-w-xl border-collapse text-sm">
+        <table class="w-full min-w-xl border-collapse">
             <caption class="sr-only">{title}</caption>
             <thead>
                 <tr>
@@ -126,12 +126,12 @@
                         <th
                             scope="col"
                             class={cn(
-                                'p-4 text-center align-bottom',
+                                'px-4 pt-6 pb-5 text-center align-bottom first-of-type:ps-4',
                                 highlighted(p) &&
-                                    'bg-[color-mix(in_oklab,var(--primary)_8%,var(--background))]',
+                                    'rounded-t-[calc(var(--radius)*2)] bg-muted',
                             )}
                         >
-                            <span class="block text-base font-semibold">
+                            <span class="block text-xl/snug font-semibold">
                                 {plan.name}
                             </span>
                             {#if plan.price}
@@ -146,21 +146,23 @@
                 </tr>
             </thead>
             {#each groups as group (group.title)}
-                <tbody>
+                <tbody class="group/body">
                     <tr>
                         <th
-                            scope="colgroup"
-                            colspan={plans.length + 1}
-                            class="border-t bg-muted px-4 py-2.5 text-left text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+                            scope="rowgroup"
+                            class="sticky left-0 z-1 bg-background pt-10 pb-3 text-left text-xl/snug font-semibold"
                         >
                             {group.title}
                         </th>
+                        {#each plans as plan, p (plan.name)}
+                            <td class={cn(highlighted(p) && 'bg-muted')}></td>
+                        {/each}
                     </tr>
                     {#each group.rows as row (row.feature)}
-                        <tr class="border-t">
+                        <tr class="group/row border-t">
                             <th
                                 scope="row"
-                                class="sticky left-0 z-1 bg-background p-4 text-left font-medium"
+                                class="sticky left-0 z-1 bg-background py-4 pe-4 text-left font-normal"
                             >
                                 {row.feature}
                             </th>
@@ -170,7 +172,7 @@
                                     class={cn(
                                         'p-4 text-center',
                                         highlighted(p) &&
-                                            'bg-[color-mix(in_oklab,var(--primary)_8%,var(--background))]',
+                                            'bg-muted group-last/body:group-last/row:rounded-b-[calc(var(--radius)*2)]',
                                     )}
                                 >
                                     {#if value === true}

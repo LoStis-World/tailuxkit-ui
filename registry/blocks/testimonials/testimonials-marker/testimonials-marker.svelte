@@ -36,7 +36,7 @@
 >
     <figure>
         <blockquote
-            class="font-heading text-[clamp(2rem,6.2vw,5.25rem)]/[1.12] font-semibold tracking-tight text-balance"
+            class="font-heading text-[clamp(2rem,6.2vw,5.25rem)]/[1.12] font-medium tracking-tight text-balance"
         >
             <p>
                 {#each quote.split('==') as part, i (i)}{#if i % 2}<mark

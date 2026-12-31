@@ -60,7 +60,7 @@
     bind:this={ref}
     data-tlxk="gallery-polaroid"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mx-auto mb-14 max-w-2xl text-center">
         {#if eyebrow}
@@ -68,7 +68,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -96,7 +96,7 @@
                 >
                     {#if image && media}
                         <div
-                            class="aspect-square w-full overflow-clip [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                            class="min-h-0 aspect-square w-full overflow-clip [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                         >
                             {@render media(image, i)}
                         </div>
@@ -117,9 +117,7 @@
                         ></div>
                     {/if}
                     {#if caption}
-                        <figcaption
-                            class="mt-3 text-center font-heading text-base"
-                        >
+                        <figcaption class="mt-3 text-center font-heading">
                             {caption}
                         </figcaption>
                     {/if}

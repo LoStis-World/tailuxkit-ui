@@ -34,7 +34,7 @@
                 'Insurance',
                 'Parking permit',
                 'Tickets anyway',
-                'Winter tyres',
+                'Winter tires',
             ],
         },
         tilt,
@@ -84,12 +84,12 @@
         -9,
         Math.min(9, tilt ?? (right.items.length - left.items.length) * 3),
     )}deg"
-    class={cn('mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-14 text-center">
         <Heading as="h2" class="mb-0 text-balance">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-balance text-muted-foreground">
+            <p class="mt-4 text-balance text-muted-foreground">
                 {description}
             </p>
         {/if}

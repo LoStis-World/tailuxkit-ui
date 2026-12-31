@@ -22,7 +22,7 @@
 
     let {
         ref = $bindable(null),
-        eyebrow = 'Help centre',
+        eyebrow = 'Help center',
         title = 'Find your answer by topic',
         description = 'Pick a topic to see the questions people ask about it most.',
         legend = 'Choose a topic',
@@ -79,7 +79,7 @@
                     },
                     {
                         question: 'Where is my data stored?',
-                        answer: 'In two data centres in the EU, with a copy in each.',
+                        answer: 'In two data centers in the EU, with a copy in each.',
                     },
                 ],
             },
@@ -95,21 +95,22 @@
     bind:this={ref}
     data-tlxk="faq-topics"
     {...restProps}
-    class={cn('mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-32', className)}
 >
-    <div class="mb-10 text-center">
-        {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
-        {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
-        {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
-                {description}
-            </p>
-        {/if}
-    </div>
+    {#if eyebrow}
+        <p class="mb-3 text-sm font-medium text-muted-foreground">{eyebrow}</p>
+    {/if}
+    <Heading as="h2" class="mb-0">{title}</Heading>
+    {#if description}
+        <p class="mt-4 max-w-xl text-pretty text-muted-foreground">
+            {description}
+        </p>
+    {/if}
 
-    <fieldset class="flex flex-wrap justify-center gap-2">
+    <fieldset
+        style:--topics={topics.length}
+        class="relative mt-12 flex flex-wrap items-start gap-x-6 gap-y-1 sm:mt-16 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:grid-rows-[repeat(var(--topics),auto)_1fr] lg:gap-x-16 lg:gap-y-2"
+    >
         <legend class="sr-only">{legend}</legend>
         {#each topics as topic, i (topic.label)}
             <input
@@ -122,21 +123,34 @@
             <label
                 for="{uid}-{i}"
                 data-tlxk="faq-topics-tab"
-                class="cursor-pointer rounded-full border px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground [:checked+&]:border-foreground [:checked+&]:bg-foreground [:checked+&]:text-background [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
+                class="flex w-fit cursor-pointer items-start gap-1.5 rounded-md py-1 font-heading text-[clamp(1.5rem,1rem+2.6vw,3.25rem)]/[1.1] font-medium tracking-tight text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none lg:col-start-1 [:checked+&]:text-foreground [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
             >
-                {topic.label}
-                <span class="ms-1 tabular-nums opacity-60">
+                <span
+                    class="decoration-primary decoration-[0.06em] underline-offset-[0.18em] [:checked+label>&]:underline"
+                >
+                    {topic.label}
+                </span>
+                <span
+                    class="mt-[0.35em] inline-block font-sans text-sm/none font-normal tracking-normal tabular-nums"
+                >
                     {topic.items.length}
                 </span>
             </label>
             <div
                 data-tlxk="faq-topics-panel"
-                class="order-1 mt-8 hidden basis-full [:checked+label+&]:block"
+                class="order-1 mt-6 hidden basis-full lg:order-none lg:col-start-2 lg:row-span-full lg:mt-0 [:checked+label+&]:block transition-[opacity,translate] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:starting:translate-y-3 motion-safe:starting:opacity-0"
             >
-                <Accordion.Root type="multiple">
+                <Accordion.Root
+                    defaultOpen={0}
+                    duration={400}
+                    indicator="plus"
+                    class="[&_summary]:py-5 [&_summary]:text-lg sm:[&_summary]:text-xl"
+                >
                     {#each topic.items as item (item.question)}
                         <Accordion.Item title={item.question}>
-                            {item.answer}
+                            <p class="max-w-prose pb-2 text-lg">
+                                {item.answer}
+                            </p>
                         </Accordion.Item>
                     {/each}
                 </Accordion.Root>

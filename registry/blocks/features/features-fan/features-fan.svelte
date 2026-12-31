@@ -21,24 +21,24 @@
 
     let {
         ref = $bindable(null),
-        eyebrow = 'How we work',
-        title = 'Three habits behind every project',
-        description = 'None of them is clever. We just keep doing them, on small jobs and large ones.',
+        eyebrow = 'How it runs',
+        title = 'Three habits behind a full calendar',
+        description = 'None of them is clever. They just happen every time, without you.',
         items = [
             {
-                title: 'We write first',
+                title: 'Confirm at once',
                 description:
-                    'Every page starts as a plain text document that you can read, change and sign off.',
+                    'The client gets the time, the place and a calendar entry the moment they book.',
             },
             {
-                title: 'We ship small',
+                title: 'Remind the day before',
                 description:
-                    'A working piece every two weeks, on a real address, so you never wait for a big reveal.',
+                    'A short text with a link to move the booking, so nobody has to call you about it.',
             },
             {
-                title: 'We measure after',
+                title: 'Fill the gap',
                 description:
-                    'Six weeks after launch we look at the numbers with you and fix what they show.',
+                    'When someone cancels, the next person on the waiting list is offered the slot.',
             },
         ],
         class: className,
@@ -77,17 +77,21 @@
     data-tlxk="features-fan"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[2fr_3fr] lg:gap-16',
+        'mx-auto grid max-w-7xl gap-12 overflow-x-clip px-4 py-20 sm:px-6 sm:py-28 lg:gap-16',
         className,
     )}
 >
-    <div class="max-w-xl">
+    <div class="max-w-4xl">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-4 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-lg text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -96,26 +100,24 @@
     <ul
         {@attach siblingFallback}
         role="list"
-        class="stagger grid gap-4 [--stagger:70ms] sm:grid-cols-3 lg:fan lg:grid-cols-1 lg:gap-0 lg:py-10 lg:[--fan-angle:5deg] lg:[--fan-lift:1.25rem] lg:[--fan-origin:50%_50%] lg:[--fan-spread:10.5rem] lg:hover:[--fan-angle:0deg] lg:hover:[--fan-lift:0rem] lg:hover:[--fan-spread:12.75rem] lg:has-focus-visible:[--fan-angle:0deg] lg:has-focus-visible:[--fan-lift:0rem] lg:has-focus-visible:[--fan-spread:12.75rem]"
+        class="stagger grid gap-4 [--stagger:70ms] sm:grid-cols-3 lg:fan lg:grid-cols-1 lg:gap-0 lg:py-12 lg:[--fan-angle:5deg] lg:[--fan-lift:1.25rem] lg:[--fan-origin:50%_50%] lg:[--fan-spread:17.25rem] lg:hover:[--fan-angle:0deg] lg:hover:[--fan-lift:0rem] lg:hover:[--fan-spread:19.25rem] lg:has-focus-visible:[--fan-angle:0deg] lg:has-focus-visible:[--fan-lift:0rem] lg:has-focus-visible:[--fan-spread:19.25rem]"
     >
         {#each items as item, i (item.title)}
             <li
                 class={cn(
-                    'flex flex-col justify-between gap-8 rounded-[calc(var(--radius)*2)] border p-6 shadow-[0_24px_48px_-24px_oklch(0_0_0/0.4)] lg:min-h-64 lg:w-48 lg:transition-[rotate,translate] lg:delay-(--stagger-delay) lg:duration-500 lg:ease-out lg:not-last:pr-8 lg:hover:z-10 motion-reduce:transition-none',
+                    'flex flex-col justify-between gap-8 rounded-[calc(var(--radius)*3)] border p-6 sm:p-8 shadow-[0_24px_48px_-24px_oklch(0_0_0/0.4)] lg:min-h-96 lg:w-72 lg:transition-[rotate,translate] lg:delay-(--stagger-delay) lg:duration-600 lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:hover:z-10 motion-reduce:transition-none',
                     surfaces[i % surfaces.length],
                 )}
             >
-                <span class="font-heading text-3xl font-semibold tabular-nums">
-                    {String(i + 1).padStart(2, '0')}
-                </span>
-                <div>
-                    <Heading as="h3" class="mb-0 text-lg/snug text-current">
-                        {item.title}
-                    </Heading>
-                    <p class="mt-2 text-sm text-pretty opacity-90">
-                        {item.description}
-                    </p>
-                </div>
+                <Heading
+                    as="h3"
+                    class="mb-0 text-2xl tracking-tight text-current"
+                >
+                    {item.title}
+                </Heading>
+                <p class="text-pretty opacity-90">
+                    {item.description}
+                </p>
             </li>
         {/each}
     </ul>

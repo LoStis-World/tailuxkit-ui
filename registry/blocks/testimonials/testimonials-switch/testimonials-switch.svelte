@@ -60,20 +60,19 @@
     bind:this={ref}
     data-tlxk="testimonials-switch"
     {...restProps}
-    class={cn('mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div
-        class="rounded-[calc(var(--radius)*3)] bg-foreground px-6 py-14 text-center text-background sm:px-14 sm:py-20"
+        class="rounded-[calc(var(--radius)*3)] bg-foreground p-7 text-background sm:p-12 lg:p-16"
     >
-        {#if eyebrow}
-            <p class="mb-8 text-sm font-medium text-background/70">
+        {#if eyebrow}<p
+                class="mb-10 text-sm font-medium text-background/70 lg:mb-16"
+            >
                 {eyebrow}
-            </p>
-        {/if}
-
+            </p>{/if}
         <fieldset
-            style:grid-template-columns="1fr repeat({items.length}, auto) 1fr"
-            class="grid gap-x-2"
+            style:--n={items.length}
+            class="grid gap-x-16 md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[repeat(var(--n),auto)_1fr] lg:gap-x-28"
         >
             <legend class="sr-only">{legend}</legend>
             {#each items as item, i (item.name)}
@@ -88,35 +87,38 @@
                 <label
                     for="{uid}-{i}"
                     data-tlxk="testimonials-switch-tab"
-                    style:grid-column={i + 2}
-                    class="row-start-2 inline-flex cursor-pointer items-center gap-2 rounded-full border border-background/20 py-1 ps-1 pe-1 text-sm sm:pe-4 font-medium transition-colors hover:bg-background/10 [:checked+&]:border-transparent [:checked+&]:bg-background [:checked+&]:text-foreground [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
+                    style:grid-row={i + 1}
+                    class="flex w-fit cursor-pointer items-center rounded-sm py-1.5 font-heading text-xl/tight font-medium tracking-tight text-background/65 before:h-0.5 before:w-0 before:rounded-full before:bg-action hover:text-background motion-safe:transition-colors motion-safe:duration-500 motion-safe:before:transition-[width,margin] motion-safe:before:duration-700 motion-safe:before:ease-[cubic-bezier(0.22,1,0.36,1)] md:self-start [:checked+&]:text-background [:checked+&]:before:me-4 [:checked+&]:before:w-8 [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring"
                 >
-                    <span
-                        aria-hidden="true"
-                        class="grid size-7 place-items-center rounded-full bg-action text-[0.625rem] leading-none font-semibold text-action-foreground"
-                    >
-                        {item.initials}
-                    </span>
-                    <span class="max-sm:sr-only">{item.name}</span>
+                    {item.name}
                 </label>
                 <figure
                     data-tlxk="testimonials-switch-panel"
-                    class="invisible col-span-full col-start-1 row-start-1 mb-10 flex translate-y-1 flex-col items-center justify-center opacity-0 transition-[opacity,visibility,translate] duration-150 [contain:inline-size] [:checked+label+&]:visible [:checked+label+&]:translate-y-0 [:checked+label+&]:opacity-100 [:checked+label+&]:delay-150 [:checked+label+&]:duration-300 motion-reduce:translate-y-0"
+                    class="invisible col-start-1 row-start-[calc(var(--n)+1)] flex flex-col justify-between gap-10 opacity-0 transition-[opacity,visibility] duration-200 max-md:mt-10 md:col-start-2 md:row-start-1 md:row-end-[calc(var(--n)+2)] md:min-h-80 [:checked+label+&]:visible [:checked+label+&]:opacity-100 [:checked+label+&]:delay-200 [:checked+label+&]:duration-600 motion-reduce:transition-none"
                 >
                     <blockquote
-                        class="font-heading max-w-3xl text-2xl/snug font-medium text-balance sm:text-3xl/snug"
+                        class="font-heading text-[clamp(1.5rem,1.1rem+1.6vw,2.5rem)]/[1.18] font-medium tracking-tight text-pretty"
                     >
-                        <p>“{item.quote}”</p>
+                        <p>{item.quote}</p>
                     </blockquote>
                     <figcaption
-                        class="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-background/70"
+                        class="flex flex-wrap items-center gap-x-4 gap-y-2"
                     >
-                        <span>{item.name}, {item.role}</span>
+                        <span
+                            aria-hidden="true"
+                            class="grid size-12 place-items-center rounded-full bg-action text-sm leading-none font-semibold text-action-foreground"
+                        >
+                            {item.initials}
+                        </span>
+                        <span>
+                            <span class="sr-only">
+                                {item.name},
+                            </span>{item.role}
+                        </span>
                         {#if item.link}
-                            <span aria-hidden="true">·</span>
                             <a
                                 href={item.link.href}
-                                class="rounded-sm font-medium text-background underline decoration-background/40 underline-offset-4 outline-none hover:decoration-background focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                                class="rounded-sm font-medium underline decoration-background/40 underline-offset-4 transition-colors duration-300 outline-none hover:decoration-background focus-visible:ring-[3px] focus-visible:ring-ring"
                             >
                                 {item.link.label}
                             </a>

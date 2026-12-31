@@ -255,7 +255,7 @@
     <div
         data-dragging={dragging ? '' : undefined}
         data-disabled={disabled ? '' : undefined}
-        class="relative flex flex-col items-center gap-1 rounded-2xl border border-dashed border-muted-foreground/50 bg-input/30 px-6 py-8 text-center transition-colors has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring/50 has-[input[aria-invalid=true]]:border-destructive has-[input:not(:disabled):hover]:bg-input/50 data-disabled:opacity-50 data-dragging:border-solid data-dragging:border-primary data-dragging:bg-primary/10"
+        class="relative flex flex-col items-center gap-1 rounded-2xl border border-dashed border-muted-foreground/50 bg-card dark:bg-input/30 px-6 py-8 text-center transition-colors has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring/50 has-[input[aria-invalid=true]]:border-destructive has-[input:not(:disabled):hover]:bg-input/50 data-disabled:opacity-50 data-dragging:border-solid data-dragging:border-primary data-dragging:bg-primary/10"
     >
         <svg
             viewBox="0 0 24 24"

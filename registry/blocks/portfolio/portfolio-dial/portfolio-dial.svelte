@@ -2,6 +2,7 @@
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
+    import type { MeltEffect } from '@/components/melt-image';
 
     export type PortfolioDialItem = {
         title: string;
@@ -20,6 +21,7 @@
         legend?: string;
         items?: T[];
         action?: string;
+        effect?: MeltEffect;
         media?: Snippet<[item: T, index: number]>;
     };
 
@@ -40,7 +42,9 @@
 
 <script lang="ts" generics="T extends PortfolioDialItem = PortfolioDialItem">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
+    import { MeltImage } from '@/components/melt-image';
 
     let {
         ref = $bindable(null),
@@ -91,13 +95,16 @@
             },
         ] as T[],
         action = 'View project',
-        media,
+        effect = 'melt',
+        media: picture,
         class: className,
         ...restProps
     }: PortfolioDialProps<T> = $props();
 
     const uid = $props.id();
     const shown = $derived(items.slice(0, SHOW.length));
+
+    let active = $state(0);
 
     const tints = [
         'bg-foreground/10',
@@ -107,7 +114,7 @@
         'bg-foreground/19',
     ];
     const turn =
-        'motion-safe:transition-[rotate] motion-safe:duration-700 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))]';
+        'motion-safe:transition-[rotate] motion-safe:duration-[calc(1000ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]';
 </script>
 
 <section
@@ -116,52 +123,52 @@
     style:--n={shown.length}
     {...restProps}
     class={cn(
-        'group/dial mx-auto grid max-w-6xl items-center gap-12 overflow-x-clip px-4 py-16 [--active:0] sm:px-6 sm:py-24 lg:grid-cols-[1fr_1.15fr] lg:gap-20',
+        'group/dial mx-auto grid max-w-6xl gap-12 px-4 py-20 [--active:0] sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16',
         ACTIVE,
         className,
     )}
 >
-    <div>
-        {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-muted-foreground">
-                {eyebrow}
-            </p>
-        {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
-        <div class="mt-10 grid border-t pt-8">
+    <div class="contents lg:flex lg:flex-col lg:justify-between lg:gap-10">
+        <div>
+            {#if eyebrow}
+                <p class="mb-4 text-sm font-medium text-primary">
+                    {eyebrow}
+                </p>
+            {/if}
+            <Heading as="h2" class="mb-0">{title}</Heading>
+        </div>
+        <div class="grid max-lg:order-last lg:border-t lg:pt-8">
             {#each shown as item, i (i)}
                 <div
                     data-tlxk="portfolio-dial-panel"
                     class={cn(
-                        'invisible opacity-0 [grid-area:1/1] motion-safe:transition-[opacity,visibility] motion-safe:duration-300',
+                        'invisible col-start-1 row-start-1 opacity-0 motion-safe:transition-[opacity,visibility] motion-safe:duration-300',
                         SHOW[i],
                     )}
                 >
                     {#if item.category}
-                        <p class="mb-2 text-sm text-muted-foreground">
+                        <p class="mb-2 text-muted-foreground">
                             {item.category}
                         </p>
                     {/if}
-                    <Heading
-                        as="h3"
-                        class="mb-0 text-[clamp(1.75rem,1.3rem+1.6vw,2.75rem)]/[1.1]"
-                    >
+                    <Heading as="h3" class="mb-0">
                         {item.title}
                     </Heading>
                     {#if item.description}
                         <p
-                            class="mt-3 max-w-md text-lg text-pretty text-muted-foreground"
+                            class="mt-3 max-w-md text-pretty text-muted-foreground"
                         >
                             {item.description}
                         </p>
                     {/if}
                     {#if item.href && action}
-                        <a
+                        <Button
+                            size="lg"
                             href={item.href}
-                            class="mt-6 inline-flex min-h-11 items-center rounded-full bg-foreground px-5 text-sm font-medium text-background transition-opacity outline-none hover:opacity-85 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                            class="mt-6 bg-foreground text-background hover:bg-foreground/85"
                         >
                             {action}<span class="sr-only">: {item.title}</span>
-                        </a>
+                        </Button>
                     {/if}
                 </div>
             {/each}
@@ -170,61 +177,58 @@
 
     <fieldset
         data-tlxk="portfolio-dial-ring"
-        class="relative mx-auto aspect-square w-full max-w-sm min-w-0 lg:max-w-none"
+        class="relative isolate aspect-square w-full min-w-0 overflow-clip rounded-[calc(var(--radius)*2.5)] bg-background"
     >
         <legend class="sr-only">{legend}</legend>
+        <MeltImage
+            items={shown}
+            {active}
+            {effect}
+            layerClass={(i) => SHOW[i]}
+            class="absolute inset-0"
+        >
+            {#snippet media(item, i)}
+                {#if picture}
+                    {@render picture(item, i)}
+                {:else if item.image}
+                    <img src={item.image} alt={item.alt ?? ''} loading="lazy" />
+                {:else}
+                    <div
+                        aria-hidden="true"
+                        class={cn('size-full', tints[i % tints.length])}
+                    ></div>
+                {/if}
+            {/snippet}
+        </MeltImage>
+        <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 z-2 bg-black/45 mask-[radial-gradient(circle_closest-side,transparent_68%,black_68.3%)]"
+        ></div>
         <div
             aria-hidden="true"
             class={cn(
-                'absolute inset-[11%] [rotate:calc(var(--active)*-360deg/var(--n))] rounded-full bg-[repeating-conic-gradient(from_-0.3deg,var(--foreground)_0deg_0.6deg,transparent_0.6deg_5deg)] [mask-image:radial-gradient(closest-side,transparent_93%,black_93.5%)] opacity-40',
+                'pointer-events-none absolute inset-[9%] z-2 rotate-[calc(var(--active)*-360deg/var(--n))] rounded-full bg-[repeating-conic-gradient(from_-0.25deg,white_0deg_0.5deg,transparent_0.5deg_4deg)] mask-[radial-gradient(closest-side,transparent_88%,black_88.4%_92%,transparent_92.4%)] opacity-70',
                 turn,
             )}
         ></div>
         <div
             aria-hidden="true"
-            class="absolute top-1/2 left-[14%] h-1 w-[8%] -translate-y-1/2 rounded-full bg-(--dial,var(--primary))"
+            class="absolute top-1/2 left-0 z-2 h-1 w-[16%] -translate-y-1/2 bg-(--dial,var(--primary))"
         ></div>
         <div
-            class="absolute inset-[24%] grid overflow-clip rounded-full bg-background"
-        >
-            {#each shown as item, i (i)}
-                <div
-                    class={cn(
-                        'invisible opacity-0 [grid-area:1/1] motion-safe:transition-[opacity,visibility] motion-safe:duration-500 [&_img]:size-full [&_img]:object-cover [&_picture]:contents',
-                        SHOW[i],
-                    )}
-                >
-                    {#if media}
-                        {@render media(item, i)}
-                    {:else if item.image}
-                        <img
-                            src={item.image}
-                            alt={item.alt ?? ''}
-                            loading="lazy"
-                        />
-                    {:else}
-                        <div
-                            aria-hidden="true"
-                            class={cn('size-full', tints[i % tints.length])}
-                        ></div>
-                    {/if}
-                </div>
-            {/each}
-        </div>
-        <div
             class={cn(
-                'pointer-events-none absolute inset-0 [rotate:calc(var(--active)*-360deg/var(--n))]',
+                'pointer-events-none absolute inset-[5%] z-3 rotate-[calc(var(--active)*-360deg/var(--n))]',
                 turn,
             )}
         >
             {#each shown as item, i (i)}
                 <div
                     style:--i={i}
-                    class="absolute inset-0 [rotate:calc(var(--i)*360deg/var(--n)-90deg)]"
+                    class="absolute inset-0 rotate-[calc(var(--i)*360deg/var(--n)-90deg)]"
                 >
                     <label
                         class={cn(
-                            'pointer-events-auto absolute top-0 left-1/2 -ml-5.5 grid size-11 [rotate:calc(90deg-(var(--i)-var(--active))*360deg/var(--n))] cursor-pointer place-items-center rounded-full border bg-background font-heading text-sm font-medium text-muted-foreground tabular-nums hover:text-foreground has-checked:border-transparent has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50',
+                            'pointer-events-auto absolute top-0 left-1/2 -ml-5.5 grid size-11 rotate-[calc(90deg-(var(--i)-var(--active))*360deg/var(--n))] cursor-pointer place-items-center rounded-full bg-white font-heading font-medium text-black tabular-nums transition-colors duration-300 hover:bg-white/85 has-checked:bg-(--dial,var(--primary)) has-checked:text-(--dial-foreground,var(--primary-foreground)) has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50',
                             turn,
                         )}
                     >
@@ -233,6 +237,7 @@
                             name="{uid}-project"
                             value="p{i}"
                             checked={i === 0}
+                            onchange={() => (active = i)}
                             class="sr-only"
                         />
                         <span aria-hidden="true">{i + 1}</span>

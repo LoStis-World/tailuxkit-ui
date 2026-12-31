@@ -30,25 +30,25 @@
     let {
         ref = $bindable(null),
         eyebrow = 'Customers',
-        title = 'Who runs on our sensors',
-        description = 'And what they measure with them.',
+        title = 'Who plans the week with us',
+        description = 'And what they keep in the calendar.',
         nameLabel = 'Customer',
         useLabel = 'What for',
         sinceLabel = 'Since',
         items = [
             {
                 name: 'Halden',
-                use: 'Humidity in 14 greenhouses',
+                use: 'Ward rota for 120 nurses',
                 since: '2019',
             },
-            { name: 'Quillsby', use: 'Cold chain for vaccines', since: '2020' },
-            { name: 'Ostra', use: 'Water level in the harbor', since: '2021' },
+            { name: 'Quillsby', use: 'Rooms on three floors', since: '2020' },
+            { name: 'Ostra', use: 'Dock shifts, day and night', since: '2021' },
             {
                 name: 'Brightfold',
-                use: 'Vibration in paper mills',
+                use: 'Vacation in four offices',
                 since: '2022',
             },
-            { name: 'Pinecast', use: 'Soil under young trees', since: '2024' },
+            { name: 'Pinecast', use: 'Slots in five studios', since: '2024' },
         ],
         class: className,
         ...restProps
@@ -59,20 +59,24 @@
     bind:this={ref}
     data-tlxk="logos-table"
     {...restProps}
-    class={cn('mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="mb-10 max-w-2xl">
+    <div class="mb-12 max-w-4xl sm:mb-16">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-4 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
-    <table class="w-full text-sm sm:text-base">
+    <table class="w-full">
         <thead class="text-sm text-muted-foreground">
             <tr class="border-b">
                 <th scope="col" class="py-3 pe-4 text-start font-medium">
@@ -86,15 +90,15 @@
                 </th>
             </tr>
         </thead>
-        <tbody>
+        <tbody class="[&:has(tr:hover)>tr:not(:hover)]:text-foreground/40">
             {#each items as item (item.name)}
                 <tr
                     data-tlxk="logos-table-row"
-                    class="border-b transition-colors hover:bg-muted/60"
+                    class="border-b transition-colors duration-500 motion-reduce:transition-none"
                 >
                     <th
                         scope="row"
-                        class="py-5 pe-4 text-start font-heading text-lg font-semibold tracking-tight sm:text-2xl"
+                        class="py-6 pe-4 text-start font-heading font-semibold tracking-tight sm:py-8"
                     >
                         <svelte:element
                             this={item.href ? 'a' : 'span'}
@@ -113,10 +117,8 @@
                             {/if}
                         </svelte:element>
                     </th>
-                    <td class="py-5 pe-4 text-pretty">{item.use}</td>
-                    <td
-                        class="py-5 text-end text-muted-foreground tabular-nums"
-                    >
+                    <td class="py-6 pe-4 text-pretty sm:py-8">{item.use}</td>
+                    <td class="py-6 text-end tabular-nums opacity-70 sm:py-8">
                         {item.since}
                     </td>
                 </tr>

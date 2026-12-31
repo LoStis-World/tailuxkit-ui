@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -11,6 +12,8 @@
         note?: string;
     };
 
+    export type HeroGridRow = { label: string; values: number[] };
+
     export type HeroGridProps = WithElementRef<HTMLAttributes<HTMLElement>> & {
         eyebrow?: string;
         title?: string;
@@ -18,14 +21,19 @@
         primary?: HeroLink;
         secondary?: HeroLink | null;
         actions?: Snippet;
-        cells?: number[];
+        gridLabel?: string;
+        columns?: string[];
+        rows?: HeroGridRow[];
+        highlight?: number;
         stat?: HeroGridStat | null;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -36,18 +44,27 @@
         primary = { label: 'Run a survey', href: '#' },
         secondary = { label: 'See a sample report', href: '#' },
         actions,
-        cells = [
-            12, 34, 8, 56, 21, 77, 40, 18, 62, 30, 9, 45, 88, 27, 51, 15, 70,
-            36, 24, 93, 58, 11, 42, 66, 19, 81, 33, 47, 6, 72,
+        gridLabel = 'Hours lost per person and day',
+        columns = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+        rows = [
+            { label: 'Meetings', values: [1.5, 0.5, 2, 1, 0.5] },
+            { label: 'Code review', values: [2, 2.5, 3, 2.5, 1.5] },
+            { label: 'Slow builds', values: [0.5, 1, 1, 0.5, 1] },
+            { label: 'Searching', values: [1, 0.5, 0.5, 1, 0.5] },
+            { label: 'Planning', values: [1, 0, 0.5, 0, 1] },
         ],
+        highlight = 1,
         stat = {
             value: '64%',
             label: 'say code review waits too long',
             note: 'Survey of 1,800 engineers',
         },
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroGridProps = $props();
+
+    const most = $derived(Math.max(...rows.flatMap(({ values }) => values), 1));
 </script>
 
 <section
@@ -55,19 +72,21 @@
     data-tlxk="hero-grid"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl items-center gap-14 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2',
+        'mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:gap-16',
         className,
     )}
 >
     <div>
         {#if eyebrow}
-            <p class="mb-6 text-xs text-muted-foreground uppercase">
+            <p class="mb-5 text-sm font-medium text-muted-foreground">
                 {eyebrow}
             </p>
         {/if}
-        <Heading as="h1" display class="mb-0">{title}</Heading>
+        <Heading display as="h1" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-6 max-w-xl text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-xl text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -75,9 +94,11 @@
             {#if actions}
                 {@render actions()}
             {:else}
-                <Button href={primary.href} size="lg">{primary.label}</Button>
+                <ActionButton size="lg" href={primary.href} {effect}>
+                    {primary.label}
+                </ActionButton>
                 {#if secondary}
-                    <Button href={secondary.href} size="lg" variant="outline">
+                    <Button size="lg" href={secondary.href} variant="outline">
                         {secondary.label}
                     </Button>
                 {/if}
@@ -85,38 +106,68 @@
         </div>
     </div>
 
-    <div class="relative mb-10">
+    <figure
+        class="rounded-[calc(var(--radius)*3)] border bg-card p-4 text-card-foreground sm:p-8"
+    >
         <div
             aria-hidden="true"
-            class="grid grid-cols-6 gap-1.5 text-[0.7rem] tabular-nums sm:gap-2 sm:text-xs"
+            class="grid gap-1.5 text-sm tabular-nums sm:gap-2"
         >
-            {#each cells as cell, i (i)}
-                <span
-                    style:--v={Math.max(0, Math.min(100, cell))}
-                    style:transition-delay="{(i % 6) * 40 +
-                        Math.floor(i / 6) * 60}ms"
-                    class="grid aspect-square place-items-center rounded-[calc(var(--radius)*0.75)] bg-[color-mix(in_oklab,var(--primary)_calc(var(--v)*0.9%),var(--muted))] text-[color-mix(in_oklab,var(--foreground)_70%,transparent)] transition-[opacity,scale] duration-500 ease-out starting:scale-90 starting:opacity-0 motion-reduce:transition-none data-[hot]:text-primary-foreground"
-                    data-hot={cell >= 70 || undefined}
+            <div
+                style:--columns={columns.length}
+                class="grid grid-cols-[6rem_repeat(var(--columns),minmax(0,1fr))] gap-1.5 pb-1 text-muted-foreground sm:grid-cols-[7.5rem_repeat(var(--columns),minmax(0,1fr))] sm:gap-2"
+            >
+                <span></span>
+                {#each columns as column (column)}
+                    <span class="text-center">{column}</span>
+                {/each}
+            </div>
+            {#each rows as row, r (row.label)}
+                <div
+                    data-tlxk="hero-grid-row"
+                    data-highlight={r === highlight || undefined}
+                    style:--columns={columns.length}
+                    class="group/row grid grid-cols-[6rem_repeat(var(--columns),minmax(0,1fr))] items-center gap-1.5 sm:grid-cols-[7.5rem_repeat(var(--columns),minmax(0,1fr))] sm:gap-2"
                 >
-                    {cell}
-                </span>
+                    <span
+                        class="text-muted-foreground group-data-highlight/row:font-semibold group-data-highlight/row:text-foreground sm:text-base"
+                    >
+                        {row.label}
+                    </span>
+                    {#each row.values as value, c (c)}
+                        <span
+                            style:--tint="{4 + (value / most) * 22}%"
+                            style:transition-delay="{150 + (r + c) * 70}ms"
+                            class="grid h-12 place-items-center rounded-[calc(var(--radius)*0.9)] bg-[color-mix(in_oklab,var(--foreground)_var(--tint),var(--card))] transition-[opacity,scale] duration-800 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-highlight/row:bg-primary group-data-highlight/row:font-semibold group-data-highlight/row:text-primary-foreground motion-reduce:transition-none sm:h-16 sm:text-base starting:scale-50 starting:opacity-0"
+                        >
+                            {value}
+                        </span>
+                    {/each}
+                </div>
             {/each}
+            {#if gridLabel}
+                <p class="pt-2 text-muted-foreground">{gridLabel}</p>
+            {/if}
         </div>
 
         {#if stat}
-            <figure
-                class="absolute -right-2 -bottom-10 max-w-56 rounded-[calc(var(--radius)*1.5)] border bg-card p-5 text-card-foreground shadow-lg sm:-right-6"
+            <figcaption
+                class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t pt-6"
             >
-                <p class="font-heading text-4xl font-semibold tracking-tight">
+                <span
+                    class="font-heading text-6xl font-semibold tracking-tight tabular-nums"
+                >
                     {stat.value}
-                </p>
-                <p class="mt-1 text-sm text-pretty">{stat.label}</p>
-                {#if stat.note}
-                    <figcaption class="mt-3 text-xs text-muted-foreground">
-                        {stat.note}
-                    </figcaption>
-                {/if}
-            </figure>
+                </span>
+                <span class="max-w-60 text-pretty">
+                    {stat.label}
+                    {#if stat.note}
+                        <span class="block text-sm text-muted-foreground">
+                            {stat.note}
+                        </span>
+                    {/if}
+                </span>
+            </figcaption>
         {/if}
-    </div>
+    </figure>
 </section>

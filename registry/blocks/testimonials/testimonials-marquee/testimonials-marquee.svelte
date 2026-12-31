@@ -62,11 +62,11 @@
 
     let {
         ref = $bindable(null),
-        eyebrow = 'Testimonials',
+        eyebrow = 'From our customers',
         title = 'What people say after a month',
         description,
         items = defaultItems as T[],
-        duration = '60s',
+        duration = '90s',
         pauseLabel = 'Pause motion',
         media,
         class: className,
@@ -88,40 +88,38 @@
     }
 </script>
 
-{#snippet card(item: T)}
-    <figure
-        class="flex w-80 shrink-0 flex-col gap-5 self-stretch rounded-3xl border bg-card p-6 text-card-foreground"
-    >
-        <blockquote class="text-pretty">
+{#snippet line(item: T)}
+    <figure class="flex shrink-0 items-center gap-5 sm:gap-7">
+        {#if media}
+            <div
+                class="size-12 sm:size-16 shrink-0 overflow-clip rounded-full [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+            >
+                {@render media(item, items.indexOf(item))}
+            </div>
+        {:else if item.avatar}
+            <img
+                src={item.avatar}
+                alt=""
+                class="size-12 sm:size-16 shrink-0 rounded-full object-cover"
+            />
+        {:else}
+            <span
+                aria-hidden="true"
+                class="grid size-12 sm:size-16 shrink-0 place-items-center rounded-full bg-current/10 text-sm font-medium"
+            >
+                {initials(item.name)}
+            </span>
+        {/if}
+        <blockquote
+            class="font-heading text-[clamp(1.5rem,1.1rem+1.7vw,2.75rem)]/[1.15] font-medium tracking-tight whitespace-nowrap"
+        >
             <p>{item.quote}</p>
         </blockquote>
-        <figcaption class="mt-auto flex items-center gap-3">
-            {#if media}
-                <div
-                    class="size-9 shrink-0 overflow-clip rounded-full [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
-                >
-                    {@render media(item, items.indexOf(item))}
-                </div>
-            {:else if item.avatar}
-                <img
-                    src={item.avatar}
-                    alt=""
-                    class="size-9 shrink-0 rounded-full object-cover"
-                />
-            {:else}
-                <span
-                    aria-hidden="true"
-                    class="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-xs font-medium text-muted-foreground"
-                >
-                    {initials(item.name)}
-                </span>
-            {/if}
-            <span class="flex flex-col text-sm">
-                <span class="font-medium">{item.name}</span>
-                {#if item.role}
-                    <span class="text-muted-foreground">{item.role}</span>
-                {/if}
-            </span>
+        <figcaption class="text-sm whitespace-nowrap">
+            <span class="block font-medium">{item.name}</span>
+            {#if item.role}<span class="block text-muted-foreground">
+                    {item.role}
+                </span>{/if}
         </figcaption>
     </figure>
 {/snippet}
@@ -130,35 +128,34 @@
     bind:this={ref}
     data-tlxk="testimonials-marquee"
     {...restProps}
-    class={cn('group/testimonials py-16 sm:py-24', className)}
+    class={cn('group/testimonials overflow-x-clip py-20 sm:py-28', className)}
 >
-    <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-5 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-xl text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
-
-    <div
-        class="mt-12 flex flex-col gap-6 [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]"
-    >
+    <div class="mt-12 flex flex-col gap-8 sm:mt-16 sm:gap-12">
         {#each rows as row, i (i)}
             {#if row.length > 0}
                 <Marquee
                     {duration}
-                    gap="1.5rem"
+                    gap="clamp(3rem,7vw,7rem)"
                     pauseOnHover
                     direction={i === 0 ? 'forwards' : 'backwards'}
                     aria-hidden={i > 0 ? 'true' : undefined}
                     class="motion-reduce:overflow-x-auto group-has-[[data-testimonials-pause]:checked]/testimonials:*:paused"
                 >
                     {#each row as item (item.name)}
-                        {@render card(item)}
+                        {@render line(item)}
                     {/each}
                 </Marquee>
             {/if}
@@ -166,7 +163,7 @@
     </div>
 
     <label
-        class="mx-auto mt-8 flex w-fit cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm text-muted-foreground transition-colors select-none hover:text-foreground has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 motion-reduce:hidden"
+        class="mx-auto mt-12 flex w-fit cursor-pointer items-center gap-2 rounded-full border px-4 py-2.5 text-sm text-muted-foreground transition-colors select-none hover:text-foreground has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 motion-reduce:hidden"
     >
         <input type="checkbox" class="sr-only" data-testimonials-pause />
         <span class="sr-only">{pauseLabel}</span>

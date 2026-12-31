@@ -56,11 +56,11 @@
     bind:this={ref}
     data-tlxk="gallery-row"
     {...restProps}
-    class={cn('mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-10">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-muted-foreground">
+            <p class="mb-4 text-sm font-medium text-primary">
                 {eyebrow}
             </p>
         {/if}
@@ -73,7 +73,7 @@
         {#each images as image, i (i)}
             <label
                 data-tlxk="gallery-row-item"
-                class="group/strip @container relative min-h-11 min-w-0 flex-[1_1_0%] cursor-pointer overflow-clip rounded-[calc(var(--radius)*1.25)] text-white has-checked:flex-[9_1_0%] has-checked:cursor-default has-focus-visible:ring-[3px] has-focus-visible:ring-ring/60 motion-safe:transition-[flex-grow] motion-safe:duration-[calc(600ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))]"
+                class="group/strip @container relative min-h-11 min-w-0 flex-[1_1_0%] cursor-pointer overflow-clip rounded-[calc(var(--radius)*2)] text-white has-checked:flex-[9_1_0%] has-checked:cursor-default has-focus-visible:ring-[3px] has-focus-visible:ring-ring/60 motion-safe:transition-[flex-grow] motion-safe:duration-[calc(900ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
             >
                 <input
                     type="radio"
@@ -102,13 +102,13 @@
                     class="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black/60 to-transparent"
                 ></span>
                 <span
-                    class="absolute bottom-3 left-4 text-sm font-medium whitespace-nowrap group-has-checked/strip:opacity-0 motion-safe:transition-opacity motion-safe:duration-150 md:bottom-4 md:left-1/2 md:-translate-x-1/2 md:rotate-180 md:[writing-mode:vertical-rl]"
+                    class="absolute bottom-3 left-4 font-medium whitespace-nowrap group-has-checked/strip:opacity-0 motion-safe:transition-opacity motion-safe:duration-150 md:bottom-4 md:left-1/2 md:-translate-x-1/2 md:rotate-180 md:[writing-mode:vertical-rl]"
                 >
                     {image.caption}
                 </span>
                 <span
                     aria-hidden="true"
-                    class="absolute bottom-5 left-5 w-max max-w-[min(24rem,80vw)] opacity-0 group-has-checked/strip:opacity-100 motion-safe:transition-opacity motion-safe:duration-250 motion-safe:group-has-checked/strip:delay-250"
+                    class="absolute bottom-6 left-6 w-max max-w-[min(24rem,80vw)] opacity-0 group-has-checked/strip:opacity-100 motion-safe:transition-opacity motion-safe:duration-250 motion-safe:group-has-checked/strip:delay-250"
                 >
                     <span class="block font-heading text-2xl font-semibold">
                         {image.caption}

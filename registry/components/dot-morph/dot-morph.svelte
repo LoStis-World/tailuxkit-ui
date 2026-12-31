@@ -66,6 +66,6 @@
                 handle?.seek(progress);
             }
         }}
-        class="absolute inset-0 size-full [transition:color_1ms] print:hidden"
+        class="absolute inset-0 size-full transition-[color] duration-[1ms] print:hidden"
     ></canvas>
 </div>

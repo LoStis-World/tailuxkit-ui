@@ -17,6 +17,7 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -72,58 +73,57 @@
     data-tlxk="features-sticky"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-20',
+        'view-track mx-auto grid max-w-7xl gap-14 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:gap-20',
         className,
     )}
 >
     <div class="lg:sticky lg:top-24 lg:self-start">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-4 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-lg text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
-        <p
-            aria-hidden="true"
-            class="mt-10 font-heading text-8xl font-semibold tracking-tighter text-foreground/10 tabular-nums"
-        >
-            {String(items.length).padStart(2, '0')}
-        </p>
+        <div aria-hidden="true" class="mt-12 hidden h-24 gap-1.5 lg:flex">
+            {#each items as item, i (item.title)}
+                <span
+                    style:--view-from={i / items.length}
+                    style:--view-to={(i + 1) / items.length}
+                    class="relative flex-1 overflow-clip rounded-[calc(var(--radius)*0.6)] bg-foreground/8 before:absolute before:inset-0 before:origin-bottom before:bg-primary before:view-steps before:[--scale-from:1_0] before:[--scale-to:1] before:[--view-steps:view-scale]"
+                ></span>
+            {/each}
+        </div>
         {#if link}
-            <a
+            <Button
+                size="lg"
                 href={link.href}
-                class="mt-6 inline-flex rounded-full border px-5 py-2.5 text-sm font-semibold outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                class="mt-10 border-foreground/20 bg-transparent text-foreground hover:border-foreground hover:bg-foreground hover:text-background"
             >
                 {link.label}
-            </a>
+            </Button>
         {/if}
     </div>
-    <ul role="list" class="border-t">
+    <ul role="list" class="border-b border-foreground/20">
         {#each items as item, i (item.title)}
             <li
                 data-tlxk="features-sticky-item"
-                class="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-4 border-b py-7"
+                style:--view-from={i / items.length}
+                style:--view-to={(i + 1) / items.length}
+                class="relative border-t border-foreground/20 py-8 pe-10 before:absolute before:top-10 before:right-0 before:size-3 before:rounded-full before:bg-foreground/15 after:absolute after:top-10 after:right-0 after:size-3 after:rounded-full after:bg-primary after:view-steps after:[--scale-from:0] after:[--scale-to:1] after:[--view-steps:view-scale] lg:py-12 lg:before:top-14 lg:after:top-14"
             >
-                <span
-                    aria-hidden="true"
-                    class="pt-1 text-sm text-muted-foreground tabular-nums"
-                >
-                    {String(i + 1).padStart(2, '0')}
-                </span>
-                <div>
-                    <Heading
-                        as="h3"
-                        class="mb-0 text-xl font-semibold tracking-tight"
-                    >
-                        {item.title}
-                    </Heading>
-                    <p class="mt-2 text-pretty text-muted-foreground">
-                        {item.description}
-                    </p>
-                </div>
+                <Heading as="h3" class="mb-0 text-2xl tracking-tight">
+                    {item.title}
+                </Heading>
+                <p class="mt-2 max-w-md text-pretty text-muted-foreground">
+                    {item.description}
+                </p>
             </li>
         {/each}
     </ul>

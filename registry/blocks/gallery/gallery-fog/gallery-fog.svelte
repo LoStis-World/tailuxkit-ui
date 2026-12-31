@@ -23,6 +23,7 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
     import { fog } from './fog.js';
 
@@ -81,35 +82,34 @@
         class="flex flex-wrap items-end justify-between gap-6 bg-linear-to-t from-black/75 via-black/50 to-transparent px-4 pt-32 pb-8 select-none sm:px-8"
     >
         <div class="max-w-xl">
-            <Heading
-                as="h2"
-                class="mb-0 text-[clamp(2.25rem,1.3rem+3.4vw,4.5rem)]/[1] text-white"
-            >
+            <Heading display as="h2" class="mb-0 text-white">
                 {title}
             </Heading>
             {#if description}
-                <p class="mt-4 text-lg text-pretty text-white/90">
+                <p class="mt-4 text-pretty text-white/90">
                     {description}
                 </p>
             {/if}
             {#if link}
-                <a
+                <Button
+                    size="lg"
                     href={link.href}
-                    class="mt-6 inline-flex min-h-11 items-center rounded-full bg-white px-5 text-sm font-medium text-neutral-950 transition-colors outline-none hover:bg-white/85 focus-visible:ring-3 focus-visible:ring-white/60"
+                    class="mt-6 bg-white text-neutral-950 hover:bg-white/85 focus-visible:ring-white/60"
                 >
                     {link.label}
-                </a>
+                </Button>
             {/if}
         </div>
-        <button
+        <Button
+            size="lg"
             type="button"
             onclick={() => (cleared = !cleared)}
             class={cn(
-                'inline-flex min-h-11 items-center rounded-full border border-white/50 bg-black/40 px-5 text-sm font-medium transition-colors outline-none hover:bg-black/60 focus-visible:ring-3 focus-visible:ring-white/60',
+                'border-white/50 bg-black/40 text-white hover:bg-black/60 focus-visible:ring-white/60',
                 !ready && 'invisible',
             )}
         >
             {cleared ? fogLabel : clearLabel}
-        </button>
+        </Button>
     </div>
 </section>

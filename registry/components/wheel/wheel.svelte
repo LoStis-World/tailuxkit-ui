@@ -113,14 +113,18 @@
     style:--wheel-play={play === 'in-view' && offscreen ? 'paused' : undefined}
     {...restProps}
     class={cn(
-        'relative w-full aspect-square has-[[data-wheel-pause]:checked]:[--wheel-play:paused]!',
+        'relative grid aspect-square w-full place-items-center overflow-clip @container-[size] has-[[data-wheel-pause]:checked]:[--wheel-play:paused]!',
         play === 'hover' &&
             '[--wheel-play:paused] hover:[--wheel-play:running]',
         pauseOnHover && play !== 'hover' && 'hover:[--wheel-play:paused]',
         className,
     )}
 >
-    <div {@attach siblingFallback} class="wheel-track">
+    <div
+        {@attach siblingFallback}
+        data-tlxk="wheel-track"
+        class="grid grid-cols-(--wheel-cw) place-content-center [--wheel-cw:min(var(--wheel-card-w,9rem),28cqmin)] [--wheel-r:calc(50cqmin-var(--wheel-cw)/3)] rotate-[var(--wheel-offset,0deg)]"
+    >
         {@render children()}
     </div>
     {#if pauseButton}

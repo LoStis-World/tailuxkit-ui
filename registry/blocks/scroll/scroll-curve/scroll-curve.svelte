@@ -26,7 +26,7 @@
         heroEyebrow = 'Studio for websites',
         heroTitle = 'Your website, as calm as a library.',
         eyebrow = 'How we work',
-        statement = 'Software does the heavy lifting. The judgement stays ours, from the first sketch to the last line of copy.',
+        statement = 'Software does the heavy lifting. The judgment stays ours, from the first sketch to the last line of copy.',
         description = 'We build your site like a tailored suit: measured, fitted and adjusted with you, not for you.',
         glow = false,
         media,
@@ -99,8 +99,8 @@
 
     <div
         class={cn(
-            'view-progress relative bg-background text-foreground [--view-progress-range:cover_0%_cover_45%] before:absolute before:inset-x-[-20%] before:bottom-[calc(100%-1px)] before:h-[calc((1-var(--view-progress))*min(14rem,22vw))] before:rounded-[50%_50%_0_0/100%_100%_0_0] before:bg-background',
-            'group-data-glow/curve:after:absolute group-data-glow/curve:after:inset-x-[-10%] group-data-glow/curve:after:bottom-full group-data-glow/curve:after:-z-1 group-data-glow/curve:after:h-[calc(min(14rem,22vw)+2.5rem)] group-data-glow/curve:after:origin-bottom group-data-glow/curve:after:[scale:1_calc(1-var(--view-progress))] group-data-glow/curve:after:rounded-[50%_50%_0_0/100%_100%_0_0] group-data-glow/curve:after:bg-(--curve-glow,var(--primary)) group-data-glow/curve:after:blur-2xl',
+            'view-progress relative *:[--view-progress:0] bg-background text-foreground [--view-progress-range:cover_0%_cover_45%] before:absolute before:inset-x-[-20%] before:bottom-[calc(100%-1px)] before:h-[calc((1-var(--view-progress))*min(14rem,22vw))] before:rounded-[50%_50%_0_0/100%_100%_0_0] before:bg-background',
+            'group-data-glow/curve:after:absolute group-data-glow/curve:after:inset-x-[-10%] group-data-glow/curve:after:bottom-full group-data-glow/curve:after:-z-1 group-data-glow/curve:after:h-[calc(min(14rem,22vw)+2.5rem)] group-data-glow/curve:after:origin-bottom group-data-glow/curve:after:scale-y-[calc(1-var(--view-progress))] group-data-glow/curve:after:rounded-[50%_50%_0_0/100%_100%_0_0] group-data-glow/curve:after:bg-(--curve-glow,var(--primary)) group-data-glow/curve:after:blur-2xl',
             !children && 'px-4 pt-24 pb-32 sm:px-6 sm:pt-32',
         )}
     >
@@ -116,10 +116,10 @@
                 {#if words.length > 0}
                     <Heading
                         as="h2"
-                        class="view-progress mb-0 text-[clamp(1.75rem,1.1rem+2.6vw,3.25rem)]/[1.15] text-pretty [--view-progress-range:cover_0%_cover_36%]"
+                        class="view-track mb-0 [--view-edge:cover] text-pretty"
                     >
                         {#each words as word, i (i)}<span
-                                class="[--lit:clamp(0,calc((var(--view-progress)*1.2-var(--at))/0.2),1)] [color:color-mix(in_oklab,currentColor_calc(var(--lit)*100%),color-mix(in_oklab,currentColor_50%,transparent))]"
+                                class="view-steps [--view-steps:view-ink] [--view-from:calc(var(--at)*0.3)] [--view-to:calc((var(--at)+0.2)*0.3)] [--ink-from:color-mix(in_oklab,currentColor_50%,transparent)]"
                                 style:--at={words.length > 1
                                     ? i / (words.length - 1)
                                     : 0}
@@ -129,9 +129,7 @@
                     </Heading>
                 {/if}
                 {#if description}
-                    <p
-                        class="mt-8 max-w-2xl text-lg text-pretty text-muted-foreground"
-                    >
+                    <p class="mt-8 max-w-2xl text-pretty text-muted-foreground">
                         {description}
                     </p>
                 {/if}

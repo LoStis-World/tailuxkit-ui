@@ -90,7 +90,7 @@
     bind:this={ref}
     data-tlxk="team-grid"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="max-w-2xl">
         {#if eyebrow}
@@ -98,18 +98,24 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
 
-    <ul class="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    <ul
+        role="list"
+        class="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-16 lg:pb-16"
+    >
         {#each members as member, i (member.name)}
-            <li>
+            <li
+                data-tlxk="team-grid-member"
+                class="group/member lg:nth-[3n+2]:translate-y-16"
+            >
                 {#if media}
                     <div
-                        class="aspect-4/3 w-full overflow-clip rounded-3xl [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                        class="aspect-4/5 w-full max-sm:aspect-square overflow-clip rounded-[calc(var(--radius)*2.5)] [&_img]:size-full [&_img]:object-cover [&_img]:transition-[scale] [&_img]:duration-700 [&_img]:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/member:[&_img]:scale-104 [&_picture]:contents"
                     >
                         {@render media(member, i)}
                     </div>
@@ -118,25 +124,29 @@
                         src={member.photo}
                         alt=""
                         loading="lazy"
-                        class="aspect-4/3 w-full rounded-3xl object-cover"
+                        class="aspect-4/5 w-full max-sm:aspect-square rounded-[calc(var(--radius)*2.5)] object-cover"
                     />
                 {:else}
                     <div
                         aria-hidden="true"
                         class={cn(
-                            'grid aspect-4/3 w-full place-items-center rounded-3xl font-heading text-5xl font-semibold text-foreground/70',
+                            'grid aspect-4/5 w-full max-sm:aspect-square place-items-center rounded-[calc(var(--radius)*2.5)] font-heading text-5xl font-semibold text-foreground/70',
                             tints[i % tints.length],
                         )}
                     >
                         {initials(member.name)}
                     </div>
                 {/if}
-                <Heading as="h3" class="mt-5 mb-0 text-lg/snug">
-                    {member.name}
-                </Heading>
-                <p class="text-sm font-medium text-primary">{member.role}</p>
+                <div
+                    class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4"
+                >
+                    <Heading as="h3" class="mb-0 text-lg/snug">
+                        {member.name}
+                    </Heading>
+                    <p class="text-muted-foreground">{member.role}</p>
+                </div>
                 {#if member.bio}
-                    <p class="mt-2 text-sm text-pretty text-muted-foreground">
+                    <p class="mt-2 text-pretty text-muted-foreground">
                         {member.bio}
                     </p>
                 {/if}

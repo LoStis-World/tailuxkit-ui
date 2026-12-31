@@ -43,7 +43,7 @@
 
     let {
         ref = $bindable(null),
-        title = 'What people say',
+        title = 'The people behind the new websites',
         description = 'Freelancers and small teams on how their month changed after switching.',
         items = defaultItems as T[],
         media,
@@ -64,65 +64,47 @@
     bind:this={ref}
     data-tlxk="testimonials-profiles"
     {...restProps}
-    class={cn(
-        'relative isolate overflow-clip px-4 py-16 sm:px-6 sm:py-24',
-        'before:absolute before:inset-0 before:-z-1 before:bg-[radial-gradient(70%_60%_at_50%_0%,color-mix(in_oklab,var(--primary)_22%,transparent),transparent_70%)]',
-        'after:absolute after:inset-x-0 after:top-0 after:-z-1 after:h-80 after:[mask-image:linear-gradient(#000,transparent)] after:bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_6%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_6%,transparent)_1px,transparent_1px)] after:bg-size-[4rem_4rem] after:bg-center',
-        className,
-    )}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="mx-auto max-w-2xl text-center">
-        <Heading as="h2" display class="mb-0 font-normal tracking-tight">
-            {title}
-        </Heading>
-        {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
-                {description}
-            </p>
-        {/if}
-    </div>
-
-    <ul class="mx-auto mt-12 grid max-w-6xl gap-5 md:grid-cols-3">
+    <Heading display as="h2" class="mb-0 max-w-5xl text-balance">
+        {title}
+    </Heading>
+    {#if description}
+        <p class="mt-6 max-w-xl text-pretty text-muted-foreground">
+            {description}
+        </p>
+    {/if}
+    <ul role="list" class="mt-12 grid gap-x-5 gap-y-14 sm:mt-16 md:grid-cols-3">
         {#each items as item, i (item.name)}
-            <li>
-                <figure
-                    class="flex h-full flex-col rounded-3xl border border-foreground/10 bg-card/60 p-6 text-card-foreground shadow-[inset_0_1px_0_color-mix(in_oklab,var(--foreground)_10%,transparent)] backdrop-blur-md sm:p-8"
-                >
-                    <figcaption>
+            <li
+                data-tlxk="testimonials-profiles-item"
+                class="view-track md:nth-[3n]:mt-12 md:nth-[3n+2]:mt-28"
+            >
+                <figure>
+                    <div
+                        class="flex aspect-4/5 items-center justify-center overflow-clip rounded-[calc(var(--radius)*3)] bg-muted font-heading text-7xl font-semibold tracking-tight view-steps [--clip-from:inset(45%_0_0_round_calc(var(--radius)*3))] [--clip-to:inset(0_round_calc(var(--radius)*3))] [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-from:0.05] [--view-steps:view-clip] [--view-to:0.42] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                    >
                         {#if media}
-                            <div
-                                class="size-16 overflow-clip rounded-full ring-4 ring-background/60 [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
-                            >
-                                {@render media(item, i)}
-                            </div>
+                            {@render media(item, i)}
                         {:else if item.avatar}
-                            <img
-                                src={item.avatar}
-                                alt=""
-                                class="size-16 rounded-full object-cover ring-4 ring-background/60"
-                            />
+                            <img src={item.avatar} alt="" />
                         {:else}
-                            <span
-                                aria-hidden="true"
-                                class="grid size-16 place-items-center rounded-full bg-linear-to-br from-primary to-primary/50 text-lg font-semibold text-primary-foreground ring-4 ring-background/60"
-                            >
+                            <span aria-hidden="true">
                                 {initials(item.name)}
                             </span>
                         {/if}
-                        <span class="mt-6 block font-semibold">
-                            {item.name}
-                        </span>
-                        {#if item.role}
-                            <span
-                                class="mt-1 block text-sm text-muted-foreground"
-                            >
-                                {item.role}
-                            </span>
-                        {/if}
-                    </figcaption>
-                    <blockquote class="mt-4 text-sm/relaxed text-pretty">
+                    </div>
+                    <blockquote class="mt-6 text-pretty">
                         <p>{item.quote}</p>
                     </blockquote>
+                    <figcaption class="mt-4 text-sm">
+                        <span class="block font-medium">{item.name}</span>
+                        {#if item.role}<span
+                                class="block text-muted-foreground"
+                            >
+                                {item.role}
+                            </span>{/if}
+                    </figcaption>
                 </figure>
             </li>
         {/each}

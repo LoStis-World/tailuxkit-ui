@@ -60,7 +60,7 @@
                 total: '4 h 20 min',
             },
             {
-                label: 'YourProject',
+                label: 'Plainboard',
                 summary: 'The board updates itself and clients read it there.',
                 tasks: [
                     { task: 'Moving cards', time: '20 min' },
@@ -82,7 +82,7 @@
     bind:this={ref}
     data-tlxk="comparison-switch"
     {...restProps}
-    class={cn('mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-4xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-10 text-center">
         {#if eyebrow}
@@ -108,25 +108,28 @@
                 for="{uid}-{i}"
                 data-tlxk="comparison-switch-tab"
                 style:grid-column={i + 2}
-                class="relative z-1 row-start-1 m-1 flex cursor-pointer items-center justify-center rounded-full px-3 py-1.5 max-[22.5rem]:px-2 text-sm text-center font-medium sm:whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground sm:px-4 [:checked+&]:bg-background [:checked+&]:text-foreground [:checked+&]:shadow-xs [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
+                class="relative z-1 row-start-1 m-1 flex min-h-11 cursor-pointer items-center justify-center rounded-full px-3 py-1.5 text-center max-sm:text-sm max-[22.5rem]:px-2 font-medium sm:whitespace-nowrap text-muted-foreground transition-colors duration-300 hover:text-foreground sm:px-6 [:checked+&]:bg-background [:checked+&]:text-foreground [:checked+&]:shadow-xs [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50"
             >
                 {option.label}
             </label>
             <div
                 data-tlxk="comparison-switch-panel"
-                class="col-span-full row-start-2 mt-8 hidden rounded-[calc(var(--radius)*2)] border bg-card p-6 sm:p-8 [:checked+label+&]:block"
+                class="col-span-full row-start-2 mt-6 hidden rounded-[calc(var(--radius)*2.5)] bg-muted p-6 transition-[opacity,translate] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:starting:translate-y-3 motion-safe:starting:opacity-0 sm:p-10 [:checked+label+&]:block"
             >
-                <p class="text-pretty text-muted-foreground">
+                <p class="font-medium text-pretty">
                     {option.summary}
                 </p>
-                <ul role="list" class="mt-6 divide-y border-y">
+                <ul
+                    role="list"
+                    class="mt-6 divide-y divide-foreground/10 border-y border-foreground/10"
+                >
                     {#each option.tasks as task (task.task)}
                         <li
-                            class="flex items-baseline justify-between gap-4 py-3"
+                            class="flex items-baseline justify-between gap-4 py-4"
                         >
                             <span>{task.task}</span>
                             <span
-                                class="shrink-0 text-sm text-muted-foreground tabular-nums"
+                                class="shrink-0 text-muted-foreground tabular-nums"
                             >
                                 {task.time}
                             </span>
@@ -134,11 +137,11 @@
                     {/each}
                 </ul>
                 <p class="mt-6 flex items-baseline justify-between gap-4">
-                    <span class="text-sm text-muted-foreground">
+                    <span class="font-medium">
                         {totalLabel}
                     </span>
                     <span
-                        class="font-heading text-4xl font-semibold tracking-tight tabular-nums"
+                        class="font-heading text-5xl font-semibold tracking-tight tabular-nums"
                     >
                         {option.total}
                     </span>

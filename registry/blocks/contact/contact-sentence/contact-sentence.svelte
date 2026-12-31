@@ -78,7 +78,7 @@
     {...restProps}
     class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="grid gap-14 lg:grid-cols-[1fr_16rem]">
+    <div class="grid gap-16">
         <div>
             <Heading id="{uid}-title" as="h2" class="mb-10">{title}</Heading>
 
@@ -128,11 +128,11 @@
                 <span
                     role="radiogroup"
                     aria-labelledby="{uid}-topics"
-                    class="mx-1 inline-flex flex-wrap gap-2 align-middle"
+                    class="relative isolate my-4 flex flex-wrap gap-2 [anchor-scope:--contact-sentence] before:pointer-events-none before:absolute before:top-[anchor(--contact-sentence_top,0px)] before:left-[anchor(--contact-sentence_left,0px)] before:z-1 before:hidden before:h-[anchor-size(--contact-sentence_height,0px)] before:w-[anchor-size(--contact-sentence_width,0px)] before:rounded-full before:bg-primary supports-[anchor-scope:--a]:has-checked:before:block motion-safe:before:transition-[top,left,width] motion-safe:before:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:before:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
                 >
                     {#each topics as topic, i (topic)}
                         <label
-                            class="cursor-pointer rounded-full border px-4 py-1 text-base transition-colors hover:border-foreground/40 has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50"
+                            class="relative flex min-h-11 cursor-pointer items-center rounded-full bg-muted px-5 font-sans text-base font-medium transition-colors duration-300 not-supports-[anchor-scope:--a]:has-checked:bg-primary hover:not-has-checked:bg-primary/15 has-checked:text-primary-foreground has-checked:[anchor-name:--contact-sentence] has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50"
                         >
                             <input
                                 type="radio"
@@ -141,7 +141,7 @@
                                 checked={i === 0}
                                 class="sr-only"
                             />
-                            {topic}
+                            <span class="relative z-2">{topic}</span>
                         </label>
                     {/each}
                 </span>
@@ -154,7 +154,7 @@
                         aria-describedby={errors.message
                             ? `${uid}-message-error`
                             : undefined}
-                        class="mt-4 min-h-24 rounded-[calc(var(--radius)*1.5)] border-2 bg-transparent p-4 text-base placeholder:text-muted-foreground/60 focus-visible:border-primary focus-visible:ring-0 md:text-base dark:bg-transparent"
+                        class="mt-4 min-h-32 rounded-[calc(var(--radius)*1.6)] border-transparent bg-muted px-5 py-4 font-sans text-base placeholder:text-muted-foreground md:text-base dark:bg-muted"
                     />
                 </label>
                 {#if errors.name || errors.email || errors.message}
@@ -169,11 +169,18 @@
                     </ul>
                 {/if}
                 <div class="mt-8 flex flex-wrap items-center gap-4">
-                    <Button type="submit" size="lg" disabled={processing}>
+                    <Button
+                        size="lg"
+                        type="submit"
+                        disabled={processing}
+                        class=""
+                    >
                         {submitLabel}
                     </Button>
                     {#if note}
-                        <p class="text-sm text-muted-foreground">{note}</p>
+                        <p class="font-sans text-base text-muted-foreground">
+                            {note}
+                        </p>
                     {/if}
                 </div>
             </form>
@@ -181,7 +188,7 @@
 
         {#if details.length}
             <dl
-                class="flex flex-col gap-6 border-t pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8"
+                class="grid gap-x-8 gap-y-6 border-t pt-8 sm:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]"
             >
                 {#each details as detail (detail.label)}
                     <div>
@@ -192,7 +199,7 @@
                             {#if detail.href}
                                 <a
                                     href={detail.href}
-                                    class="underline-offset-4 hover:underline"
+                                    class="rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
                                 >
                                     {detail.value}
                                 </a>

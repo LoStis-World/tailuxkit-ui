@@ -90,35 +90,38 @@
     bind:this={ref}
     data-tlxk="portfolio-index"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn(
+        'relative isolate mx-auto max-w-6xl px-4 py-20 [anchor-scope:--portfolio-index] sm:px-6 sm:py-28',
+        'before:pointer-events-none before:absolute before:top-[anchor(--portfolio-index_top,0px)] before:left-[calc(anchor(--portfolio-index_left,0px)-1rem)] before:-z-1 before:hidden before:h-[anchor-size(--portfolio-index_height,0px)] before:w-[calc(anchor-size(--portfolio-index_width,0px)+2rem)] before:rounded-[calc(var(--radius)*1.5)] before:bg-muted before:opacity-0 before:[transition:opacity_400ms,top_0s_9999s,left_0s_9999s,width_0s_9999s,height_0s_9999s] supports-[anchor-scope:--a]:before:block',
+        'has-[tbody_tr:hover]:before:opacity-100 has-[tbody_tr:hover]:before:transition-[opacity,top,height] has-[tbody_tr:hover]:before:delay-0 has-[tbody_tr:hover]:before:duration-[calc(500ms*var(--motion-tempo,1))] has-[tbody_tr:hover]:before:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-reduce:before:transition-none',
+        className,
+    )}
 >
-    <Heading as="h2" class="mb-8 flex items-baseline gap-3">
+    <Heading as="h2" class="mb-10 flex items-baseline gap-3 sm:mb-14">
         {title}
-        <span class="text-sm font-normal text-muted-foreground tabular-nums">
+        <span class="text-base font-normal text-muted-foreground tabular-nums">
             ({projects.length})
         </span>
     </Heading>
     <table class="w-full text-start">
         <thead>
-            <tr
-                class="border-b-2 border-foreground text-xs tracking-wide uppercase"
-            >
+            <tr class="border-b text-muted-foreground">
                 <th
                     scope="col"
-                    class="py-3 pe-4 text-start font-medium max-md:hidden"
+                    class="py-3 pe-4 text-start font-normal max-md:hidden"
                 >
                     {columns.client}
                 </th>
-                <th scope="col" class="py-3 pe-4 text-start font-medium">
+                <th scope="col" class="py-3 pe-4 text-start font-normal">
                     {columns.project}
                 </th>
                 <th
                     scope="col"
-                    class="py-3 pe-4 text-start font-medium max-md:hidden"
+                    class="py-3 pe-4 text-start font-normal max-md:hidden"
                 >
                     {columns.discipline}
                 </th>
-                <th scope="col" class="py-3 text-end font-medium">
+                <th scope="col" class="py-3 text-end font-normal">
                     {columns.year}
                 </th>
             </tr>
@@ -127,12 +130,12 @@
             {#each projects as project (project.href + project.project)}
                 <tr
                     data-tlxk="portfolio-index-row"
-                    class="group relative border-b transition-colors hover:bg-muted/60 has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-ring"
+                    class="relative border-b hover:[anchor-name:--portfolio-index] has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-ring not-supports-[anchor-scope:--a]:hover:bg-muted"
                 >
-                    <td class="py-4 pe-4 text-muted-foreground max-md:hidden">
+                    <td class="py-5 pe-4 text-muted-foreground max-md:hidden">
                         {project.client}
                     </td>
-                    <td class="py-4 pe-4 text-lg font-medium">
+                    <td class="py-5 pe-4 font-medium">
                         <span
                             class="block text-sm font-normal text-muted-foreground md:hidden"
                         >
@@ -145,11 +148,11 @@
                             {project.project}
                         </a>
                     </td>
-                    <td class="py-4 pe-4 text-muted-foreground max-md:hidden">
+                    <td class="py-5 pe-4 text-muted-foreground max-md:hidden">
                         {project.discipline}
                     </td>
                     <td
-                        class="py-4 text-end text-sm text-muted-foreground tabular-nums"
+                        class="py-5 text-end text-muted-foreground tabular-nums"
                     >
                         {project.year}
                     </td>

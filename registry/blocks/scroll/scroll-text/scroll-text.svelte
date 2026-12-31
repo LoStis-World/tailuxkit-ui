@@ -64,7 +64,7 @@
         {#each lines as line, i (i)}
             <span
                 class={cn(
-                    'block w-max whitespace-nowrap motion-safe:[translate:calc((var(--view-progress)_-_0.5)*var(--scroll-text-distance)*var(--dir))_0]',
+                    'block w-max whitespace-nowrap motion-safe:translate-x-[calc((var(--view-progress)_-_0.5)*var(--scroll-text-distance)*var(--dir))]',
                     i % 2 === 0
                         ? 'ml-[4vw] [--dir:-1] sm:ml-[8vw]'
                         : 'ml-[8vw] sm:ml-[22vw] text-primary [--dir:1]',
@@ -76,7 +76,7 @@
     </Heading>
     {#if description}
         <p
-            class="mx-auto mt-16 max-w-xl px-4 text-center text-lg text-pretty text-muted-foreground sm:px-6"
+            class="mx-auto mt-16 max-w-xl px-4 text-center text-pretty text-muted-foreground sm:px-6"
         >
             {description}
         </p>

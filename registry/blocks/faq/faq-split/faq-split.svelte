@@ -22,29 +22,29 @@
 
     const defaultItems: FaqItem[] = [
         {
-            question: 'How do deposits work?',
-            answer: 'You set a share of the price per service. Clients pay it when they book, and the rest is due at the appointment.',
+            question: 'How long does the move take?',
+            answer: 'Most libraries are copied overnight. You can keep using the old cloud until the last photo has arrived.',
         },
         {
-            question: 'Can clients reschedule on their own?',
-            answer: 'Yes, up to a cut-off you choose, for example 24 hours before. After that they need to contact you.',
+            question: 'Do my albums come along?',
+            answer: 'Yes, with their names, order and covers. Photos that sit in several albums are copied once.',
         },
         {
-            question: 'Does it work for more than one location?',
-            answer: 'Yes. Each location gets its own calendar, staff and opening hours, and clients pick the location when they book.',
+            question: 'What happens to edited photos?',
+            answer: 'You get the edited version and the original. Both stay together in your library.',
         },
         {
-            question: 'What does a text reminder cost?',
-            answer: 'Reminders are included up to the limit of your plan. Above that, each message costs a few cents, shown before you send.',
+            question: 'Can I go back?',
+            answer: 'Any time. We never delete anything in your old cloud, and you can download everything from ours.',
         },
     ];
 
     let {
         ref = $bindable(null),
         eyebrow = 'Support',
-        title = 'Before you switch',
-        description = 'The questions studios ask on their first call with us.',
-        contact = { label: 'Book a call with us', href: '#' },
+        title = 'Before you move your photos',
+        description = 'What people ask before they leave their old cloud.',
+        contact = { label: 'Talk to a person', href: '#' },
         items = defaultItems,
         class: className,
         ...restProps
@@ -56,35 +56,65 @@
     data-tlxk="faq-split"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_1.6fr] lg:gap-16',
+        'mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-32 lg:grid-cols-[1fr_1.35fr] lg:gap-20',
         className,
     )}
 >
-    <div>
+    <div class="lg:sticky lg:top-24 lg:self-start">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-5 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-xl text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
         {#if contact}
             <a
                 href={contact.href}
-                class="mt-6 inline-flex items-center gap-1.5 font-medium text-primary underline-offset-4 hover:underline"
+                class="group mt-10 inline-flex items-center gap-4 rounded-full font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
-                {contact.label}
-                <span aria-hidden="true">→</span>
+                <span
+                    aria-hidden="true"
+                    class="grid size-12 place-items-center rounded-full bg-foreground text-background transition-colors group-hover:bg-primary group-hover:text-primary-foreground"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="size-5"
+                    >
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                </span>
+                <span class="pe-4">{contact.label}</span>
             </a>
         {/if}
     </div>
 
-    <Accordion.Root type="multiple" variant="separated">
+    <Accordion.Root
+        variant="separated"
+        defaultOpen={0}
+        duration={400}
+        indicator="plus"
+        class="[&_summary]:rounded-[calc(var(--radius)*2)] [&_summary]:px-5 [&_summary]:py-5 [&_summary]:font-heading [&_summary]:text-[clamp(1.125rem,1rem+0.6vw,1.5rem)] sm:[&_summary]:px-7 sm:[&_summary]:py-6"
+    >
         {#each items as item (item.question)}
-            <Accordion.Item title={item.question}>
-                {item.answer}
+            <Accordion.Item
+                title={item.question}
+                class="rounded-[calc(var(--radius)*2)] border-transparent bg-transparent px-0 transition-[background-color,border-color,box-shadow] duration-300 open:border-border open:bg-card open:shadow-lg open:shadow-foreground/5 not-open:hover:bg-foreground/4"
+            >
+                <p class="max-w-prose px-5 pb-3 text-lg sm:px-7">
+                    {item.answer}
+                </p>
             </Accordion.Item>
         {/each}
     </Accordion.Root>

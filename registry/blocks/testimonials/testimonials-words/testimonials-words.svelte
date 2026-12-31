@@ -61,7 +61,7 @@
     bind:this={ref}
     data-tlxk="testimonials-words"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <Heading as="h2" class="mb-10 text-lg font-medium text-muted-foreground">
         {title}
@@ -73,13 +73,13 @@
                     name="{uid}-word"
                     open={i === 0}
                     data-tlxk="testimonials-words-item"
-                    class="group [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip open:details-content:h-auto motion-safe:details-content:transition-[height,content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-400 motion-safe:details-content:ease-out"
+                    class="group [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip open:details-content:h-auto motion-safe:details-content:transition-[height,content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-700 motion-safe:details-content:ease-[cubic-bezier(0.22,1,0.36,1)]"
                 >
                     <summary
                         class="flex cursor-pointer list-none items-center gap-6 rounded-md py-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
                     >
                         <span
-                            class="min-w-0 font-heading text-[clamp(3rem,13vw,9rem)]/[0.95] font-semibold tracking-tighter wrap-break-word text-muted-foreground transition-colors group-open:text-[color:var(--primary-text,var(--primary))] group-hover:text-foreground group-open:group-hover:text-[color:var(--primary-text,var(--primary))]"
+                            class="min-w-0 font-heading text-[clamp(3rem,13vw,9rem)]/[0.95] font-semibold tracking-tighter wrap-break-word text-muted-foreground transition-colors duration-500 group-open:text-[color:var(--primary-text,var(--primary))] group-hover:text-foreground group-open:group-hover:text-[color:var(--primary-text,var(--primary))]"
                         >
                             {item.word}
                         </span>
@@ -90,13 +90,13 @@
                         </span>
                         <span
                             aria-hidden="true"
-                            class="relative grid size-10 shrink-0 place-items-center rounded-full border before:absolute before:h-px before:w-4 before:bg-current after:absolute after:h-4 after:w-px after:bg-current group-open:after:scale-y-0 max-sm:ml-auto motion-safe:after:transition-transform"
+                            class="relative grid size-12 shrink-0 place-items-center rounded-full border before:absolute before:h-px before:w-4 before:bg-current after:absolute after:h-4 after:w-px after:bg-current group-open:after:scale-y-0 max-sm:ml-auto motion-safe:after:transition-[scale] motion-safe:after:duration-500"
                         ></span>
                     </summary>
                     <figure
                         class="grid gap-4 pt-2 pb-10 md:grid-cols-[2fr_1fr] md:gap-10"
                     >
-                        <blockquote class="text-xl/relaxed text-pretty">
+                        <blockquote class="leading-relaxed text-pretty">
                             <p>{item.quote}</p>
                         </blockquote>
                         <figcaption class="md:text-right">

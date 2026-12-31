@@ -56,16 +56,12 @@
             </p>
         {/if}
 
-        <Heading
-            as="h1"
-            display
-            class="mb-0 text-[clamp(2.25rem,1.75rem+2.5vw,3.75rem)]/[1.05]"
-        >
+        <Heading as="h1" class="mb-0">
             {title}
         </Heading>
 
         {#if description}
-            <p class="mt-6 max-w-xl text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-xl text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -74,9 +70,11 @@
             {#if actions}
                 {@render actions()}
             {:else}
-                <Button href={primary.href} size="lg">{primary.label}</Button>
+                <Button size="lg" href={primary.href}>
+                    {primary.label}
+                </Button>
                 {#if secondary}
-                    <Button href={secondary.href} size="lg" variant="outline">
+                    <Button size="lg" href={secondary.href} variant="outline">
                         {secondary.label}
                     </Button>
                 {/if}
@@ -90,21 +88,22 @@
         {:else}
             <div
                 aria-hidden="true"
-                class="mx-auto grid aspect-square max-w-sm grid-cols-3 grid-rows-3 gap-3"
+                class="group/tiles mx-auto grid aspect-square max-w-md grid-cols-3 grid-rows-3 gap-2"
             >
                 {#each { length: 9 }, i (i)}
                     {#if i === 5}
                         <div
-                            class="grid cursor-default place-items-center rounded-2xl border-2 border-dashed border-primary/40 text-lg font-semibold text-primary"
+                            class="z-1 grid rounded-[calc(var(--radius)*1.75)] border-2 border-dashed border-foreground/25"
                         >
-                            {status}
+                            <span
+                                class="-m-0.5 grid translate-x-1/4 translate-y-1/3 max-sm:translate-x-0 rotate-12 cursor-default place-items-center rounded-[inherit] bg-primary font-heading text-3xl font-semibold text-primary-foreground tabular-nums transition-[translate,rotate] duration-1200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/tiles:translate-0 group-hover/tiles:rotate-0 motion-reduce:transition-none motion-safe:starting:translate-0 motion-safe:starting:rotate-0 sm:text-4xl"
+                            >
+                                {status}
+                            </span>
                         </div>
                     {:else}
                         <div
-                            class={cn(
-                                'rounded-2xl border bg-card shadow-xs',
-                                i % 2 === 0 && 'bg-muted',
-                            )}
+                            class="rounded-[calc(var(--radius)*1.75)] bg-muted"
                         ></div>
                     {/if}
                 {/each}

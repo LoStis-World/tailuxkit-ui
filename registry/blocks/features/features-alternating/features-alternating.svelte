@@ -29,117 +29,172 @@
 
     const defaultItems: FeatureItem[] = [
         {
-            eyebrow: 'Collect',
-            title: 'Every merged pull request, already sorted',
+            eyebrow: 'Ask',
+            title: 'Clients pick a time themselves',
             description:
-                'YourProject reads your repositories and groups changes into features, fixes and internal work, using the labels you already set.',
-            link: { label: 'Connect a repository', href: '#' },
+                'Share one link. It shows the hours you are free and takes the request while you are with someone else.',
+            link: { label: 'See a booking page', href: '#' },
         },
         {
-            eyebrow: 'Write',
-            title: 'Release notes your customers understand',
+            eyebrow: 'Confirm',
+            title: 'You say yes with one tap',
             description:
-                'Edit the draft in plain language, hide what only matters to your team and add a screenshot where it helps.',
-            link: { label: 'See an example', href: '#' },
+                'The request waits in your inbox with the client, the service and the deposit. One tap sends the confirmation.',
+            link: { label: 'How confirming works', href: '#' },
         },
         {
-            eyebrow: 'Publish',
-            title: 'One page, one email, one post',
+            eyebrow: 'Arrive',
+            title: 'The week fills up on its own',
             description:
-                'Publish to your changelog page and send the same update by email and to your community at once.',
-            link: { label: 'View integrations', href: '#' },
+                'Reminders go out the day before, and a freed slot is offered to the next person on the list.',
+            link: { label: 'View the calendar', href: '#' },
         },
     ];
 
     let {
         ref = $bindable(null),
         eyebrow = 'How it works',
-        title = 'From merge to announcement',
-        description = 'Three steps, and the second one is optional.',
+        title = 'From first message to full week',
+        description = 'Three steps, and you only do the one in the middle.',
         items = defaultItems,
         class: className,
         ...restProps
     }: FeaturesAlternatingProps = $props();
 </script>
 
+{#snippet placeholder(index: number)}
+    <div
+        aria-hidden="true"
+        class="grid aspect-4/3 place-items-center rounded-[calc(var(--radius)*3)] bg-foreground/6 p-6 sm:p-10"
+    >
+        {#if index % 3 === 0}
+            <div class="flex w-full max-w-sm flex-col gap-3">
+                <span
+                    class="h-14 w-3/4 rounded-3xl rounded-es-md bg-card dark:bg-foreground/15"
+                ></span>
+                <span
+                    class="h-20 w-2/3 rounded-3xl rounded-es-md bg-card dark:bg-foreground/15"
+                ></span>
+                <span
+                    class="h-14 w-1/2 self-end rounded-3xl rounded-ee-md bg-primary"
+                ></span>
+            </div>
+        {:else if index % 3 === 1}
+            <div
+                class="flex w-full max-w-xs flex-col gap-4 rounded-[calc(var(--radius)*2)] bg-card p-6 dark:bg-foreground/8"
+            >
+                <span class="size-12 rounded-full bg-foreground/10"></span>
+                <span class="h-3 w-3/4 rounded-full bg-foreground/15"></span>
+                <span class="h-3 w-1/2 rounded-full bg-foreground/10"></span>
+                <span class="mt-4 h-12 rounded-full bg-primary"></span>
+            </div>
+        {:else}
+            <div class="grid w-full max-w-md grid-cols-5 gap-2 sm:gap-3">
+                {#each { length: 15 }, slot (slot)}
+                    <span
+                        class={cn(
+                            'aspect-square rounded-[calc(var(--radius)*0.9)]',
+                            slot === 8
+                                ? 'bg-primary'
+                                : 'bg-card dark:bg-foreground/15',
+                        )}
+                    ></span>
+                {/each}
+            </div>
+        {/if}
+    </div>
+{/snippet}
+
 <section
     bind:this={ref}
     data-tlxk="features-alternating"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="mx-auto max-w-2xl text-center">
+    <div class="max-w-4xl">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-4 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-lg text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
 
-    <div class="mt-16 flex flex-col gap-20 sm:gap-28">
+    <ol role="list" class="mt-14 grid gap-20 sm:mt-20 lg:gap-0">
         {#each items as item, i (item.title)}
-            <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-                <div class={cn(i % 2 === 1 && 'lg:order-last')}>
-                    {#if item.eyebrow}
-                        <p
-                            class="mb-3 tabular-nums text-xs tracking-wider text-muted-foreground uppercase"
-                        >
-                            {item.eyebrow}
-                        </p>
-                    {/if}
-                    <Heading
-                        as="h3"
-                        class="mb-0 text-[clamp(1.5rem,1.3rem+0.9vw,2rem)]/[1.2]"
+            <li
+                data-tlxk="features-alternating-item"
+                data-side={i % 2 === 0 ? 'end' : 'start'}
+                class="group/row"
+            >
+                {#if i > 0}
+                    <svg
+                        aria-hidden="true"
+                        viewBox="0 0 100 100"
+                        preserveAspectRatio="none"
+                        fill="none"
+                        class="view-track hidden h-48 w-full stroke-primary group-data-[side=end]/row:-scale-x-100 lg:block"
                     >
-                        {item.title}
-                    </Heading>
-                    <p class="mt-4 text-lg text-pretty text-muted-foreground">
-                        {item.description}
-                    </p>
-                    {#if item.link}
-                        <a
-                            href={item.link.href}
-                            class="mt-6 inline-flex items-center gap-1.5 font-medium text-primary underline-offset-4 hover:underline"
+                        <path
+                            d="M76 0C76 62 24 38 24 100"
+                            stroke-width="2"
+                            vector-effect="non-scaling-stroke"
+                            class="view-steps [--clip-from:inset(0_0_100%_0)] [--clip-to:inset(0)] [--view-ease:linear] [--view-edge:cover] [--view-from:0.1] [--view-steps:view-clip] [--view-to:0.42]"
+                        />
+                    </svg>
+                {/if}
+                <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-20">
+                    <div class="group-data-[side=start]/row:lg:order-last">
+                        {#if item.eyebrow}
+                            <p class="mb-3 text-muted-foreground">
+                                {item.eyebrow}
+                            </p>
+                        {/if}
+                        <Heading as="h3" class="mb-0 text-balance">
+                            {item.title}
+                        </Heading>
+                        <p
+                            class="mt-5 max-w-md text-pretty text-muted-foreground"
                         >
-                            {item.link.label}
-                            <span aria-hidden="true">→</span>
-                        </a>
-                    {/if}
-                </div>
-
-                <div>
-                    {#if item.media}
-                        {@render item.media()}
-                    {:else}
-                        <div
-                            aria-hidden="true"
-                            class="flex aspect-4/3 flex-col justify-center gap-3 rounded-2xl border bg-muted/50 p-8"
-                        >
-                            {#each { length: 4 }, row (row)}
-                                <div
-                                    class={cn(
-                                        'flex items-center gap-3 rounded-lg border bg-card p-3',
-                                        row === i % 4 &&
-                                            'ring-2 ring-primary/40',
-                                    )}
+                            {item.description}
+                        </p>
+                        {#if item.link}
+                            <a
+                                href={item.link.href}
+                                class="group/link mt-6 inline-flex items-center gap-2 rounded-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                            >
+                                {item.link.label}
+                                <svg
+                                    aria-hidden="true"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="size-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:translate-x-1 motion-reduce:transition-none"
                                 >
-                                    <div
-                                        class="size-6 shrink-0 rounded-md bg-primary/15"
-                                    ></div>
-                                    <div
-                                        class="h-2 rounded-full bg-foreground/15"
-                                        style:width="{45 + ((row * 17) % 40)}%"
-                                    ></div>
-                                </div>
-                            {/each}
-                        </div>
-                    {/if}
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </a>
+                        {/if}
+                    </div>
+                    <div>
+                        {#if item.media}
+                            {@render item.media()}
+                        {:else}
+                            {@render placeholder(i)}
+                        {/if}
+                    </div>
                 </div>
-            </div>
+            </li>
         {/each}
-    </div>
+    </ol>
 </section>

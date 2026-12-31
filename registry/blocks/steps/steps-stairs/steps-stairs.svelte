@@ -59,7 +59,7 @@
     bind:this={ref}
     data-tlxk="steps-stairs"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="max-w-2xl">
         {#if eyebrow}
@@ -67,7 +67,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -106,9 +106,9 @@
                     aria-hidden="true"
                     class="absolute top-0 right-0 grid size-12 place-items-center rounded-full bg-primary font-semibold text-primary-foreground tabular-nums"
                 >
-                    {String(i + 1).padStart(2, '0')}
+                    {i + 1}
                 </span>
-                <Heading as="h3" class="mt-5 mb-0 text-lg/snug">
+                <Heading as="h3" class="mt-5 mb-0 text-xl/snug">
                     {step.title}
                 </Heading>
                 {#if step.description}

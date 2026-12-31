@@ -1,6 +1,9 @@
 <script lang="ts" module>
     import type { HTMLAttributes } from 'svelte/elements';
-    import type { ActionLink } from '@/components/action-button';
+    import type {
+        ActionButtonEffect,
+        ActionLink,
+    } from '@/components/action-button';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type PricingPosterProps = WithElementRef<
@@ -13,6 +16,7 @@
         features?: string[];
         link?: ActionLink | null;
         note?: string;
+        effect?: ActionButtonEffect;
     };
 </script>
 
@@ -34,6 +38,7 @@
         ],
         link = { label: 'Get the pass', href: '#' },
         note = 'Cancel by the end of any month.',
+        effect = 'none',
         class: className,
         ...restProps
     }: PricingPosterProps = $props();
@@ -49,14 +54,11 @@
         class="flex flex-col rounded-[calc(var(--radius)*3)] bg-primary p-6 text-primary-foreground sm:p-12"
     >
         <div class="flex flex-wrap justify-between gap-x-12 gap-y-4">
-            <Heading
-                as="h2"
-                class="mb-0 max-w-md text-3xl text-balance text-current sm:text-4xl"
-            >
+            <Heading as="h2" class="mb-0 max-w-md text-balance text-current">
                 {title}
             </Heading>
             {#if description}
-                <p class="max-w-sm text-lg text-pretty">{description}</p>
+                <p class="max-w-sm text-pretty">{description}</p>
             {/if}
         </div>
         <p class="@container my-8 sm:my-4">
@@ -79,7 +81,7 @@
             class="flex flex-wrap items-end justify-between gap-x-12 gap-y-8 sm:mt-12"
         >
             {#if features.length}
-                <ul role="list" class="grid gap-1.5 text-lg font-medium">
+                <ul role="list" class="grid gap-1.5 font-medium">
                     {#each features as feature (feature)}
                         <li>{feature}</li>
                     {/each}
@@ -89,11 +91,12 @@
                 <div class="flex flex-col items-start gap-3 sm:items-end">
                     {#if link}
                         <ActionButton
+                            size="lg"
                             href={link.href}
                             variant={link.variant}
-                            effect={link.effect ?? 'none'}
+                            effect={link.effect ?? effect}
                             class={cn(
-                                'h-14 rounded-full px-8 text-lg font-semibold focus-visible:ring-background/60',
+                                'rounded-full font-semibold focus-visible:ring-background/60',
                                 !link.variant &&
                                     'bg-background text-foreground hover:bg-background/90',
                             )}

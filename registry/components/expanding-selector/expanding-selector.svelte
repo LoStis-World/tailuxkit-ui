@@ -90,13 +90,13 @@
             </span>
             <span class="mt-auto flex min-w-0 flex-col gap-1 p-4 sm:p-5">
                 <span
-                    class="truncate font-medium whitespace-nowrap transition-opacity [transition-duration:calc(150ms+350ms*var(--open))] [transition-delay:calc(200ms*var(--open))] sm:text-lg sm:group-data-[orientation=horizontal]/selector:opacity-(--open) motion-reduce:transition-none"
+                    class="truncate font-medium whitespace-nowrap transition-opacity duration-[calc(150ms+350ms*var(--open))] delay-[calc(200ms*var(--open))] sm:text-lg sm:group-data-[orientation=horizontal]/selector:opacity-(--open) motion-reduce:transition-none"
                 >
                     {item.title}
                 </span>
                 {#if item.description}
                     <span
-                        class="line-clamp-2 max-w-sm text-sm text-white/80 opacity-(--open) transition-opacity [transition-duration:calc(150ms+350ms*var(--open))] [transition-delay:calc(200ms*var(--open))] motion-reduce:transition-none sm:group-data-[orientation=horizontal]/selector:w-[calc((100cqw-0.5rem*(var(--count)-1))*5/(4+var(--count))-2.5rem)]"
+                        class="line-clamp-2 max-w-sm text-sm text-white/80 opacity-(--open) transition-opacity duration-[calc(150ms+350ms*var(--open))] delay-[calc(200ms*var(--open))] motion-reduce:transition-none sm:group-data-[orientation=horizontal]/selector:w-[calc((100cqw-0.5rem*(var(--count)-1))*5/(4+var(--count))-2.5rem)]"
                     >
                         {item.description}
                     </span>

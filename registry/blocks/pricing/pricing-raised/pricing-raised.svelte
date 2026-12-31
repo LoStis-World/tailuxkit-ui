@@ -1,6 +1,9 @@
 <script lang="ts" module>
     import type { HTMLAttributes } from 'svelte/elements';
-    import type { ActionLink } from '@/components/action-button';
+    import type {
+        ActionButtonEffect,
+        ActionLink,
+    } from '@/components/action-button';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type PricingLink = { label: string; href: string };
@@ -28,6 +31,7 @@
         yearlyLabel?: string;
         monthlyNote?: string;
         yearlyNote?: string;
+        effect?: ActionButtonEffect;
     };
 </script>
 
@@ -91,34 +95,43 @@
         period = $bindable('monthly'),
         monthlyLabel = 'Monthly',
         yearlyLabel = 'Yearly',
-        monthlyNote = '/ month',
-        yearlyNote = '/ month, yearly',
+        monthlyNote = 'per month',
+        yearlyNote = 'per month, billed yearly',
+        effect = 'none',
         class: className,
         ...restProps
     }: PricingRaisedProps = $props();
 </script>
 
-{#snippet check(featured: boolean | undefined)}
+{#snippet swap(monthly: string, yearly: string | undefined, roll: boolean)}
     <span
-        aria-hidden="true"
         class={cn(
-            'mt-0.5 grid size-4 shrink-0 place-items-center rounded-full',
-            featured
-                ? 'bg-primary-foreground text-primary'
-                : 'bg-muted text-foreground',
+            'grid w-fit *:[grid-area:1/1]',
+            roll && 'overflow-clip mask-y-from-80%',
         )}
     >
-        <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="3"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="size-2.5"
+        <span
+            class={cn(
+                yearly &&
+                    'motion-safe:transition-[translate,opacity,visibility] motion-safe:duration-[calc(600ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:delay-[calc(var(--i,0)*60ms)] group-has-[[value=yearly]:checked]/pricing:invisible group-has-[[value=yearly]:checked]/pricing:opacity-0',
+                yearly &&
+                    roll &&
+                    'motion-safe:group-has-[[value=yearly]:checked]/pricing:-translate-y-full',
+            )}
         >
-            <path d="M20 6 9 17l-5-5" />
-        </svg>
+            {monthly}
+        </span>
+        {#if yearly}
+            <span
+                class={cn(
+                    'invisible opacity-0 motion-safe:transition-[translate,opacity,visibility] motion-safe:duration-[calc(600ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:delay-[calc(var(--i,0)*60ms)] group-has-[[value=yearly]:checked]/pricing:visible group-has-[[value=yearly]:checked]/pricing:opacity-100',
+                    roll &&
+                        'motion-safe:translate-y-full motion-safe:group-has-[[value=yearly]:checked]/pricing:translate-y-0',
+                )}
+            >
+                {yearly}
+            </span>
+        {/if}
     </span>
 {/snippet}
 
@@ -137,7 +150,7 @@
             {#if highlight}<span class="text-primary">{highlight}</span>{/if}
         </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -152,98 +165,82 @@
         />
     </div>
 
-    <ul class="mt-16 grid items-center gap-6 lg:grid-cols-3 lg:gap-4">
-        {#each tiers as tier (tier.name)}
+    <ul
+        role="list"
+        class="mt-12 grid gap-3 sm:mt-16 lg:auto-cols-fr lg:grid-flow-col lg:gap-1"
+    >
+        {#each tiers as tier, i (tier.name)}
             <li
+                style:--i={i}
                 class={cn(
-                    'flex flex-col rounded-3xl p-8',
+                    'flex flex-col rounded-3xl p-6 sm:p-8',
                     tier.featured
-                        ? 'bg-primary text-primary-foreground shadow-xl lg:py-12'
-                        : 'border bg-card text-card-foreground shadow-sm',
+                        ? 'bg-primary text-primary-foreground shadow-2xl lg:z-1 lg:px-10 lg:-mx-5 lg:py-14'
+                        : 'bg-muted lg:my-8 lg:px-10',
                 )}
             >
-                <div class="flex items-start justify-between gap-3">
+                <div class="flex items-baseline justify-between gap-3">
                     <Heading as="h3" class="mb-0 text-xl/snug text-current">
                         {tier.name}
                     </Heading>
                     {#if tier.badge}
-                        <span
-                            class="rounded-full bg-primary-foreground/15 px-2.5 py-0.5 text-xs font-medium whitespace-nowrap"
-                        >
+                        <span class="text-sm font-medium whitespace-nowrap">
                             {tier.badge}
                         </span>
                     {/if}
                 </div>
                 <p
                     class={cn(
-                        'mt-1 text-sm',
+                        'mt-1 text-pretty',
                         tier.featured
-                            ? 'text-primary-foreground/75'
+                            ? 'text-primary-foreground/80'
                             : 'text-muted-foreground',
                     )}
                 >
                     {tier.audience}
                 </p>
 
-                <p class="mt-6 flex flex-wrap items-baseline gap-x-1">
-                    <span
+                <p
+                    class={cn(
+                        'mt-6 font-heading leading-[1.3] font-semibold tracking-tight tabular-nums',
+                        tier.featured ? 'text-7xl' : 'text-5xl',
+                    )}
+                >
+                    {@render swap(tier.monthly, tier.yearly, true)}
+                </p>
+                {#if tier.yearly}
+                    <p
                         class={cn(
-                            'font-heading text-4xl font-semibold tracking-tight tabular-nums',
-                            tier.yearly &&
-                                'group-has-[[value=yearly]:checked]/pricing:hidden',
+                            tier.featured
+                                ? 'text-primary-foreground/80'
+                                : 'text-muted-foreground',
                         )}
                     >
-                        {tier.monthly}
-                    </span>
-                    {#if tier.yearly}
-                        <span
-                            class="hidden font-heading text-4xl font-semibold tracking-tight tabular-nums group-has-[[value=yearly]:checked]/pricing:inline"
-                        >
-                            {tier.yearly}
-                        </span>
-                        <span
-                            class={cn(
-                                'text-sm group-has-[[value=yearly]:checked]/pricing:hidden',
-                                tier.featured
-                                    ? 'text-primary-foreground/75'
-                                    : 'text-muted-foreground',
-                            )}
-                        >
-                            {monthlyNote}
-                        </span>
-                        <span
-                            class={cn(
-                                'hidden text-sm group-has-[[value=yearly]:checked]/pricing:inline',
-                                tier.featured
-                                    ? 'text-primary-foreground/75'
-                                    : 'text-muted-foreground',
-                            )}
-                        >
-                            {yearlyNote}
-                        </span>
-                    {/if}
-                </p>
+                        {@render swap(monthlyNote, yearlyNote, false)}
+                    </p>
+                {/if}
 
-                <ul class="mt-6 flex flex-1 flex-col gap-3 text-sm">
+                <ul
+                    role="list"
+                    class="mt-6 mb-6 divide-y divide-current/15 border-t border-current/15"
+                >
                     {#each tier.features as feature (feature)}
-                        <li class="flex gap-3">
-                            {@render check(tier.featured)}
-                            {feature}
-                        </li>
+                        <li class="py-3">{feature}</li>
                     {/each}
                 </ul>
 
                 <ActionButton
+                    size="lg"
                     href={tier.cta.href}
                     variant={tier.cta.variant}
-                    effect={tier.cta.effect ?? 'none'}
+                    effect={tier.cta.effect ?? effect}
                     class={cn(
-                        'mt-8 h-11 w-full rounded-full px-6',
+                        'mt-auto w-full rounded-full',
                         tier.cta.variant === 'link' && 'text-current',
                         !tier.cta.variant &&
                             (tier.featured
                                 ? 'bg-primary-foreground text-primary hover:bg-primary-foreground/90'
-                                : 'border-border bg-background text-foreground hover:bg-muted'),
+                                : 'border-border bg-background text-foreground hover:bg-background/70'),
                     )}
                 >
                     {tier.cta.label}

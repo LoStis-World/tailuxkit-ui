@@ -19,7 +19,7 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Focus (`services-focus`)
 
-A numbered list of services where the row in the middle of the screen is sharp and shows a small picture, while the rows above and below blur and fade. Pure CSS on animation-timeline.
+A list of services where the row in the middle of the screen is sharp, while the rows above and below blur and fade. Pure CSS on animation-timeline.
 
 - The blur only runs where the browser supports animation-timeline and the visitor allows motion. Everywhere else every row stays sharp.
 - Blurred rows ignore the mouse; only the row near the middle of the screen takes clicks. The last row turns sharp and clickable once it is fully in view, because it never reaches the middle. Keyboard users reach every row, and a focused row turns sharp.
@@ -28,10 +28,11 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Tabs (`services-tabs`)
 
-Services as large numbered tabs down the side; the chosen one shows its description, duration, deliverables, a picture and a link. Radio buttons and CSS, no JavaScript.
+Services as tabs down the side. The chosen name sits on a surface that glides along and flows with rounded corners into the panel with its picture, description, duration, deliverables and link. Radio buttons and CSS, no JavaScript.
 
 - The tabs are radio buttons in a fieldset, so arrow keys move between services. On phones the details open below the list.
-- Without image the picture field is flat grey and only shows from the lg breakpoint.
+- All panels share one cell, so the block keeps its height when you switch.
+- Without image the picture field is flat grey.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/services-tabs.json`
 
@@ -39,7 +40,7 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Fold (`services-fold`)
 
-A huge heading over an ordered list of services. Each row unfolds like a sheet of paper as it scrolls into view, with tags and a picture beside the text. Built on CSS scroll-driven animations with a lazy fallback; with reduced motion the rows lie flat.
+A huge heading over an ordered list of services. Each row unfolds like a sheet of paper as it scrolls into view, with a picture beside the text. Built on CSS scroll-driven animations with a lazy fallback; with reduced motion the rows lie flat.
 
 - Each row unfolds while it enters the screen and is fully open once it is completely in view, so the last row also opens at the end of the page.
 - With reduced motion, and before the fallback script has loaded, the rows lie flat and open.
@@ -48,7 +49,7 @@ JavaScript: fallback. Install: `npx shadcn-svelte@latest add https://tailuxkit.c
 
 ### Preview (`services-preview`)
 
-Services as very large words beside one picture. On hover or keyboard focus the other words turn grey and the picture moves level with the word and rolls on to the matching one. CSS only.
+Services as large words beside one picture. On hover or keyboard focus the other words turn grey and the picture moves level with the word and rolls on to the matching one. CSS only.
 
 - The picture follows up to eight services. Later ones still work as links, but the picture stays on the first.
 - On phones and touch screens every row shows its own small picture instead, because there is no hover.
@@ -86,10 +87,11 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Flip (`services-flip`)
 
-Service cards that turn over when you point at them or tab to their link: a name and teaser on the front, the description, deliverables and a link on the back. Pure CSS.
+Service cards that turn over when you point at them or tab to their link: a picture, name and teaser on the front, the description, deliverables and a link on the back. Pure CSS.
 
 - On devices that cannot hover the cards do not turn; front and back sit one above the other. Screen readers always read both sides.
 - The back turns towards you when its link has focus, so keyboard users see what they are on. With reduced motion the card turns without a transition.
+- Without image the picture field is flat grey.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/services-flip.json`
 
@@ -109,6 +111,7 @@ Services as a stack of cards. Pick one from the list and its card slides out of 
 
 - The list is a set of radio buttons, so arrow keys move between services. Cards under the top one are hidden from screen readers and cannot be focused.
 - With reduced motion the chosen card is put on top without the slide.
+- Without image the picture field is flat grey.
 
 JavaScript: required. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/services-shuffle.json`
 
@@ -116,7 +119,7 @@ JavaScript: required. Install: `npx shadcn-svelte@latest add https://tailuxkit.c
 
 ### Index (`services-index`)
 
-Every service in one typographic index, grouped into columns by discipline with a count above each. Linked rows show an arrow on hover. No JavaScript.
+Every service in one typographic index, grouped into columns by discipline with a count above each. Linked rows draw a line and show an arrow on hover. No JavaScript.
 
 - Each discipline is an h3 with a list below it; the count is written out from the number of services.
 - A service without href is plain text, so you can list things that have no page yet.

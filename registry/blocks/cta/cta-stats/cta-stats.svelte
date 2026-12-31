@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -15,27 +16,30 @@
         secondary?: CtaLink | null;
         actions?: Snippet;
         stats?: CtaStat[];
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
 
     let {
         ref = $bindable(null),
-        eyebrow = 'Try it with your own numbers',
+        eyebrow = 'Free for 30 days',
         title = 'Speak more Spanish by next month',
-        description = 'Take the level test, pick a goal and do your first lesson today. Free for 30 days.',
+        description = 'Take the level test, pick a goal and do your first lesson today.',
         primary = { label: 'Start free trial', href: '#' },
-        secondary = { label: 'Book a demo', href: '#' },
+        secondary = { label: 'See the courses', href: '#' },
         actions,
         stats = [
             { value: '10 min', label: 'a lesson on average' },
             { value: '14,000', label: 'learners this month' },
             { value: '4.8/5', label: 'average rating' },
         ],
+        effect = 'none',
         class: className,
         ...restProps
     }: CtaStatsProps = $props();
@@ -45,23 +49,25 @@
     bind:this={ref}
     data-tlxk="cta-stats"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24', className)}
 >
     <div
-        class="overflow-clip rounded-[calc(var(--radius)*2)] bg-foreground text-background"
+        class="@container overflow-clip rounded-[calc(var(--radius)*3)] bg-foreground text-background"
     >
         <div
-            class="grid gap-8 p-8 sm:p-12 md:grid-cols-[1fr_auto] md:items-end"
+            class="grid gap-10 p-6 pb-14 sm:p-12 sm:pb-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end"
         >
-            <div class="max-w-xl">
+            <div class="max-w-2xl">
                 {#if eyebrow}
                     <p class="mb-4 text-sm font-medium text-background/70">
                         {eyebrow}
                     </p>
                 {/if}
-                <Heading as="h2" class="mb-0 text-background">{title}</Heading>
+                <Heading as="h2" class="mb-0 text-balance text-background">
+                    {title}
+                </Heading>
                 {#if description}
-                    <p class="mt-4 text-lg text-pretty text-background/75">
+                    <p class="mt-5 max-w-lg text-pretty text-background/75">
                         {description}
                     </p>
                 {/if}
@@ -70,15 +76,20 @@
                 {#if actions}
                     {@render actions()}
                 {:else}
-                    <Button href={primary.href} size="lg">
+                    <ActionButton
+                        size="lg"
+                        href={primary.href}
+                        {effect}
+                        class="[--action-fill-text:var(--foreground)] [--action-fill:var(--background)]"
+                    >
                         {primary.label}
-                    </Button>
+                    </ActionButton>
                     {#if secondary}
                         <Button
-                            href={secondary.href}
                             size="lg"
+                            href={secondary.href}
                             variant="outline"
-                            class="border-background/30 bg-transparent text-background hover:bg-background/10 hover:text-background"
+                            class="border-background/30 bg-transparent text-background hover:bg-background/10 hover:text-background dark:bg-transparent dark:hover:bg-background/10"
                         >
                             {secondary.label}
                         </Button>
@@ -89,17 +100,19 @@
 
         {#if stats.length}
             <dl
-                class="grid border-t border-background/15 sm:grid-cols-3 sm:divide-x sm:divide-background/15"
+                class="view-track grid gap-y-10 px-6 pb-8 sm:px-12 sm:pb-12 md:auto-cols-auto md:grid-flow-col md:justify-between md:gap-x-8"
             >
                 {#each stats as stat (stat.label)}
-                    <div
-                        class="flex flex-col-reverse gap-1 border-b border-background/15 px-8 py-6 last:border-b-0 sm:border-b-0 sm:px-12"
-                    >
-                        <dt class="text-sm text-background/70">{stat.label}</dt>
+                    <div class="flex flex-col-reverse gap-2">
+                        <dt class="text-background/70">{stat.label}</dt>
                         <dd
-                            class="font-heading text-3xl font-semibold tracking-tight"
+                            class="overflow-clip font-heading text-[clamp(4rem,9cqw,7.5rem)]/[1] font-semibold tracking-tighter whitespace-nowrap"
                         >
-                            {stat.value}
+                            <span
+                                class="block view-steps [--move-from:0_100%] [--move-to:0_0] [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-from:0.05] [--view-steps:view-move] [--view-to:0.34]"
+                            >
+                                {stat.value}
+                            </span>
                         </dd>
                     </div>
                 {/each}

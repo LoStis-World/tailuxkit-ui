@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -16,6 +17,7 @@
             title?: string;
             description?: string;
             primary?: HeroLink;
+            effect?: ActionButtonEffect;
             cards?: T[];
             media?: Snippet<[item: T, index: number]>;
             duration?: string;
@@ -25,6 +27,7 @@
 
 <script lang="ts" generics="T extends GalleryCard = GalleryCard">
     import { cn } from '@/lib/utils.js';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
     import { Marquee } from '@/components/marquee';
 
@@ -36,6 +39,7 @@
         { name: 'Freya Olsen', caption: 'Photographer' },
         { name: 'Kwame Asante', caption: 'Brand designer' },
         { name: 'Lucía Torres', caption: '3D artist' },
+        { name: 'Elias Berg', caption: 'Web designer' },
     ];
 
     const tints = [
@@ -53,9 +57,10 @@
         description = 'Browse portfolios, read what past clients say and send a brief in minutes.',
         primary = { label: 'Get started', href: '#' },
         cards = defaultCards as T[],
-        duration = '50s',
+        duration = '80s',
         pauseLabel = 'Pause motion',
         media,
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroGalleryProps<T> = $props();
@@ -76,69 +81,69 @@
     class={cn('group/gallery overflow-x-clip pt-20 pb-16 sm:pt-28', className)}
 >
     <div
-        class="mx-auto flex max-w-3xl flex-col items-center px-4 text-center sm:px-6"
+        class="mx-auto flex max-w-5xl flex-col items-center px-4 text-center sm:px-6"
     >
         {#if badge}
-            <p
-                class="mb-6 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
-            >
+            <p class="mb-5 text-sm font-medium text-muted-foreground">
                 {badge}
             </p>
         {/if}
-        <Heading as="h1" display class="mb-0">{title}</Heading>
+        <Heading display as="h1" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-6 max-w-xl text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-xl text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
-        <a
-            href={primary.href}
-            class="mt-8 inline-flex h-11 items-center rounded-full bg-foreground px-6 text-sm font-medium text-background transition-opacity outline-none hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-ring/50"
-        >
+        <ActionButton size="lg" href={primary.href} {effect} class="mt-10">
             {primary.label}
-        </a>
+        </ActionButton>
     </div>
 
     <div class="mt-16">
         <Marquee
             {duration}
-            gap="1rem"
+            gap="1.25rem"
             pauseOnHover
-            class="[mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto group-has-[[data-gallery-pause]:checked]/gallery:*:paused"
+            class="motion-reduce:overflow-x-auto group-has-[[data-gallery-pause]:checked]/gallery:*:paused"
         >
             {#each cards as card, i (card.name)}
                 <figure
-                    class="relative aspect-[3/4] w-44 shrink-0 overflow-clip rounded-2xl bg-muted sm:w-52"
+                    data-low={i % 2 === 1 || undefined}
+                    class="w-52 shrink-0 data-low:mt-14 sm:w-72"
                 >
-                    {#if media}
-                        <div
-                            class="size-full [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
-                        >
-                            {@render media(card, i)}
-                        </div>
-                    {:else if card.image}
-                        <img
-                            src={card.image}
-                            alt=""
-                            class="size-full object-cover"
-                        />
-                    {:else}
-                        <div
-                            aria-hidden="true"
-                            class={cn(
-                                'grid size-full place-items-center font-heading text-4xl font-semibold text-foreground/70',
-                                tints[i % tints.length],
-                            )}
-                        >
-                            {initials(card.name)}
-                        </div>
-                    {/if}
-                    <figcaption
-                        class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent p-3 pt-10 text-left text-xs text-white"
+                    <div
+                        class="aspect-3/4 overflow-clip rounded-[calc(var(--radius)*3)] bg-muted"
                     >
+                        {#if media}
+                            <div
+                                class="size-full [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                            >
+                                {@render media(card, i)}
+                            </div>
+                        {:else if card.image}
+                            <img
+                                src={card.image}
+                                alt=""
+                                class="size-full object-cover"
+                            />
+                        {:else}
+                            <div
+                                aria-hidden="true"
+                                class={cn(
+                                    'grid size-full place-items-center font-heading text-6xl font-semibold tracking-tight text-foreground/70',
+                                    tints[i % tints.length],
+                                )}
+                            >
+                                {initials(card.name)}
+                            </div>
+                        {/if}
+                    </div>
+                    <figcaption class="mt-4 text-left">
                         <span class="block font-medium">{card.name}</span>
                         {#if card.caption}
-                            <span class="block text-white/75">
+                            <span class="block text-muted-foreground">
                                 {card.caption}
                             </span>
                         {/if}
@@ -148,7 +153,7 @@
         </Marquee>
 
         <label
-            class="mx-auto mt-6 grid size-8 cursor-pointer place-items-center rounded-full border text-muted-foreground transition-colors hover:text-foreground has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 motion-reduce:hidden"
+            class="mx-auto mt-6 grid size-11 cursor-pointer place-items-center rounded-full border text-muted-foreground transition-colors hover:text-foreground has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 motion-reduce:hidden"
         >
             <input type="checkbox" class="sr-only" data-gallery-pause />
             <span class="sr-only">{pauseLabel}</span>

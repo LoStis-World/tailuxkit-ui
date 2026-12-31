@@ -54,55 +54,70 @@
     data-tlxk="stats-chart"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:items-end lg:gap-16',
+        'mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:items-stretch lg:gap-16',
         className,
     )}
 >
-    <div>
+    <div class="flex flex-col">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-4 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         <p
-            class="mt-8 font-heading text-6xl font-semibold tracking-tight tabular-nums"
+            class="mt-auto pt-10 font-heading text-6xl/none font-semibold tracking-tighter xl:text-7xl/none tabular-nums"
         >
             {value}
         </p>
-        <p class="mt-2 text-muted-foreground">{valueLabel}</p>
+        <p class="mt-3 text-muted-foreground">{valueLabel}</p>
     </div>
-    <figure class="rounded-[calc(var(--radius)*2.5)] border bg-card p-6 sm:p-8">
-        <ol class="flex h-64 items-end gap-2 sm:gap-3">
+    <figure
+        class="view-track rounded-[calc(var(--radius)*3)] border bg-card p-6 sm:p-8"
+    >
+        <ol class="flex h-80 items-end sm:h-[26rem] gap-2 sm:gap-3">
             {#each bars as bar, i (bar.label)}
-                <li
-                    class="flex h-full flex-1 flex-col items-center justify-end gap-2"
-                >
-                    <span
-                        class={cn(
-                            'text-xs tabular-nums',
-                            i === highlight
-                                ? 'font-semibold'
-                                : 'text-muted-foreground',
-                        )}
-                    >
-                        <span aria-hidden="true">
-                            {format.format(bar.value)}
-                        </span>
-                        <span class="sr-only">
-                            {bar.label}: {full.format(bar.value)}
-                            {unit}
+                <li class="flex h-full flex-1 flex-col gap-2">
+                    <span class="flex min-h-0 flex-1 items-end pt-7">
+                        <span
+                            style:height="{(bar.value / peak) * 100}%"
+                            class="relative w-full"
+                        >
+                            <span
+                                class={cn(
+                                    'absolute inset-x-0 bottom-full pb-2 text-center text-xs tabular-nums sm:text-sm',
+                                    i === highlight
+                                        ? 'font-semibold'
+                                        : 'text-muted-foreground',
+                                )}
+                            >
+                                <span aria-hidden="true">
+                                    {format.format(bar.value)}
+                                </span>
+                                <span class="sr-only">
+                                    {bar.label}: {full.format(bar.value)}
+                                    {unit}
+                                </span>
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                style:--view-from={0.08 +
+                                    (i / bars.length) * 0.12}
+                                style:--view-to={0.3 + (i / bars.length) * 0.12}
+                                class={cn(
+                                    'block size-full rounded-t-[calc(var(--radius)*0.75)] view-steps [--clip-from:inset(100%_0_0_0)] [--clip-to:inset(0)] [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-steps:view-clip]',
+                                    i === highlight
+                                        ? 'bg-primary'
+                                        : 'bg-foreground/12',
+                                )}
+                            ></span>
                         </span>
                     </span>
                     <span
                         aria-hidden="true"
-                        style:height="{(bar.value / peak) * 100}%"
-                        class={cn(
-                            'w-full rounded-t-[calc(var(--radius)*0.75)]',
-                            i === highlight ? 'bg-primary' : 'bg-foreground/12',
-                        )}
-                    ></span>
-                    <span
-                        aria-hidden="true"
-                        class="text-xs text-muted-foreground"
+                        class="text-center text-xs text-muted-foreground sm:text-sm"
                     >
                         {bar.label}
                     </span>
@@ -110,9 +125,7 @@
             {/each}
         </ol>
         {#if caption}
-            <figcaption
-                class="mt-6 border-t pt-4 text-sm text-muted-foreground"
-            >
+            <figcaption class="mt-6 border-t pt-4 text-muted-foreground">
                 {caption}
             </figcaption>
         {/if}

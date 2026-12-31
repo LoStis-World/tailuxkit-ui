@@ -28,8 +28,8 @@
         eyebrow = 'One place for every booking',
         title = 'Everything runs through your calendar',
         description = 'Bookings, payments and messages all start from the same schedule, so nothing has to be copied by hand.',
-        hub = 'YourProject',
-        hubNote = 'Your calendar',
+        hub = 'Your calendar',
+        hubNote = 'One schedule',
         items = [
             {
                 title: 'Booking page',
@@ -75,12 +75,12 @@
         {#each list as item (item.title)}
             <li
                 data-tlxk="features-hub-item"
-                class="group/item relative flex flex-col justify-center rounded-[calc(var(--radius)*2)] border bg-card p-5 text-card-foreground transition-colors hover:border-primary/60 lg:after:absolute lg:after:top-1/2 lg:after:h-px lg:after:w-6 lg:after:bg-border lg:after:transition-colors lg:group-data-[side=end]/side:after:right-full lg:group-data-[side=start]/side:after:left-full lg:hover:after:bg-primary motion-reduce:transition-none"
+                class="group/item relative flex flex-col justify-center rounded-[calc(var(--radius)*2.5)] border bg-card p-6 text-card-foreground transition-colors duration-300 hover:border-primary lg:after:absolute lg:after:top-1/2 lg:after:h-px lg:after:w-6 lg:after:bg-border lg:after:transition-colors lg:after:duration-300 lg:group-data-[side=end]/side:after:right-full lg:group-data-[side=start]/side:after:left-full lg:hover:after:bg-primary motion-reduce:transition-none"
             >
-                <Heading as="h3" class="mb-0 text-base font-semibold">
+                <Heading as="h3" class="mb-0 text-lg tracking-tight">
                     {item.title}
                 </Heading>
-                <p class="mt-1 text-sm text-pretty text-muted-foreground">
+                <p class="mt-1 text-pretty text-muted-foreground">
                     {item.description}
                 </p>
             </li>
@@ -92,15 +92,19 @@
     bind:this={ref}
     data-tlxk="features-hub"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="mx-auto mb-14 max-w-2xl text-center">
+    <div class="mx-auto mb-14 max-w-4xl text-center sm:mb-20">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-4 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mx-auto mt-6 max-w-lg text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -112,7 +116,7 @@
         {@render side(sides[0], 0)}
         <div
             data-tlxk="features-hub-center"
-            class="relative order-first grid aspect-square w-full max-w-56 place-items-center justify-self-center rounded-[calc(var(--radius)*3)] bg-primary p-6 text-center text-primary-foreground shadow-[0_0_0_10px_color-mix(in_oklab,var(--primary)_12%,transparent)] sm:col-span-2 lg:order-none lg:col-span-1 lg:w-52 lg:before:absolute lg:before:top-1/2 lg:before:right-full lg:before:h-px lg:before:w-6 lg:before:bg-border lg:after:absolute lg:after:top-1/2 lg:after:left-full lg:after:h-px lg:after:w-6 lg:after:bg-border"
+            class="relative order-first grid aspect-square w-full max-w-56 place-items-center justify-self-center rounded-[calc(var(--radius)*3)] bg-primary p-6 text-center text-primary-foreground shadow-[0_0_0_10px_color-mix(in_oklab,var(--primary)_12%,transparent)] sm:col-span-2 lg:order-none lg:col-span-1 lg:w-56 lg:before:absolute lg:before:top-1/2 lg:before:right-full lg:before:h-px lg:before:w-6 lg:before:bg-border lg:after:absolute lg:after:top-1/2 lg:after:left-full lg:after:h-px lg:after:w-6 lg:after:bg-border"
         >
             <div>
                 <svg
@@ -129,9 +133,9 @@
                     <path d="M3 10h18M8 3v4M16 3v4" />
                     <path d="m9 15 2 2 4-4" />
                 </svg>
-                <p class="text-lg font-semibold">{hub}</p>
+                <p class="text-xl font-semibold tracking-tight">{hub}</p>
                 {#if hubNote}
-                    <p class="text-sm opacity-80">{hubNote}</p>
+                    <p class="mt-0.5 opacity-80">{hubNote}</p>
                 {/if}
             </div>
         </div>

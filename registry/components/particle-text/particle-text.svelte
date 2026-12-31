@@ -60,6 +60,6 @@
                 : undefined}
         aria-hidden="true"
         style:caret-color={color}
-        class="pointer-events-none absolute max-w-none [transition:color_1ms,caret-color_1ms] print:hidden"
+        class="pointer-events-none absolute max-w-none transition-[color,caret-color] duration-[1ms] print:hidden"
     ></canvas>
 </span>

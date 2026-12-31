@@ -23,6 +23,7 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -90,7 +91,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -110,15 +111,12 @@
                     </span>
                 </div>
                 <div class="mt-6 md:mt-2">
-                    <Heading
-                        as="h3"
-                        class="mb-0 text-[clamp(1.75rem,1.3rem+1.6vw,2.75rem)]/[1.1] font-semibold tracking-[-0.03em]"
-                    >
+                    <Heading as="h3" class="mb-0">
                         {item.title}
                     </Heading>
                     {#if item.description}
                         <p
-                            class="mt-4 max-w-md text-lg text-pretty text-muted-foreground"
+                            class="mt-4 max-w-md text-pretty text-muted-foreground"
                         >
                             {item.description}
                         </p>
@@ -131,9 +129,10 @@
                         </ul>
                     {/if}
                     {#if item.link}
-                        <a
+                        <Button
+                            size="lg"
                             href={item.link.href}
-                            class="mt-8 inline-flex items-center gap-2 rounded-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                            class="mt-8 w-fit bg-foreground text-background hover:bg-foreground/85"
                         >
                             {item.link.label}
                             <svg
@@ -144,11 +143,11 @@
                                 stroke-width="2"
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
-                                class="size-4"
+                                class="-me-[0.2rem] size-4"
                             >
                                 <path d="M5 12h14m-6-6 6 6-6 6" />
                             </svg>
-                        </a>
+                        </Button>
                     {/if}
                 </div>
             </li>

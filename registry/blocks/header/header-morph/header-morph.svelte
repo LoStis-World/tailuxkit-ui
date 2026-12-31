@@ -2,6 +2,7 @@
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { ActionLink } from '@/components/action-button';
+    import type { HamburgerIconMorph } from '@/components/hamburger-icon';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type HeaderLink = { label: string; href: string; image?: string };
@@ -18,6 +19,8 @@
         cta?: ActionLink;
         blurb?: string;
         menuLabel?: string;
+        closeLabel?: string;
+        icon?: HamburgerIconMorph;
         position?: HeaderMorphPosition;
         images?: boolean;
     };
@@ -27,6 +30,8 @@
     import type { Attachment } from 'svelte/attachments';
     import { on } from 'svelte/events';
     import { cn } from '@/lib/utils.js';
+    import { buttonVariants } from '@/components/ui/button';
+    import { HamburgerBars } from '@/components/hamburger-icon';
     import { ActionButton } from '@/components/action-button';
 
     const defaultLinks: HeaderLink[] = [
@@ -45,6 +50,8 @@
         cta = { label: 'Start a project', href: '#' },
         blurb = 'Tell us what you are building. We answer within one working day.',
         menuLabel = 'Menu',
+        closeLabel = 'Close',
+        icon = 'pair',
         position = 'top',
         images = false,
         class: className,
@@ -126,22 +133,13 @@
             <button
                 type="button"
                 popovertarget={menuId}
-                class="flex h-9 items-center gap-2 rounded-full px-3 text-sm font-medium outline-none transition-colors hover:bg-background/15 focus-visible:ring-[3px] focus-visible:ring-background/60"
+                class={cn(
+                    buttonVariants({ variant: 'ghost', size: 'default' }),
+                    'hover:bg-background/15 focus-visible:ring-background/60 hover:text-current',
+                )}
             >
                 {menuLabel}
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                    class="size-4"
-                >
-                    <path
-                        d="M4 9h16M4 15h16"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                    />
-                </svg>
+                <HamburgerBars morph={icon} class="size-4.5" />
             </button>
         </div>
     </div>
@@ -162,22 +160,20 @@
                     type="button"
                     popovertarget={menuId}
                     popovertargetaction="hide"
-                    class="flex h-9 items-center gap-2 rounded-full bg-background/10 px-3 text-sm font-medium outline-none transition-colors hover:bg-background/20 focus-visible:ring-[3px] focus-visible:ring-background/60"
+                    data-menu-close
+                    class={cn(
+                        buttonVariants({
+                            variant: 'secondary',
+                            size: 'default',
+                        }),
+                        'bg-background/10 text-current hover:bg-background/20 focus-visible:ring-background/60',
+                    )}
                 >
-                    Close
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
-                        class="size-4"
-                    >
-                        <path
-                            d="M6 6l12 12M18 6L6 18"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                        />
-                    </svg>
+                    {closeLabel}
+                    <HamburgerBars
+                        morph={icon}
+                        class="size-4.5 group-open/menu:*:delay-150"
+                    />
                 </button>
             </div>
 
@@ -230,11 +226,12 @@
                         <p class="text-pretty">{blurb}</p>
                     {/if}
                     <ActionButton
+                        size="lg"
                         href={cta.href}
                         variant={cta.variant}
                         effect={cta.effect ?? 'none'}
                         class={cn(
-                            'h-10 rounded-full px-4 focus-visible:ring-primary-foreground/60',
+                            'rounded-full focus-visible:ring-primary-foreground/60',
                             cta.variant === 'link' && 'text-current',
                             !cta.variant &&
                                 'bg-primary-foreground text-primary hover:bg-primary-foreground/90',

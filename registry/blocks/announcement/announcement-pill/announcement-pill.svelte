@@ -17,7 +17,7 @@
     let {
         ref = $bindable(null),
         badge = 'New',
-        message = 'YourProject for teams is here',
+        message = 'Albumly for teams is here',
         href = '#',
         class: className,
         ...restProps
@@ -30,13 +30,13 @@
     data-tlxk="announcement-pill"
     {...restProps}
     class={cn(
-        'group mx-auto flex w-fit max-w-full items-center gap-3 rounded-full border bg-background/70 py-1 pr-3 pl-1 text-sm font-medium shadow-xs outline-none backdrop-blur-sm transition-colors hover:border-[color-mix(in_oklab,var(--primary)_45%,var(--border))] hover:bg-background focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        'group mx-auto flex w-fit max-w-full items-center gap-3 rounded-full border bg-background/70 py-1.5 pr-4 pl-1.5 font-medium shadow-xs outline-none backdrop-blur-sm transition-colors hover:border-[color-mix(in_oklab,var(--primary)_45%,var(--border))] hover:bg-background focus-visible:ring-[3px] focus-visible:ring-ring/50',
         className,
     )}
 >
     {#if badge}
         <span
-            class="shrink-0 rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground"
+            class="shrink-0 rounded-full bg-primary px-3 py-1 text-sm font-medium text-primary-foreground"
         >
             {badge}
         </span>
@@ -50,7 +50,7 @@
         stroke-linecap="round"
         stroke-linejoin="round"
         aria-hidden="true"
-        class="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+        class="size-4 shrink-0 text-muted-foreground transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-x-1"
     >
         <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>

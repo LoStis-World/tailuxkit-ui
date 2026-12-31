@@ -62,14 +62,20 @@
     bind:this={ref}
     data-tlxk="testimonials-diary"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <figure class="grid gap-12 md:grid-cols-[2fr_3fr] md:gap-16">
+    <figure
+        class="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-20"
+    >
         <figcaption class="self-start md:sticky md:top-24">
             {#if eyebrow}
-                <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+                <p class="mb-4 text-sm font-medium text-muted-foreground">
+                    {eyebrow}
+                </p>
             {/if}
-            <Heading as="h2" class="mb-0">{title}</Heading>
+            <Heading display as="h2" class="mb-0 text-balance">
+                {title}
+            </Heading>
             <div class="mt-8 flex items-center gap-4">
                 {#if avatar}
                     <img
@@ -89,11 +95,14 @@
                 </p>
             </div>
         </figcaption>
-        <ol role="list" class="border-l">
+        <ol
+            role="list"
+            class="view-track relative before:absolute before:inset-y-1.5 before:left-0 before:w-px before:bg-border after:absolute after:inset-y-1.5 after:left-0 after:w-px after:origin-top after:bg-primary after:view-steps after:[--scale-from:1_0] after:[--scale-to:1] after:[--view-edge:cover] after:[--view-from:0.2] after:[--view-steps:view-scale] after:[--view-to:0.62]"
+        >
             {#each entries as entry (entry.time)}
                 <li
                     data-tlxk="testimonials-diary-entry"
-                    class="relative pb-12 pl-8 before:absolute before:top-1.5 before:-left-[0.3125rem] before:size-2.5 before:rounded-full before:bg-muted-foreground last:pb-0 last:before:bg-primary last:before:ring-4 last:before:ring-primary/20"
+                    class="view-track relative pb-14 pl-9 before:absolute before:top-1.5 before:-left-[0.3125rem] before:z-1 before:size-[0.6875rem] before:rounded-full before:bg-primary before:view-steps before:[--scale-from:0] before:[--scale-to:1] before:[--view-ease:cubic-bezier(0.22,1,0.36,1)] before:[--view-edge:cover] before:[--view-from:0.15] before:[--view-steps:view-scale] before:[--view-to:0.4] last:pb-0"
                 >
                     <p
                         class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-sm tabular-nums"
@@ -105,7 +114,7 @@
                             </span>
                         {/if}
                     </p>
-                    <blockquote class="mt-3 text-xl/relaxed text-pretty">
+                    <blockquote class="mt-4 leading-relaxed text-pretty">
                         <p>{entry.quote}</p>
                     </blockquote>
                 </li>

@@ -64,15 +64,19 @@
     bind:this={ref}
     data-tlxk="faq-cards"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-32', className)}
 >
-    <div class="mb-12 max-w-2xl">
+    <div class="mb-14 max-w-3xl sm:mb-20">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-5 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-xl text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -82,31 +86,18 @@
         role="list"
         class="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3"
     >
-        {#each items as item, i (item.question)}
+        {#each items as item (item.question)}
             <li>
                 <details
                     data-tlxk="faq-cards-item"
-                    class="group rounded-[calc(var(--radius)*2)] border bg-card transition-colors open:bg-muted/40 [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,margin,content-visibility] details-content:transition-discrete details-content:duration-[calc(200ms*var(--motion-tempo,1))] open:details-content:h-auto open:details-content:-mt-2 open:details-content:duration-[calc(300ms*var(--motion-tempo,1))] motion-reduce:details-content:transition-none"
+                    class="group relative min-h-48 sm:min-h-72 rounded-[calc(var(--radius)*2)] bg-card ring-1 ring-foreground/10 transition-shadow [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-[calc(400ms*var(--motion-tempo,1))] details-content:ease-[cubic-bezier(0.16,1,0.3,1)] not-open:hover:ring-foreground/25 open:details-content:h-auto motion-reduce:details-content:transition-none"
                 >
                     <summary
-                        class="flex min-h-36 cursor-pointer list-none flex-col justify-between gap-6 rounded-[calc(var(--radius)*2)] p-5 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
+                        class="flex min-h-48 sm:min-h-72 cursor-pointer list-none flex-col justify-end rounded-[calc(var(--radius)*2)] p-6 pe-20 font-heading text-2xl/tight font-medium tracking-tight text-balance outline-none transition-[min-height] duration-[calc(400ms*var(--motion-tempo,1))] ease-[cubic-bezier(0.16,1,0.3,1)] group-open:min-h-0 sm:group-open:min-h-0 before:absolute before:top-6 before:right-6 before:size-9 before:rounded-full before:border before:border-foreground/15 before:transition-colors after:absolute after:top-6 after:right-6 after:size-9 after:bg-current after:transition-[rotate] after:duration-300 after:mask-[linear-gradient(#000,#000),linear-gradient(#000,#000)] after:mask-size-[0.875rem_1.5px,1.5px_0.875rem] after:mask-center after:mask-no-repeat group-open:before:border-primary group-open:before:bg-primary group-open:after:rotate-45 group-open:after:bg-primary-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:after:transition-none [&::-webkit-details-marker]:hidden"
                     >
-                        <span
-                            class="flex items-center justify-between tabular-nums text-xs text-muted-foreground"
-                        >
-                            <span aria-hidden="true">
-                                Q.{String(i + 1).padStart(2, '0')}
-                            </span>
-                            <span
-                                aria-hidden="true"
-                                class="relative grid size-7 place-items-center rounded-full border before:absolute before:h-px before:w-3 before:bg-current after:absolute after:h-3 after:w-px after:bg-current group-open:after:scale-y-0 motion-safe:after:transition-transform"
-                            ></span>
-                        </span>
-                        <span class="text-lg font-medium text-pretty">
-                            {item.question}
-                        </span>
+                        {item.question}
                     </summary>
-                    <p class="px-5 pb-5 text-pretty text-muted-foreground">
+                    <p class="px-6 pb-6 text-pretty text-muted-foreground">
                         {item.answer}
                     </p>
                 </details>
@@ -114,17 +105,21 @@
         {/each}
         {#if contact}
             <li
-                class="flex min-h-36 flex-col justify-between gap-6 rounded-[calc(var(--radius)*2)] bg-primary p-5 text-primary-foreground"
+                class="flex min-h-48 sm:min-h-72 flex-col items-start justify-between gap-6 rounded-[calc(var(--radius)*2)] bg-primary p-6 text-primary-foreground"
             >
                 <div>
-                    <p class="text-lg font-medium">{contact.title}</p>
-                    <p class="mt-1 text-sm text-primary-foreground/80">
+                    <p
+                        class="font-heading text-3xl/tight font-medium tracking-tight text-balance"
+                    >
+                        {contact.title}
+                    </p>
+                    <p class="mt-3 text-pretty text-primary-foreground/85">
                         {contact.text}
                     </p>
                 </div>
                 <a
                     href={contact.href}
-                    class="inline-flex items-center gap-1.5 self-start rounded-full bg-background px-4 py-2 text-sm font-medium text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-primary-foreground/60"
+                    class="inline-flex items-center gap-2 rounded-full bg-background px-5 py-2.5 font-medium text-foreground outline-none transition-colors hover:bg-background/90 focus-visible:ring-[3px] focus-visible:ring-primary-foreground/60"
                 >
                     {contact.label}
                     <span aria-hidden="true">→</span>

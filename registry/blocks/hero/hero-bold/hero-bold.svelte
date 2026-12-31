@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -16,11 +17,14 @@
         image?: string;
         imageAlt?: string;
         media?: Snippet;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -38,6 +42,7 @@
         image,
         imageAlt = '',
         media,
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroBoldProps = $props();
@@ -47,16 +52,14 @@
     bind:this={ref}
     data-tlxk="hero-bold"
     {...restProps}
-    class={cn('px-6 py-16 sm:px-10 lg:py-24', className)}
+    class={cn('px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div
         class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
     >
         <div>
             {#if eyebrow}
-                <p
-                    class="mb-6 text-sm font-medium tracking-wide text-muted-foreground uppercase"
-                >
+                <p class="mb-6 text-sm font-medium text-muted-foreground">
                     {eyebrow}
                 </p>
             {/if}
@@ -78,9 +81,7 @@
             </Heading>
 
             {#if description}
-                <p
-                    class="mt-8 max-w-md text-pretty text-muted-foreground sm:text-lg"
-                >
+                <p class="mt-8 max-w-md text-pretty text-muted-foreground">
                     {description}
                 </p>
             {/if}
@@ -88,27 +89,25 @@
             {#if primary || secondary}
                 <div class="mt-8 flex flex-wrap gap-3">
                     {#if primary}
-                        <a
-                            href={primary.href}
-                            class="inline-flex h-12 items-center rounded-full bg-primary px-6 text-sm font-semibold tracking-wide text-primary-foreground uppercase outline-none transition-opacity hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                        >
+                        <ActionButton size="lg" href={primary.href} {effect}>
                             {primary.label}
-                        </a>
+                        </ActionButton>
                     {/if}
                     {#if secondary}
-                        <a
+                        <Button
+                            size="lg"
                             href={secondary.href}
-                            class="inline-flex h-12 items-center rounded-full border-2 border-foreground px-6 text-sm font-semibold tracking-wide uppercase outline-none transition-colors hover:bg-foreground hover:text-background focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                            variant="outline"
                         >
                             {secondary.label}
-                        </a>
+                        </Button>
                     {/if}
                 </div>
             {/if}
         </div>
 
         <div
-            class="relative aspect-4/5 overflow-clip rounded-[2rem] bg-muted [&_img]:size-full [&_img]:object-cover [&_picture]:contents [&_video]:size-full [&_video]:object-cover"
+            class="relative aspect-4/5 overflow-clip rounded-[calc(var(--radius)*3)] bg-muted [&_img]:size-full [&_img]:object-cover [&_picture]:contents [&_video]:size-full [&_video]:object-cover"
         >
             {#if media}
                 {@render media()}
@@ -129,13 +128,15 @@
 
     {#if stats.length}
         <dl
-            class="mx-auto mt-16 grid max-w-7xl gap-6 border-t-2 border-foreground pt-6 sm:grid-cols-3"
+            class="mx-auto mt-16 grid max-w-7xl gap-6 border-t border-foreground/20 pt-6 sm:grid-cols-3"
         >
             {#each stats as stat (stat.label)}
                 <div class="flex flex-col-reverse gap-1">
-                    <dt class="text-sm text-muted-foreground">{stat.label}</dt>
+                    <dt class="text-muted-foreground">
+                        {stat.label}
+                    </dt>
                     <dd
-                        class="font-heading text-4xl font-black tracking-[-0.03em]"
+                        class="font-heading text-5xl font-black tracking-[-0.03em]"
                     >
                         {stat.value}
                     </dd>

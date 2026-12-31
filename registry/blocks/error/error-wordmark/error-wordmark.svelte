@@ -39,7 +39,7 @@
     bind:this={ref}
     data-tlxk="error-wordmark"
     {...restProps}
-    class={cn('overflow-x-clip py-16 sm:py-24', className)}
+    class={cn('overflow-x-clip py-20 sm:py-28', className)}
 >
     <div class="@container mx-auto max-w-7xl px-4 sm:px-6">
         <p
@@ -54,16 +54,11 @@
             class="mt-10 grid gap-8 border-t pt-8 md:grid-cols-[1fr_auto] md:items-end"
         >
             <div>
-                <Heading
-                    as="h1"
-                    class="mb-0 text-[clamp(1.75rem,1.5rem+1.25vw,2.5rem)]/[1.1]"
-                >
+                <Heading as="h1" class="mb-0">
                     {title}
                 </Heading>
                 {#if description}
-                    <p
-                        class="mt-4 max-w-xl text-lg text-pretty text-muted-foreground"
-                    >
+                    <p class="mt-4 max-w-xl text-pretty text-muted-foreground">
                         {description}
                     </p>
                 {/if}
@@ -73,13 +68,13 @@
                 {#if actions}
                     {@render actions()}
                 {:else}
-                    <Button href={primary.href} size="lg">
+                    <Button size="lg" href={primary.href}>
                         {primary.label}
                     </Button>
                     {#if secondary}
                         <Button
-                            href={secondary.href}
                             size="lg"
+                            href={secondary.href}
                             variant="outline"
                         >
                             {secondary.label}

@@ -29,7 +29,7 @@
     let {
         ref = $bindable(null),
         eyebrow = 'Room 2',
-        title = 'Harbours at first light',
+        title = 'Harbors at first light',
         description = 'Six photographers, one coast, all taken before seven in the morning.',
         works = [
             {
@@ -61,7 +61,7 @@
                 ratio: 'landscape',
             },
             {
-                title: 'Harbour master',
+                title: 'Harbor master',
                 artist: 'Sunniva Berg',
                 year: '2024',
                 medium: 'Pigment print on baryta paper',
@@ -84,7 +84,7 @@
     bind:this={ref}
     data-tlxk="gallery-labels"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-16 max-w-2xl">
         {#if eyebrow}
@@ -92,7 +92,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -127,15 +127,11 @@
                     {/if}
                     <figcaption
                         data-tlxk="gallery-labels-label"
-                        class="mt-5 grid grid-cols-[auto_1fr] gap-x-4 border-l-2 border-foreground/15 pl-4 text-sm"
+                        class="mt-6 grid gap-0.5 border-l-2 border-primary ps-4"
                     >
-                        <span
-                            aria-hidden="true"
-                            class="row-span-3 text-muted-foreground tabular-nums"
-                        >
-                            {String(i + 1).padStart(2, '0')}
+                        <span class="leading-snug font-medium">
+                            {work.artist}
                         </span>
-                        <span class="font-medium">{work.artist}</span>
                         <span class="text-pretty">
                             <cite class="font-heading">
                                 {work.title}

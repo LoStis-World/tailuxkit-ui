@@ -70,7 +70,7 @@
     }: ScrollCarouselProps<T> = $props();
 
     const word =
-        'font-heading text-(length:--word) leading-none font-bold tracking-tight whitespace-nowrap motion-safe:absolute motion-safe:top-1/2 motion-safe:left-1/2 motion-safe:[translate:calc(-50%+(var(--i)-var(--at))*var(--cell))_-50%]';
+        'font-heading text-(length:--word) leading-none font-bold tracking-tight whitespace-nowrap motion-safe:absolute motion-safe:top-1/2 motion-safe:left-1/2 motion-safe:translate-x-[calc(-50%+(var(--i)-var(--view-at))*var(--cell))] motion-safe:-translate-y-1/2';
 
     function scrollFallback(node: HTMLElement) {
         if (CSS.supports('animation-timeline', 'view()')) {
@@ -124,7 +124,7 @@
     style:--chars={Math.max(6, ...items.map((item) => item.title.length))}
     {...restProps}
     class={cn(
-        'view-progress relative [--at:calc(var(--from)+var(--step)*var(--step)*(3-2*var(--step)))] [--cell:min(88vw,56rem)] [--frame-h:min(50svh,calc(var(--frame-w)*1.3))] [--frame-w:min(58vw,23rem)] [--from:round(down,var(--place),1)] [--place:calc(var(--view-progress)*(var(--n)-1))] [--step:clamp(0,(var(--place)-var(--from)-0.25)/0.5,1)] [--view-progress-range:contain_0%_contain_100%] [--word:min(calc(var(--cell)/(var(--chars)*var(--kit-fit,0.62))),9rem)] motion-safe:h-[calc(100svh+(var(--n)-1)*80svh)] motion-reduce:py-16',
+        'view-progress relative *:[--from:0] *:[--place:0] *:[--step:0] *:[--view-progress:0] [--view-at:calc(var(--from)+var(--step)*var(--step)*(3-2*var(--step)))] [--cell:min(88vw,56rem)] [--frame-h:min(50svh,calc(var(--frame-w)*1.3))] [--frame-w:min(58vw,23rem)] [--from:round(down,var(--place),1)] [--place:calc(var(--view-progress)*(var(--n)-1))] [--step:clamp(0,(var(--place)-var(--from)-0.25)/0.5,1)] [--view-progress-range:contain_0%_contain_100%] [--word:min(calc(var(--cell)/(var(--chars)*var(--kit-fit,0.62))),9rem)] motion-safe:h-[calc(100svh+(var(--n)-1)*80svh)] motion-reduce:py-16',
         className,
     )}
 >
@@ -135,11 +135,13 @@
             class="px-6 text-center motion-safe:absolute motion-safe:inset-x-0 motion-safe:top-[max(5rem,9svh)]"
         >
             {#if eyebrow}
-                <p class="mb-2 text-sm font-medium text-muted-foreground">
+                <p class="mb-3 text-sm font-medium text-primary">
                     {eyebrow}
                 </p>
             {/if}
-            <Heading as="h2" class="mb-0 text-xl sm:text-2xl">{title}</Heading>
+            <Heading as="h2" class="mb-0 text-xl [--view-at:0] sm:text-2xl">
+                {title}
+            </Heading>
         </div>
 
         <ol
@@ -154,7 +156,7 @@
                     <Heading
                         as="h3"
                         class={cn(
-                            'mb-0 motion-safe:opacity-[max(0.25,1-abs(var(--i)_-_var(--at)))] motion-reduce:text-4xl',
+                            'mb-0 motion-safe:opacity-[max(0.25,1-abs(var(--i)_-_var(--view-at)))] motion-reduce:text-4xl',
                             word,
                         )}
                     >
@@ -163,7 +165,7 @@
                     <div
                         data-tlxk="scroll-carousel-picture"
                         class={cn(
-                            'overflow-clip rounded-3xl motion-safe:absolute motion-safe:top-[calc(50%-var(--frame-h)/2)] motion-safe:left-[calc(50%-var(--frame-w)/2)] motion-safe:h-(--frame-h) motion-safe:w-(--frame-w) motion-safe:[clip-path:inset(0_0_0_calc((1-var(--in))*100%)_round_1.5rem)] motion-safe:[--in:clamp(0,var(--at)-var(--i)+1,1)] motion-reduce:aspect-4/3 [&_img]:size-full [&_img]:object-cover motion-safe:[&_img]:[translate:calc((1-var(--in))*25%)_0] [&_picture]:contents',
+                            'overflow-clip rounded-[calc(var(--radius)*2.5)] motion-safe:absolute motion-safe:top-[calc(50%-var(--frame-h)/2)] motion-safe:left-[calc(50%-var(--frame-w)/2)] motion-safe:h-(--frame-h) motion-safe:w-(--frame-w) motion-safe:[clip-path:inset(0_0_0_calc((1-var(--in))*100%)_round_calc(var(--radius)*2.5))] motion-safe:[--in:clamp(0,var(--view-at)-var(--i)+1,1)] motion-reduce:aspect-4/3 [&_img]:size-full [&_img]:object-cover motion-safe:[&_img]:translate-x-[calc((1-var(--in))*25%)] [&_picture]:contents',
                             !media && !item.image && TONES[i % TONES.length],
                         )}
                     >
@@ -179,10 +181,12 @@
                         {/if}
                     </div>
                     <div
-                        class="flex flex-col gap-3 motion-safe:absolute motion-safe:inset-x-0 motion-safe:top-[calc(50%+var(--frame-h)/2+1.5rem)] motion-safe:z-[calc(20-round(abs(var(--i)_-_var(--at)),1))] motion-safe:mx-auto motion-safe:max-w-md motion-safe:items-center motion-safe:px-6 motion-safe:text-center motion-safe:opacity-[calc(1-abs(var(--i)_-_var(--at))*2.5)]"
+                        class="flex flex-col gap-3 motion-safe:absolute motion-safe:inset-x-0 motion-safe:top-[calc(50%+var(--frame-h)/2+1.5rem)] motion-safe:z-[calc(20-round(abs(var(--i)_-_var(--view-at)),1))] motion-safe:mx-auto motion-safe:max-w-md motion-safe:items-center motion-safe:px-6 motion-safe:text-center motion-safe:opacity-[calc(1-abs(var(--i)_-_var(--view-at))*2.5)]"
                     >
                         {#if item.description}
-                            <p class="text-pretty text-muted-foreground">
+                            <p
+                                class="text-pretty text-muted-foreground [--view-at:0]"
+                            >
                                 {item.description}
                             </p>
                         {/if}
@@ -190,7 +194,7 @@
                             <a
                                 href={item.href}
                                 onfocus={(event) => showFocused(event, i)}
-                                class="w-fit rounded-sm py-1 text-sm font-medium underline underline-offset-4 outline-none hover:no-underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                                class="w-fit [--view-at:0] rounded-sm py-1 font-medium underline underline-offset-4 outline-none hover:no-underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
                             >
                                 {action}<span class="sr-only">
                                     : {item.title}
@@ -205,7 +209,7 @@
         <div
             aria-hidden="true"
             data-tlxk="scroll-carousel-inside"
-            class="pointer-events-none absolute top-[calc(50%-var(--frame-h)/2)] left-[calc(50%-var(--frame-w)/2)] z-10 h-(--frame-h) w-(--frame-w) overflow-clip rounded-3xl bg-black/30 text-white motion-reduce:hidden"
+            class="pointer-events-none absolute top-[calc(50%-var(--frame-h)/2)] left-[calc(50%-var(--frame-w)/2)] z-10 h-(--frame-h) w-(--frame-w) overflow-clip rounded-[calc(var(--radius)*2.5)] bg-black/30 text-white motion-reduce:hidden"
         >
             {#each items as item, i (i)}
                 <span style:--i={i} class={word}>{item.title}</span>

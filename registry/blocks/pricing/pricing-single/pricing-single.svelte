@@ -1,6 +1,9 @@
 <script lang="ts" module>
     import type { HTMLAttributes } from 'svelte/elements';
-    import type { ActionLink } from '@/components/action-button';
+    import type {
+        ActionButtonEffect,
+        ActionLink,
+    } from '@/components/action-button';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type PricingLink = { label: string; href: string };
@@ -22,6 +25,7 @@
         yearlyLabel?: string;
         monthlyNote?: string;
         yearlyNote?: string;
+        effect?: ActionButtonEffect;
     };
 </script>
 
@@ -54,10 +58,43 @@
         yearlyLabel = 'Yearly',
         monthlyNote = 'per month',
         yearlyNote = 'per month, billed yearly',
+        effect = 'none',
         class: className,
         ...restProps
     }: PricingSingleProps = $props();
 </script>
+
+{#snippet swap(monthly: string, yearly: string | undefined, roll: boolean)}
+    <span
+        class={cn(
+            'grid w-fit *:[grid-area:1/1]',
+            roll && 'overflow-clip mask-y-from-80%',
+        )}
+    >
+        <span
+            class={cn(
+                yearly &&
+                    'motion-safe:transition-[translate,opacity,visibility] motion-safe:duration-[calc(600ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:delay-[calc(var(--i,0)*60ms)] group-has-[[value=yearly]:checked]/pricing:invisible group-has-[[value=yearly]:checked]/pricing:opacity-0',
+                yearly &&
+                    roll &&
+                    'motion-safe:group-has-[[value=yearly]:checked]/pricing:-translate-y-full',
+            )}
+        >
+            {monthly}
+        </span>
+        {#if yearly}
+            <span
+                class={cn(
+                    'invisible opacity-0 motion-safe:transition-[translate,opacity,visibility] motion-safe:duration-[calc(600ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:delay-[calc(var(--i,0)*60ms)] group-has-[[value=yearly]:checked]/pricing:visible group-has-[[value=yearly]:checked]/pricing:opacity-100',
+                    roll &&
+                        'motion-safe:translate-y-full motion-safe:group-has-[[value=yearly]:checked]/pricing:translate-y-0',
+                )}
+            >
+                {yearly}
+            </span>
+        {/if}
+    </span>
+{/snippet}
 
 <section
     bind:this={ref}
@@ -82,9 +119,9 @@
                 </p>
             {/if}
 
-            <ul class="mt-8 grid gap-3 text-sm sm:grid-cols-2">
+            <ul role="list" class="mt-10 grid gap-x-8 border-t sm:grid-cols-2">
                 {#each features as feature (feature)}
-                    <li class="flex gap-3">
+                    <li class="flex gap-3 border-b py-4 text-pretty">
                         <svg
                             viewBox="0 0 24 24"
                             fill="none"
@@ -93,7 +130,7 @@
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
-                            class="mt-0.5 size-4 shrink-0 text-primary"
+                            class="mt-1 size-4 shrink-0 text-primary"
                         >
                             <path d="M20 6 9 17l-5-5" />
                         </svg>
@@ -104,51 +141,38 @@
         </div>
 
         <div
-            class="flex flex-col items-center justify-center gap-6 border-t bg-muted/40 p-8 text-center sm:p-12 lg:border-t-0 lg:border-l"
+            class="flex flex-col items-center justify-center gap-5 border-t bg-muted p-8 text-center sm:p-12 lg:border-t-0 lg:border-l"
         >
-            <p class="text-sm font-medium">{plan}</p>
+            <p class="font-medium">{plan}</p>
             <SegmentedControl
                 label="Billing period"
-                size="sm"
                 bind:value={period}
                 options={[
                     { value: 'monthly', label: monthlyLabel },
                     { value: 'yearly', label: yearlyLabel },
                 ]}
             />
-            <p class="flex flex-col items-center gap-1">
-                <span
-                    class="font-heading text-5xl font-semibold tracking-tight tabular-nums group-has-[[value=yearly]:checked]/pricing:hidden"
+            <div class="grid justify-items-center">
+                <p
+                    class="font-heading text-8xl/[1.3] font-semibold tracking-tighter tabular-nums"
                 >
-                    {monthly}
-                </span>
-                <span
-                    class="font-heading hidden text-5xl font-semibold tracking-tight tabular-nums group-has-[[value=yearly]:checked]/pricing:inline"
-                >
-                    {yearly}
-                </span>
-                <span
-                    class="text-sm text-muted-foreground group-has-[[value=yearly]:checked]/pricing:hidden"
-                >
-                    {monthlyNote}
-                </span>
-                <span
-                    class="hidden text-sm text-muted-foreground group-has-[[value=yearly]:checked]/pricing:inline"
-                >
-                    {yearlyNote}
-                </span>
-            </p>
+                    {@render swap(monthly, yearly, true)}
+                </p>
+                <p class="text-muted-foreground *:justify-items-center">
+                    {@render swap(monthlyNote, yearlyNote, false)}
+                </p>
+            </div>
             <ActionButton
+                size="lg"
                 href={cta.href}
                 variant={cta.variant}
-                effect={cta.effect ?? 'none'}
-                size="lg"
+                effect={cta.effect ?? effect}
                 class="w-full"
             >
                 {cta.label}
             </ActionButton>
             {#if note}
-                <p class="text-xs text-muted-foreground">{note}</p>
+                <p class="text-sm text-muted-foreground">{note}</p>
             {/if}
         </div>
     </div>

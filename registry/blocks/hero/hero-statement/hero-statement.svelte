@@ -42,39 +42,41 @@
     data-tlxk="hero-statement"
     {...restProps}
     class={cn(
-        'overflow-x-clip px-4 pt-16 pb-16 sm:px-6 sm:pt-24 sm:pb-24',
+        'view-track overflow-x-clip px-4 pt-16 pb-16 sm:px-6 sm:pt-24 sm:pb-24',
         className,
     )}
 >
-    <div class="@container mx-auto max-w-7xl">
+    <div class="@container mx-auto max-w-[100rem]">
         <Heading
             as="h1"
             style="--chars: {Math.max(
                 ...title.split(/\s+/).map((word) => word.length),
                 1,
             )}"
-            class="mb-0 max-w-[14ch] font-heading text-[length:min(clamp(3rem,1rem+9vw,9.5rem),calc(100cqi/(var(--chars)*0.94)))] leading-[0.88] font-black tracking-[-0.04em] text-balance uppercase"
+            class="mb-0 font-heading text-[length:min(clamp(3rem,1rem+11.5vw,14rem),calc(100cqi/(var(--chars)*0.94)))] leading-[0.86] font-black tracking-[-0.04em] text-balance uppercase"
         >
             {title}
         </Heading>
 
         <div
-            class="mt-12 grid gap-10 border-t pt-8 md:grid-cols-[1fr_auto] md:items-end"
+            class="mt-12 grid gap-10 border-t border-foreground/20 pt-8 sm:mt-16 md:grid-cols-[1fr_auto] md:items-end"
         >
             <div class="grid gap-8 sm:grid-cols-[minmax(0,28rem)_1fr]">
                 {#if description}
-                    <p class="text-lg text-pretty text-muted-foreground">
+                    <p class="text-pretty text-muted-foreground">
                         {description}
                     </p>
                 {/if}
                 {#if meta.length}
-                    <dl class="flex flex-wrap gap-x-10 gap-y-4 text-sm">
+                    <dl class="flex flex-wrap gap-x-12 gap-y-4">
                         {#each meta as item (item.label)}
                             <div class="flex flex-col-reverse">
                                 <dt class="text-muted-foreground">
                                     {item.label}
                                 </dt>
-                                <dd class="font-heading text-2xl font-semibold">
+                                <dd
+                                    class="font-heading text-3xl font-semibold tracking-tight"
+                                >
                                     {item.value}
                                 </dd>
                             </div>
@@ -86,12 +88,12 @@
             {#if link}
                 <a
                     href={link.href}
-                    class="group inline-flex items-center gap-3 self-start text-lg font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 md:self-end"
+                    class="group inline-flex items-center gap-3 self-start font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 md:self-end"
                 >
                     {link.label}
                     <span
                         aria-hidden="true"
-                        class="grid size-12 place-items-center rounded-full bg-foreground text-background transition-transform group-hover:-rotate-45 motion-reduce:transition-none"
+                        class="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-45 motion-reduce:transition-none"
                     >
                         <svg
                             viewBox="0 0 24 24"
@@ -110,7 +112,12 @@
         </div>
 
         {#if media}
-            <div class="mt-12">{@render media()}</div>
+            <div
+                data-tlxk="hero-statement-media"
+                class="mt-12 aspect-4/3 overflow-clip rounded-[calc(var(--radius)*3)] view-steps [--clip-from:inset(0_48%_36%_0_round_calc(var(--radius)*3))] [--clip-to:inset(0_0_0_0_round_calc(var(--radius)*3))] [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:exit-crossing] [--view-from:0] [--view-steps:view-clip] [--view-to:0.4] sm:mt-16 sm:aspect-21/9 [&_img]:size-full [&_img]:object-cover [&_picture]:contents [&_video]:size-full [&_video]:object-cover"
+            >
+                {@render media()}
+            </div>
         {/if}
     </div>
 </section>

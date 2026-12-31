@@ -49,29 +49,34 @@
     bind:this={ref}
     data-tlxk="cta-app"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn(
+        'view-track mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24',
+        className,
+    )}
 >
     <div
-        class="grid items-center gap-10 overflow-clip rounded-[calc(var(--radius)*3)] bg-foreground px-6 pt-10 text-background sm:px-12 sm:pt-14 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:pt-0"
+        class="grid items-center gap-10 overflow-clip rounded-[calc(var(--radius)*3)] bg-foreground px-6 pt-10 text-background sm:px-14 sm:pt-14 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:pt-0"
     >
-        <div class="md:py-14">
-            <Heading as="h2" class="mb-0 text-balance text-current">
+        <div class="md:py-20">
+            <Heading display as="h2" class="mb-0 text-balance text-current">
                 {title}
             </Heading>
             {#if description}
-                <p class="mt-4 text-lg text-pretty opacity-75">{description}</p>
+                <p class="mt-6 max-w-md text-pretty opacity-75">
+                    {description}
+                </p>
             {/if}
-            <ul role="list" class="mt-8 flex flex-wrap gap-3">
+            <ul role="list" class="mt-9 flex flex-wrap gap-2 sm:gap-3">
                 {#each stores as store (store.href + store.label)}
                     <li>
                         <a
                             href={store.href}
-                            class="flex items-center gap-2.5 rounded-xl bg-background px-4 py-2.5 text-sm font-semibold text-foreground outline-none hover:bg-background/90 focus-visible:ring-[3px] focus-visible:ring-background/60"
+                            class="flex items-center h-14 gap-3 rounded-2xl bg-background px-4 font-semibold text-foreground transition-colors duration-300 outline-none hover:bg-background/85 focus-visible:ring-[3px] focus-visible:ring-background/60"
                         >
                             <svg
                                 aria-hidden="true"
                                 viewBox="0 0 24 24"
-                                class="size-5 fill-current"
+                                class="size-6 fill-current"
                             >
                                 <path d={icons[store.store]} />
                             </svg>
@@ -88,27 +93,29 @@
                 </p>
             {/if}
         </div>
-        <div aria-hidden="true" class="mx-auto w-60 self-end">
+        <div aria-hidden="true" class="mx-auto w-64 self-end sm:w-80 md:pt-16">
             <div
-                class="rounded-t-[2.5rem] border-8 border-b-0 border-background/15 bg-background p-4 pb-10 text-foreground"
+                class="view-steps [--move-from:0_60%] [--move-to:0_0] [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-from:0.2] [--view-steps:view-move] [--view-to:0.47] rounded-t-[2.5rem] border-8 border-b-0 border-background/15 bg-background p-4 pb-10 text-foreground"
             >
                 <div
                     class="mx-auto mb-6 h-1.5 w-16 rounded-full bg-foreground/15"
                 ></div>
                 <p class="text-xs text-muted-foreground">{card?.hint}</p>
                 <div
-                    class="mt-3 rounded-2xl bg-primary p-5 text-primary-foreground"
+                    class="relative isolate mt-3 flex min-h-44 flex-col justify-end rounded-2xl bg-primary p-5 text-primary-foreground before:absolute before:inset-x-3 before:-bottom-2 before:-z-1 before:h-10 before:rounded-2xl before:bg-primary/45 after:absolute after:inset-x-6 after:-bottom-4 after:-z-2 after:h-10 after:rounded-2xl after:bg-primary/20"
                 >
-                    <p class="text-2xl font-semibold tracking-tight">
+                    <p class="text-3xl font-semibold tracking-tight">
                         {card?.word}
                     </p>
                     <p class="mt-1 text-sm opacity-80">{card?.translation}</p>
                 </div>
                 <div
-                    class="mt-4 grid grid-cols-2 gap-2 text-center text-xs font-medium"
+                    class="mt-8 grid grid-cols-2 gap-2 text-center text-sm font-medium"
                 >
-                    <span class="rounded-xl border py-2">Again</span>
-                    <span class="rounded-xl bg-foreground py-2 text-background">
+                    <span class="rounded-xl border py-2.5">Again</span>
+                    <span
+                        class="rounded-xl bg-foreground py-2.5 text-background"
+                    >
                         Got it
                     </span>
                 </div>

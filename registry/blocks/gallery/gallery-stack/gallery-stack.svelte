@@ -49,7 +49,7 @@
     bind:this={ref}
     data-tlxk="gallery-stack"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mx-auto mb-16 max-w-2xl text-center">
         {#if eyebrow}
@@ -57,7 +57,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -74,13 +74,13 @@
             >
                 <div
                     aria-hidden="true"
-                    class="grid w-[min(62vw,14rem)] [&>*]:[grid-area:1/1]"
+                    class="grid w-[min(62vw,14rem)] [&>*]:col-start-1 [&>*]:row-start-1"
                 >
                     {#each cards as card, i (i)}
                         {const src = $derived(collection.images?.[i])}
                         <div
                             class={cn(
-                                'aspect-[4/5] origin-bottom bg-card p-2 shadow-[0_2px_4px_oklch(0_0_0/0.06),0_18px_36px_-18px_oklch(0_0_0/0.4)] ring-1 ring-foreground/5 transition-[rotate,translate] duration-[calc(500ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-reduce:transition-none',
+                                'aspect-[4/5] origin-bottom bg-card p-2 shadow-[0_2px_4px_oklch(0_0_0/0.06),0_18px_36px_-18px_oklch(0_0_0/0.4)] ring-1 ring-foreground/5 transition-[rotate,translate] duration-[calc(800ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none',
                                 card,
                             )}
                         >
@@ -100,13 +100,13 @@
                 <Heading as="h3" class="mt-10 mb-0 text-center text-xl">
                     <a
                         href={collection.href}
-                        class="rounded-sm outline-none after:absolute after:inset-0 after:content-[''] focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                        class="rounded-sm outline-none after:absolute after:inset-0 focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
                         {collection.title}
                     </a>
                 </Heading>
                 {#if collection.count}
-                    <p class="mt-1 text-sm text-muted-foreground">
+                    <p class="mt-1 text-muted-foreground">
                         {collection.count}
                     </p>
                 {/if}

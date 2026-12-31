@@ -35,32 +35,37 @@
     bind:this={ref}
     data-tlxk="stats-hero"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <Heading as="h2" class="mb-6 text-base font-medium text-muted-foreground">
+    <Heading as="h2" class="mb-6 text-lg font-medium tracking-normal sm:mb-10">
         {title}
     </Heading>
     <dl>
         <div
-            class="flex flex-col-reverse gap-4 border-b pb-10 lg:flex-row-reverse lg:items-end lg:justify-end lg:gap-10"
+            class="view-track @container flex flex-col-reverse gap-6 sm:gap-10"
         >
             <dt
-                class="max-w-sm text-xl text-pretty text-muted-foreground lg:pb-6"
+                class="max-w-lg text-xl text-pretty text-muted-foreground sm:text-2xl"
             >
                 {label}
             </dt>
             <dd
-                class="font-heading text-[clamp(5rem,3rem+12vw,13rem)]/[0.85] font-semibold tracking-tighter text-[var(--primary-text,var(--primary))] tabular-nums"
+                style:--chars={Math.max(value.length, 2)}
+                class="origin-bottom-left font-heading text-[min(30rem,calc(140cqi/var(--chars)))]/[0.8] font-semibold tracking-tighter whitespace-nowrap text-[var(--primary-text,var(--primary))] tabular-nums view-steps [--scale-from:0.45] [--scale-to:1] [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-from:0.05] [--view-steps:view-scale] [--view-to:0.44]"
             >
                 {value}
             </dd>
         </div>
-        <div class="grid grid-cols-3 gap-4 pt-8">
+        <div
+            class="mt-14 grid gap-x-8 gap-y-8 border-t border-foreground/20 pt-8 sm:mt-20 sm:auto-cols-fr sm:grid-flow-col"
+        >
             {#each stats as stat (stat.label)}
                 <div class="flex flex-col-reverse gap-1">
-                    <dt class="text-sm text-muted-foreground">{stat.label}</dt>
+                    <dt class="text-muted-foreground">
+                        {stat.label}
+                    </dt>
                     <dd
-                        class="font-heading text-2xl font-semibold tracking-tight tabular-nums sm:text-4xl"
+                        class="font-heading text-4xl font-semibold tracking-tight tabular-nums"
                     >
                         {stat.value}
                     </dd>

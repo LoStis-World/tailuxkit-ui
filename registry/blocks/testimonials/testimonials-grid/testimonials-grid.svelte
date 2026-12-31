@@ -59,7 +59,7 @@
 
     let {
         ref = $bindable(null),
-        eyebrow = 'Testimonials',
+        eyebrow = 'From our customers',
         title = 'Freelancers who stopped fighting their website',
         description,
         items = defaultItems as T[],
@@ -67,6 +67,14 @@
         class: className,
         ...restProps
     }: TestimonialsGridProps<T> = $props();
+
+    const shortest = $derived(
+        items.reduce<T | undefined>(
+            (best, item) =>
+                item.quote.length < (best?.quote.length ?? 45) ? item : best,
+            undefined,
+        ),
+    );
 
     function initials(name: string): string {
         return name
@@ -81,33 +89,39 @@
     bind:this={ref}
     data-tlxk="testimonials-grid"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="mx-auto max-w-2xl text-center">
-        {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
-        {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
-        {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
-                {description}
-            </p>
-        {/if}
-    </div>
+    {#if eyebrow}
+        <p class="mb-5 text-sm font-medium text-muted-foreground">{eyebrow}</p>
+    {/if}
+    <Heading display as="h2" class="mb-0 max-w-5xl text-balance">
+        {title}
+    </Heading>
+    {#if description}
+        <p class="mt-6 max-w-xl text-pretty text-muted-foreground">
+            {description}
+        </p>
+    {/if}
 
-    <ul class="mt-12 gap-6 sm:columns-2 lg:columns-3">
+    <ul role="list" class="mt-12 flex flex-wrap gap-2 sm:mt-16">
         {#each items as item, i (item.name)}
-            <li class="mb-6 break-inside-avoid">
+            <li
+                data-tlxk="testimonials-grid-item"
+                data-featured={item === shortest || undefined}
+                class="group/quote view-track flex min-w-0 shrink grow basis-72 data-featured:grow-2 data-featured:basis-120"
+            >
                 <figure
-                    class="flex flex-col gap-6 rounded-3xl border bg-card p-6 text-card-foreground sm:p-8"
+                    class="@container flex min-h-64 w-full flex-col justify-between gap-12 rounded-[calc(var(--radius)*3)] bg-muted p-7 view-steps [--clip-from:inset(5%_4%_round_3.5rem)] [--clip-to:inset(0_round_calc(var(--radius)*3))] [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-from:0.05] [--view-steps:view-clip] [--view-to:0.4] group-data-featured/quote:bg-primary group-data-featured/quote:text-primary-foreground sm:p-8"
                 >
-                    <blockquote class="text-pretty">
+                    <blockquote
+                        class="text-pretty group-data-featured/quote:font-heading group-data-featured/quote:font-medium group-data-featured/quote:tracking-tight group-data-featured/quote:text-[clamp(2.25rem,14cqw,5.5rem)]/[1] group-data-featured/quote:wrap-break-word group-data-featured/quote:text-balance"
+                    >
                         <p>{item.quote}</p>
                     </blockquote>
                     <figcaption class="flex items-center gap-3">
                         {#if media}
                             <div
-                                class="size-10 shrink-0 overflow-clip rounded-full [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                                class="size-12 shrink-0 overflow-clip rounded-full [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                             >
                                 {@render media(item, i)}
                             </div>
@@ -115,12 +129,12 @@
                             <img
                                 src={item.avatar}
                                 alt=""
-                                class="size-10 shrink-0 rounded-full object-cover"
+                                class="size-12 shrink-0 rounded-full object-cover"
                             />
                         {:else}
                             <span
                                 aria-hidden="true"
-                                class="grid size-10 shrink-0 place-items-center rounded-full bg-muted text-sm font-medium text-muted-foreground"
+                                class="grid size-12 shrink-0 place-items-center rounded-full bg-current/10 text-sm font-medium"
                             >
                                 {initials(item.name)}
                             </span>
@@ -128,7 +142,9 @@
                         <span class="flex flex-col text-sm">
                             <span class="font-medium">{item.name}</span>
                             {#if item.role}
-                                <span class="text-muted-foreground">
+                                <span
+                                    class="text-muted-foreground group-data-featured/quote:text-primary-foreground/85"
+                                >
                                     {item.role}
                                 </span>
                             {/if}

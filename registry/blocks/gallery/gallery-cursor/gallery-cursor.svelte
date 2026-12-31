@@ -77,16 +77,16 @@
     bind:this={ref}
     data-tlxk="gallery-cursor"
     {...restProps}
-    class={cn('mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <Heading as="h2" class="mb-8">{title}</Heading>
+    <Heading as="h2" class="mb-10">{title}</Heading>
 
     <div
         role="group"
         aria-roledescription="carousel"
         aria-label={title}
         data-interactive-cursor-area={uid}
-        class="relative aspect-4/3 overflow-hidden rounded-3xl sm:aspect-video"
+        class="relative min-h-0 aspect-4/3 overflow-hidden rounded-[calc(var(--radius)*2.5)] sm:aspect-video"
     >
         {#each slides as slide, i (i)}
             <div
@@ -94,7 +94,7 @@
                 data-active={i === index ? '' : undefined}
                 aria-hidden={i !== index}
                 style:--shade="{shades[i % shades.length]}%"
-                class="absolute inset-0 scale-105 bg-[color-mix(in_oklab,var(--foreground)_var(--shade),var(--background))] opacity-0 data-active:scale-100 data-active:opacity-100 motion-safe:transition-[opacity,scale] motion-safe:duration-700 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))]"
+                class="absolute inset-0 scale-105 bg-[color-mix(in_oklab,var(--foreground)_var(--shade),var(--background))] opacity-0 data-active:scale-100 data-active:opacity-100 motion-safe:transition-[opacity,scale] motion-safe:duration-1000 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.22,1,0.36,1))]"
             >
                 {#if slide.image}
                     <img
@@ -118,7 +118,7 @@
             >
                 <span
                     data-tlxk="gallery-cursor-hint"
-                    class="grid size-11 place-items-center rounded-full bg-background text-foreground ring-ring/50 group-first-of-type/side:rotate-180 group-focus-visible/side:opacity-100 group-focus-visible/side:ring-[3px] motion-safe:transition-opacity lg:motion-safe:pointer-fine:opacity-0 lg:motion-safe:pointer-fine:group-focus-visible/side:opacity-100"
+                    class="grid size-12 place-items-center rounded-full bg-background text-foreground ring-ring/50 group-first-of-type/side:rotate-180 group-focus-visible/side:opacity-100 group-focus-visible/side:ring-[3px] motion-safe:transition-opacity lg:motion-safe:pointer-fine:opacity-0 lg:motion-safe:pointer-fine:group-focus-visible/side:opacity-100"
                 >
                     {@render arrow('size-5')}
                 </span>
@@ -132,14 +132,14 @@
         class="mt-5 flex items-baseline justify-between gap-6"
     >
         <p>
-            <span class="font-medium">{slides[index]?.title}</span>
+            <span class="leading-snug font-medium">{slides[index]?.title}</span>
             {#if slides[index]?.detail}
-                <span class="block text-sm text-muted-foreground">
+                <span class="mt-0.5 block text-muted-foreground">
                     {slides[index].detail}
                 </span>
             {/if}
         </p>
-        <p class="text-sm text-muted-foreground tabular-nums">
+        <p class="text-muted-foreground tabular-nums">
             {index + 1} / {slides.length}
         </p>
     </div>
@@ -157,7 +157,7 @@
             class="group/arrow grid size-full place-items-center rounded-full bg-background text-foreground shadow-xl"
         >
             {@render arrow(
-                'size-9 group-data-[side=previous]/arrow:-rotate-180 motion-safe:transition-[rotate] motion-safe:duration-500 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))]',
+                'size-9 group-data-[side=previous]/arrow:-rotate-180 motion-safe:transition-[rotate] motion-safe:duration-500 motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.22,1,0.36,1))]',
             )}
         </span>
     </InteractiveCursor>

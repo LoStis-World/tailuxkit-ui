@@ -84,7 +84,7 @@
     data-tlxk="steps-weeks"
     {...restProps}
     style:--weeks={weeks}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-12 max-w-2xl">
         {#if eyebrow}
@@ -92,14 +92,14 @@
         {/if}
         <Heading as="h2" class="mb-0 text-balance">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
     <div
         aria-hidden="true"
-        class="mb-2 flex items-baseline text-sm text-muted-foreground tabular-nums md:ms-[22rem]"
+        class="mb-3 flex items-baseline text-muted-foreground tabular-nums md:ms-[22rem]"
     >
         {#each { length: weeks }, i (i)}
             <span class="flex-1 text-center">
@@ -113,17 +113,22 @@
             <li
                 data-tlxk="steps-weeks-item"
                 data-highlight={step.highlight || undefined}
-                class="group grid gap-x-8 gap-y-3 border-t py-4 md:grid-cols-[20rem_minmax(0,1fr)] md:py-0"
+                class="view-track group grid gap-x-8 gap-y-3 border-t py-4 md:grid-cols-[20rem_minmax(0,1fr)] md:py-0"
             >
-                <div class="md:py-4">
+                <div class="md:py-5">
                     <div class="flex items-baseline justify-between gap-4">
-                        <Heading as="h3" class="mb-0 text-base font-semibold">
+                        <Heading
+                            as="h3"
+                            class="mb-0 text-lg/snug font-semibold"
+                        >
                             {step.title}
                         </Heading>
-                        <p class="shrink-0 text-sm tabular-nums">{step.when}</p>
+                        <p class="shrink-0 text-muted-foreground tabular-nums">
+                            {step.when}
+                        </p>
                     </div>
                     {#if step.description}
-                        <p class="text-sm text-pretty text-muted-foreground">
+                        <p class="text-pretty text-muted-foreground">
                             {step.description}
                         </p>
                     {/if}
@@ -138,7 +143,7 @@
                             step.from || 1,
                             step.to || 1,
                         ) + 1}"
-                        class="h-8 rounded-[calc(var(--radius)*1.25)] bg-foreground group-data-highlight:bg-primary md:h-11"
+                        class="h-10 rounded-[calc(var(--radius)*1.25)] bg-foreground view-steps [--clip-from:inset(0_100%_0_0_round_calc(var(--radius)*1.25))] [--clip-to:inset(0_0_0_0_round_calc(var(--radius)*1.25))] [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-from:0.05] [--view-steps:view-clip] [--view-to:0.35] group-data-highlight:bg-primary md:h-14"
                     ></span>
                 </div>
             </li>

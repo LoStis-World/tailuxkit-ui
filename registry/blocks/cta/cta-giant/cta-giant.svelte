@@ -32,7 +32,7 @@
 >
     {#if lead}
         <p
-            class="mx-auto mb-10 max-w-lg text-center text-lg text-balance text-muted-foreground"
+            class="mx-auto mb-12 max-w-xl text-center text-xl text-balance text-muted-foreground"
         >
             {lead}
         </p>
@@ -41,7 +41,7 @@
         <a
             {href}
             data-tlxk="cta-giant-link"
-            class="group relative isolate flex items-center justify-between gap-[4cqw] overflow-clip rounded-[min(12cqw,8rem)] bg-primary py-[7cqw] ps-[7cqw] pe-[5cqw] font-heading text-[clamp(2.25rem,10.5cqw,8.5rem)]/[0.95] font-bold tracking-tighter text-primary-foreground ring-ring/50 outline-none before:absolute before:end-[5cqw] before:top-1/2 before:-z-1 before:size-[14cqw] before:-translate-y-1/2 before:rounded-full before:bg-foreground hover:text-background hover:before:scale-[16] focus-visible:text-background focus-visible:ring-[6px] focus-visible:before:scale-[16] motion-safe:transition-colors motion-safe:duration-500 motion-safe:before:transition-[scale] motion-safe:before:duration-700 motion-safe:before:ease-[cubic-bezier(0.77,0,0.175,1)]"
+            class="group relative isolate flex items-center justify-between gap-[4cqw] overflow-clip rounded-[min(12cqw,8rem)] bg-primary py-[7cqw] ps-[7cqw] pe-[5cqw] font-heading text-[clamp(2.25rem,10.5cqw,8.5rem)]/[0.95] font-bold tracking-tighter text-primary-foreground ring-ring/50 outline-none [--dot-r:7cqw] before:absolute before:inset-0 before:-z-1 before:bg-foreground before:[clip-path:circle(var(--dot-r)_at_var(--dot-x)_50%)] [--dot-x:calc(100%-12cqw)] rtl:[--dot-x:12cqw] hover:text-background hover:[--dot-r:92cqw] focus-visible:text-background focus-visible:ring-[6px] focus-visible:[--dot-r:92cqw] motion-safe:transition-colors motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:before:transition-[clip-path] motion-safe:before:duration-1000 motion-safe:before:ease-[cubic-bezier(0.22,1,0.36,1)]"
         >
             <span class="min-w-0 text-balance">{label}</span>
             <svg

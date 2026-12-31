@@ -49,7 +49,7 @@
                 ],
             },
             {
-                label: 'YourProject',
+                label: 'Plainboard',
                 highlight: true,
                 segments: [
                     { label: 'Setup', hours: 1 },
@@ -69,10 +69,17 @@
     const longest = $derived(Math.max(1, ...lanes.map(sum)));
 
     const shades = [
-        'bg-foreground/16',
-        'bg-foreground/12',
-        'bg-foreground/8',
-        'bg-foreground/5',
+        'text-foreground/55',
+        'text-foreground/40',
+        'text-foreground/28',
+        'text-foreground/16',
+    ];
+
+    const highlightShades = [
+        'text-primary',
+        'text-primary/75',
+        'text-primary/50',
+        'text-primary/30',
     ];
 </script>
 
@@ -80,7 +87,7 @@
     bind:this={ref}
     data-tlxk="comparison-lanes"
     {...restProps}
-    class={cn('mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-12 max-w-2xl">
         {#if eyebrow}
@@ -88,47 +95,63 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
 
-    <div class="flex flex-col gap-8">
+    <div class="flex flex-col gap-12">
         {#each lanes as lane (lane.label)}
-            <div data-tlxk="comparison-lanes-lane">
+            <div data-tlxk="comparison-lanes-lane" class="view-track">
                 <Heading
                     as="h3"
                     class={cn(
-                        'mb-2 flex items-baseline justify-between gap-4 text-base font-medium',
+                        'mb-3 flex items-baseline justify-between gap-4 text-lg font-semibold',
                         !lane.highlight && 'text-muted-foreground',
                     )}
                 >
                     {lane.label}
-                    <span class="text-sm tabular-nums">
+                    <span class="text-2xl/none tabular-nums">
                         {sum(lane)}&nbsp;{unit}
                     </span>
                 </Heading>
+                <div
+                    aria-hidden="true"
+                    style:width="{(sum(lane) / longest) * 100}%"
+                    class="flex h-16 gap-0.5 overflow-clip rounded-[calc(var(--radius)*1.25)] view-steps [--clip-from:inset(0_100%_0_0)] [--clip-to:inset(0)] [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-from:0.05] [--view-steps:view-clip] [--view-to:0.35]"
+                >
+                    {#each lane.segments as segment, i (segment.label)}
+                        <span
+                            style:flex-grow={segment.hours}
+                            class={cn(
+                                'min-w-0 basis-0 bg-current',
+                                (lane.highlight ? highlightShades : shades)[
+                                    i % shades.length
+                                ],
+                            )}
+                        ></span>
+                    {/each}
+                </div>
                 <ul
                     role="list"
-                    style:width="{(sum(lane) / longest) * 100}%"
-                    class="flex h-11 min-w-24 gap-0.5 overflow-clip rounded-[calc(var(--radius)*1.25)]"
+                    class="mt-4 grid grid-cols-2 gap-x-6 gap-y-1.5 max-sm:text-sm sm:flex sm:flex-wrap"
                 >
                     {#each lane.segments as segment, i (segment.label)}
                         <li
-                            style:flex-grow={segment.hours}
                             class={cn(
-                                '@container flex min-w-0 basis-0 items-center text-xs',
-                                lane.highlight
-                                    ? 'bg-primary text-primary-foreground'
-                                    : shades[i % shades.length],
+                                'flex items-baseline gap-2 before:size-2.5 before:shrink-0 before:rounded-[3px] before:bg-current',
+                                (lane.highlight ? highlightShades : shades)[
+                                    i % shades.length
+                                ],
                             )}
                         >
-                            <span class="truncate px-2 @max-[4.5rem]:sr-only">
+                            <span class="text-muted-foreground">
                                 {segment.label}
-                                <span class="sr-only">
-                                    : {segment.hours}
-                                    {unit}
+                                <span
+                                    class="font-medium whitespace-nowrap text-foreground tabular-nums"
+                                >
+                                    {segment.hours}&nbsp;{unit}
                                 </span>
                             </span>
                         </li>

@@ -23,6 +23,7 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -73,7 +74,7 @@
     data-tlxk="steps-split"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_1.3fr] lg:gap-20',
+        'mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_1.3fr] lg:gap-20',
         className,
     )}
 >
@@ -83,14 +84,15 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
         {#if link}
-            <a
+            <Button
+                size="lg"
                 href={link.href}
-                class="mt-8 inline-flex items-center gap-2 rounded-md font-medium text-[var(--primary-text,var(--primary))] underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                class="group/link mt-8 bg-foreground text-background hover:bg-foreground/85"
             >
                 {link.label}
                 <svg
@@ -101,39 +103,43 @@
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
-                    class="size-4"
+                    class="size-4 transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:translate-x-1 motion-reduce:transition-none"
                 >
                     <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
-            </a>
+            </Button>
         {/if}
     </div>
 
-    <ol role="list" class="flex flex-col">
+    <ol role="list" class="view-track flex flex-col">
         {#each steps as step, i (step.title)}
             <li
-                class="relative grid grid-cols-[3rem_1fr] gap-x-6 pb-12 last:pb-0"
+                style:--view-from={0.14 + (i / steps.length) * 0.5}
+                style:--view-to={0.14 + ((i + 1) / steps.length) * 0.5}
+                class="relative grid grid-cols-[3rem_1fr] gap-x-6 pb-14 last:pb-0"
             >
                 {#if i < steps.length - 1}
                     <span
                         aria-hidden="true"
-                        class="absolute top-14 bottom-2 left-6 w-px bg-border"
+                        class="absolute top-12 bottom-0 left-6 w-0.5 -translate-x-1/2 bg-muted after:absolute after:inset-0 after:origin-top after:bg-primary after:view-steps after:[--scale-from:1_0] after:[--scale-to:1_1] after:[--view-ease:linear] after:[--view-edge:cover] after:[--view-steps:view-scale]"
                     ></span>
                 {/if}
                 <span
-                    class="grid size-12 place-items-center rounded-2xl bg-primary font-heading text-lg font-semibold text-primary-foreground tabular-nums"
+                    class="grid size-12 place-items-center rounded-full bg-primary font-heading font-semibold text-primary-foreground tabular-nums"
                 >
-                    {String(i + 1).padStart(2, '0')}
+                    {i + 1}
                 </span>
                 <div class="pt-2.5">
                     <div
                         class="flex flex-wrap items-baseline justify-between gap-x-4"
                     >
-                        <Heading as="h3" class="mb-0 text-xl/snug">
+                        <Heading as="h3" class="mb-0 text-2xl/snug">
                             {step.title}
                         </Heading>
                         {#if step.duration}
-                            <p class="text-sm text-muted-foreground">
+                            <p
+                                class="font-medium text-muted-foreground tabular-nums"
+                            >
                                 {step.duration}
                             </p>
                         {/if}

@@ -52,24 +52,28 @@
     data-tlxk="logos-split"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16',
+        'view-track mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-20',
         className,
     )}
 >
     <div>
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-4 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-lg text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
         {#if link}
             <a
                 href={link.href}
-                class="mt-6 inline-flex items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
+                class="group/link mt-8 inline-flex items-center gap-2 rounded-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
                 {link.label}
                 <svg
@@ -80,7 +84,7 @@
                     stroke-width="1.5"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    class="size-4"
+                    class="size-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:translate-x-1 motion-reduce:transition-none"
                 >
                     <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
@@ -88,27 +92,27 @@
         {/if}
     </div>
 
-    <ul role="list" class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <ul role="list" class="grid grid-cols-2 gap-3 pb-12 sm:gap-4 sm:pb-16">
         {#each logos as logo, i (logo.name)}
             <li
                 data-tlxk="logos-split-logo"
-                class="grid h-24 place-items-center rounded-[calc(var(--radius)*1.5)] bg-muted/60 px-4 sm:h-28"
+                class="grid h-36 place-items-center rounded-[calc(var(--radius)*2.5)] bg-muted px-4 view-steps [--move-from:0_3rem] [--move-to:0_0] [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-from:0.08] [--view-steps:view-move] [--view-to:0.46] even:translate-y-12 even:[--move-from:0_0] even:[--move-to:0_3rem] sm:h-44 sm:[--move-from:0_4rem] sm:even:translate-y-16 sm:even:[--move-from:0_0] sm:even:[--move-to:0_4rem]"
             >
                 {#if logo.src}
                     <img
                         src={logo.src}
                         alt={logo.name}
                         loading="lazy"
-                        class="h-7 w-auto max-w-32 object-contain"
+                        class="h-9 w-auto max-w-[80%] object-contain"
                     />
                 {:else}
                     <span
-                        class="inline-flex items-center gap-2 font-heading text-base font-semibold tracking-tight text-muted-foreground sm:text-lg"
+                        class="grid justify-items-center gap-3 font-heading font-semibold tracking-tight"
                     >
                         <svg
                             aria-hidden="true"
                             viewBox="0 0 24 24"
-                            class="size-5 fill-current"
+                            class="size-10 fill-current sm:size-12"
                         >
                             <path
                                 d={shapes[i % shapes.length]}

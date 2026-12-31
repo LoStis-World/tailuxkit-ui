@@ -21,22 +21,25 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
 
+    const linkStyles =
+        'rounded-sm bg-linear-to-r from-current to-current bg-size-[0_1px] bg-position-[0_100%] bg-no-repeat wrap-anywhere transition-[background-size,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none hover:bg-size-[100%_1px] hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none';
+
     let {
         ref = $bindable(null),
-        statement = 'We plan, build and look after websites for people who make things. Say hello at',
+        statement = 'Nine cabins by the fjord, a sauna on the pier and nobody in a hurry. Write to us at',
         email = 'hello@example.com',
-        brand = 'YourProject',
+        brand = 'Northlight',
         links = [
-            { label: 'Work', href: '#' },
-            { label: 'Services', href: '#' },
-            { label: 'Studio', href: '#' },
-            { label: 'Journal', href: '#' },
+            { label: 'Cabins', href: '#' },
+            { label: 'Sauna', href: '#' },
+            { label: 'Getting here', href: '#' },
+            { label: 'Gift cards', href: '#' },
         ],
         legal = [
-            { label: 'Imprint', href: '#' },
+            { label: 'Legal notice', href: '#' },
             { label: 'Privacy', href: '#' },
         ],
-        copyright = '© 2026 YourProject',
+        copyright = `© ${new Date().getFullYear()} Northlight`,
         navLabel = 'Footer',
         legalLabel = 'Legal',
         class: className,
@@ -52,28 +55,25 @@
 >
     <div class="mx-auto max-w-6xl px-4 pt-20 pb-8 sm:px-6 sm:pt-28">
         <p
-            class="max-w-4xl font-heading text-3xl font-medium tracking-tight text-balance sm:text-5xl"
+            class="max-w-4xl font-heading text-3xl/tight font-medium tracking-tight text-balance sm:text-5xl/tight"
         >
             {statement}
             <a
                 href="mailto:{email}"
-                class="rounded-sm text-[var(--primary-text,var(--primary))] underline decoration-2 underline-offset-[0.15em] [overflow-wrap:anywhere] outline-none hover:decoration-[0.08em] focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                class="rounded-[0.12em] bg-linear-to-r from-primary to-primary box-decoration-clone bg-size-[100%_0.06em] bg-position-[0_100%] bg-no-repeat text-[var(--primary-text,var(--primary))] wrap-anywhere transition-[background-size,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none hover:bg-size-[100%_100%] hover:text-primary-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none"
             >
                 {email}
             </a>.
         </p>
         <div
-            class="mt-16 flex flex-col gap-6 border-t pt-6 text-sm sm:mt-24 md:flex-row md:items-center md:justify-between"
+            class="mt-16 flex flex-col gap-6 border-t pt-6 sm:mt-24 md:flex-row md:items-center md:justify-between"
         >
             <p class="font-semibold">{brand}</p>
             <nav aria-label={navLabel}>
                 <ul role="list" class="flex flex-wrap gap-x-6 gap-y-2">
                     {#each links as link (link.href + link.label)}
                         <li>
-                            <a
-                                href={link.href}
-                                class="rounded-sm text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                            >
+                            <a href={link.href} class={linkStyles}>
                                 {link.label}
                             </a>
                         </li>
@@ -81,17 +81,14 @@
                 </ul>
             </nav>
             <div
-                class="flex flex-wrap items-center gap-x-6 gap-y-2 text-muted-foreground"
+                class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground"
             >
                 <p>{copyright}</p>
                 <nav aria-label={legalLabel}>
                     <ul role="list" class="flex gap-4">
                         {#each legal as link (link.href + link.label)}
                             <li>
-                                <a
-                                    href={link.href}
-                                    class="rounded-sm underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                                >
+                                <a href={link.href} class={linkStyles}>
                                     {link.label}
                                 </a>
                             </li>

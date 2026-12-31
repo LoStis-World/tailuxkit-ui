@@ -32,45 +32,96 @@
         class: className,
         ...restProps
     }: StatsRingsProps = $props();
+
+    const tones = [
+        'text-primary',
+        'text-foreground',
+        'text-foreground/55',
+        'text-foreground/30',
+    ];
+    const size = $derived(Math.min(9, 36 / items.length));
 </script>
 
 <section
     bind:this={ref}
     data-tlxk="stats-rings"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="mx-auto mb-12 max-w-2xl text-center">
+    <div class="mb-12 max-w-4xl sm:mb-16">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-4 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-lg text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
-    <dl class="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
-        {#each items as item (item.label)}
-            <div
-                data-tlxk="stats-rings-item"
-                class="flex flex-col-reverse items-center justify-end gap-4 text-center"
-            >
-                <dt class="max-w-48 text-sm text-pretty text-muted-foreground">
-                    {item.label}
-                </dt>
-                <dd
-                    style:--percent={Math.min(100, Math.max(0, item.percent))}
-                    class="grid size-32 place-items-center rounded-full bg-[conic-gradient(var(--primary)_calc(var(--percent)*1%),color-mix(in_oklab,var(--foreground)_10%,transparent)_0)] sm:size-36"
+    <div
+        class="view-track grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20"
+    >
+        <svg
+            aria-hidden="true"
+            viewBox="0 0 100 100"
+            fill="none"
+            class="mx-auto w-full max-w-xl -rotate-90"
+        >
+            {#each items as item, i (item.label)}
+                {const radius = $derived(50 - size * (i * 1.2 + 0.5))}
+                {const percent = $derived(
+                    Math.min(100, Math.max(0, item.percent)),
+                )}
+                <circle
+                    cx="50"
+                    cy="50"
+                    r={radius}
+                    stroke-width={size}
+                    class="stroke-foreground/8"
+                />
+                <circle
+                    cx="50"
+                    cy="50"
+                    r={radius}
+                    stroke-width={size}
+                    pathLength="100"
+                    stroke-dasharray="{percent} 200"
+                    style:--draw-from={percent}
+                    class={cn(
+                        'stroke-current view-steps [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-from:0.08] [--view-steps:view-draw] [--view-to:0.46]',
+                        tones[i % tones.length],
+                    )}
+                />
+            {/each}
+        </svg>
+        <dl>
+            {#each items as item, i (item.label)}
+                <div
+                    data-tlxk="stats-rings-item"
+                    class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-6 border-t border-foreground/20 py-6 last:border-b sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:py-7"
                 >
-                    <span
-                        class="grid size-[calc(100%-1rem)] place-items-center rounded-full bg-background font-heading text-3xl font-semibold tracking-tight tabular-nums"
+                    <dt class="order-2 text-pretty text-muted-foreground">
+                        {item.label}
+                    </dt>
+                    <dd
+                        class="flex items-center gap-4 font-heading text-5xl/none font-semibold tracking-tighter tabular-nums sm:text-6xl/none"
                     >
+                        <span
+                            aria-hidden="true"
+                            class={cn(
+                                'size-4 shrink-0 rounded-full bg-current',
+                                tones[i % tones.length],
+                            )}
+                        ></span>
                         {item.percent}%
-                    </span>
-                </dd>
-            </div>
-        {/each}
-    </dl>
+                    </dd>
+                </div>
+            {/each}
+        </dl>
+    </div>
 </section>

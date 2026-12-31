@@ -1,6 +1,9 @@
 <script lang="ts" module>
     import type { HTMLAttributes } from 'svelte/elements';
-    import type { ActionLink } from '@/components/action-button';
+    import type {
+        ActionButtonEffect,
+        ActionLink,
+    } from '@/components/action-button';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type PricingDuoPlan = {
@@ -20,6 +23,7 @@
         left?: PricingDuoPlan;
         right?: PricingDuoPlan;
         divider?: string;
+        effect?: ActionButtonEffect;
     };
 </script>
 
@@ -57,6 +61,7 @@
             link: { label: 'Subscribe', href: '#' },
         },
         divider = 'or',
+        effect = 'none',
         class: className,
         ...restProps
     }: PricingDuoProps = $props();
@@ -65,53 +70,53 @@
 {#snippet plan(item: PricingDuoPlan, highlight: boolean)}
     <div
         class={cn(
-            'flex flex-col p-8 sm:p-10',
-            highlight ? 'bg-foreground text-background' : 'bg-card',
+            'relative flex flex-col p-6 sm:p-10 lg:p-12',
+            highlight
+                ? 'bg-foreground text-background max-md:pt-14'
+                : 'bg-card max-md:pb-14',
         )}
     >
-        <Heading as="h3" class="mb-0 text-lg font-semibold text-current">
+        {#if highlight && divider}
+            <span
+                aria-hidden="true"
+                class="absolute top-0 left-1/2 grid size-14 -translate-1/2 place-items-center rounded-full bg-background font-medium text-foreground md:top-1/2 md:left-0"
+            >
+                {divider}
+            </span>
+        {/if}
+        <Heading as="h3" class="mb-0 text-2xl font-semibold text-current">
             {item.name}
         </Heading>
-        <p class="mt-1 text-sm text-pretty opacity-75">{item.description}</p>
+        <p class="mt-1 text-pretty opacity-75">{item.description}</p>
         <p class="mt-8">
             <span
-                class="font-heading text-6xl font-semibold tracking-tight tabular-nums"
+                class="font-heading text-7xl font-semibold tracking-tighter sm:text-8xl tabular-nums"
             >
                 {item.price}
             </span>
             <span class="ms-1 opacity-75">{item.period}</span>
         </p>
-        <ul role="list" class="mt-8 mb-10 flex flex-col gap-2.5 text-sm">
+        <ul
+            role="list"
+            class="mt-10 mb-10 divide-y divide-current/15 border-y border-current/15"
+        >
             {#each item.features as feature (feature)}
-                <li class="flex items-center gap-2.5">
-                    <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="size-4 shrink-0"
-                    >
-                        <path d="m5 12 5 5 9-10" />
-                    </svg>
-                    {feature}
-                </li>
+                <li class="py-3.5">{feature}</li>
             {/each}
         </ul>
         <div class="mt-auto">
             <ActionButton
+                size="lg"
                 href={item.link.href}
                 variant={item.link.variant}
-                effect={item.link.effect ?? 'none'}
+                effect={item.link.effect ?? effect}
                 class={cn(
-                    'h-11 w-full rounded-full px-5 font-semibold',
+                    'w-full rounded-full font-semibold',
                     item.link.variant === 'link' && 'text-current',
                     highlight && 'focus-visible:ring-background/60',
                     !item.link.variant &&
                         (highlight
-                            ? 'bg-primary text-primary-foreground hover:bg-primary/90'
+                            ? 'bg-primary text-primary-foreground [--action-fill-text:var(--foreground)] [--action-fill:var(--background)] hover:bg-primary/90'
                             : 'border-border bg-transparent text-foreground hover:bg-muted'),
                 )}
             >
@@ -125,7 +130,7 @@
     bind:this={ref}
     data-tlxk="pricing-duo"
     {...restProps}
-    class={cn('mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24', className)}
 >
     <div class="mb-12 text-center">
         {#if eyebrow}
@@ -134,15 +139,9 @@
         <Heading as="h2" class="mb-0">{title}</Heading>
     </div>
     <div
-        class="relative grid overflow-clip rounded-[calc(var(--radius)*3)] border md:grid-cols-2"
+        class="grid overflow-clip rounded-[calc(var(--radius)*3)] border md:grid-cols-2"
     >
         {@render plan(left, false)}
-        <span
-            aria-hidden="true"
-            class="absolute top-1/2 left-1/2 z-1 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border bg-background text-xs text-muted-foreground uppercase"
-        >
-            {divider}
-        </span>
         {@render plan(right, true)}
     </div>
 </section>

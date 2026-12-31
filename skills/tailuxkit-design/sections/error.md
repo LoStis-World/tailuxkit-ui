@@ -10,7 +10,7 @@ All variants with live previews: https://tailuxkit.com/blocks/error
 
 ### Centered (`error-centered`)
 
-The status code in a small pill, a large headline, a short description and two buttons, all centered. Texts and links are props; actions is a snippet.
+The status code on flip-board tiles that drop in one after another, a large headline, a short description and two buttons, all centered. Texts and links are props; actions is a snippet.
 
 - The block renders the page's only h1, so do not add another heading level one on an error page.
 
@@ -18,15 +18,15 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Split (`error-split`)
 
-Status, headline, description and buttons on the left, a picture on the right. Without a media snippet it shows a grid of tiles with the status code in the empty one. Texts and links are props; actions is a snippet.
+Status, headline, description and buttons on the left, a picture on the right. Without a media snippet it shows a grid of tiles; the one with the status code has slipped out of its place and slides back under the pointer. Texts and links are props; actions is a snippet.
 
-- The block renders the page's only h1. Without a media snippet it shows a grid of tiles with the status code in the empty one.
+- The block renders the page's only h1. Without a media snippet it shows a grid of tiles, which is decoration and hidden from screen readers.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/error-split.json`
 
 ### Links (`error-links`)
 
-Headline and description, a search form that submits without JavaScript, and a list of popular pages with short descriptions. Texts and links are props; actions is a snippet.
+Headline and description, a search form that submits without JavaScript, and popular pages with short descriptions as joined tiles. Texts and links are props; actions is a snippet.
 
 - The search is a GET form with role="search" and works without JavaScript. Set search.action to your search page.
 - The block renders the page's only h1.
@@ -35,7 +35,7 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Maintenance (`error-maintenance`)
 
-A card for 503 and planned downtime: icon, headline, description, the expected time back in a time element, and a link to a status page. Texts and links are props; actions is a snippet.
+A page for 503 and planned downtime on two joined surfaces: headline, description and a link to a status page on one, the expected time back set large on the other. Texts and links are props; actions is a snippet.
 
 - The expected time back sits in a time element; back.datetime takes a duration such as PT30M.
 - Set secondary to add a second button; it is empty by default.
@@ -70,7 +70,7 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Moved (`error-moved`)
 
-A page for an address that has moved: the old and the new path side by side and a button to the new one. No JavaScript.
+A page for an address that has moved: the old path is struck out, the new one appears below it in your primary color, with a button that leads there. No JavaScript.
 
 - This page does not redirect. Send a real 301 from the server where you can and use this for cases where you cannot, or as the body of the redirect response.
 - from and to are shown in a description list; the button links to to.

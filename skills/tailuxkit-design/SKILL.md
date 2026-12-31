@@ -1,6 +1,6 @@
 ---
 name: tailuxkit-design
-description: Design rules from the tailuxkit registry for pages and sections built with Svelte 5 and Tailwind CSS 4. Use when designing or reviewing a landing page, section, card or layout, choosing spacing, type, color, depth or motion, or theming with tailuxkit design kits. Covers fluid spacing, type roles, tokens over hard-coded values, ring before shadow, honest content and how to borrow from inspiration without copying it.
+description: Design rules from the tailuxkit registry for pages and sections built with Svelte 5 and Tailwind CSS 4. Use when designing or reviewing a landing page, section, card or layout, choosing spacing, type, color, depth or motion, or theming with tailuxkit design kits. Covers a quality bar against generic pages, telling a story down the page, fluid spacing, type roles, tokens over hard-coded values, ring before shadow, honest content and how to borrow from inspiration without copying it.
 ---
 
 # tailuxkit design rules
@@ -8,6 +8,27 @@ description: Design rules from the tailuxkit registry for pages and sections bui
 These are the design rules behind the tailuxkit registry (https://tailuxkit.com). They describe how to decide. Colors, fonts and radius come from your theme or a tailuxkit design kit. The code rules live in the separate `tailuxkit` skill.
 
 When a project has its own design system, it wins. Read its tokens and existing sections first.
+
+## Quality bar
+
+The goal is a page that looks expensive and does not look like a template. Check every section against these five points before you call it done.
+
+1. **One focal point.** Decide what people should see first and make it clearly the largest, brightest or most detailed thing. Everything else gets quieter. Large type belongs to the heading and at most one other element; text in cards, lists and captions keeps the body size. A text-led layout with one visual idea beats a section that tries several effects at once.
+2. **At most one special motion per section, and it has a job.** It shows a change, explains how something works or leads the eye to the focal point. If you cannot name its job, leave the section still.
+3. **Fading in from below does not count as an idea.** Do not use it as a section's only effect. Move something that belongs to the content: a frame that opens, a line that draws itself, a number that follows the scroll.
+4. **The details carry the look.** Edges meet and radii nest. Borders and light come from the same direction. Spacing follows the scale, headlines break in good places, and hover and focus states feel finished. Look at the seams up close, on a phone and in dark mode.
+5. **Easy to use.** The defaults already look finished, with few settings on top. If it takes several props to look good, change the defaults.
+
+## Story
+
+A landing page is read from top to bottom, so plan it as one story before you design any section. This does not apply to docs and other pages people read to look things up.
+
+1. **Write the story in one sentence first:** who the page is for, what bothers them, what changes, and what they do next. Every section carries one part of it.
+2. **Give the page an arc.** The hero opens with a promise or a tension. The next sections show the problem, the turn, how it works and the proof. The call to action is the end of the story.
+3. **Every section leads to the next.** It answers a question the one above raised and leaves a new one open. If you can swap two sections and nobody would notice, the order has no reason yet. If you can remove one without a gap, remove it.
+4. **Scrolling moves the story forward.** Carry something through the page: a product, a picture, a line or a number that changes as the reader goes on. One thread is enough, and the text has to tell the story without it.
+5. **Vary the pace.** Follow a dense section with a quiet one and save the strongest moment for the turn. A pinned scroll scene belongs there, not in every section.
+6. **Tell it with true material.** Use the real product, real steps and real people. Leave a placeholder where something is missing.
 
 ## Tokens
 
@@ -23,14 +44,14 @@ When a project has its own design system, it wins. Read its tokens and existing 
 2. **Sections share one vertical rhythm.** In tailuxkit that is `py-clamp-xl` on each section.
 3. **Width comes from one page container.** The `page-container` utility centers the content at `max-width: 100rem` (tunable through `--page-container`) with fluid inline padding.
 4. **Prefer layouts that respond to their own space.** Container queries and `minmax(0, 1fr)` grid columns keep wide content from pushing past the viewport; viewport breakpoints handle the rest.
-5. **One strong idea per section.** A quiet, text-led layout with one clear visual idea reads better than a section that tries several effects at once.
 
 ## Type
 
 1. **Text inherits the page font.** Do not set a font per component.
 2. **Display text uses the heading font.** Big headlines, figures, prices and quotes use `font-heading`, which a design kit can change.
 3. **Monospace only for what is technical:** code, paths, file names, keys, prop types, install commands. Not as decoration, and not for labels, dates or numbers. Digits that must line up get `tabular-nums`.
-4. **Headings go through one component and stay in order.** tailuxkit's `heading` item separates the visual size from the semantic level, so a small `h2` does not need a raw tag with copied classes.
+4. **Headings go through one component and stay in order.** tailuxkit's `heading` item gives every level its size, and `display` makes an `h1` or `h2` larger.
+5. **Sizes come from the design system, not from the section.** A section should look expensive through layout, surfaces, spacing, detail and motion, not through its own font sizes. Pick a `size` on `Button` and `Input` instead of adding `h-12`, `px-6` or `text-base`, and pick a heading level instead of writing `text-[clamp(...)]`. Body text inherits the size of the page. If a size looks wrong, change the component or the token, so every page changes with it. Two exceptions: a card title can step down with a token class such as `text-xl`, and type that is itself the picture, such as a large figure or a wordmark fitted to its container, can set its own size.
 
 ## Depth and structure
 
@@ -44,6 +65,9 @@ When a project has its own design system, it wins. Read its tokens and existing 
 1. **Motion respects `prefers-reduced-motion`**, and CSS (`@starting-style`, `animation-timeline`) is preferred over JavaScript for it.
 2. **Endless motion is opt-in.** Anything that moves on its own for more than five seconds needs a pause control (WCAG 2.2.2).
 3. **No orchestrated entrance on reference pages.** Docs and other pages people read to look things up show their content at once.
+4. **Movement is smooth and settles.** Start with some speed and come to rest slowly, for example with `cubic-bezier(0.22, 1, 0.36, 1)`. No hard cuts and no jumps. Use a bounce only when the character of the design asks for it.
+5. **What changes together moves together.** A picture and its text share one range and one curve, so they read as a single movement.
+6. **Every frame in between has to look good.** People stop scrolling halfway. Stop the motion at a quarter, half and three quarters: no cut headlines, no empty areas, no two texts on top of each other.
 
 ## Content
 

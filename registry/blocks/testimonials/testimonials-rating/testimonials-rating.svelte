@@ -47,7 +47,7 @@
                 rating: 5,
             },
             {
-                quote: 'Small rooms, but everything has its place. The staff left a map with their own favourite bars.',
+                quote: 'Small rooms, but everything has its place. The staff left a map with their own favorite bars.',
                 name: 'Aiko Tanaka',
                 role: 'Stayed 4 nights',
                 rating: 4,
@@ -62,62 +62,70 @@
     bind:this={ref}
     data-tlxk="testimonials-rating"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="grid gap-10 md:grid-cols-[1fr_auto] md:items-end">
-        <div class="max-w-2xl">
-            {#if eyebrow}
-                <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
-            {/if}
-            <Heading as="h2" class="mb-0">{title}</Heading>
-        </div>
-
-        <div class="flex flex-col gap-2 md:items-end">
-            <p class="flex items-baseline gap-1">
+    {#if eyebrow}
+        <p class="mb-5 text-sm font-medium text-muted-foreground">
+            {eyebrow}
+        </p>
+    {/if}<Heading display as="h2" class="mb-0 max-w-5xl text-balance">
+        {title}
+    </Heading>
+    <div
+        class="mt-14 grid gap-14 sm:mt-20 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-24"
+    >
+        <div class="view-track lg:sticky lg:top-28 lg:self-start">
+            <p>
                 <span
-                    class="font-heading text-6xl font-semibold tracking-tight tabular-nums"
+                    class="block font-heading text-[clamp(8rem,5rem+15vw,18rem)]/[0.8] font-semibold tracking-tighter tabular-nums"
                 >
                     {score.toFixed(1)}
                 </span>
-                <span class="text-xl text-muted-foreground">/5</span>
-                <span class="sr-only">average rating</span>
+                <span class="sr-only">out of 5, average rating</span>
             </p>
-            <Rating value={score} aria-hidden="true" class="text-xl" />
-            {#if count}
-                <p class="text-sm text-muted-foreground">{count}</p>
-            {/if}
-            {#if link}
-                <a
-                    href={link.href}
-                    class="text-sm font-medium underline-offset-4 hover:underline"
-                >
-                    {link.label}
-                    <span aria-hidden="true">→</span>
-                </a>
-            {/if}
+            <Rating
+                value={score}
+                aria-hidden="true"
+                class="mt-8 text-[clamp(2.25rem,1.6rem+2.8vw,3.75rem)] view-steps [--clip-from:inset(0_100%_0_0)] [--clip-to:inset(0)] [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-from:0.15] [--view-steps:view-clip] [--view-to:0.42]"
+            />
+            <p
+                class="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-muted-foreground"
+            >
+                {#if count}{count}{/if}
+                {#if link}
+                    <a
+                        href={link.href}
+                        class="rounded-sm font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors duration-300 outline-none hover:decoration-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    >
+                        {link.label}
+                    </a>
+                {/if}
+            </p>
         </div>
-    </div>
-
-    <ul role="list" class="mt-12 grid gap-5 md:grid-cols-3">
-        {#each items as item (item.name)}
-            <li>
-                <figure
-                    class="flex h-full flex-col rounded-[calc(var(--radius)*1.5)] border bg-card p-6 text-card-foreground"
-                >
-                    <Rating value={item.rating} class="text-base" />
-                    <blockquote class="mt-4 flex-1 text-pretty">
-                        <p>“{item.quote}”</p>
-                    </blockquote>
-                    <figcaption class="mt-6 text-sm">
-                        <span class="font-medium">{item.name}</span>
-                        {#if item.role}
-                            <span class="block text-muted-foreground">
-                                {item.role}
+        <ul role="list" class="divide-y border-t lg:mt-3">
+            {#each items as item (item.name)}
+                <li>
+                    <figure class="py-8">
+                        <blockquote class="leading-relaxed text-pretty">
+                            <p>{item.quote}</p>
+                        </blockquote>
+                        <figcaption
+                            class="mt-5 flex flex-wrap items-center text-sm justify-between gap-x-6 gap-y-2"
+                        >
+                            <span>
+                                <span class="font-medium">
+                                    {item.name}
+                                </span>{#if item.role}<span
+                                        class="text-muted-foreground"
+                                    >
+                                        , {item.role}
+                                    </span>{/if}
                             </span>
-                        {/if}
-                    </figcaption>
-                </figure>
-            </li>
-        {/each}
-    </ul>
+                            <Rating value={item.rating} class="text-base" />
+                        </figcaption>
+                    </figure>
+                </li>
+            {/each}
+        </ul>
+    </div>
 </section>

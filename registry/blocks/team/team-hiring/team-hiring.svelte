@@ -64,12 +64,7 @@
         ...restProps
     }: TeamHiringProps = $props();
 
-    const tints = [
-        'bg-neutral-300',
-        'bg-neutral-400',
-        'bg-neutral-200',
-        'bg-neutral-500',
-    ];
+    const tints = ['bg-neutral-300', 'bg-neutral-400', 'bg-neutral-200'];
 </script>
 
 <section
@@ -87,7 +82,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -108,14 +103,14 @@
         {/if}
 
         {#if facts.length}
-            <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+            <dl class="mt-10 flex flex-wrap gap-x-10 gap-y-4">
                 {#each facts as fact (fact.label)}
                     <div class="flex flex-col-reverse">
-                        <dt class="text-sm text-muted-foreground">
+                        <dt class="text-muted-foreground">
                             {fact.label}
                         </dt>
                         <dd
-                            class="text-3xl font-semibold tracking-tight tabular-nums"
+                            class="font-heading text-3xl font-semibold tracking-tight tabular-nums"
                         >
                             {fact.value}
                         </dd>
@@ -128,35 +123,37 @@
     <div>
         <Heading
             as="h3"
-            class="mb-4 flex items-center gap-2 text-sm font-medium text-muted-foreground"
+            class="mb-5 flex items-center gap-2 text-lg font-semibold"
         >
             {rolesTitle}
             <span
-                class="rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground tabular-nums"
+                class="font-sans text-base font-normal text-muted-foreground tabular-nums"
             >
                 {roles.length}
             </span>
         </Heading>
-        <ul role="list" class="border-t">
+        <ul role="list" class="grid gap-3">
             {#each roles as role (role.title)}
                 <li
                     data-tlxk="team-hiring-role"
-                    class="group relative flex items-center gap-4 border-b py-5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
+                    class="group/role relative isolate flex items-center gap-4 overflow-clip rounded-[calc(var(--radius)*2)] bg-muted p-6 transition-colors duration-500 before:absolute before:inset-0 before:-z-1 before:bg-primary before:transition-[clip-path] before:duration-700 before:ease-[cubic-bezier(0.22,1,0.36,1)] before:[clip-path:circle(0_at_calc(100%-2.75rem)_50%)] hover:text-primary-foreground hover:before:[clip-path:circle(160%_at_calc(100%-2.75rem)_50%)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring motion-reduce:transition-none motion-reduce:before:transition-none"
                 >
                     <div class="min-w-0 flex-1">
                         <a
                             href={role.href}
-                            class="text-lg font-medium outline-none after:absolute after:inset-0"
+                            class="font-semibold outline-none after:absolute after:inset-0"
                         >
                             {role.title}
                         </a>
-                        <p class="mt-1 text-sm text-muted-foreground">
+                        <p
+                            class="mt-1 text-muted-foreground transition-colors duration-500 group-hover/role:text-primary-foreground motion-reduce:transition-none"
+                        >
                             {role.team} · {role.place}
                         </p>
                     </div>
                     <span
                         aria-hidden="true"
-                        class="grid size-10 shrink-0 place-items-center rounded-full border transition-colors group-hover:border-foreground group-hover:bg-foreground group-hover:text-background"
+                        class="grid size-10 shrink-0 place-items-center rounded-full bg-background text-foreground"
                     >
                         <svg
                             viewBox="0 0 24 24"
@@ -165,7 +162,7 @@
                             stroke-width="1.5"
                             stroke-linecap="round"
                             stroke-linejoin="round"
-                            class="size-4"
+                            class="size-4 transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/role:translate-x-0.5 motion-reduce:transition-none"
                         >
                             <path d="M5 12h14M13 6l6 6-6 6" />
                         </svg>

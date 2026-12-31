@@ -35,10 +35,10 @@
     generics="T extends ProductListingsItem = ProductListingsItem"
 >
     import { cn } from '@/lib/utils.js';
+    import { filterTransition } from '@/lib/filter-transition.js';
     import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
-
-    const uid = $props.id();
+    import { SegmentedControl } from '@/components/segmented-control';
 
     let {
         ref = $bindable(null),
@@ -89,20 +89,37 @@
         class: className,
         ...restProps
     }: ProductListingsProps<T> = $props();
+
+    let list: HTMLUListElement;
+
+    const hide = [
+        'group-has-[label:nth-of-type(1)>input:checked]/filter:hidden',
+        'group-has-[label:nth-of-type(2)>input:checked]/filter:hidden',
+        'group-has-[label:nth-of-type(3)>input:checked]/filter:hidden',
+        'group-has-[label:nth-of-type(4)>input:checked]/filter:hidden',
+        'group-has-[label:nth-of-type(5)>input:checked]/filter:hidden',
+        'group-has-[label:nth-of-type(6)>input:checked]/filter:hidden',
+        'group-has-[label:nth-of-type(7)>input:checked]/filter:hidden',
+        'group-has-[label:nth-of-type(8)>input:checked]/filter:hidden',
+    ];
 </script>
 
 <section
     bind:this={ref}
+    {@attach (node) => filterTransition(node, list)}
     data-tlxk="product-listings"
     {...restProps}
-    class={cn('mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn(
+        'group/filter mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28',
+        className,
+    )}
 >
     <div
         class="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
     >
         <div>
             {#if eyebrow}
-                <p class="mb-3 text-sm font-medium text-primary-text">
+                <p class="mb-4 text-sm font-medium text-primary">
                     {eyebrow}
                 </p>
             {/if}
@@ -110,67 +127,64 @@
         </div>
 
         {#if filters.length > 1}
-            <fieldset class="flex flex-wrap gap-2">
-                <legend class="sr-only">{filterLabel}</legend>
-                {#each filters as filter (filter.value)}
-                    <label
-                        data-tlxk="product-listings-filter"
-                        class="relative cursor-pointer rounded-full border px-4 py-1.5 text-sm font-medium transition-colors hover:bg-muted has-checked:border-transparent has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50"
-                    >
-                        <input
-                            type="radio"
-                            name="{uid}-filter"
-                            value={filter.value}
-                            bind:group={value}
-                            class="sr-only"
-                        />
-                        {filter.label}
-                    </label>
-                {/each}
-            </fieldset>
+            <div
+                class="-mx-4 -my-1 no-scrollbar max-w-[calc(100%+2rem)] overflow-x-auto px-4 py-1 sm:-mx-6 sm:max-w-[calc(100%+3rem)] sm:px-6 md:-mx-1 md:max-w-[calc(100%+0.5rem)] md:px-1"
+            >
+                <SegmentedControl
+                    class="min-w-max"
+                    options={filters.slice(0, hide.length)}
+                    label={filterLabel}
+                    bind:value
+                />
+            </div>
         {/if}
     </div>
 
     <ul
+        bind:this={list}
+        role="list"
         aria-live="polite"
-        class="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-x-5 gap-y-8"
+        class="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-x-5 gap-y-12"
     >
         {#each items as item, i (item.href + item.name)}
             <li
-                hidden={value !== 'all' && item.category !== value}
                 data-tlxk="product-listings-item"
-                class="group relative flex flex-col"
+                class={cn(
+                    'group relative flex flex-col',
+                    filters.map((filter, k) =>
+                        filter.value === 'all' || filter.value === item.category
+                            ? ''
+                            : hide[k],
+                    ),
+                )}
             >
                 <div
                     style:background-color="oklch({34 + (i % 4) * 5}% 0 0)"
-                    class="relative aspect-4/3 overflow-clip rounded-[calc(var(--radius)*1.5)] [&_img]:size-full [&_img]:object-cover [&_img]:transition-transform [&_img]:duration-500 motion-safe:group-hover:[&_img]:scale-105 [&_picture]:contents"
+                    class="relative min-h-0 aspect-4/3 overflow-clip rounded-[calc(var(--radius)*2)] [&_img]:size-full [&_img]:object-cover [&_img]:transition-[scale] [&_img]:duration-900 [&_img]:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:[&_img]:scale-104 [&_picture]:contents"
                 >
                     {@render media?.(item, i)}
                     {#if item.tag}
                         <span
-                            class="absolute top-3 left-3 rounded-full bg-background px-2.5 py-0.5 text-xs font-medium text-foreground"
+                            class="absolute top-3 left-3 rounded-full bg-background px-3 py-1 text-sm font-medium text-foreground"
                         >
                             {item.tag}
                         </span>
                     {/if}
                 </div>
-                <Heading
-                    as="h3"
-                    class="mt-4 mb-0 text-base/snug tracking-normal"
-                >
+                <Heading as="h3" class="mt-4 mb-0 text-lg/snug tracking-normal">
                     <a
                         href={item.href}
-                        class="rounded-sm outline-none after:absolute after:inset-0 after:rounded-[calc(var(--radius)*1.5)] focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
+                        class="rounded-sm outline-none after:absolute after:inset-0 after:rounded-[calc(var(--radius)*2)] focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
                     >
                         {item.name}
                     </a>
                 </Heading>
                 {#if item.meta}
-                    <p class="mt-1 text-sm text-muted-foreground">
+                    <p class="mt-1 text-muted-foreground">
                         {item.meta}
                     </p>
                 {/if}
-                <p class="mt-2 text-lg font-semibold text-primary-text">
+                <p class="mt-2 font-semibold text-primary-text">
                     {item.price}
                 </p>
             </li>
@@ -179,7 +193,7 @@
 
     {#if link}
         <div class="mt-12 flex justify-center">
-            <Button href={link.href} size="lg" class="rounded-full">
+            <Button size="lg" href={link.href} class="rounded-full">
                 {link.label}
                 <span aria-hidden="true">→</span>
             </Button>

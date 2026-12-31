@@ -229,14 +229,14 @@
         : undefined}
     {...restProps}
     class={cn(
-        'relative has-[[data-coverflow-pause]:checked]:[--coverflow-play:paused]!',
+        'relative isolate grid place-items-center perspective-(--coverflow-perspective) data-[mode=glide]:[--coverflow-active:calc(var(--coverflow-progress,0)*max(1,var(--cf-count,1)))] has-[[data-coverflow-pause]:checked]:[--coverflow-play:paused]!',
         play === 'hover' &&
             '[--coverflow-play:paused] hover:[--coverflow-play:running]',
         pauseOnHover && play !== 'hover' && 'hover:[--coverflow-play:paused]',
         className,
     )}
 >
-    <div class="coverflow-track">
+    <div class="grid grid-cols-[1fr] place-items-center transform-3d">
         {@render children()}
     </div>
     {#if pauseButton && (mode === 'glide' || resolvedSpeed > 0)}

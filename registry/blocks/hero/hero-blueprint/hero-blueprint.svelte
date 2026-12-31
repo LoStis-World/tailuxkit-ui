@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -21,12 +22,14 @@
         actions?: Snippet;
         guides?: HeroBlueprintGuides | null;
         specs?: HeroBlueprintSpec[];
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -44,6 +47,7 @@
             { label: 'Tolerance', value: 'Set per room' },
             { label: 'On site', value: 'Works offline' },
         ],
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroBlueprintProps = $props();
@@ -54,7 +58,7 @@
     data-tlxk="hero-blueprint"
     {...restProps}
     class={cn(
-        'relative isolate overflow-clip py-10 [--frame:min(100%-2rem,77rem)] [--line:color-mix(in_oklab,var(--foreground)_16%,transparent)] before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-(--frame) before:origin-top before:-translate-x-1/2 before:border-r before:border-(--line) before:bg-[linear-gradient(to_right,var(--line)_1px,transparent_1px)] before:bg-size-[25%_100%] before:transition-[scale] before:duration-1000 before:ease-in-out motion-reduce:before:transition-none sm:py-14 sm:[--frame:min(100%-3rem,77rem)] lg:before:bg-size-[calc(100%/12)_100%] starting:before:scale-y-0',
+        'relative isolate overflow-clip py-10 [--frame:min(100%-2rem,77rem)] [--line:color-mix(in_oklab,var(--foreground)_16%,transparent)] before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-(--frame) before:origin-top before:-translate-x-1/2 before:border-r before:border-(--line) before:bg-[linear-gradient(to_right,var(--line)_1px,transparent_1px)] before:bg-size-[25%_100%] before:transition-[scale] before:duration-1000 before:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:before:transition-none sm:py-14 sm:[--frame:min(100%-3rem,77rem)] lg:before:bg-size-[calc(100%/12)_100%] starting:before:scale-y-0',
         className,
     )}
 >
@@ -79,7 +83,7 @@
                     aria-hidden="true"
                     viewBox="0 0 200 200"
                     fill="none"
-                    class="absolute top-1/2 right-0 -z-10 h-[calc(var(--size)*1.35)] -translate-y-1/2 stroke-(--line) stroke-[1.2px] lg:stroke-[0.5px] *:transition-[stroke-dashoffset] *:delay-300 *:duration-1500 *:ease-in-out *:[stroke-dasharray:1] motion-reduce:*:transition-none starting:*:[stroke-dashoffset:1]"
+                    class="absolute top-1/2 right-0 -z-10 h-[calc(var(--size)*1.35)] -translate-y-1/2 stroke-(--line) stroke-[1.2px] lg:stroke-[0.5px] *:transition-[stroke-dashoffset] *:delay-300 *:duration-1500 *:ease-[cubic-bezier(0.22,1,0.36,1)] *:[stroke-dasharray:1] motion-reduce:*:transition-none starting:*:[stroke-dashoffset:1]"
                 >
                     <circle cx="100" cy="100" r="99" pathLength="1" />
                     <circle cx="100" cy="100" r="51" pathLength="1" />
@@ -87,20 +91,20 @@
                     <path d="M170 30 30 170" pathLength="1" />
                 </svg>
                 <p
-                    class="-ml-[0.04em] font-heading text-[length:var(--size)] leading-[0.72] font-bold tracking-tighter whitespace-nowrap uppercase [text-box:trim-both_cap_alphabetic] before:absolute before:top-0 before:left-1/2 before:h-px before:w-screen before:origin-left before:-translate-x-1/2 before:bg-foreground/40 before:transition-[scale] before:duration-1000 before:ease-in-out after:absolute after:bottom-0 after:left-1/2 after:h-px after:w-screen after:origin-right after:-translate-x-1/2 after:bg-foreground/40 after:transition-[scale] after:delay-150 after:duration-1000 after:ease-in-out motion-reduce:before:transition-none motion-reduce:after:transition-none starting:before:scale-x-0 starting:after:scale-x-0"
+                    class="-ml-[0.04em] font-heading text-[length:var(--size)] leading-[0.72] font-bold tracking-tighter whitespace-nowrap uppercase [text-box:trim-both_cap_alphabetic] before:absolute before:top-0 before:left-1/2 before:h-px before:w-screen before:origin-left before:-translate-x-1/2 before:bg-foreground/40 before:transition-[scale] before:duration-1000 before:ease-[cubic-bezier(0.22,1,0.36,1)] after:absolute after:bottom-0 after:left-1/2 after:h-px after:w-screen after:origin-right after:-translate-x-1/2 after:bg-foreground/40 after:transition-[scale] after:delay-150 after:duration-1000 after:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:before:transition-none motion-reduce:after:transition-none starting:before:scale-x-0 starting:after:scale-x-0"
                 >
                     {word}
                 </p>
                 {#if guides}
                     <span
                         aria-hidden="true"
-                        class="absolute right-0 bottom-full mb-2 bg-background text-xs text-muted-foreground"
+                        class="absolute right-0 bottom-full mb-2 bg-background text-sm text-muted-foreground"
                     >
                         {guides.cap}
                     </span>
                     <span
                         aria-hidden="true"
-                        class="absolute top-full left-0 mt-2 bg-background text-xs text-muted-foreground max-lg:hidden"
+                        class="absolute top-full left-0 mt-2 bg-background text-sm text-muted-foreground max-lg:hidden"
                     >
                         {guides.base}
                     </span>
@@ -114,7 +118,7 @@
                     <div class="p-6 sm:p-10">
                         <Heading
                             as="h1"
-                            class="mb-0 border-t-4 border-current pt-6 text-current"
+                            class="mb-0 border-t-4 border-current pt-6 text-balance text-current"
                         >
                             {title}
                         </Heading>
@@ -130,13 +134,17 @@
                         {#if actions}
                             {@render actions()}
                         {:else}
-                            <Button href={primary.href} size="lg">
+                            <ActionButton
+                                size="lg"
+                                href={primary.href}
+                                {effect}
+                            >
                                 {primary.label}
-                            </Button>
+                            </ActionButton>
                             {#if secondary}
                                 <Button
-                                    href={secondary.href}
                                     size="lg"
+                                    href={secondary.href}
                                     variant="outline"
                                 >
                                     {secondary.label}
@@ -148,7 +156,7 @@
 
                 {#if specs.length > 0}
                     <dl
-                        class="self-end bg-background text-sm lg:col-span-5 lg:row-start-1 lg:mt-20"
+                        class="self-end bg-background lg:col-span-5 lg:row-start-1 lg:mt-20"
                     >
                         {#each specs as spec, i (i)}
                             <div

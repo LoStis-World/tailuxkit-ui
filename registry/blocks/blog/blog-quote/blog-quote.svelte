@@ -53,7 +53,7 @@
             >
                 <p>{quote}</p>
             </blockquote>
-            <figcaption class="mt-6 text-sm">
+            <figcaption class="mt-6">
                 <span class="font-semibold">{author}</span>
                 {#if role}
                     <span class="block text-muted-foreground">{role}</span>
@@ -61,11 +61,11 @@
             </figcaption>
         </figure>
         {#if post}
-            <div class="mt-8 border-t pt-6">
+            <div class="mt-10 border-t pt-6">
                 <Heading as="h3" class="mb-0 text-lg font-semibold text-pretty">
                     <a
                         href={post.href}
-                        class="underline-offset-4 outline-none after:absolute after:inset-0 group-hover/post:underline focus-visible:underline"
+                        class="outline-none after:absolute after:inset-0 bg-linear-to-r from-current to-current bg-size-[0_1px] bg-position-[0_100%] bg-no-repeat transition-[background-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/post:bg-size-[100%_1px] motion-reduce:transition-none focus-visible:underline"
                     >
                         {post.title}
                     </a>
@@ -80,7 +80,7 @@
     </article>
     <div
         data-tlxk="blog-quote-media"
-        class="relative aspect-[4/5] overflow-clip rounded-[calc(var(--radius)*3)] bg-[oklch(0.88_0_0)] dark:bg-[oklch(0.3_0_0)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+        class="relative min-h-0 aspect-[4/5] overflow-clip rounded-[calc(var(--radius)*2.5)] bg-[oklch(0.88_0_0)] dark:bg-[oklch(0.3_0_0)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
     >
         {#if media}
             {@render media()}

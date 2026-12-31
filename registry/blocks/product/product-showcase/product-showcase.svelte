@@ -140,21 +140,21 @@
     bind:this={ref}
     data-tlxk="product-showcase"
     {...restProps}
-    class={cn('group/product overflow-x-clip py-16 sm:py-24', className)}
+    class={cn('group/product overflow-x-clip py-20 sm:py-28', className)}
 >
     <div
         class="mx-auto flex max-w-3xl flex-col items-center px-4 text-center sm:px-6"
     >
         {#if badge}
             <span
-                class="mb-6 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground"
+                class="mb-6 rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground"
             >
                 {badge}
             </span>
         {/if}
         <Heading as="h1" display class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-5 max-w-xl text-lg text-pretty text-muted-foreground">
+            <p class="mt-5 max-w-xl text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -162,11 +162,16 @@
             {#if actions}
                 {@render actions()}
             {:else}
-                <Button href={primary.href} size="lg" class="rounded-full">
+                <Button size="lg" href={primary.href} class="rounded-full">
                     {primary.label}
                 </Button>
                 {#if secondary}
-                    <Button href={secondary.href} size="lg" variant="ghost">
+                    <Button
+                        size="lg"
+                        href={secondary.href}
+                        variant="ghost"
+                        class="rounded-full"
+                    >
                         {secondary.label}
                         <span aria-hidden="true">›</span>
                     </Button>
@@ -174,7 +179,7 @@
             {/if}
         </div>
         {#if rating}
-            <p class="mt-4 text-sm text-muted-foreground">
+            <p class="mt-5 text-muted-foreground">
                 <span
                     aria-hidden="true"
                     class="tracking-widest text-foreground"
@@ -189,7 +194,7 @@
     <div class="relative mx-auto mt-12 max-w-6xl px-4 sm:px-6">
         <div
             aria-hidden="true"
-            class="pointer-events-none absolute inset-x-0 -top-8 bottom-0 [mask-image:radial-gradient(closest-side,#000_55%,transparent)] bg-[repeating-radial-gradient(circle_at_50%_45%,transparent_0_5rem,color-mix(in_oklab,var(--foreground)_9%,transparent)_5rem_calc(5rem+1px))]"
+            class="pointer-events-none absolute inset-x-0 -top-8 bottom-0 mask-[radial-gradient(closest-side,#000_55%,transparent)] bg-[repeating-radial-gradient(circle_at_50%_45%,transparent_0_5rem,color-mix(in_oklab,var(--foreground)_9%,transparent)_5rem_calc(5rem+1px))]"
         ></div>
         {#if watermark}
             <p
@@ -207,7 +212,7 @@
             {#each variants as variant, i (variant.name)}
                 <div
                     class={cn(
-                        'absolute inset-0 grid grid-rows-1 place-items-center opacity-0 motion-safe:transition-opacity motion-safe:duration-500',
+                        'absolute inset-0 grid grid-rows-1 place-items-center opacity-0 motion-safe:transition-opacity motion-safe:duration-700',
                         showVariant[i],
                     )}
                 >
@@ -240,7 +245,7 @@
                     <legend class="sr-only">Color</legend>
                     {#each variants as variant, i (variant.name)}
                         <label
-                            class="relative grid size-7 cursor-pointer place-items-center rounded-full ring-offset-2 ring-offset-background has-checked:ring-2 has-checked:ring-primary has-focus-visible:ring-2 has-focus-visible:ring-ring"
+                            class="relative grid size-9 cursor-pointer place-items-center rounded-full ring-offset-2 ring-offset-background has-checked:ring-2 has-checked:ring-primary has-focus-visible:ring-2 has-focus-visible:ring-ring"
                             style:background-color={variant.color}
                         >
                             <input
@@ -261,7 +266,7 @@
                 </fieldset>
             {/if}
             {#if price}
-                <p class="text-sm font-medium">{price}</p>
+                <p class="font-medium">{price}</p>
             {/if}
         </div>
     {/if}

@@ -181,7 +181,7 @@
             <div
                 data-tlxk="showcase-switcher-trigger"
                 data-active={selected ? '' : undefined}
-                class="group/sw relative flex min-w-44 shrink-0 flex-col items-start gap-1 overflow-hidden rounded-xl border bg-card px-4 py-3 text-left transition-colors data-active:border-primary/40 data-active:bg-accent has-[>button:focus-visible]:ring-2 has-[>button:focus-visible]:ring-ring lg:min-w-0 lg:flex-1"
+                class="group/sw relative flex min-w-44 shrink-0 flex-col items-start gap-1 overflow-hidden rounded-xl border bg-card px-4 py-3 text-left transition-colors data-active:border-primary/40 data-active:bg-accent has-[>button:focus-visible]:ring-2 has-[>button:focus-visible]:ring-ring after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:bg-primary after:scale-x-0 motion-reduce:data-active:after:scale-x-100 lg:min-w-0 lg:flex-1"
             >
                 <div id="sw-{uid}-label-{entry.id}" class="min-w-0">
                     {@render entry.trigger?.()}
@@ -221,7 +221,7 @@
                 inert={!selected}
                 data-tlxk="showcase-switcher-panel"
                 data-active={selected ? '' : undefined}
-                class="absolute inset-0"
+                class="absolute inset-0 opacity-0 transition-opacity duration-500 ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-reduce:duration-[0.01ms] data-active:opacity-100"
             >
                 {@render entry.panel?.()}
             </div>

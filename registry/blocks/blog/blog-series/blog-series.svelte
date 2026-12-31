@@ -44,7 +44,7 @@
             },
             {
                 title: 'Eating and drinking on the move',
-                excerpt: 'Practise race-day fuel while the stakes are low.',
+                excerpt: 'Practice race-day fuel while the stakes are low.',
                 href: '#',
             },
             {
@@ -71,7 +71,7 @@
     data-tlxk="blog-series"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16',
+        'mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16',
         className,
     )}
 >
@@ -81,7 +81,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -89,13 +89,13 @@
             {#each parts as part, i (part.title)}
                 <span
                     class={cn(
-                        'h-1.5 flex-1 rounded-full',
+                        'h-2 flex-1 rounded-full',
                         i < published ? 'bg-primary' : 'bg-foreground/12',
                     )}
                 ></span>
             {/each}
         </div>
-        <p class="mt-3 text-sm text-muted-foreground tabular-nums">
+        <p class="mt-4 text-muted-foreground tabular-nums">
             {published} of {parts.length} published
         </p>
     </div>
@@ -106,12 +106,12 @@
         {#each parts as part, i (part.title)}
             <li
                 data-tlxk="blog-series-part"
-                class="group relative flex gap-5 rounded-[calc(var(--radius)*1.5)] py-4 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
+                class="group relative flex gap-5 rounded-[calc(var(--radius)*1.5)] py-5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
             >
                 <span
                     aria-hidden="true"
                     class={cn(
-                        'relative z-1 grid size-10 shrink-0 place-items-center rounded-full border text-sm tabular-nums',
+                        'relative z-1 grid size-10 shrink-0 place-items-center rounded-full border font-medium tabular-nums',
                         part.href
                             ? 'border-foreground bg-foreground text-background'
                             : 'bg-background text-muted-foreground',
@@ -120,7 +120,7 @@
                     {i + 1}
                 </span>
                 <div class="min-w-0 pt-1.5">
-                    <p class="text-xs text-muted-foreground">
+                    <p class="text-sm text-muted-foreground">
                         {partLabel}
                         {i + 1}
                         {#if part.status}
@@ -139,7 +139,7 @@
                         {#if part.href}
                             <a
                                 href={part.href}
-                                class="outline-none after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4"
+                                class="outline-none after:absolute after:inset-0 bg-linear-to-r from-current to-current bg-size-[0_1px] bg-position-[0_100%] bg-no-repeat transition-[background-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-size-[100%_1px] motion-reduce:transition-none"
                             >
                                 {part.title}
                             </a>

@@ -31,7 +31,7 @@
     data-tlxk="orbiting-circles"
     {...restProps}
     class={cn(
-        'relative grid place-items-center overflow-clip p-6 *:[grid-area:1/1] hover:[--orbit-play:paused] has-[[data-orbit-pause]:checked]:[--orbit-play:paused]',
+        'relative grid place-items-center overflow-clip p-6 *:col-start-1 *:row-start-1 hover:[--orbit-play:paused] has-[[data-orbit-pause]:checked]:[--orbit-play:paused]',
         className,
     )}
 >

@@ -81,18 +81,14 @@
     data-tlxk="newsletter-issue"
     aria-labelledby="{uid}-title"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="grid items-center gap-12 lg:grid-cols-[1fr_26rem]">
+    <div class="grid items-center gap-16 lg:grid-cols-[minmax(0,1fr)_29rem]">
         <div class="max-w-xl">
             {#if eyebrow}
                 <p class="mb-3 text-sm font-medium text-primary">{eyebrow}</p>
             {/if}
-            <Heading
-                id="{uid}-title"
-                as="h2"
-                class="mb-0 text-[clamp(1.75rem,1.4rem+1.5vw,2.75rem)]/[1.1] text-balance"
-            >
+            <Heading id="{uid}-title" as="h2" class="mb-0 text-balance">
                 {title}
             </Heading>
             {#if description}
@@ -117,14 +113,9 @@
                     required
                     aria-invalid={error ? 'true' : undefined}
                     aria-describedby={error ? `${uid}-error` : undefined}
-                    class="h-10 sm:flex-1"
+                    class="sm:flex-1"
                 />
-                <Button
-                    type="submit"
-                    size="lg"
-                    disabled={processing}
-                    class="h-10"
-                >
+                <Button type="submit" disabled={processing}>
                     {submitLabel}
                 </Button>
             </form>
@@ -134,7 +125,7 @@
                 class="mt-3"
             />
             {#if note}
-                <p class="mt-3 text-xs text-muted-foreground">{note}</p>
+                <p class="mt-4 text-muted-foreground">{note}</p>
             {/if}
         </div>
 
@@ -142,40 +133,42 @@
             <article
                 data-tlxk="newsletter-issue-preview"
                 aria-labelledby="{uid}-issue"
-                class="relative rounded-[calc(var(--radius)*3)] border bg-card p-6 text-card-foreground shadow-sm sm:p-8"
+                class="view-progress relative isolate px-5 pb-4 [--view-progress-range:entry_60%_entry_calc(100%+3rem)] [clip-path:inset(-2rem_-2rem_0_-2rem)] before:absolute before:inset-x-0 before:bottom-0 before:-z-1 before:h-60 before:rounded-b-[calc(var(--radius)*2)] before:bg-[color-mix(in_oklab,var(--primary),black_30%)] before:[clip-path:polygon(0_33%,50%_0,100%_33%,100%_100%,0_100%)] after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:z-1 after:h-40 after:rounded-b-[calc(var(--radius)*2)] after:bg-primary after:[clip-path:polygon(0_0,50%_48%,100%_0,100%_100%,0_100%)] sm:px-7"
             >
-                <p
-                    class="flex items-center justify-between gap-4 text-xs font-medium text-muted-foreground uppercase"
+                <div
+                    class="relative translate-y-[calc((1-var(--view-progress))*11rem)] rounded-[calc(var(--radius)*1.4)] border bg-card p-6 pb-44 text-card-foreground shadow-lg sm:p-8 sm:pb-44"
                 >
-                    <span>{issue.number}</span>
-                    <time datetime={issue.datetime}>{issue.date}</time>
-                </p>
-                <Heading
-                    id="{uid}-issue"
-                    as="h3"
-                    class="mt-4 mb-0 text-xl/snug text-balance"
-                >
-                    {issue.title}
-                </Heading>
-                {#if issue.items?.length}
-                    <ul class="mt-5 flex flex-col gap-3 border-t pt-5 text-sm">
-                        {#each issue.items as item (item)}
-                            <li
-                                class="flex gap-3 before:mt-1.5 before:size-1.5 before:shrink-0 before:rounded-full before:bg-primary"
-                            >
-                                {item}
-                            </li>
-                        {/each}
-                    </ul>
-                {/if}
-                {#if issue.href}
-                    <a
-                        href={issue.href}
-                        class="mt-6 inline-flex rounded-sm text-sm font-medium text-primary underline-offset-4 outline-none after:absolute after:inset-0 after:rounded-[inherit] hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    <p
+                        class="flex flex-wrap items-baseline justify-between gap-x-4 text-muted-foreground"
                     >
-                        {readLabel}<span class="sr-only">: {issue.title}</span>
-                    </a>
-                {/if}
+                        <span>{issue.number}</span>
+                        <time datetime={issue.datetime}>{issue.date}</time>
+                    </p>
+                    <Heading
+                        id="{uid}-issue"
+                        as="h3"
+                        class="mt-5 mb-0 text-2xl/snug"
+                    >
+                        {issue.title}
+                    </Heading>
+                    {#if issue.items?.length}
+                        <ul role="list" class="mt-6 divide-y border-y">
+                            {#each issue.items as item (item)}
+                                <li class="py-3">{item}</li>
+                            {/each}
+                        </ul>
+                    {/if}
+                    {#if issue.href}
+                        <a
+                            href={issue.href}
+                            class="mt-6 inline-flex font-medium text-primary underline-offset-4 outline-none after:absolute after:inset-0 after:rounded-[inherit] hover:underline focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
+                        >
+                            {readLabel}<span class="sr-only">
+                                : {issue.title}
+                            </span>
+                        </a>
+                    {/if}
+                </div>
             </article>
         {/if}
     </div>

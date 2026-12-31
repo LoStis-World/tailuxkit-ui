@@ -6,6 +6,7 @@
         value: string;
         weekday: string;
         date: string;
+        taken?: string[];
     };
 
     export type ContactBookingProps = Omit<
@@ -19,12 +20,12 @@
         action?: string;
         method?: 'get' | 'post';
         onsubmit?: HTMLFormAttributes['onsubmit'];
-        errors?: Partial<Record<'day' | 'time' | 'email', string>>;
+        errors?: Partial<Record<'slot' | 'email', string>>;
         processing?: boolean;
-        dayLabel?: string;
+        slotLabel?: string;
         days?: ContactBookingDay[];
-        timeLabel?: string;
         times?: string[];
+        value?: string;
         emailLabel?: string;
         submitLabel?: string;
     };
@@ -48,16 +49,36 @@
         onsubmit,
         errors = {},
         processing = false,
-        dayLabel = 'Day',
+        slotLabel = 'March 8 to 12, times in CET',
         days = [
-            { value: '2027-03-08', weekday: 'Mon', date: '8' },
-            { value: '2027-03-09', weekday: 'Tue', date: '9' },
-            { value: '2027-03-10', weekday: 'Wed', date: '10' },
+            {
+                value: '2027-03-08',
+                weekday: 'Mon',
+                date: '8',
+                taken: ['09:00', '10:30', '13:00'],
+            },
+            {
+                value: '2027-03-09',
+                weekday: 'Tue',
+                date: '9',
+                taken: ['14:30'],
+            },
+            {
+                value: '2027-03-10',
+                weekday: 'Wed',
+                date: '10',
+                taken: ['09:00', '16:00'],
+            },
             { value: '2027-03-11', weekday: 'Thu', date: '11' },
-            { value: '2027-03-12', weekday: 'Fri', date: '12' },
+            {
+                value: '2027-03-12',
+                weekday: 'Fri',
+                date: '12',
+                taken: ['13:00', '14:30', '16:00'],
+            },
         ],
-        timeLabel = 'Time (CET)',
         times = ['09:00', '10:30', '13:00', '14:30', '16:00'],
+        value = '2027-03-09T10:30',
         emailLabel = 'Your email',
         submitLabel = 'Book the call',
         class: className,
@@ -65,43 +86,36 @@
     }: ContactBookingProps = $props();
 
     const uid = $props.id();
-
-    const chip =
-        'cursor-pointer rounded-[calc(var(--radius)*1.25)] border text-center transition-colors hover:border-foreground/40 [:checked+&]:border-primary [:checked+&]:bg-primary [:checked+&]:text-primary-foreground [:focus-visible+&]:ring-[3px] [:focus-visible+&]:ring-ring/50';
 </script>
-
-{#snippet fieldError(name: 'day' | 'time' | 'email')}
-    <Field.Error
-        id="{uid}-{name}-error"
-        errors={errors[name] ? [{ message: errors[name] }] : undefined}
-    />
-{/snippet}
 
 <section
     bind:this={ref}
     data-tlxk="contact-booking"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16',
+        'mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16',
         className,
     )}
 >
-    <div class="lg:sticky lg:top-24 lg:self-start">
-        {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
-        {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
-        {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
-                {description}
-            </p>
-        {/if}
+    <div class="flex flex-col justify-between gap-8">
+        <div>
+            {#if eyebrow}
+                <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            {/if}
+            <Heading as="h2" class="mb-0">{title}</Heading>
+            {#if description}
+                <p class="mt-4 text-pretty text-muted-foreground">
+                    {description}
+                </p>
+            {/if}
+        </div>
         {#if facts.length}
-            <ul role="list" class="mt-8 flex flex-wrap gap-2">
-                {#each facts as fact (fact)}
-                    <li class="rounded-full bg-muted px-3 py-1 text-sm">
-                        {fact}
-                    </li>
+            <ul
+                role="list"
+                class="flex flex-wrap gap-x-6 border-y py-3 lg:block lg:divide-y lg:py-0"
+            >
+                {#each facts as fact, i (i)}
+                    <li class="lg:py-3">{fact}</li>
                 {/each}
             </ul>
         {/if}
@@ -111,88 +125,91 @@
         {action}
         {method}
         {onsubmit}
-        class="flex flex-col gap-6 rounded-3xl border bg-card p-6 text-card-foreground sm:p-8"
+        class="rounded-[calc(var(--radius)*2.5)] bg-muted p-4 sm:p-8"
     >
         <fieldset
-            aria-describedby={errors.day ? `${uid}-day-error` : undefined}
+            aria-describedby={errors.slot ? `${uid}-slot-error` : undefined}
+            class="relative isolate [anchor-scope:--contact-booking] before:pointer-events-none before:absolute before:top-[anchor(--contact-booking_top,0px)] before:left-[anchor(--contact-booking_left,0px)] before:z-1 before:hidden before:h-[anchor-size(--contact-booking_height,0px)] before:w-[anchor-size(--contact-booking_width,0px)] before:rounded-[calc(var(--radius)*1.2)] before:bg-primary supports-[anchor-scope:--a]:has-checked:before:block motion-safe:before:transition-[top,left] motion-safe:before:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:before:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
         >
-            <legend class="mb-3 text-sm font-medium">{dayLabel}</legend>
-            <div class="grid grid-cols-5 gap-2">
-                {#each days as day, i (day.value)}
-                    <input
-                        type="radio"
-                        name="day"
-                        id="{uid}-day-{i}"
-                        value={day.value}
-                        required
-                        class="sr-only"
-                    />
-                    <label
-                        for="{uid}-day-{i}"
-                        class={cn(chip, 'flex flex-col py-2.5')}
+            <legend class="mb-6 px-1 font-medium">{slotLabel}</legend>
+            <div
+                style:--days={days.length}
+                class="grid grid-cols-[repeat(var(--days),minmax(0,1fr))] gap-1.5 sm:gap-2"
+            >
+                {#each days as day (day.value)}
+                    <div
+                        data-tlxk="contact-booking-day"
+                        class="group/day flex flex-col gap-1.5 sm:gap-2"
                     >
-                        <span class="text-xs opacity-75">{day.weekday}</span>
-                        <span class="text-xl font-semibold tabular-nums">
-                            {day.date}
-                        </span>
-                    </label>
+                        <p
+                            aria-hidden="true"
+                            class="mb-2 text-center text-muted-foreground transition-colors duration-300 group-has-checked/day:text-foreground"
+                        >
+                            <span class="block text-sm">{day.weekday}</span>
+                            <span
+                                class="font-heading text-2xl font-semibold tabular-nums"
+                            >
+                                {day.date}
+                            </span>
+                        </p>
+                        {#each times as time (time)}
+                            <label
+                                data-tlxk="contact-booking-slot"
+                                class="relative flex h-12 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*1.2)] bg-background text-sm font-medium tabular-nums transition-colors duration-300 not-supports-[anchor-scope:--a]:has-checked:bg-primary hover:not-has-checked:not-has-disabled:bg-primary/15 has-checked:text-primary-foreground has-checked:[anchor-name:--contact-booking] has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 has-disabled:cursor-not-allowed has-disabled:bg-transparent has-disabled:font-normal has-disabled:text-muted-foreground has-disabled:line-through sm:h-14 sm:text-base"
+                            >
+                                <input
+                                    type="radio"
+                                    name="slot"
+                                    value="{day.value}T{time}"
+                                    checked={value === `${day.value}T${time}`}
+                                    disabled={day.taken?.includes(time)}
+                                    required
+                                    class="sr-only"
+                                />
+                                <span class="sr-only">
+                                    {day.weekday}
+                                    {day.date},
+                                </span>
+                                <span class="relative z-2">{time}</span>
+                            </label>
+                        {/each}
+                    </div>
                 {/each}
             </div>
-            {@render fieldError('day')}
-        </fieldset>
-        <fieldset
-            aria-describedby={errors.time ? `${uid}-time-error` : undefined}
-        >
-            <legend class="mb-3 text-sm font-medium">{timeLabel}</legend>
-            <div class="grid grid-cols-3 gap-2 sm:grid-cols-5">
-                {#each times as time, i (time)}
-                    <input
-                        type="radio"
-                        name="time"
-                        id="{uid}-time-{i}"
-                        value={time}
-                        required
-                        class="sr-only"
-                    />
-                    <label
-                        for="{uid}-time-{i}"
-                        class={cn(
-                            chip,
-                            'py-2 text-sm font-medium tabular-nums',
-                        )}
-                    >
-                        {time}
-                    </label>
-                {/each}
-            </div>
-            {@render fieldError('time')}
+            <Field.Error
+                id="{uid}-slot-error"
+                errors={errors.slot ? [{ message: errors.slot }] : undefined}
+                class="mt-3 px-1"
+            />
         </fieldset>
         <Field.Field
             data-invalid={errors.email ? true : undefined}
-            class="gap-2"
+            class="mt-8 gap-2"
         >
-            <Field.Label for="{uid}-email">{emailLabel}</Field.Label>
-            <Input
-                id="{uid}-email"
-                type="email"
-                name="email"
-                autocomplete="email"
-                required
-                aria-invalid={errors.email ? 'true' : undefined}
-                aria-describedby={errors.email
-                    ? `${uid}-email-error`
-                    : undefined}
-                class="h-10"
+            <Field.Label for="{uid}-email" class="px-1">
+                {emailLabel}
+            </Field.Label>
+            <div class="flex flex-col gap-3 sm:flex-row">
+                <Input
+                    id="{uid}-email"
+                    type="email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                    aria-invalid={errors.email ? 'true' : undefined}
+                    aria-describedby={errors.email
+                        ? `${uid}-email-error`
+                        : undefined}
+                    class="bg-background dark:bg-background"
+                />
+                <Button type="submit" disabled={processing}>
+                    {submitLabel}
+                </Button>
+            </div>
+            <Field.Error
+                id="{uid}-email-error"
+                errors={errors.email ? [{ message: errors.email }] : undefined}
             />
-            {@render fieldError('email')}
         </Field.Field>
-        <Button
-            type="submit"
-            size="lg"
-            disabled={processing}
-            class="self-start"
-        >
-            {submitLabel}
-        </Button>
     </form>
 </section>

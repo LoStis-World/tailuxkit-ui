@@ -62,7 +62,7 @@
     {@attach scrollFallback}
     data-tlxk="scroll-counter"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-16 max-w-2xl">
         {#if eyebrow}
@@ -72,13 +72,17 @@
     </div>
 
     <dl
-        class="view-progress grid grid-cols-2 gap-x-8 gap-y-12 [--view-progress-range:cover_0%_cover_30%] md:grid-cols-4"
+        class="view-progress grid grid-cols-2 gap-x-8 gap-y-12 [--view-progress-range:cover_5%_cover_45%] md:grid-cols-4"
     >
         {#each stats as stat (stat.label)}
-            <div class="flex flex-col-reverse gap-2 border-t pt-6">
-                <dt class="text-pretty text-muted-foreground">{stat.label}</dt>
+            <div
+                class="relative flex flex-col-reverse gap-3 bg-linear-to-r from-muted to-muted bg-size-[100%_0.25rem] bg-no-repeat pt-8 before:absolute before:inset-x-0 before:top-0 before:h-1 before:origin-left before:scale-x-(--view-progress) before:bg-primary"
+            >
+                <dt class="text-pretty text-muted-foreground">
+                    {stat.label}
+                </dt>
                 <dd
-                    class="font-heading text-[clamp(2.5rem,1.6rem+3.5vw,4.5rem)]/none font-semibold tracking-tight tabular-nums"
+                    class="font-heading text-[clamp(2.75rem,1.4rem+5vw,5.5rem)]/none font-semibold tracking-tight tabular-nums"
                 >
                     <span class="sr-only">
                         {stat.prefix ?? ''}{stat.value}{stat.suffix ?? ''}

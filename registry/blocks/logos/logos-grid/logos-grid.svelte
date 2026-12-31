@@ -52,7 +52,7 @@
 {#snippet mark(logo: T, index: number)}
     {#if media}
         <div
-            class="flex h-7 [&_img]:h-full [&_img]:w-auto [&_img]:max-w-40 [&_img]:object-contain [&_picture]:contents"
+            class="flex h-8 sm:h-9 [&_img]:h-full [&_img]:w-auto [&_img]:max-w-40 [&_img]:object-contain [&_picture]:contents"
         >
             {@render media(logo, index)}
         </div>
@@ -60,16 +60,16 @@
         <img
             src={logo.src}
             alt={logo.name}
-            class="h-7 w-auto max-w-40 object-contain"
+            class="h-8 w-auto max-w-40 object-contain sm:h-9"
         />
     {:else}
         <span
-            class="inline-flex items-center gap-2 font-heading text-lg font-semibold tracking-tight whitespace-nowrap"
+            class="inline-flex items-center gap-2.5 font-heading text-lg font-semibold tracking-tight whitespace-nowrap sm:text-2xl"
         >
             <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
-                class="size-6 fill-current"
+                class="size-6 fill-current sm:size-7"
             >
                 <path d={shapes[index % shapes.length]} fill-rule="evenodd" />
             </svg>
@@ -82,23 +82,30 @@
     bind:this={ref}
     data-tlxk="logos-grid"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16', className)}
+    class={cn(
+        'view-track mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24',
+        className,
+    )}
 >
     {#if title}
-        <p class="text-center text-sm font-medium text-muted-foreground">
+        <p
+            class="flex items-center gap-4 text-center text-balance text-muted-foreground sm:gap-8 before:h-px before:flex-1 before:origin-right before:bg-foreground/20 before:view-steps before:[--scale-from:0_1] before:[--scale-to:1] before:[--view-ease:cubic-bezier(0.3,0.3,0.3,1)] before:[--view-edge:cover] before:[--view-from:0.05] before:[--view-steps:view-scale] before:[--view-to:0.42] after:h-px after:flex-1 after:origin-left after:bg-foreground/20 after:view-steps after:[--scale-from:0_1] after:[--scale-to:1] after:[--view-ease:cubic-bezier(0.3,0.3,0.3,1)] after:[--view-edge:cover] after:[--view-from:0.05] after:[--view-steps:view-scale] after:[--view-to:0.42]"
+        >
             {title}
         </p>
     {/if}
 
     <ul
-        class="mt-8 grid grid-cols-2 place-items-center gap-x-8 gap-y-8 text-muted-foreground sm:flex sm:flex-wrap sm:justify-center sm:gap-x-12"
+        class="mt-12 grid grid-cols-2 place-items-center gap-x-8 gap-y-10 sm:mt-16 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-16 sm:gap-y-12 [&:has(li:hover)>li:not(:hover)]:opacity-35"
     >
         {#each items as logo, i (logo.name)}
-            <li class="flex">
+            <li
+                class="flex transition-opacity duration-500 motion-reduce:transition-none"
+            >
                 {#if logo.href}
                     <a
                         href={logo.href}
-                        class="rounded-md transition-colors outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                        class="rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
                         {@render mark(logo, i)}
                     </a>

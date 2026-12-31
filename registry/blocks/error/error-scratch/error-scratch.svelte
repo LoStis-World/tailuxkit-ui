@@ -50,23 +50,17 @@
     )}
 >
     {#if status}
-        <p
-            class="rounded-full border bg-muted px-3 py-1 text-sm font-medium text-muted-foreground tabular-nums"
-        >
+        <p class="rounded-full bg-muted px-4 py-1.5 font-medium tabular-nums">
             {status}
         </p>
     {/if}
 
-    <Heading
-        as="h1"
-        display
-        class="mt-6 mb-0 text-[clamp(2rem,1.6rem+2vw,3.25rem)]/[1.05] text-balance"
-    >
+    <Heading as="h1" class="mt-6 mb-0 text-balance">
         {title}
     </Heading>
 
     {#if description}
-        <p class="mt-5 max-w-lg text-lg text-pretty text-muted-foreground">
+        <p class="mt-5 max-w-lg text-pretty text-muted-foreground">
             {description}
         </p>
     {/if}
@@ -81,7 +75,9 @@
                 <p class="font-heading text-2xl font-semibold text-balance">
                     {prize}
                 </p>
-                <Button href={primary.href} size="lg">{primary.label}</Button>
+                <Button size="lg" href={primary.href}>
+                    {primary.label}
+                </Button>
             {/if}
         </div>
     </ScratchCard>
@@ -89,7 +85,7 @@
     {#if fallback}
         <a
             href={fallback.href}
-            class="mt-4 rounded-sm text-sm font-medium underline underline-offset-4 outline-none hover:text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            class="mt-6 rounded-sm font-medium underline underline-offset-4 outline-none hover:text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
             {fallback.label}
         </a>

@@ -21,6 +21,7 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -67,36 +68,37 @@
     data-tlxk="product-details"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 md:grid-cols-2 lg:gap-16',
+        'mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-28 md:grid-cols-2 lg:gap-16',
         className,
     )}
 >
     <div
-        class="aspect-4/5 overflow-clip rounded-[calc(var(--radius)*3)] bg-foreground/10 md:sticky md:top-24 md:self-start"
+        class="min-h-0 aspect-4/5 overflow-clip rounded-[calc(var(--radius)*2.5)] bg-foreground/10 md:sticky md:top-24 md:self-start"
     >
         {#if image}
             <img src={image} {alt} class="size-full object-cover" />
         {/if}
     </div>
     <div>
-        <p class="text-sm text-muted-foreground">{category}</p>
+        <p class="text-muted-foreground">{category}</p>
         <Heading as="h2" class="mt-2 mb-0">{name}</Heading>
-        <p class="font-heading mt-3 text-2xl font-medium tabular-nums">
+        <p class="font-heading mt-4 text-3xl font-medium tabular-nums">
             {price}
         </p>
-        <p class="mt-6 text-lg text-pretty text-muted-foreground">
+        <p class="mt-6 text-pretty text-muted-foreground">
             {description}
         </p>
         {#if link}
-            <a
+            <Button
+                size="lg"
                 href={link.href}
-                class="mt-8 block rounded-full bg-primary px-5 py-3 text-center text-sm font-semibold text-primary-foreground outline-none hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                class="mt-8 bg-primary text-primary-foreground hover:bg-primary/85"
             >
                 {link.label}
-            </a>
+            </Button>
         {/if}
         {#if note}
-            <p class="mt-3 text-center text-sm text-muted-foreground">{note}</p>
+            <p class="mt-4 text-center text-muted-foreground">{note}</p>
         {/if}
         <div class="mt-10 border-t">
             {#each sections as section, i (section.title)}
@@ -104,10 +106,10 @@
                     name="{uid}-details"
                     open={i === 0}
                     data-tlxk="product-details-section"
-                    class="group border-b [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-[calc(200ms*var(--motion-tempo,1))] open:details-content:h-auto open:details-content:duration-[calc(300ms*var(--motion-tempo,1))] motion-reduce:details-content:transition-none"
+                    class="group border-b [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-[calc(400ms*var(--motion-tempo,1))] details-content:ease-[cubic-bezier(0.22,1,0.36,1)] open:details-content:h-auto open:details-content:duration-[calc(600ms*var(--motion-tempo,1))] motion-reduce:details-content:transition-none"
                 >
                     <summary
-                        class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
+                        class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 leading-snug font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
                     >
                         {section.title}
                         <svg
@@ -117,12 +119,12 @@
                             stroke="currentColor"
                             stroke-width="1.5"
                             stroke-linecap="round"
-                            class="size-4 shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                            class="size-5 shrink-0 transition-[rotate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-45 motion-reduce:transition-none"
                         >
                             <path d="M12 5v14M5 12h14" />
                         </svg>
                     </summary>
-                    <p class="pb-5 text-pretty text-muted-foreground">
+                    <p class="pb-6 text-pretty text-muted-foreground">
                         {section.content}
                     </p>
                 </details>

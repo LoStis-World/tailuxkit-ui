@@ -62,7 +62,7 @@
     bind:this={ref}
     data-tlxk="team-faces"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-12 max-w-2xl">
         {#if eyebrow}
@@ -70,7 +70,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -83,14 +83,14 @@
         {#each members as member, i (member.name)}
             <li
                 data-tlxk="team-faces-member"
-                class="group/face relative grid aspect-square overflow-clip rounded-[calc(var(--radius)*2)] [&>*]:[grid-area:1/1]"
+                class="group/face relative grid aspect-square grid-rows-[minmax(0,1fr)] overflow-clip rounded-[calc(var(--radius)*2)] [&>*]:col-start-1 [&>*]:row-start-1"
             >
                 {#if member.photo}
                     <img
                         src={member.photo}
                         alt=""
                         loading="lazy"
-                        class="size-full object-cover grayscale transition-[filter,scale] duration-500 group-focus-within/face:scale-105 group-focus-within/face:grayscale-0 group-hover/face:scale-105 group-hover/face:grayscale-0 motion-reduce:transition-none"
+                        class="size-full object-cover grayscale transition-[filter,scale] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within/face:scale-105 group-focus-within/face:grayscale-0 group-hover/face:scale-105 group-hover/face:grayscale-0 motion-reduce:transition-none"
                     />
                 {:else}
                     <span
@@ -104,19 +104,19 @@
                     </span>
                 {/if}
                 <p
-                    class="self-end bg-linear-to-t from-black/75 to-transparent px-3 pt-8 pb-3 text-white transition-[translate,opacity] duration-300 ease-out group-focus-within/face:translate-y-0 group-focus-within/face:opacity-100 group-hover/face:translate-y-0 group-hover/face:opacity-100 motion-reduce:transition-none [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0"
+                    class="self-end bg-linear-to-t from-black/75 to-transparent px-3 pt-8 pb-3 text-white transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within/face:translate-y-0 group-focus-within/face:opacity-100 group-hover/face:translate-y-0 group-hover/face:opacity-100 motion-reduce:transition-none [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0"
                 >
                     {#if member.href}
                         <a
                             href={member.href}
-                            class="block font-medium outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-[3px] focus-visible:after:ring-ring focus-visible:after:ring-inset"
+                            class="block font-medium outline-none after:absolute after:inset-0 focus-visible:after:ring-[3px] focus-visible:after:ring-ring focus-visible:after:ring-inset"
                         >
                             {member.name}
                         </a>
                     {:else}
                         <span class="block font-medium">{member.name}</span>
                     {/if}
-                    <span class="block text-sm text-white/80">
+                    <span class="block text-sm text-white/85">
                         {member.role}
                     </span>
                 </p>
@@ -124,11 +124,11 @@
         {/each}
         {#if more}
             <li
-                class="relative grid aspect-square place-items-center rounded-[calc(var(--radius)*2)] border border-dashed text-center has-[a:hover]:bg-accent"
+                class="relative grid aspect-square place-items-center rounded-[calc(var(--radius)*2)] bg-muted text-center transition-colors duration-500 has-[a:hover]:bg-primary has-[a:hover]:text-primary-foreground motion-reduce:transition-none"
             >
                 <a
                     href={more.href}
-                    class="px-4 font-medium outline-none after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
+                    class="px-4 font-semibold outline-none after:absolute after:inset-0 after:rounded-[inherit] focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
                 >
                     {more.label}
                     <span aria-hidden="true">→</span>

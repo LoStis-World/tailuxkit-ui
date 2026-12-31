@@ -10,7 +10,7 @@ All variants with live previews: https://tailuxkit.com/blocks/gallery
 
 ### Images (`gallery-images`)
 
-A picture gallery with two layouts: a grid with one large picture, or masonry columns in which every picture keeps its own height. Captions are optional. It lays out your images; click behaviour is up to you.
+A picture gallery with two layouts: a grid with one large picture, or masonry columns in which every picture keeps its own height. Captions are optional. It lays out your images; click behavior is up to you.
 
 - layout grid makes the first picture 2×2 and lets the next four fill the rest, so five pictures fit exactly. layout columns keeps each picture's own height.
 - The block only lays out your images. Opening a picture on click is up to you.
@@ -29,25 +29,25 @@ JavaScript: required. Install: `npx shadcn-svelte@latest add https://tailuxkit.c
 
 ### Viewer (`gallery-viewer`)
 
-One large picture with its caption and position, and a row of thumbnails below to switch. Radio buttons and CSS, no JavaScript.
+One large picture with its caption and position, and a row of thumbnails below to switch. The pictures blur into each other. Radio buttons and CSS, no JavaScript.
 
 - The thumbnails are radio buttons with the caption as hidden text, so arrow keys step through the pictures and screen readers hear which one is chosen.
-- All thumbnails share one row, so six to eight pictures work best. Without images the block shows six flat grey placeholders.
+- All thumbnails share one row, so six to eight pictures work best. Without images the block shows six flat gray placeholders.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/gallery-viewer.json`
 
 ### Strip (`gallery-strip`)
 
-Pictures of equal height in one sideways row that runs to the edge of the screen, portrait and landscape mixed, each numbered with a caption. CSS scroll snap, no JavaScript.
+Pictures of equal height in one sideways row that runs to the edge of the screen, portrait and landscape mixed, each with a caption. Grab it with the mouse, swipe it or use the arrow buttons; it comes to rest on a picture.
 
 - The row can take keyboard focus and is named after the heading, so arrow keys scroll it.
 - The first picture lines up with the page content, the rest run to the right edge of the screen.
 
-JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/gallery-strip.json`
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/gallery-strip.json`
 
 ### Story (`gallery-story`)
 
-A photo essay: numbered chapters with a picture, a heading and a paragraph, alternating between a wide picture and pictures beside the text. No JavaScript.
+A photo essay: chapters with a picture, a heading and a paragraph, alternating between a wide picture and pictures beside the text. No JavaScript.
 
 - The layout repeats every three entries: wide, picture left, picture right.
 - Each chapter is an article with its own h3, and captions sit under the pictures as figcaptions.
@@ -65,10 +65,10 @@ JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.co
 
 ### Labels (`gallery-labels`)
 
-Works hung in a numbered row, each with a label like the ones on a gallery wall: artist, title, year and medium. Pictures keep their shape: portrait, landscape or square. No JavaScript.
+Works hung in a row, each with a label like the ones on a gallery wall: artist, title, year and medium. Pictures keep their shape: portrait, landscape or square. No JavaScript.
 
-- Each work is a figure and the label is its figcaption, with the title in a cite element. The number is decoration; the list itself is ordered.
-- ratio picks portrait (4:5), landscape (3:2) or square. Without src the picture is a flat grey placeholder.
+- Each work is a figure and the label is its figcaption, with the title in a cite element. The list is ordered.
+- ratio picks portrait (4:5), landscape (3:2) or square. Without src the picture is a flat gray placeholder.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/gallery-labels.json`
 
@@ -80,7 +80,7 @@ One large picture at a time. Over the left half the pointer becomes a round arro
 
 - Each half is a real button with its own name, so Tab, Enter and screen readers work.
 - On touch screens, on narrow screens and with reduced motion two small arrow buttons show in the corners instead.
-- slides take image and alt. Without an image the picture is a flat grey area.
+- slides take image and alt. Without an image the picture is a flat gray area.
 
 JavaScript: required. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/gallery-cursor.json`
 
@@ -116,7 +116,7 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 Collections as small piles of prints, each with a title and a count. Pointing at a pile or tabbing to its link fans the top three pictures out. No JavaScript.
 
-- images takes up to three picture URLs per collection, top one first. They are decoration (empty alt) because the title already names the collection; without them the prints are flat grey.
+- images takes up to three picture URLs per collection, top one first. They are decoration (empty alt) because the title already names the collection; without them the prints are flat gray.
 - The title links and its link covers the pile. With reduced motion the pile fans out without a transition.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/gallery-stack.json`
@@ -127,7 +127,7 @@ A carousel whose pictures stand on a curve, the outer ones turned in and closer.
 
 - The curve is drawn with CSS scroll-driven animations. Without them, or with reduced motion, it is a flat carousel with the same controls.
 - It loops, so use at least five slides or the same picture shows twice on wide screens.
-- slides take image, alt and href. Without an image the picture is a flat grey area.
+- slides take image, alt and href. Without an image the picture is a flat gray area.
 
 JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/gallery-arc.json`
 

@@ -2,6 +2,7 @@
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { ActionLink } from '@/components/action-button';
+    import type { HamburgerIconMorph } from '@/components/hamburger-icon';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type HeaderMegaLink = {
@@ -35,6 +36,7 @@
         items?: HeaderMegaItem[];
         cta?: ActionLink;
         menuLabel?: string;
+        icon?: HamburgerIconMorph;
         position?: HeaderMegaPosition;
     };
 </script>
@@ -43,6 +45,8 @@
     import type { Attachment } from 'svelte/attachments';
     import { on } from 'svelte/events';
     import { cn } from '@/lib/utils.js';
+    import { detailsMenu } from '@/lib/details-menu.js';
+    import { HamburgerBars } from '@/components/hamburger-icon';
     import { ActionButton } from '@/components/action-button';
 
     const defaultItems: HeaderMegaItem[] = [
@@ -127,6 +131,7 @@
         items = defaultItems,
         cta = { label: 'Get started', href: '#' },
         menuLabel = 'Menu',
+        icon = 'spin',
         position = 'sticky',
         class: className,
         ...restProps
@@ -287,7 +292,7 @@
     <div
         class="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
     >
-        <a href="/" class="text-lg font-semibold">
+        <a href="/" class="font-semibold">
             {#if brand}
                 {@render brand()}
             {:else}
@@ -415,84 +420,91 @@
             </div>
 
             <details
-                class="group/menu motion-safe:details-content:transition-[content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-[calc(150ms*var(--motion-tempo,1))] md:hidden"
+                {@attach detailsMenu}
+                class="group/menu details-content:absolute details-content:inset-x-0 details-content:top-full details-content:border-b details-content:border-border details-content:bg-background open:details-content:shadow-lg details-content:grid details-content:grid-rows-[0fr] details-content:overflow-clip open:details-content:grid-rows-[1fr] motion-safe:details-content:transition-[grid-template-rows,box-shadow,content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-[calc(380ms*var(--motion-tempo,1))] motion-safe:details-content:delay-[calc(60ms*var(--motion-tempo,1))] motion-safe:details-content:ease-[cubic-bezier(0.4,0,0.2,1)] motion-safe:open:details-content:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:open:details-content:delay-0 motion-safe:open:details-content:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] md:hidden"
             >
                 <summary
-                    class="grid size-9 list-none place-items-center rounded-md border [&::-webkit-details-marker]:hidden"
+                    class="-me-2.5 grid size-11 place-items-center rounded-full transition-colors hover:bg-foreground/8 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden"
                 >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
-                        class="size-5"
-                    >
-                        <path
-                            d="M4 6h16M4 12h16M4 18h16"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                        />
-                    </svg>
                     <span class="sr-only">{menuLabel}</span>
+                    <HamburgerBars morph={icon} class="size-6" />
                 </summary>
 
-                <nav
-                    aria-label="Primary"
-                    class="absolute inset-x-0 top-full flex max-h-[calc(100dvh-7rem)] flex-col gap-1 overflow-y-auto overscroll-contain border-b bg-background px-4 pt-2 pb-4 text-sm font-medium shadow-lg group-not-open/menu:-translate-y-1 group-not-open/menu:opacity-0 motion-safe:transition-[translate,opacity] motion-safe:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-safe:group-open/menu:duration-[calc(250ms*var(--motion-tempo,1))] motion-safe:group-open/menu:starting:-translate-y-1 motion-safe:group-open/menu:starting:opacity-0 sm:px-6"
+                <div
+                    class="min-h-0 motion-safe:transition-opacity motion-safe:duration-[calc(130ms*var(--motion-tempo,1))] motion-safe:group-not-open/menu:opacity-0"
                 >
-                    {#each items as item, i (i)}
-                        {#if item.links?.length}
-                            <details name="{uid}-group" class="group/item">
-                                <summary
-                                    class="flex list-none items-center justify-between rounded-md px-2 py-2.5 hover:bg-muted [&::-webkit-details-marker]:hidden"
+                    <nav
+                        aria-label="Primary"
+                        class="flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain px-4 pt-2 pb-5 font-medium sm:px-6"
+                    >
+                        {#each items as item, i (i)}
+                            {#if item.links?.length}
+                                <details
+                                    name="{uid}-group"
+                                    style:--i={i}
+                                    class="group/item border-b details-content:grid details-content:grid-rows-[0fr] details-content:overflow-clip open:details-content:grid-rows-[1fr] motion-safe:details-content:transition-[grid-template-rows,content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-[calc(400ms*var(--motion-tempo,1))] motion-safe:details-content:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:transition-[translate,opacity] motion-safe:duration-0 motion-safe:delay-[calc(300ms*var(--motion-tempo,1))] motion-safe:group-open/menu:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:group-not-open/menu:translate-y-3 motion-safe:group-not-open/menu:opacity-0 motion-safe:group-open/menu:delay-[calc(var(--i)*40ms+60ms)] motion-safe:group-open/menu:starting:translate-y-3 motion-safe:group-open/menu:starting:opacity-0"
+                                >
+                                    <summary
+                                        class="flex cursor-pointer list-none items-center justify-between rounded-sm py-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
+                                    >
+                                        {item.label}
+                                        {@render chevron(
+                                            'size-5 text-muted-foreground group-open/item:rotate-180 motion-safe:transition-[rotate] motion-safe:duration-[calc(400ms*var(--motion-tempo,1))]',
+                                        )}
+                                    </summary>
+                                    <ul
+                                        role="list"
+                                        class="grid min-h-0 last:*:pb-3"
+                                    >
+                                        {#each item.links as link (link.href + link.label)}
+                                            <li>
+                                                <a
+                                                    href={link.href}
+                                                    class="block rounded-sm py-2.5 text-muted-foreground transition-colors hover:text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                                                >
+                                                    {link.label}
+                                                </a>
+                                            </li>
+                                        {/each}
+                                        {#if item.feature}
+                                            <li>
+                                                <a
+                                                    href={item.feature.href}
+                                                    class="block rounded-sm py-2.5 text-muted-foreground transition-colors hover:text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                                                >
+                                                    {item.feature.label}
+                                                </a>
+                                            </li>
+                                        {/if}
+                                    </ul>
+                                </details>
+                            {:else}
+                                <a
+                                    href={item.href ?? '#'}
+                                    style:--i={i}
+                                    class="border-b focus-visible:rounded-sm py-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-safe:transition-[translate,opacity] motion-safe:duration-0 motion-safe:delay-[calc(300ms*var(--motion-tempo,1))] motion-safe:group-open/menu:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:group-not-open/menu:translate-y-3 motion-safe:group-not-open/menu:opacity-0 motion-safe:group-open/menu:delay-[calc(var(--i)*40ms+60ms)] motion-safe:group-open/menu:starting:translate-y-3 motion-safe:group-open/menu:starting:opacity-0"
                                 >
                                     {item.label}
-                                    {@render chevron(
-                                        'size-4 group-open/item:rotate-180 motion-safe:transition-[rotate]',
-                                    )}
-                                </summary>
-                                <ul role="list" class="grid pb-2 pl-3">
-                                    {#each item.links as link (link.href + link.label)}
-                                        <li>
-                                            <a
-                                                href={link.href}
-                                                class="block rounded-md px-2 py-2 text-muted-foreground hover:bg-muted hover:text-foreground"
-                                            >
-                                                {link.label}
-                                            </a>
-                                        </li>
-                                    {/each}
-                                    {#if item.feature}
-                                        <li>
-                                            <a
-                                                href={item.feature.href}
-                                                class="block rounded-md px-2 py-2 text-muted-foreground hover:bg-muted hover:text-foreground"
-                                            >
-                                                {item.feature.label}
-                                            </a>
-                                        </li>
-                                    {/if}
-                                </ul>
-                            </details>
-                        {:else}
-                            <a
-                                href={item.href ?? '#'}
-                                class="rounded-md px-2 py-2.5 hover:bg-muted"
-                            >
-                                {item.label}
-                            </a>
-                        {/if}
-                    {/each}
+                                </a>
+                            {/if}
+                        {/each}
 
-                    <ActionButton
-                        href={cta.href}
-                        variant={cta.variant}
-                        effect="none"
-                        class="mt-2 w-full"
-                    >
-                        {cta.label}
-                    </ActionButton>
-                </nav>
+                        <div
+                            style:--i={items.length}
+                            class="motion-safe:transition-[translate,opacity] motion-safe:duration-0 motion-safe:delay-[calc(300ms*var(--motion-tempo,1))] motion-safe:group-open/menu:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:group-not-open/menu:translate-y-3 motion-safe:group-not-open/menu:opacity-0 motion-safe:group-open/menu:delay-[calc(var(--i)*40ms+60ms)] motion-safe:group-open/menu:starting:translate-y-3 motion-safe:group-open/menu:starting:opacity-0"
+                        >
+                            <ActionButton
+                                size="lg"
+                                href={cta.href}
+                                variant={cta.variant}
+                                effect="none"
+                                class="mt-5 w-full"
+                            >
+                                {cta.label}
+                            </ActionButton>
+                        </div>
+                    </nav>
+                </div>
             </details>
         </div>
     </div>

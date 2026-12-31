@@ -151,7 +151,7 @@
         style:--tc-dc={dividerColor}
         data-tlxk="textcircle-ring"
         class={[
-            'pointer-events-none relative m-0 size-(--tc-size) rounded-full p-0 text-center select-none [grid-area:1/1]',
+            'pointer-events-none relative m-0 size-(--tc-size) rounded-full p-0 text-center select-none col-start-1 row-start-1',
             'text-(length:--tc-fs) font-(--tc-fw) [text-transform:var(--tc-tt)]',
             (animateInView || animateOnHover) &&
                 'motion-safe:animate-textcircle-spin',
@@ -177,7 +177,7 @@
         <div
             style:--tc-fs={fontSize}
             data-tlxk="textcircle-content"
-            class="z-1 m-auto flex size-full max-h-[calc(var(--tc-size)-var(--tc-fs)*2.5)] max-w-[calc(var(--tc-size)-var(--tc-fs)*2.5)] items-center justify-center rounded-full [grid-area:1/1]"
+            class="z-1 m-auto flex size-full max-h-[calc(var(--tc-size)-var(--tc-fs)*2.5)] max-w-[calc(var(--tc-size)-var(--tc-fs)*2.5)] items-center justify-center rounded-full col-start-1 row-start-1"
         >
             {@render children()}
         </div>

@@ -63,7 +63,7 @@
     data-tlxk="team-list"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[2fr_3fr] lg:gap-16',
+        'mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[2fr_3fr] lg:gap-16',
         className,
     )}
 >
@@ -73,26 +73,18 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
-        {#if link}
-            <a
-                href={link.href}
-                class="mt-8 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 before:size-2 before:rounded-full before:bg-primary motion-safe:before:animate-pulse"
-            >
-                {link.label}
-            </a>
-        {/if}
     </div>
 
-    <ul class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+    <ul role="list" class="grid gap-x-8 gap-y-8 sm:grid-cols-2">
         {#each people as person, i (person.name)}
             <li class="flex items-center gap-4">
                 {#if media}
                     <div
-                        class="size-14 shrink-0 overflow-clip rounded-full [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                        class="size-18 shrink-0 overflow-clip rounded-full [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                     >
                         {@render media(person, i)}
                     </div>
@@ -101,21 +93,46 @@
                         src={person.photo}
                         alt=""
                         loading="lazy"
-                        class="size-14 shrink-0 rounded-full object-cover"
+                        class="size-18 shrink-0 rounded-full object-cover"
                     />
                 {:else}
                     <span
                         aria-hidden="true"
-                        class="grid size-14 shrink-0 place-items-center rounded-full bg-muted font-medium text-muted-foreground"
+                        class="grid size-18 shrink-0 place-items-center rounded-full bg-muted font-medium text-muted-foreground"
                     >
                         {initials(person.name)}
                     </span>
                 {/if}
                 <div>
-                    <p class="font-medium">{person.name}</p>
-                    <p class="text-sm text-muted-foreground">{person.role}</p>
+                    <p class="font-semibold">{person.name}</p>
+                    <p class="text-muted-foreground">{person.role}</p>
                 </div>
             </li>
         {/each}
+        {#if link}
+            <li data-tlxk="team-list-open" class="flex">
+                <a
+                    href={link.href}
+                    class="group/open flex items-center gap-4 rounded-full pe-6 font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                >
+                    <span
+                        aria-hidden="true"
+                        class="grid size-18 shrink-0 place-items-center rounded-full border-2 border-dashed border-foreground/25 text-muted-foreground transition-colors duration-500 group-hover/open:border-solid group-hover/open:border-primary group-hover/open:bg-primary group-hover/open:text-primary-foreground motion-reduce:transition-none"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            class="size-6 transition-[rotate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/open:rotate-90 motion-reduce:transition-none"
+                        >
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                    </span>
+                    {link.label}
+                </a>
+            </li>
+        {/if}
     </ul>
 </section>

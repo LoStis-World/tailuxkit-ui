@@ -2,6 +2,7 @@
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { ActionLink } from '@/components/action-button';
+    import type { HamburgerIconMorph } from '@/components/hamburger-icon';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type HeaderLink = { label: string; href: string };
@@ -17,12 +18,16 @@
         links?: HeaderLink[];
         secondary?: HeaderLink | null;
         cta?: ActionLink;
+        menuLabel?: string;
+        icon?: HamburgerIconMorph;
         position?: HeaderSplitPosition;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { detailsMenu } from '@/lib/details-menu.js';
+    import { HamburgerBars } from '@/components/hamburger-icon';
     import { ActionButton } from '@/components/action-button';
 
     const defaultLinks: HeaderLink[] = [
@@ -40,13 +45,15 @@
         links = defaultLinks,
         secondary = { label: 'Log in', href: '#' },
         cta = { label: 'Get started', href: '#' },
+        menuLabel = 'Menu',
+        icon = 'pair',
         position = 'sticky',
         class: className,
         ...restProps
     }: HeaderSplitProps = $props();
 
     const link =
-        'rounded-full px-3 py-2 text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50';
+        'relative rounded-sm px-3 py-2 text-muted-foreground transition-colors outline-none after:absolute after:inset-x-3 after:bottom-1 after:h-px after:origin-right after:scale-x-0 after:bg-current hover:text-foreground hover:after:origin-left hover:after:scale-x-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-safe:after:transition-[scale] motion-safe:after:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:after:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]';
 </script>
 
 <header
@@ -73,48 +80,41 @@
         </nav>
 
         <details
-            class="group/menu motion-safe:details-content:transition-[content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-[calc(150ms*var(--motion-tempo,1))] md:hidden"
+            {@attach detailsMenu}
+            class="group/menu details-content:absolute details-content:inset-x-0 details-content:top-full details-content:bg-background open:details-content:shadow-lg details-content:grid details-content:grid-rows-[0fr] details-content:overflow-clip open:details-content:grid-rows-[1fr] motion-safe:details-content:transition-[grid-template-rows,box-shadow,content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-[calc(380ms*var(--motion-tempo,1))] motion-safe:details-content:delay-[calc(60ms*var(--motion-tempo,1))] motion-safe:details-content:ease-[cubic-bezier(0.4,0,0.2,1)] motion-safe:open:details-content:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:open:details-content:delay-0 motion-safe:open:details-content:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] md:hidden"
         >
             <summary
-                class="grid size-10 list-none place-items-center rounded-full border outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
+                class="-ms-2.5 grid size-11 place-items-center rounded-full transition-colors hover:bg-foreground/8 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden"
             >
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                    class="size-4"
-                >
-                    <path
-                        d="M4 7h16M4 12h16M4 17h16"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                    />
-                </svg>
-                <span class="sr-only">Toggle menu</span>
+                <span class="sr-only">{menuLabel}</span>
+                <HamburgerBars morph={icon} class="size-6" />
             </summary>
 
-            <nav
-                aria-label="Primary"
-                class="absolute inset-x-4 top-full flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain gap-1 rounded-[calc(var(--radius)*2)] border bg-background p-2 text-sm font-medium shadow-lg group-not-open/menu:-translate-y-1 group-not-open/menu:opacity-0 motion-safe:transition-[translate,opacity] motion-safe:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] motion-safe:group-open/menu:duration-[calc(250ms*var(--motion-tempo,1))] motion-safe:group-open/menu:starting:-translate-y-1 motion-safe:group-open/menu:starting:opacity-0"
+            <div
+                class="min-h-0 motion-safe:transition-opacity motion-safe:duration-[calc(130ms*var(--motion-tempo,1))] motion-safe:group-not-open/menu:opacity-0"
             >
-                {#each links as item (item.href + item.label)}
-                    <a
-                        href={item.href}
-                        class="rounded-lg px-3 py-2.5 text-muted-foreground hover:bg-muted hover:text-foreground"
-                    >
-                        {item.label}
-                    </a>
-                {/each}
-                {#if secondary}
-                    <a
-                        href={secondary.href}
-                        class="rounded-lg px-3 py-2.5 text-muted-foreground hover:bg-muted hover:text-foreground"
-                    >
-                        {secondary.label}
-                    </a>
-                {/if}
-            </nav>
+                <nav
+                    aria-label="Primary"
+                    class="flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain items-center gap-1 px-4 pt-6 pb-10 text-center font-heading text-3xl font-semibold tracking-tight"
+                >
+                    {#each links as link, i (link.href + link.label)}
+                        <a
+                            href={link.href}
+                            style:--i={i}
+                            class="rounded-lg px-4 py-2 hover:text-muted-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-safe:transition-[translate,opacity] motion-safe:duration-0 motion-safe:delay-[calc(300ms*var(--motion-tempo,1))] motion-safe:group-open/menu:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:group-not-open/menu:translate-y-3 motion-safe:group-not-open/menu:opacity-0 motion-safe:group-open/menu:delay-[calc(var(--i)*40ms+60ms)] motion-safe:group-open/menu:starting:translate-y-3 motion-safe:group-open/menu:starting:opacity-0"
+                        >
+                            {link.label}
+                        </a>
+                    {/each}
+                    {#if secondary}<a
+                            href={secondary.href}
+                            style:--i={links.length}
+                            class="mt-6 rounded-lg px-4 py-2 font-sans text-base font-medium tracking-normal text-muted-foreground hover:text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-safe:transition-[translate,opacity] motion-safe:duration-0 motion-safe:delay-[calc(300ms*var(--motion-tempo,1))] motion-safe:group-open/menu:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:group-not-open/menu:translate-y-3 motion-safe:group-not-open/menu:opacity-0 motion-safe:group-open/menu:delay-[calc(var(--i)*40ms+60ms)] motion-safe:group-open/menu:starting:translate-y-3 motion-safe:group-open/menu:starting:opacity-0"
+                        >
+                            {secondary.label}
+                        </a>{/if}
+                </nav>
+            </div>
         </details>
 
         <a
@@ -146,7 +146,7 @@
                 variant={cta.variant}
                 effect={cta.effect ?? 'none'}
                 size="sm"
-                class="rounded-full px-4"
+                class="rounded-full"
             >
                 {cta.label}
                 {#if !cta.effect || cta.effect === 'none'}

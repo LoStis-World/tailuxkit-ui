@@ -30,8 +30,8 @@
     generics="T extends PortfolioFilterProject = PortfolioFilterProject"
 >
     import { flip } from 'svelte/animate';
-    import { on } from 'svelte/events';
     import { cn } from '@/lib/utils.js';
+    import { filterTransition } from '@/lib/filter-transition.js';
     import { Heading } from '@/components/heading';
 
     let {
@@ -42,7 +42,7 @@
         allLabel = 'All',
         projects = [
             {
-                title: 'Harbour Coffee',
+                title: 'Harbor Coffee',
                 href: '#',
                 category: 'Identity',
                 year: '2026',
@@ -91,7 +91,7 @@
             },
         ] as T[],
         media,
-        motion = 'none',
+        motion = 'view-transition',
         class: className,
         ...restProps
     }: PortfolioFilterProps<T> = $props();
@@ -99,6 +99,7 @@
     const id = $props.id();
 
     let picked = $state('');
+    let list: HTMLUListElement;
 
     const hide = [
         'group-not-data-flip/filter:group-has-[[data-pick=c0]:checked]/filter:hidden',
@@ -109,14 +110,6 @@
         'group-not-data-flip/filter:group-has-[[data-pick=c5]:checked]/filter:hidden',
         'group-not-data-flip/filter:group-has-[[data-pick=c6]:checked]/filter:hidden',
         'group-not-data-flip/filter:group-has-[[data-pick=c7]:checked]/filter:hidden',
-    ];
-
-    const tints = [
-        'bg-foreground/10',
-        'bg-foreground/16',
-        'bg-foreground/7',
-        'bg-foreground/13',
-        'bg-foreground/19',
     ];
 
     const categories = $derived(
@@ -143,64 +136,9 @@
     }
 
     function viewTransition(node: HTMLElement) {
-        if (
-            motion !== 'view-transition' ||
-            typeof document.startViewTransition !== 'function'
-        ) {
-            return;
+        if (motion === 'view-transition') {
+            return filterTransition(node, list);
         }
-
-        let current = node.querySelector<HTMLInputElement>('input:checked');
-        let active: ViewTransition | undefined;
-
-        return on(node, 'change', (event) => {
-            const next = event.target;
-
-            if (!(next instanceof HTMLInputElement) || next.type !== 'radio') {
-                return;
-            }
-
-            const previous = current;
-            current = next;
-
-            if (!previous || previous === next || reducedMotion()) {
-                return;
-            }
-
-            const tiles = [...node.querySelectorAll<HTMLElement>('ul > li')];
-
-            previous.checked = true;
-            tiles.forEach((tile, i) => {
-                tile.style.viewTransitionName = `tile-${id}-${i}`;
-            });
-
-            const transition = document.startViewTransition(() => {
-                next.checked = true;
-            });
-
-            active = transition;
-            transition.ready
-                .then(() => {
-                    document.getAnimations().forEach((animation) => {
-                        const target = animation.effect as KeyframeEffect;
-
-                        if (target.pseudoElement?.includes(`tile-${id}-`)) {
-                            target.updateTiming({
-                                duration: 500,
-                                easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                            });
-                        }
-                    });
-                })
-                .catch(() => {});
-            transition.finished.finally(() => {
-                if (active === transition) {
-                    tiles.forEach((tile) => {
-                        tile.style.viewTransitionName = '';
-                    });
-                }
-            });
-        });
     }
 </script>
 
@@ -211,7 +149,7 @@
     data-tlxk="portfolio-filter"
     {...restProps}
     class={cn(
-        'group/filter mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24',
+        'group/filter mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28',
         className,
     )}
 >
@@ -221,19 +159,23 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
 
-    <div class="mt-12 grid gap-8 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12">
+    <div
+        class="mt-12 grid gap-10 sm:mt-16 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10"
+    >
         <fieldset class="lg:sticky lg:top-24 lg:self-start">
             <legend class="sr-only">Filter projects</legend>
-            <div class="flex flex-wrap gap-x-6 gap-y-2 lg:flex-col">
+            <div
+                class="relative isolate flex flex-wrap gap-1 [anchor-scope:--portfolio-filter] before:pointer-events-none before:absolute before:top-[anchor(--portfolio-filter_top,0px)] before:left-[anchor(--portfolio-filter_left,0px)] before:-z-1 before:hidden before:h-[anchor-size(--portfolio-filter_height,0px)] before:w-[anchor-size(--portfolio-filter_width,0px)] before:rounded-[calc(var(--radius)*1.5)] before:bg-muted supports-[anchor-scope:--a]:has-checked:before:block motion-safe:before:transition-[top,left,width] motion-safe:before:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:before:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] lg:-ml-4 lg:flex-col"
+            >
                 {#each [allLabel, ...categories] as option, k (option)}
                     <label
-                        class="flex cursor-pointer items-baseline gap-2 py-1 text-base font-medium text-muted-foreground transition-colors hover:text-foreground has-checked:text-foreground has-focus-visible:rounded-sm has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-ring"
+                        class="flex cursor-pointer items-baseline justify-between gap-3 rounded-[calc(var(--radius)*1.5)] px-4 py-2.5 font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground has-checked:text-foreground has-checked:[anchor-name:--portfolio-filter] has-focus-visible:outline-2 has-focus-visible:outline-ring not-supports-[anchor-scope:--a]:has-checked:bg-muted"
                     >
                         <input
                             type="radio"
@@ -241,15 +183,11 @@
                             value={k === 0 ? '' : option}
                             bind:group={picked}
                             data-pick={k === 0 ? 'all' : `c${k - 1}`}
-                            class="peer sr-only"
+                            class="sr-only"
                         />
-                        <span
-                            aria-hidden="true"
-                            class="size-2 self-center rounded-[2px] bg-foreground/20 transition-colors peer-checked:bg-primary"
-                        ></span>
                         {option}
                         <span
-                            class="text-xs text-muted-foreground tabular-nums"
+                            class="text-sm font-normal text-muted-foreground tabular-nums"
                         >
                             {k === 0
                                 ? projects.length
@@ -263,24 +201,25 @@
         </fieldset>
 
         <ul
+            bind:this={list}
             role="list"
-            class="grid gap-x-5 gap-y-10 sm:grid-cols-2 xl:grid-cols-3"
+            class="grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3"
         >
             {#each motion === 'flip' && picked ? projects.filter((project) => project.category === picked) : projects as item, i (item.href + item.title)}
                 <li
                     animate:flip={{
-                        duration: () => (reducedMotion() ? 0 : 500),
+                        duration: () => (reducedMotion() ? 0 : 600),
                         easing: (t) => 1 - Math.pow(1 - t, 4),
                     }}
                     class={cn(
-                        'group relative transition-[opacity,translate] duration-[calc(500ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] starting:translate-y-4 starting:opacity-0 motion-reduce:transition-none',
+                        'group relative transition-[opacity,translate] duration-[calc(500ms*var(--motion-tempo,1))] ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] starting:translate-y-4 starting:opacity-0 motion-reduce:transition-none',
                         categories.map((category, k) =>
                             category === item.category ? '' : hide[k],
                         ),
                     )}
                 >
                     <div
-                        class="aspect-4/3 overflow-clip sm:aspect-4/5 rounded-[calc(var(--radius)*1.5)] bg-muted *:transition-transform *:duration-700 *:ease-[var(--ease-emphasized,cubic-bezier(0.16,1,0.3,1))] group-hover:*:scale-[1.03] motion-reduce:*:transition-none [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                        class="aspect-4/3 overflow-clip sm:aspect-4/5 rounded-[calc(var(--radius)*2.5)] bg-muted group-hover:*:scale-[1.04] group-has-focus-visible:*:scale-[1.04] motion-safe:*:transition-[scale] motion-safe:*:duration-[calc(900ms*var(--motion-tempo,1))] motion-safe:*:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                     >
                         {#if media}
                             <div class="size-full">
@@ -296,31 +235,23 @@
                         {:else}
                             <div
                                 aria-hidden="true"
-                                class={cn(
-                                    'size-full',
-                                    tints[
-                                        categories.indexOf(item.category) %
-                                            tints.length
-                                    ],
-                                )}
+                                class="size-full bg-foreground/10"
                             ></div>
                         {/if}
                     </div>
-                    <div
-                        class="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"
-                    >
+                    <div class="mt-4">
                         <Heading as="h3" class="mb-0 text-lg font-semibold">
                             <a
                                 href={item.href}
-                                class="static outline-none after:absolute after:inset-0 after:rounded-[calc(var(--radius)*1.5)] focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"
+                                class="static outline-none after:absolute after:inset-0 after:rounded-[calc(var(--radius)*2.5)] focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"
                             >
                                 {item.title}
                             </a>
                         </Heading>
-                        <p class="text-sm text-muted-foreground">
+                        <p class="text-muted-foreground">
                             {[item.category, item.year]
                                 .filter(Boolean)
-                                .join(' · ')}
+                                .join(', ')}
                         </p>
                     </div>
                 </li>

@@ -4,6 +4,12 @@
     initial-value: 1;
 }
 
+@property --view-at {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
 @utility view-progress {
     @supports (animation-timeline: view()) {
         @media (prefers-reduced-motion: no-preference) {
@@ -17,6 +23,125 @@
             );
             animation-range: var(--view-progress-range, cover 0% cover 100%);
         }
+    }
+}
+
+@utility view-track {
+    view-timeline: --view-track block;
+}
+
+@utility view-steps {
+    @media (prefers-reduced-motion: no-preference) {
+        animation-name: var(--view-steps);
+        animation-duration: 1s;
+        animation-timing-function: var(--view-ease, linear);
+        animation-delay: calc(
+            (var(--view-from, 0) - var(--view-progress)) /
+                (var(--view-to, 1) - var(--view-from, 0)) * 1s
+        );
+        animation-fill-mode: both;
+        animation-play-state: paused;
+
+        @supports (animation-timeline: view()) {
+            animation-duration: auto;
+            animation-delay: 0s;
+            animation-play-state: running;
+            animation-timeline: --view-track;
+            animation-range: var(--view-edge, contain)
+                calc(var(--view-from, 0) * 100%) var(--view-edge, contain)
+                calc(var(--view-to, 1) * 100%);
+        }
+    }
+}
+
+@keyframes view-move {
+    from {
+        translate: var(--move-from, none);
+    }
+    to {
+        translate: var(--move-to, none);
+    }
+}
+
+@keyframes view-turn {
+    from {
+        rotate: var(--turn-from, none);
+    }
+    to {
+        rotate: var(--turn-to, none);
+    }
+}
+
+@keyframes view-scale {
+    from {
+        scale: var(--scale-from, none);
+    }
+    to {
+        scale: var(--scale-to, none);
+    }
+}
+
+@keyframes view-transform {
+    from {
+        transform: var(--transform-from, none);
+    }
+    to {
+        transform: var(--transform-to, none);
+    }
+}
+
+@keyframes view-fade {
+    from {
+        opacity: var(--fade-from, 0);
+    }
+    to {
+        opacity: var(--fade-to, 1);
+    }
+}
+
+@keyframes view-clip {
+    from {
+        clip-path: var(--clip-from, none);
+    }
+    to {
+        clip-path: var(--clip-to, none);
+    }
+}
+
+@keyframes view-draw {
+    from {
+        stroke-dashoffset: var(--draw-from, 100);
+    }
+    to {
+        stroke-dashoffset: var(--draw-to, 0);
+    }
+}
+
+@keyframes view-ink {
+    from {
+        color: var(--ink-from, currentColor);
+    }
+}
+
+@keyframes view-pass {
+    0%,
+    100% {
+        opacity: 0;
+    }
+    33.333%,
+    66.667% {
+        opacity: 1;
+    }
+}
+
+@keyframes view-pass-quick {
+    0%,
+    100% {
+        opacity: 0;
+    }
+    20%,
+    80% {
+        opacity: 1;
     }
 }
 

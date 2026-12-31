@@ -80,7 +80,7 @@
     bind:this={ref}
     data-tlxk="scroll-stack"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mx-auto mb-16 max-w-2xl text-center">
         {#if eyebrow}
@@ -88,7 +88,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -104,20 +104,8 @@
                     )}
                 >
                     <div>
-                        <p
-                            class="mb-6 flex items-center gap-3 text-sm font-medium"
-                        >
-                            <span
-                                class="grid size-8 place-items-center rounded-full border border-current/30 tabular-nums"
-                            >
-                                {i + 1}
-                            </span>
-                            {item.label}
-                        </p>
-                        <Heading
-                            as="h3"
-                            class="mb-0 text-[clamp(1.5rem,1.1rem+1.6vw,2.5rem)]/[1.1] text-current"
-                        >
+                        <p class="mb-5 font-medium">{item.label}</p>
+                        <Heading as="h3" class="mb-0 text-current">
                             {item.title}
                         </Heading>
                         <p class="mt-4 max-w-md text-pretty">
@@ -126,7 +114,7 @@
                     </div>
                     {#if media}
                         <div
-                            class="aspect-4/3 w-full overflow-clip rounded-[calc(var(--radius)*1.5)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                            class="min-h-0 aspect-4/3 w-full overflow-clip rounded-[calc(var(--radius)*2)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
                         >
                             {@render media(item, i)}
                         </div>
@@ -135,20 +123,13 @@
                             src={item.image}
                             alt={item.alt ?? ''}
                             loading="lazy"
-                            class="aspect-4/3 w-full rounded-[calc(var(--radius)*1.5)] object-cover"
+                            class="aspect-4/3 w-full rounded-[calc(var(--radius)*2)] object-cover"
                         />
                     {:else}
                         <div
                             aria-hidden="true"
-                            class="grid aspect-4/3 w-full content-end gap-3 rounded-[calc(var(--radius)*1.5)] bg-current/8 p-6"
-                        >
-                            {#each [0.9, 0.65, 0.8, 0.45] as width, row (row)}
-                                <div
-                                    class="h-3 rounded-full bg-current/20"
-                                    style:width="{width * 100}%"
-                                ></div>
-                            {/each}
-                        </div>
+                            class="aspect-4/3 w-full rounded-[calc(var(--radius)*2)] bg-current/12"
+                        ></div>
                     {/if}
                 </article>
             </StickyStack.Item>

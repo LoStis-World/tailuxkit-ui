@@ -17,6 +17,7 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -43,28 +44,31 @@
     data-tlxk="error-log"
     {...restProps}
     class={cn(
-        'mx-auto flex min-h-[70svh] max-w-2xl flex-col justify-center px-4 py-16 sm:px-6',
+        'mx-auto flex min-h-[70svh] max-w-3xl flex-col justify-center px-4 py-20 sm:px-6',
         className,
     )}
 >
-    <p class="text-sm text-muted-foreground">
+    <p class="text-sm font-medium text-primary">
         {statusLabel}
         {status}
     </p>
     <Heading as="h1" class="mt-3 mb-0 text-balance">{title}</Heading>
     {#if description}
-        <p class="mt-4 text-lg text-pretty text-muted-foreground">
+        <p class="mt-4 text-pretty text-muted-foreground">
             {description}
         </p>
     {/if}
     {#if lines.length}
         <dl
             data-tlxk="error-log-panel"
-            class="mt-8 overflow-x-auto rounded-[calc(var(--radius)*2)] bg-neutral-950 p-5 dark:border font-mono text-sm text-neutral-300"
+            class="mt-8 overflow-x-auto rounded-[calc(var(--radius)*2)] bg-neutral-950 p-6 font-mono text-neutral-300 max-sm:text-sm dark:border"
         >
-            {#each lines as line (line.label)}
-                <div class="flex gap-4 py-0.5">
-                    <dt class="w-20 shrink-0 text-neutral-400">{line.label}</dt>
+            {#each lines as line, i (line.label)}
+                <div
+                    style:--delay="{300 + i * 160}ms"
+                    class="flex gap-4 py-1.5 transition-opacity delay-(--delay) duration-500 motion-safe:starting:opacity-0"
+                >
+                    <dt class="w-24 shrink-0 text-neutral-400">{line.label}</dt>
                     <dd class="whitespace-nowrap text-neutral-100 select-all">
                         {line.value}
                     </dd>
@@ -74,20 +78,22 @@
     {/if}
     <div class="mt-8 flex flex-wrap gap-3">
         {#if primary}
-            <a
+            <Button
+                size="lg"
                 href={primary.href}
-                class="rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background outline-none hover:bg-foreground/85 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                class="bg-foreground text-background hover:bg-foreground/85"
             >
                 {primary.label}
-            </a>
+            </Button>
         {/if}
         {#if secondary}
-            <a
+            <Button
+                size="lg"
                 href={secondary.href}
-                class="rounded-full border px-5 py-2.5 text-sm font-semibold outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                class="bg-muted text-foreground hover:bg-foreground/12"
             >
                 {secondary.label}
-            </a>
+            </Button>
         {/if}
     </div>
 </section>

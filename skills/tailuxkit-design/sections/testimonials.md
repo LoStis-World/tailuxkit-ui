@@ -10,54 +10,55 @@ All variants with live previews: https://tailuxkit.com/blocks/testimonials
 
 ### Grid (`testimonials-grid`)
 
-A heading above quote cards in masonry columns. Each quote is a figure with a blockquote and a caption; without a photo the caption shows initials.
+A very large heading above a wall of quotes that fills every row. The shortest quote is set in huge type on the primary color, and the tiles start rounder and smaller and close up as you scroll. Each quote is a figure with a blockquote and a caption; without a photo the caption shows initials. No JavaScript.
 
-- The quotes flow into two or three masonry columns, so cards of different lengths fit without gaps.
 - Each quote is a figure with a blockquote and a caption; without a photo the caption shows initials.
+- The shortest quote becomes the large tile if it has fewer than 45 characters. Without one that short, all tiles look the same.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/testimonials-grid.json`
 
 ### Spotlight (`testimonials-spotlight`)
 
-One large quote at a time beside a portrait set in a grid of empty tiles, with arrow buttons to flip through. Built on the Carousel.
+One customer at a time in the middle: a large round portrait with the quote below. The neighbors wait at the sides, small and gray, and grow into the middle as you flip or swipe. Built on the Carousel.
 
 - Swiping works with CSS scroll snap alone. The arrow buttons need the Carousel script.
+- Without view timelines, or with reduced motion, all portraits have the same size and every quote is visible.
 
 JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/testimonials-spotlight.json`
 
 ### Carousel (`testimonials-carousel`)
 
-A looping carousel of quote cards with optional star ratings. Cards away from the centre fade and shrink through a horizontal view-progress timeline in CSS.
+A looping carousel of quote cards with optional star ratings. The card in the middle stands at full size and the others shrink towards the sides, through a horizontal view-progress timeline in CSS. Heading and arrows share one row.
 
-- The carousel loops. Cards away from the centre fade and shrink through a horizontal view timeline in CSS, only where the browser supports it and the visitor allows motion.
+- The carousel loops. Cards away from the center shrink through a horizontal view timeline in CSS, only where the browser supports it and the visitor allows motion.
 - Swiping works with CSS scroll snap alone; the arrow buttons need the Carousel script.
 
 JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/testimonials-carousel.json`
 
 ### Profiles (`testimonials-profiles`)
 
-Three glass cards over a soft glow, each led by a large round photo or initials, then name, role and quote.
+Tall portraits at different heights, each with the quote and the name below. The pictures open from the bottom edge as you scroll. No JavaScript.
 
-- Each card leads with a large round photo; without one it shows initials.
+- The portraits fill a 4:5 frame, so pass pictures with the face near the center. Without one the frame shows initials.
+- From the md breakpoint the second and third column start lower. On small screens the profiles stand below each other.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/testimonials-profiles.json`
 
 ### Rating (`testimonials-rating`)
 
-The average score large beside the heading, with stars, the number of reviews and a link, then three rated review cards.
+The average score in huge type with a row of large stars that fills from the left as you scroll, the number of reviews and a link. The rated reviews run past beside it while the score stays in view. No JavaScript.
 
-- The average is shown as a number with one decimal and read by screen readers; the stars beside it are hidden from them.
-- Each review card is a figure with a blockquote and its caption.
+- The average is shown as a number with one decimal and read by screen readers; the large stars below it are hidden from them.
+- From the lg breakpoint the score stays in view while the reviews scroll.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/testimonials-rating.json`
 
 ### Switch (`testimonials-switch`)
 
-One large quote in a dark card with a row of name pills below. Picking a pill fades the quote out and the next one in. Native radio buttons, no JavaScript.
+A dark panel with the customer names as a list and one quote in larger type beside it. Picking a name fades the quote out and the next one in. Native radio buttons, no JavaScript.
 
-- The pills are radio buttons, so arrow keys move between quotes.
-- All quotes share one grid cell, so the card takes the height of the longest quote and does not jump when you switch.
-- On phones the pills show only the initials; the name stays readable for screen readers and in the caption.
+- The names are radio buttons, so arrow keys move between quotes.
+- All quotes share one grid cell, so the panel takes the height of the longest quote and does not jump when you switch.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/testimonials-switch.json`
 
@@ -72,9 +73,9 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Results (`testimonials-results`)
 
-Quote cards that lead with a result: a large figure and what it means, then the quote and the person. No JavaScript.
+One customer result per row in huge type that takes on the primary color as you reach it, with the quote and the person beside it. No JavaScript.
 
-- The result sits above the figure with the quote, so it is read first. Keep it short enough for one line at the card width.
+- The result sits above the figure with the quote, so it is read first. Keep it to one or two short words or a number.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/testimonials-results.json`
 
@@ -112,7 +113,7 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Marquee (`testimonials-marquee`)
 
-Two rows of quote cards scrolling in opposite directions on the Marquee. Pauses on hover and with a checkbox switch; neither needs JavaScript.
+Two lines of customer quotes in large type that run past in opposite directions, each with a round photo and the name. Built on the Marquee. Pauses on hover and with a checkbox switch; neither needs JavaScript.
 
 - The two rows pause on hover and with a checkbox switch, both without JavaScript.
 - With reduced motion the rows stand still, scroll sideways by hand and the pause switch is hidden.
@@ -121,7 +122,7 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Collage (`testimonials-collage`)
 
-Small quote cards stacked beside a large featured quote with a company wordmark. The last small card is a speech bubble, and @handles in quotes are highlighted.
+A large quote on the primary color with small quote cards that drift up as you scroll and settle, slightly tilted, over its lower edge. The last card is a speech bubble, and @handles in quotes are highlighted. No JavaScript.
 
 - Words that start with @ in a quote are highlighted automatically.
 - The last small card is drawn as a speech bubble.
@@ -151,7 +152,7 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Diary (`testimonials-diary`)
 
-One customer over time: short notes from the first day to a year later on a line, with the person beside it. No JavaScript.
+One customer over time: short notes from the first day to a year later on a line that grows as you scroll, with the person beside it. No JavaScript.
 
 - The person and heading stay in view on wide screens while the notes scroll past.
 - All notes belong to one person. For several people, use Before or Grid.

@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -19,12 +20,14 @@
         tickerLabel?: string;
         pauseLabel?: string;
         duration?: string;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
     import { Marquee } from '@/components/marquee';
 
@@ -48,6 +51,7 @@
         tickerLabel = 'What we do',
         pauseLabel = 'Pause the list',
         duration = '45s',
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroWordmarkProps = $props();
@@ -77,7 +81,7 @@
         {#if media}
             <div
                 data-tlxk="hero-wordmark-media"
-                class="relative -mt-[clamp(1.5rem,7cqi,8rem)] aspect-video overflow-clip rounded-[calc(var(--radius)*2)] bg-[oklch(0.4_0_0)] sm:aspect-21/9 [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                class="relative -mt-[clamp(0.75rem,3.5cqi,4rem)] aspect-video overflow-clip rounded-[calc(var(--radius)*3)] bg-[oklch(0.4_0_0)] sm:aspect-21/9 [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
             >
                 {@render media()}
             </div>
@@ -87,7 +91,7 @@
             class="mt-10 grid gap-8 border-t pt-8 md:grid-cols-[1fr_auto] md:items-end"
         >
             {#if description}
-                <p class="max-w-xl text-lg text-pretty text-muted-foreground">
+                <p class="max-w-xl text-pretty text-muted-foreground">
                     {description}
                 </p>
             {/if}
@@ -96,13 +100,13 @@
                 {#if actions}
                     {@render actions()}
                 {:else}
-                    <Button href={primary.href} size="lg">
+                    <ActionButton size="lg" href={primary.href} {effect}>
                         {primary.label}
-                    </Button>
+                    </ActionButton>
                     {#if secondary}
                         <Button
-                            href={secondary.href}
                             size="lg"
+                            href={secondary.href}
                             variant="outline"
                         >
                             {secondary.label}
@@ -121,7 +125,7 @@
             <Marquee
                 {duration}
                 gap="3rem"
-                class="[mask-image:linear-gradient(to_right,transparent,#000_5%,#000_95%,transparent)] motion-reduce:overflow-x-auto group-has-[[data-hero-pause]:checked]/hero:*:paused"
+                class="mask-[linear-gradient(to_right,transparent,#000_5%,#000_95%,transparent)] motion-reduce:overflow-x-auto group-has-[[data-hero-pause]:checked]/hero:*:paused"
             >
                 {#each ticker as item, i (i)}
                     <span
@@ -130,15 +134,13 @@
                         {item}
                         <span
                             aria-hidden="true"
-                            class="flex-1 text-center text-primary"
-                        >
-                            ✦
-                        </span>
+                            class="flex flex-1 justify-center before:size-2.5 before:rounded-full before:bg-primary"
+                        ></span>
                     </span>
                 {/each}
             </Marquee>
             <label
-                class="grid size-8 shrink-0 cursor-pointer place-items-center rounded-full border text-muted-foreground transition-colors hover:text-foreground has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 motion-reduce:hidden"
+                class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border text-muted-foreground transition-colors hover:text-foreground has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 motion-reduce:hidden"
             >
                 <input type="checkbox" class="sr-only" data-hero-pause />
                 <span class="sr-only">{pauseLabel}</span>

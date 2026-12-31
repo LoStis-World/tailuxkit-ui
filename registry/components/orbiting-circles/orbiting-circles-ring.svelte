@@ -66,7 +66,7 @@
 >
     <div
         {@attach siblingFallback}
-        class="col-start-1 row-start-1 grid size-full place-items-center [animation-direction:var(--orbit-dir)]! [animation-duration:var(--orbit-duration)]! [animation-play-state:var(--orbit-play,running)]! motion-safe:animate-spin *:pointer-events-auto *:col-start-1 *:row-start-1 *:[--orbit-angle:calc(1turn/var(--sibling-count,1)*(var(--sibling-index,1)-1))] *:[animation-direction:var(--orbit-counter)]! *:[animation-duration:var(--orbit-duration)]! *:[translate:calc(cos(var(--orbit-angle))*var(--orbit-radius))_calc(sin(var(--orbit-angle))*var(--orbit-radius))] motion-safe:*:animate-spin *:[animation-play-state:var(--orbit-play,running)]! supports-[order:sibling-index()]:*:[--orbit-angle:calc(1turn/sibling-count()*(sibling-index()-1))]"
+        class="col-start-1 row-start-1 grid size-full place-items-center [animation-direction:var(--orbit-dir)]! [animation-duration:var(--orbit-duration)]! [animation-play-state:var(--orbit-play,running)]! motion-safe:animate-spin *:pointer-events-auto *:col-start-1 *:row-start-1 *:[--orbit-angle:calc(1turn/var(--sibling-count,1)*(var(--sibling-index,1)-1))] *:[animation-direction:var(--orbit-counter)]! *:[animation-duration:var(--orbit-duration)]! *:translate-x-[calc(cos(var(--orbit-angle))*var(--orbit-radius))] *:translate-y-[calc(sin(var(--orbit-angle))*var(--orbit-radius))] motion-safe:*:animate-spin *:[animation-play-state:var(--orbit-play,running)]! supports-[order:sibling-index()]:*:[--orbit-angle:calc(1turn/sibling-count()*(sibling-index()-1))]"
     >
         {@render children()}
     </div>

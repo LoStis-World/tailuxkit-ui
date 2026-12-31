@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -21,43 +22,47 @@
         columns?: FooterColumn[];
         socials?: FooterSocial[];
         copyright?: string;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { ActionButton } from '@/components/action-button';
+
+    const linkStyles =
+        'rounded-sm bg-linear-to-r from-current to-current bg-size-[0_1px] bg-position-[0_100%] bg-no-repeat wrap-anywhere transition-[background-size,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none hover:bg-size-[100%_1px] hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none';
 
     const defaultColumns: FooterColumn[] = [
         {
-            title: 'Product',
+            title: 'Stay',
             links: [
-                { label: 'Overview', href: '#' },
-                { label: 'Features', href: '#' },
-                { label: 'Pricing', href: '#' },
-                { label: 'Releases', href: '#' },
+                { label: 'Cabins', href: '#' },
+                { label: 'Sauna', href: '#' },
+                { label: 'Winter rates', href: '#' },
             ],
         },
         {
-            title: 'Company',
+            title: 'Visit',
             links: [
-                { label: 'About', href: '#' },
-                { label: 'Careers', href: '#' },
+                { label: 'Getting here', href: '#' },
+                { label: 'Walks nearby', href: '#' },
+                { label: 'Gift cards', href: '#' },
+            ],
+        },
+        {
+            title: 'About',
+            links: [
+                { label: 'Our story', href: '#' },
+                { label: 'Jobs', href: '#' },
                 { label: 'Press', href: '#' },
-            ],
-        },
-        {
-            title: 'Resources',
-            links: [
-                { label: 'Blog', href: '#' },
-                { label: 'Help centre', href: '#' },
-                { label: 'Events', href: '#' },
             ],
         },
         {
             title: 'Legal',
             links: [
-                { label: 'Terms', href: '#' },
                 { label: 'Privacy', href: '#' },
+                { label: 'Terms', href: '#' },
                 { label: 'Cookies', href: '#' },
             ],
         },
@@ -66,11 +71,11 @@
     let {
         ref = $bindable(null),
         brand,
-        title = 'Open your shop this week',
-        description = 'Try every feature free for 14 days. No card needed.',
-        action = { label: 'Get started', href: '#' },
-        tagline = 'Everything a small shop needs, from the first product to the thousandth order.',
-        rating = '4.8 from 2,300 reviews',
+        title = 'Wake up by the water',
+        description = 'Every cabin has its own stove, its own pier and nobody next door.',
+        action = { label: 'Book a cabin', href: '#' },
+        tagline = 'Nine cabins by the fjord, open all year.',
+        rating = '4.9 from 640 guests',
         columns = defaultColumns,
         socials = [
             { label: 'X', href: '#', icon: 'x' },
@@ -78,7 +83,8 @@
             { label: 'LinkedIn', href: '#', icon: 'linkedin' },
             { label: 'YouTube', href: '#', icon: 'youtube' },
         ],
-        copyright = `© ${new Date().getFullYear()} Shopwise`,
+        copyright = `© ${new Date().getFullYear()} Northlight`,
+        effect = 'none',
         class: className,
         ...restProps
     }: FooterCtaProps = $props();
@@ -115,119 +121,126 @@
     bind:this={ref}
     data-tlxk="footer-cta"
     {...restProps}
-    class={cn('px-4 py-6 sm:px-6', className)}
+    class={cn('px-4 pb-4 sm:px-6 sm:pb-6', className)}
 >
-    <div class="mx-auto max-w-6xl rounded-3xl bg-muted/60 px-6 py-10 sm:px-10">
+    <div
+        class="mx-auto grid max-w-6xl gap-1 overflow-clip rounded-[calc(var(--radius)*2.5)]"
+    >
         {#if title || action}
             <div
-                class="flex flex-col gap-6 border-b pb-10 sm:flex-row sm:items-center sm:justify-between"
+                class="flex flex-col items-start gap-10 bg-muted px-6 py-12 sm:p-14 lg:flex-row lg:items-end lg:justify-between lg:p-16"
             >
                 <div>
                     {#if title}
                         <p
-                            class="font-heading text-xl font-semibold tracking-tight"
+                            class="max-w-2xl font-heading text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
                         >
                             {title}
                         </p>
                     {/if}
                     {#if description}
-                        <p class="mt-1 text-sm text-muted-foreground">
+                        <p
+                            class="mt-5 max-w-md text-pretty text-muted-foreground"
+                        >
                             {description}
                         </p>
                     {/if}
                 </div>
-                {#if action}
-                    <a
-                        href={action.href}
-                        class="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-full bg-foreground py-1 pr-5 pl-1 text-sm font-medium text-background transition-opacity outline-none hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:self-auto"
-                    >
-                        <span
-                            aria-hidden="true"
-                            class="grid size-8 place-items-center rounded-full bg-background/15"
-                        >
+                <div class="flex shrink-0 flex-col items-start gap-4">
+                    {#if rating}
+                        <p class="flex items-center gap-2.5 text-sm">
                             <svg
-                                viewBox="0 0 24 24"
+                                viewBox="0 0 100 20"
                                 fill="currentColor"
-                                class="size-3.5"
+                                aria-hidden="true"
+                                class="h-4 text-primary"
                             >
-                                <path d="M13 2 4 14h7l-1 8 9-12h-7Z" />
+                                {#each [0, 1, 2, 3, 4] as star (star)}
+                                    <path
+                                        transform="translate({star * 20})"
+                                        d="m10 1.8 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8Z"
+                                    />
+                                {/each}
                             </svg>
-                        </span>
-                        {action.label}
-                    </a>
-                {/if}
+                            {rating}
+                        </p>
+                    {/if}
+                    {#if action}
+                        <ActionButton size="lg" href={action.href} {effect}>
+                            {action.label}
+                        </ActionButton>
+                    {/if}
+                </div>
             </div>
         {/if}
 
-        <div
-            class="grid grid-cols-2 gap-10 pt-10 sm:grid-cols-4 lg:grid-cols-[1.6fr_repeat(4,1fr)]"
-        >
-            <div class="col-span-full max-w-xs lg:col-span-1">
-                <a href="/" class="text-lg font-semibold">
-                    {#if brand}
-                        {@render brand()}
-                    {:else}
-                        Shopwise
-                    {/if}
-                </a>
-                {#if tagline}
-                    <p class="mt-3 text-sm text-pretty text-muted-foreground">
-                        {tagline}
-                    </p>
-                {/if}
-                {#if rating}
-                    <p
-                        class="mt-5 flex flex-col gap-1 text-xs text-muted-foreground"
+        <div class="bg-muted px-6 pt-12 pb-6 sm:px-14 lg:px-16 lg:pt-16">
+            <div
+                style:--columns={Math.max(columns.length, 1)}
+                class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.5fr_repeat(var(--columns),1fr)]"
+            >
+                <div class="col-span-full max-w-xs lg:col-span-1">
+                    <a
+                        href="/"
+                        class="rounded-sm font-heading text-xl font-semibold tracking-tight outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
-                        <span
-                            class="text-base tracking-widest text-primary"
-                            aria-hidden="true"
+                        {#if brand}
+                            {@render brand()}
+                        {:else}
+                            Northlight
+                        {/if}
+                    </a>
+                    {#if tagline}
+                        <p class="mt-3 text-pretty text-muted-foreground">
+                            {tagline}
+                        </p>
+                    {/if}
+                </div>
+
+                {#each columns as column (column.title)}
+                    <nav
+                        aria-label={column.title}
+                        class="max-sm:last:even:col-span-full"
+                    >
+                        <p class="text-sm text-muted-foreground">
+                            {column.title}
+                        </p>
+                        <ul
+                            role="list"
+                            class="mt-4 flex flex-col items-start gap-2.5"
                         >
-                            ★★★★★
-                        </span>
-                        {rating}
-                    </p>
-                {/if}
+                            {#each column.links as link (link.href + link.label)}
+                                <li>
+                                    <a href={link.href} class={linkStyles}>
+                                        {link.label}
+                                    </a>
+                                </li>
+                            {/each}
+                        </ul>
+                    </nav>
+                {/each}
             </div>
 
-            {#each columns as column (column.title)}
-                <nav aria-label={column.title}>
-                    <p class="text-sm font-medium">{column.title}</p>
-                    <ul class="mt-4 flex flex-col gap-2.5 text-sm">
-                        {#each column.links as link (link.href + link.label)}
+            <div
+                class="mt-14 flex flex-col-reverse gap-4 border-t pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
+            >
+                <p>{copyright}</p>
+                {#if socials.length}
+                    <ul role="list" class="-mx-3 flex">
+                        {#each socials as social (social.href + social.label)}
                             <li>
                                 <a
-                                    href={link.href}
-                                    class="text-muted-foreground transition-colors hover:text-foreground"
+                                    href={social.href}
+                                    aria-label={social.label}
+                                    class="grid size-10 place-items-center rounded-full transition-colors duration-300 outline-none hover:bg-foreground hover:text-background focus-visible:ring-[3px] focus-visible:ring-ring/50"
                                 >
-                                    {link.label}
+                                    {@render icon(social.icon)}
                                 </a>
                             </li>
                         {/each}
                     </ul>
-                </nav>
-            {/each}
-        </div>
-
-        <div
-            class="mt-12 flex flex-col gap-4 border-t pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
-        >
-            <p>{copyright}</p>
-            {#if socials.length}
-                <ul class="flex gap-4">
-                    {#each socials as social (social.href + social.label)}
-                        <li>
-                            <a
-                                href={social.href}
-                                aria-label={social.label}
-                                class="block rounded-sm transition-colors outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                            >
-                                {@render icon(social.icon)}
-                            </a>
-                        </li>
-                    {/each}
-                </ul>
-            {/if}
+                {/if}
+            </div>
         </div>
     </div>
 </footer>

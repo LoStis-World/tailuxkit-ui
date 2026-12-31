@@ -73,7 +73,7 @@
     bind:this={ref}
     data-tlxk="blog-list"
     {...restProps}
-    class={cn('mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-12">
         {#if eyebrow}
@@ -81,7 +81,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -91,29 +91,34 @@
         {#each posts as post (post.href + post.title)}
             <li>
                 <article
-                    class="group relative grid gap-2 py-6 outline-offset-4 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring sm:grid-cols-[9rem_1fr] sm:gap-8"
+                    class="group relative grid gap-2 py-8 outline-offset-4 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring sm:grid-cols-[1fr_2fr] sm:gap-8"
                 >
-                    <p class="text-sm text-muted-foreground sm:pt-1">
+                    <p class="text-muted-foreground">
                         <time datetime={post.date}>
                             {formatDate.format(new Date(post.date))}
                         </time>
                     </p>
                     <div>
                         {#if post.category}
-                            <p class="mb-1 text-sm font-medium text-primary">
+                            <p class="mb-1.5 text-sm font-medium text-primary">
                                 {post.category}
                             </p>
                         {/if}
-                        <Heading as="h3" class="mb-0 text-xl/snug">
+                        <Heading
+                            as="h3"
+                            class="mb-0 text-2xl/snug text-balance"
+                        >
                             <a
                                 href={post.href}
-                                class="static outline-none after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4"
+                                class="static outline-none after:absolute after:inset-0 bg-linear-to-r from-current to-current bg-size-[0_1px] bg-position-[0_100%] bg-no-repeat transition-[background-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-size-[100%_1px] motion-reduce:transition-none"
                             >
                                 {post.title}
                             </a>
                         </Heading>
                         {#if post.excerpt}
-                            <p class="mt-2 text-pretty text-muted-foreground">
+                            <p
+                                class="mt-2.5 max-w-xl text-pretty text-muted-foreground"
+                            >
                                 {post.excerpt}
                             </p>
                         {/if}

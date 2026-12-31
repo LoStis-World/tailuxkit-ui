@@ -2,6 +2,7 @@
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { ActionLink } from '@/components/action-button';
+    import type { HamburgerIconMorph } from '@/components/hamburger-icon';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type HeaderLink = { label: string; href: string };
@@ -17,12 +18,15 @@
         links?: HeaderLink[];
         cta?: ActionLink;
         menuLabel?: string;
+        closeLabel?: string;
+        icon?: HamburgerIconMorph;
         position?: HeaderCurvePosition;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { HamburgerBars } from '@/components/hamburger-icon';
     import { dialogMenu } from '@/lib/dialog-menu.js';
     import { ActionButton } from '@/components/action-button';
 
@@ -42,6 +46,8 @@
         links = defaultLinks,
         cta = { label: 'Start a project', href: '#' },
         menuLabel = 'Menu',
+        closeLabel = 'Close',
+        icon = 'pair',
         position = 'sticky',
         class: className,
         ...restProps
@@ -74,7 +80,7 @@
     <div
         class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
     >
-        <a href="/" class="text-base font-semibold">{@render logo()}</a>
+        <a href="/" class="font-semibold">{@render logo()}</a>
 
         <div class="flex items-center gap-3">
             {@render actions?.()}
@@ -92,22 +98,10 @@
                 commandfor={menuId}
                 command="show-modal"
                 aria-haspopup="dialog"
-                class="grid size-10 place-items-center rounded-full border transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                class="grid size-11 place-items-center rounded-full border transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
             >
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                    class="size-5"
-                >
-                    <path
-                        d="M4 8h16M4 16h16"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                    />
-                </svg>
-                <span class="sr-only">Open {menuLabel.toLowerCase()}</span>
+                <HamburgerBars morph={icon} class="size-5" />
+                <span class="sr-only">{menuLabel}</span>
             </button>
         </div>
     </div>
@@ -121,27 +115,19 @@
             <div
                 class="mx-auto flex h-16 w-full max-w-6xl shrink-0 items-center justify-between gap-4 px-4 sm:px-6"
             >
-                <a href="/" class="text-base font-semibold">{@render logo()}</a>
+                <a href="/" class="font-semibold">{@render logo()}</a>
                 <button
                     type="button"
                     commandfor={menuId}
                     command="close"
-                    class="grid size-10 place-items-center rounded-full border border-background/30 transition-colors hover:bg-background/10 focus-visible:ring-[3px] focus-visible:ring-background/60 focus-visible:outline-none"
+                    data-menu-close
+                    class="grid size-11 place-items-center rounded-full border border-background/30 transition-colors hover:bg-background/10 focus-visible:ring-[3px] focus-visible:ring-background/60 focus-visible:outline-none"
                 >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
-                        class="size-5"
-                    >
-                        <path
-                            d="M6 6l12 12M18 6L6 18"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                        />
-                    </svg>
-                    <span class="sr-only">Close {menuLabel.toLowerCase()}</span>
+                    <HamburgerBars
+                        morph={icon}
+                        class="size-5 group-open/curve:*:delay-300"
+                    />
+                    <span class="sr-only">{closeLabel}</span>
                 </button>
             </div>
 
@@ -164,19 +150,25 @@
                                 >
                                     {link.label}
                                 </span>
-                                <span
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
                                     aria-hidden="true"
-                                    class="text-sm font-normal tracking-normal tabular-nums opacity-70"
+                                    class="size-[0.7em] shrink-0 self-center opacity-0 group-hover/link:opacity-100 group-focus-visible/link:opacity-100 motion-safe:-translate-x-6 motion-safe:transition-[translate,opacity] motion-safe:duration-[calc(500ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:group-hover/link:translate-x-0 motion-safe:group-focus-visible/link:translate-x-0"
                                 >
-                                    {String(i + 1).padStart(2, '0')}
-                                </span>
+                                    <path d="M4 12h16M13 5l7 7-7 7" />
+                                </svg>
                             </a>
                         </li>
                     {/each}
                 </ul>
             </nav>
 
-            <div class="mx-auto w-full max-w-6xl shrink-0 px-4 pb-8 sm:px-6">
+            <div
+                class="mx-auto w-full max-w-6xl shrink-0 px-4 pb-8 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:group-not-open/curve:opacity-0 sm:px-6"
+            >
                 <ActionButton
                     href={cta.href}
                     variant={cta.variant ?? 'secondary'}

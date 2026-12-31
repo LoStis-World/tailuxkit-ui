@@ -65,14 +65,14 @@
         {#each lines as line, i (i)}
             <span
                 {@attach scrollFallback}
-                class="view-progress block whitespace-nowrap [--view-progress-range:cover_8%_cover_58%] [font-weight:calc(var(--from)+(var(--to)-var(--from))*var(--view-progress))]"
+                class="view-progress block whitespace-nowrap [--view-progress-range:cover_8%_cover_58%] font-[number:calc(var(--from)+(var(--to)-var(--from))*var(--view-progress))]"
             >
                 {line}{i < lines.length - 1 ? ' ' : ''}
             </span>
         {/each}
     </Heading>
     {#if description}
-        <p class="mt-10 max-w-md text-lg text-pretty text-muted-foreground">
+        <p class="mt-10 max-w-md text-pretty text-muted-foreground">
             {description}
         </p>
     {/if}

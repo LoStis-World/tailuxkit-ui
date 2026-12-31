@@ -31,7 +31,7 @@
     data-tlxk="inline-input"
     {...restProps}
     class={cn(
-        'inline-block h-auto w-auto min-w-[6ch] rounded-none border-0 border-b-2 bg-transparent px-1 py-0 align-baseline text-[length:inherit] leading-[inherit] text-foreground [field-sizing:content] placeholder:text-muted-foreground/60 focus-visible:border-primary focus-visible:ring-0 aria-invalid:border-destructive aria-invalid:ring-0 user-invalid:border-destructive md:text-[length:inherit] dark:bg-transparent',
+        'inline-block h-auto w-auto min-w-[6ch] rounded-none border-0 border-b-2 bg-transparent dark:bg-transparent px-1 py-0 align-baseline text-[length:inherit] leading-[inherit] text-foreground field-sizing-content placeholder:text-muted-foreground/60 focus-visible:border-primary focus-visible:ring-0 aria-invalid:border-destructive aria-invalid:ring-0 user-invalid:border-destructive md:text-[length:inherit] dark:bg-transparent',
         className,
     )}
 />

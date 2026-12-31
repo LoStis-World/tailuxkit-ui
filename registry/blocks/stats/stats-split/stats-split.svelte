@@ -25,15 +25,15 @@
         ref = $bindable(null),
         eyebrow = 'In numbers',
         title = 'Small team, steady growth',
-        description = 'Six years in, YourProject delivers for restaurants in 28 cities. Here is where we stand today.',
+        description = 'Six years in, we deliver for restaurants in 28 cities. Here is where we stand today.',
         stats = [
             {
                 value: '12,400',
-                label: 'restaurants delivering with YourProject',
+                label: 'restaurants deliver with us',
             },
             {
                 value: '€1.8bn',
-                label: 'in orders through YourProject last year',
+                label: 'in orders last year',
             },
             { value: '24 min', label: 'average time from order to door' },
             { value: '4.8 / 5', label: 'average rating from 3,100 reviews' },
@@ -48,32 +48,37 @@
     data-tlxk="stats-split"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_1.4fr] lg:items-center lg:gap-20',
+        'mx-auto grid max-w-7xl gap-14 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:gap-20',
         className,
     )}
 >
-    <div>
+    <div class="self-start lg:sticky lg:top-28">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-4 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-lg text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
 
-    <dl
-        class="grid grid-cols-2 gap-px overflow-clip rounded-[calc(var(--radius)*2)] border bg-border"
-    >
+    <dl class="grid gap-14 sm:gap-20">
         {#each stats as stat (stat.label)}
-            <div class="flex flex-col-reverse gap-2 bg-background p-6 sm:p-8">
-                <dt class="text-sm text-pretty text-muted-foreground">
+            <div
+                data-tlxk="stats-split-item"
+                class="view-track flex flex-col-reverse gap-3"
+            >
+                <dt class="text-pretty text-muted-foreground">
                     {stat.label}
                 </dt>
                 <dd
-                    class="font-heading text-[clamp(1.75rem,1.2rem+2vw,3rem)]/none font-semibold tracking-tight tabular-nums"
+                    class="font-heading text-[clamp(4rem,2rem+8vw,9rem)]/none font-semibold tracking-tighter whitespace-nowrap tabular-nums view-steps [--ink-from:color-mix(in_oklab,var(--foreground)_18%,transparent)] [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-from:0.08] [--view-steps:view-ink] [--view-to:0.3]"
                 >
                     {stat.value}
                 </dd>

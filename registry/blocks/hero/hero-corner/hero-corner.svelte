@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -24,12 +25,13 @@
         stats?: HeroCornerStat[];
         actions?: Snippet;
         media?: Snippet;
+        effect?: ActionButtonEffect;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
-    import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -46,6 +48,7 @@
         stats = [],
         actions,
         media,
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroCornerProps = $props();
@@ -61,7 +64,7 @@
     )}
 >
     <div
-        class="absolute inset-0 -z-10 after:absolute after:inset-0 after:bg-linear-to-t after:from-black/75 after:via-black/25 after:to-transparent [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+        class="absolute inset-0 -z-10 after:absolute after:inset-0 after:bg-linear-to-t after:from-black/85 after:via-black/50 after:via-55% after:to-black/5 [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
     >
         {#if media}
             {@render media()}
@@ -78,13 +81,14 @@
                 <p class="mb-5 text-sm font-medium text-white/80">{eyebrow}</p>
             {/if}
             <Heading
+                display
                 as="h1"
-                class="mb-0 max-w-4xl text-[clamp(3rem,1.4rem+6.5vw,8rem)] leading-[0.92] font-semibold tracking-tighter text-balance text-white"
+                class="mb-0 max-w-4xl font-semibold text-balance text-white"
             >
                 {title}
             </Heading>
             {#if description}
-                <p class="mt-6 max-w-xl text-lg text-pretty text-white/85">
+                <p class="mt-6 max-w-xl text-pretty text-white/85">
                     {description}
                 </p>
             {/if}
@@ -93,9 +97,14 @@
                     {#if actions}
                         {@render actions()}
                     {:else if primary}
-                        <Button href={primary.href} size="lg">
+                        <ActionButton
+                            size="lg"
+                            href={primary.href}
+                            {effect}
+                            class="[--action-fill-text:black] [--action-fill:white]"
+                        >
                             {primary.label}
-                        </Button>
+                        </ActionButton>
                     {/if}
                 </div>
             {/if}
@@ -104,21 +113,32 @@
         {#if card}
             <aside
                 aria-label={card.title}
-                class="rounded-[calc(var(--radius)*1.5)] bg-background/90 p-5 text-foreground shadow-lg backdrop-blur-md"
+                class="rounded-[calc(var(--radius)*2)] bg-background p-6 text-foreground shadow-lg"
             >
-                <p class="font-semibold">{card.title}</p>
+                <p class="font-semibold tracking-tight">{card.title}</p>
                 {#if card.text}
-                    <p class="mt-2 text-sm text-pretty text-muted-foreground">
+                    <p class="mt-1 text-pretty text-muted-foreground">
                         {card.text}
                     </p>
                 {/if}
                 {#if card.link}
                     <a
                         href={card.link.href}
-                        class="mt-4 inline-block text-sm font-medium underline-offset-4 hover:underline"
+                        class="group/link mt-4 inline-flex items-center gap-2 rounded-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 font-medium underline-offset-4 hover:underline"
                     >
                         {card.link.label}
-                        <span aria-hidden="true">→</span>
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            class="size-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:translate-x-1 motion-reduce:transition-none"
+                        >
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
                     </a>
                 {/if}
             </aside>
@@ -134,9 +154,7 @@
                 <div
                     class="flex flex-col-reverse gap-1 border-primary-foreground/20 px-4 py-5 even:border-s nth-[n+3]:border-t sm:px-6 md:not-first:border-s md:nth-[n+3]:border-t-0 sm:py-7"
                 >
-                    <dt
-                        class="text-xs font-medium tracking-wider uppercase opacity-80"
-                    >
+                    <dt class="opacity-85">
                         {stat.label}
                     </dt>
                     <dd

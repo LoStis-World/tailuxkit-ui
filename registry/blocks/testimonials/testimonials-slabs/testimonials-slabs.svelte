@@ -61,7 +61,9 @@
     {...restProps}
     class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <Heading as="h2" class="mb-10 max-w-2xl">{title}</Heading>
+    <Heading display as="h2" class="mb-12 max-w-4xl text-balance sm:mb-16">
+        {title}
+    </Heading>
     <ul role="list" class="grid gap-4">
         {#each items as item, i (item.name)}
             <li
@@ -76,7 +78,7 @@
                     class="flex min-h-80 flex-col justify-between gap-12 p-6 sm:min-h-104 sm:p-12"
                 >
                     <blockquote
-                        class="max-w-5xl font-heading text-[clamp(1.75rem,4.4vw,3.75rem)]/[1.1] font-semibold tracking-tight text-pretty"
+                        class="max-w-5xl font-heading text-[clamp(1.75rem,4.4vw,3.75rem)]/[1.1] font-medium tracking-tight text-pretty"
                     >
                         <p>{item.quote}</p>
                     </blockquote>

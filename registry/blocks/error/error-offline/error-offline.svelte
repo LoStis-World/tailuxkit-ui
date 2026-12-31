@@ -15,6 +15,7 @@
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -38,13 +39,13 @@
     data-tlxk="error-offline"
     {...restProps}
     class={cn(
-        'mx-auto flex min-h-[70svh] max-w-md flex-col items-center justify-center px-4 py-16 text-center sm:px-6',
+        'mx-auto flex min-h-[70svh] max-w-lg flex-col items-center justify-center px-4 py-20 text-center sm:px-6',
         className,
     )}
 >
     <div
         aria-hidden="true"
-        class="relative grid size-20 place-items-center rounded-full bg-muted"
+        class="relative grid size-32 place-items-center rounded-full bg-muted"
     >
         <svg
             viewBox="0 0 24 24"
@@ -53,36 +54,36 @@
             stroke-width="1.5"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="size-9 text-muted-foreground"
+            class="size-16 text-foreground/30"
         >
             <path
                 d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0M12 20h.01"
             />
             <path
                 d="M3 3l18 18"
-                class="text-foreground"
-                stroke="currentColor"
+                pathLength="100"
+                stroke-dasharray="100"
+                class="stroke-primary transition-[stroke-dashoffset] delay-300 duration-900 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:starting:[stroke-dashoffset:100]"
             />
         </svg>
     </div>
     <Heading as="h1" class="mt-8 mb-0">{title}</Heading>
     {#if description}
-        <p class="mt-4 text-pretty text-muted-foreground">{description}</p>
+        <p class="mt-4 text-pretty text-muted-foreground">
+            {description}
+        </p>
     {/if}
     {#if checks.length}
         <div
-            class="mt-8 w-full rounded-[calc(var(--radius)*2)] border p-5 text-start"
+            class="mt-10 w-full rounded-[calc(var(--radius)*2.5)] bg-muted p-6 text-start sm:p-8"
         >
-            <Heading
-                as="h2"
-                class="mb-3 text-sm font-medium text-muted-foreground"
-            >
+            <Heading as="h2" class="mb-4 text-lg/snug font-semibold">
                 {checksTitle}
             </Heading>
-            <ul role="list" class="flex flex-col gap-2.5 text-sm">
+            <ul role="list" class="flex flex-col gap-3">
                 {#each checks as check (check)}
                     <li
-                        class="flex items-start gap-3 before:mt-1.5 before:size-1.5 before:shrink-0 before:rounded-full before:bg-primary"
+                        class="flex items-start gap-3 before:mt-2 before:size-2 before:shrink-0 before:rounded-full before:bg-primary"
                     >
                         {check}
                     </li>
@@ -91,11 +92,12 @@
         </div>
     {/if}
     {#if primary}
-        <a
+        <Button
+            size="lg"
             href={primary.href}
-            class="mt-8 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground outline-none hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            class="mt-10 bg-primary text-primary-foreground hover:bg-primary/90"
         >
             {primary.label}
-        </a>
+        </Button>
     {/if}
 </section>

@@ -59,41 +59,42 @@
     bind:this={ref}
     data-tlxk="testimonials-results"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn('mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
-    <div class="mb-12 max-w-2xl">
-        {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
-        {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
-    </div>
-    <ul role="list" class="grid gap-4 md:grid-cols-3">
+    {#if eyebrow}
+        <p class="mb-5 text-sm font-medium text-muted-foreground">
+            {eyebrow}
+        </p>
+    {/if}<Heading display as="h2" class="mb-0 max-w-5xl text-balance">
+        {title}
+    </Heading>
+    <ul role="list" class="mt-12 border-t sm:mt-20">
         {#each items as item (item.name)}
             <li
                 data-tlxk="testimonials-results-item"
-                class="flex flex-col rounded-[calc(var(--radius)*2.5)] border bg-card text-card-foreground"
+                class="view-track grid gap-x-16 gap-y-6 border-b py-10 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:items-end md:py-14"
             >
-                <p class="border-b p-6">
+                <p>
                     <span
-                        class="block font-heading text-5xl font-semibold tracking-tight text-primary tabular-nums"
+                        class="block font-heading text-[clamp(4rem,1.5rem+9vw,10rem)]/[0.9] font-semibold tracking-tighter text-primary tabular-nums wrap-break-word view-steps [--ink-from:color-mix(in_oklab,var(--foreground)_25%,transparent)] [--view-edge:cover] [--view-from:0.12] [--view-steps:view-ink] [--view-to:0.4]"
                     >
                         {item.result}
                     </span>
-                    <span class="mt-1 block text-sm text-muted-foreground">
+                    <span class="mt-4 block text-muted-foreground">
                         {item.resultLabel}
                     </span>
                 </p>
-                <figure class="flex grow flex-col p-6">
+                <figure>
                     <blockquote class="text-pretty">
                         <p>{item.quote}</p>
                     </blockquote>
-                    <figcaption class="mt-auto pt-6 text-sm">
-                        <span class="block font-semibold">{item.name}</span>
-                        {#if item.role}
-                            <span class="block text-muted-foreground">
+                    <figcaption class="mt-4 text-sm">
+                        <span class="font-medium">{item.name}</span>
+                        {#if item.role}<span
+                                class="block text-muted-foreground"
+                            >
                                 {item.role}
-                            </span>
-                        {/if}
+                            </span>{/if}
                     </figcaption>
                 </figure>
             </li>

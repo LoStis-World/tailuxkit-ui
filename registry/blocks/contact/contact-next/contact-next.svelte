@@ -81,29 +81,34 @@
     bind:this={ref}
     data-tlxk="contact-next"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
+    class={cn(
+        'group/next mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28',
+        className,
+    )}
 >
-    <div class="mb-10">
+    <div class="mb-10 sm:mb-12">
         {#if eyebrow}
             <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
     </div>
     <div
-        class="grid overflow-clip rounded-3xl border lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]"
+        class="grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16"
     >
         <form
             {action}
             {method}
             {onsubmit}
-            class="flex flex-col gap-5 bg-card p-6 text-card-foreground sm:p-8"
+            class="flex flex-col gap-5 rounded-[calc(var(--radius)*2.5)] bg-muted p-5 sm:p-8"
         >
             <div class="grid gap-5 sm:grid-cols-2">
                 <Field.Field
                     data-invalid={errors.name ? true : undefined}
                     class="gap-2"
                 >
-                    <Field.Label for="{uid}-name">{nameLabel}</Field.Label>
+                    <Field.Label for="{uid}-name" class="px-1">
+                        {nameLabel}
+                    </Field.Label>
                     <Input
                         id="{uid}-name"
                         name="name"
@@ -113,7 +118,7 @@
                         aria-describedby={errors.name
                             ? `${uid}-name-error`
                             : undefined}
-                        class="h-10"
+                        class="bg-background dark:bg-background"
                     />
                     {@render fieldError('name')}
                 </Field.Field>
@@ -121,7 +126,9 @@
                     data-invalid={errors.email ? true : undefined}
                     class="gap-2"
                 >
-                    <Field.Label for="{uid}-email">{emailLabel}</Field.Label>
+                    <Field.Label for="{uid}-email" class="px-1">
+                        {emailLabel}
+                    </Field.Label>
                     <Input
                         id="{uid}-email"
                         type="email"
@@ -132,7 +139,7 @@
                         aria-describedby={errors.email
                             ? `${uid}-email-error`
                             : undefined}
-                        class="h-10"
+                        class="bg-background dark:bg-background"
                     />
                     {@render fieldError('email')}
                 </Field.Field>
@@ -141,7 +148,9 @@
                 data-invalid={errors.message ? true : undefined}
                 class="gap-2"
             >
-                <Field.Label for="{uid}-message">{messageLabel}</Field.Label>
+                <Field.Label for="{uid}-message" class="px-1">
+                    {messageLabel}
+                </Field.Label>
                 <Textarea
                     id="{uid}-message"
                     name="message"
@@ -151,43 +160,32 @@
                     aria-describedby={errors.message
                         ? `${uid}-message-error`
                         : undefined}
-                    class="min-h-32"
+                    class="min-h-36 bg-background dark:bg-background"
                 />
                 {@render fieldError('message')}
             </Field.Field>
-            <Button
-                type="submit"
-                size="lg"
-                disabled={processing}
-                class="self-start"
-            >
+            <Button type="submit" disabled={processing} class="self-start">
                 {submitLabel}
             </Button>
         </form>
-        <div class="bg-muted p-6 sm:p-8">
-            <Heading
-                as="h3"
-                class="mb-6 text-sm font-medium text-muted-foreground"
-            >
+        <div class="lg:py-8">
+            <Heading as="h3" class="mb-8 text-lg/snug font-medium">
                 {stepsTitle}
             </Heading>
-            <ol class="flex flex-col gap-6">
-                {#each steps as step, i (step.title)}
-                    <li data-tlxk="contact-next-step" class="flex gap-4">
-                        <span
-                            aria-hidden="true"
-                            class="grid size-8 shrink-0 place-items-center rounded-full bg-foreground tabular-nums text-xs text-background"
-                        >
-                            {i + 1}
-                        </span>
-                        <div>
-                            <p class="font-medium">{step.title}</p>
-                            <p
-                                class="mt-1 text-sm text-pretty text-muted-foreground"
-                            >
-                                {step.description}
-                            </p>
-                        </div>
+            <ol
+                role="list"
+                class="relative flex flex-col gap-10 pb-6 before:absolute before:top-2 before:bottom-0 before:left-[7px] before:w-0.5 before:bg-border before:mask-b-from-60% after:absolute after:top-2 after:bottom-0 after:left-[7px] after:w-0.5 after:bg-primary after:mask-b-from-60% after:[clip-path:inset(0_0_100%_0)] group-has-[form:valid]/next:after:[clip-path:inset(0)] motion-safe:after:transition-[clip-path] motion-safe:after:duration-[calc(1200ms*var(--motion-tempo,1))] motion-safe:after:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))]"
+            >
+                {#each steps as step, i (i)}
+                    <li
+                        data-tlxk="contact-next-step"
+                        style:--i={i}
+                        class="relative pl-10 before:absolute before:top-1 before:left-0 before:z-1 before:size-4 before:rounded-full before:border-2 before:border-muted-foreground before:bg-background before:transition-colors before:delay-[calc(var(--i)*140ms)] before:duration-500 group-has-[form:valid]/next:before:border-primary group-has-[form:valid]/next:before:bg-primary"
+                    >
+                        <p class="leading-snug font-medium">{step.title}</p>
+                        <p class="mt-1 text-pretty text-muted-foreground">
+                            {step.description}
+                        </p>
                     </li>
                 {/each}
             </ol>

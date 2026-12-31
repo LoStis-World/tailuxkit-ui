@@ -44,7 +44,7 @@
     bind:this={ref}
     data-tlxk="steps-flow"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mx-auto mb-12 max-w-2xl text-center">
         {#if eyebrow}
@@ -52,50 +52,44 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
     </div>
-    <ol class="flex flex-col gap-10 md:flex-row md:gap-12">
+    <ol
+        role="list"
+        class="view-track flex flex-col overflow-clip rounded-[calc(var(--radius)*2.5)] [--tip:1.75rem] md:flex-row md:[--tip:2.5rem]"
+    >
         {#each [...steps, ...(result ? [result] : [])] as step, i (step.title)}
             {const last = $derived(result && i === steps.length)}
             <li
                 data-tlxk="steps-flow-step"
                 class={cn(
-                    'relative flex-1 rounded-[calc(var(--radius)*2)] p-6',
+                    'flex-1 p-6 view-steps [--move-from:0_-2.5rem] [--move-to:0_0] [--view-ease:cubic-bezier(0.3,0.3,0.3,1)] [--view-edge:cover] [--view-steps:view-move,view-fade] not-first:-mt-[calc(var(--tip)-0.25rem)] not-first:pt-[calc(var(--tip)+1.75rem)] not-last:pb-[calc(var(--tip)+1.5rem)] md:flex md:min-h-72 md:flex-col md:p-8 md:[--move-from:-3rem_0] md:not-first:mt-0 md:not-first:-ml-[calc(var(--tip)-0.25rem)] md:not-first:ps-[calc(var(--tip)+2rem)] md:not-first:pt-8 md:not-last:pe-[calc(var(--tip)+0.75rem)] md:not-last:pb-8',
+                    last ? 'bg-primary text-primary-foreground' : 'bg-muted',
                     last
-                        ? 'bg-primary text-primary-foreground'
-                        : 'border bg-card',
+                        ? '[clip-path:polygon(0_0,50%_var(--tip),100%_0,100%_100%,0_100%)] md:[clip-path:polygon(0_0,100%_0,100%_100%,0_100%,var(--tip)_50%)]'
+                        : i === 0
+                          ? '[clip-path:polygon(0_0,100%_0,100%_calc(100%-var(--tip)),50%_100%,0_calc(100%-var(--tip)))] md:[clip-path:polygon(0_0,calc(100%-var(--tip))_0,100%_50%,calc(100%-var(--tip))_100%,0_100%)]'
+                          : '[clip-path:polygon(0_0,50%_var(--tip),100%_0,100%_calc(100%-var(--tip)),50%_100%,0_calc(100%-var(--tip)))] md:[clip-path:polygon(0_0,calc(100%-var(--tip))_0,100%_50%,calc(100%-var(--tip))_100%,0_100%,var(--tip)_50%)]',
                 )}
+                style:--view-from={0.06 + i * 0.07}
+                style:--view-to={0.26 + i * 0.07}
             >
-                {#if i > 0}
-                    <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="absolute -top-8 left-1/2 size-6 -translate-x-1/2 rotate-90 text-muted-foreground md:top-1/2 md:-left-9 md:translate-x-0 md:-translate-y-1/2 md:rotate-0"
-                    >
-                        <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                {/if}
                 <span
                     aria-hidden="true"
                     class={cn(
-                        'text-xs',
+                        'font-medium tabular-nums',
                         last ? 'opacity-80' : 'text-muted-foreground',
                     )}
                 >
-                    {String(i + 1).padStart(2, '0')}
+                    {i + 1}
                 </span>
                 <Heading
                     as="h3"
-                    class="mt-6 mb-0 text-xl font-semibold tracking-tight text-current"
+                    class="mt-3 mb-0 text-2xl font-semibold tracking-tight text-current md:mt-auto"
                 >
                     {step.title}
                 </Heading>
                 <p
                     class={cn(
-                        'mt-1.5 text-sm text-pretty',
+                        'mt-1.5 text-pretty',
                         last ? 'opacity-90' : 'text-muted-foreground',
                     )}
                 >

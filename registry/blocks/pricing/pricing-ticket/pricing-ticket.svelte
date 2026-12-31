@@ -76,9 +76,7 @@
     <div class="mb-12 text-center">
         <Heading as="h2" class="mb-0 text-balance">{title}</Heading>
         {#if description}
-            <p
-                class="mx-auto mt-4 max-w-xl text-lg text-balance text-muted-foreground"
-            >
+            <p class="mx-auto mt-4 max-w-xl text-balance text-muted-foreground">
                 {description}
             </p>
         {/if}

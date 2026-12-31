@@ -93,13 +93,13 @@
     {...restProps}
     class={cn(className)}
 >
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
         {#if eyebrow}
             <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
         {/if}
         <Heading as="h2" class="mb-0 max-w-3xl">{title}</Heading>
         {#if description}
-            <p class="mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 max-w-2xl text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -108,7 +108,7 @@
     <div
         {@attach scrollFallback}
         style:--count={items.length}
-        class="view-progress h-[calc(var(--count)*100vh)] [--view-progress-range:contain_0%_contain_100%] motion-reduce:h-auto"
+        class="view-track h-[calc(var(--count)*100vh)] motion-reduce:h-auto"
     >
         <ol
             role="list"
@@ -119,15 +119,16 @@
                     style:--i={i}
                     class={cn(
                         'absolute inset-y-0 right-0 left-[calc(var(--i)*var(--strip))] flex origin-bottom-left gap-[clamp(1rem,4vw,4rem)] p-5 pt-20 [--strip:0.75rem] sm:p-10 sm:pt-24 sm:pl-3 sm:[--strip:3rem] motion-reduce:relative motion-reduce:left-0 motion-reduce:py-16',
-                        'motion-safe:not-first:rounded-l-[calc(var(--radius)*3)] motion-safe:not-first:shadow-[-24px_0_60px_-30px_oklch(0_0_0/0.5)]',
-                        'motion-safe:not-first:[--in:clamp(0,calc((var(--view-progress)*var(--count)-var(--i)+0.75)/0.75),1)] motion-safe:not-first:[rotate:calc((1-var(--in))*9deg)] motion-safe:not-first:[translate:calc((1-var(--in))*115%)_0]',
+                        'motion-safe:not-first:rounded-l-[calc(var(--radius)*2.5)] motion-safe:not-first:shadow-[-24px_0_60px_-30px_oklch(0_0_0/0.5)]',
+                        'not-first:view-steps [--view-steps:view-turn,view-move] [--view-from:calc((var(--i)-0.75)/var(--count))] [--view-to:calc(var(--i)/var(--count))] [--turn-from:9deg] [--turn-to:0deg] [--move-from:115%_0] [--move-to:0_0]',
                         surfaces[i % surfaces.length],
                     )}
                 >
                     <span
-                        class="font-heading text-lg font-semibold tabular-nums"
+                        aria-hidden="true"
+                        class="rotate-180 self-start font-heading font-semibold whitespace-nowrap [writing-mode:vertical-rl] max-sm:hidden"
                     >
-                        {String(i + 1).padStart(2, '0')}
+                        {item.title}
                     </span>
                     <div
                         class="grid flex-1 content-between gap-8 md:grid-cols-[1fr_1.1fr] md:content-end md:items-end"
@@ -139,13 +140,13 @@
                             >
                                 {item.title}
                             </Heading>
-                            <p class="mt-5 max-w-md text-lg text-pretty">
+                            <p class="mt-5 max-w-md text-pretty">
                                 {item.description}
                             </p>
                         </div>
                         {#if media}
                             <div
-                                class="aspect-4/3 max-h-[45dvh] w-full overflow-clip rounded-[calc(var(--radius)*2)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents md:max-h-[60dvh]"
+                                class="min-h-0 aspect-4/3 max-h-[45dvh] w-full overflow-clip rounded-[calc(var(--radius)*2)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents md:max-h-[60dvh]"
                             >
                                 {@render media(item, i)}
                             </div>

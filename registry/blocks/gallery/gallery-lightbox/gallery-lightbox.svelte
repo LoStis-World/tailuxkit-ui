@@ -25,6 +25,7 @@
     import type { Attachment } from 'svelte/attachments';
     import { on } from 'svelte/events';
     import { cn } from '@/lib/utils.js';
+    import { Button } from '@/components/ui/button';
     import { Heading } from '@/components/heading';
 
     let {
@@ -199,7 +200,7 @@
     bind:this={ref}
     data-tlxk="gallery-lightbox"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mb-10 max-w-2xl">
         {#if eyebrow}
@@ -207,7 +208,7 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -219,14 +220,14 @@
                     type="button"
                     popovertarget="{uid}-{i}"
                     data-tlxk="gallery-lightbox-thumb"
-                    class="group block w-full cursor-zoom-in overflow-clip rounded-[calc(var(--radius)*1.5)] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    class="group block w-full cursor-zoom-in overflow-clip rounded-[calc(var(--radius)*2)] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                     {#if slide.image}
                         <img
                             src={slide.image.src}
                             alt=""
                             loading="lazy"
-                            class="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                            class="aspect-square w-full object-cover transition-[scale] duration-900 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-104 motion-reduce:transition-none"
                         />
                     {:else}
                         <span
@@ -244,7 +245,7 @@
                     popover
                     {@attach zoomFromThumb}
                     data-tlxk="gallery-lightbox-popover"
-                    class="group/zoom m-auto w-[min(92vw,64rem)] overflow-visible border-0 bg-transparent p-0 text-white not-data-zoom:not-open:scale-96 not-data-zoom:not-open:opacity-0 backdrop:bg-black/85 not-open:backdrop:opacity-0 motion-safe:transition-[opacity,scale,overlay,display] motion-safe:transition-discrete motion-safe:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.16,1,0.3,1))] motion-safe:open:duration-[calc(250ms*var(--motion-tempo,1))] motion-safe:backdrop:transition-[opacity,overlay,display] motion-safe:backdrop:transition-discrete motion-safe:backdrop:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:data-zoom:duration-300 motion-safe:data-zoom:backdrop:duration-300 not-data-zoom:starting:open:scale-96 not-data-zoom:starting:open:opacity-0 starting:open:backdrop:opacity-0"
+                    class="group/zoom m-auto w-[min(92vw,64rem)] overflow-visible border-0 bg-transparent p-0 text-white not-data-zoom:not-open:scale-96 not-data-zoom:not-open:opacity-0 backdrop:bg-black/85 not-open:backdrop:opacity-0 motion-safe:transition-[opacity,scale,overlay,display] motion-safe:transition-discrete motion-safe:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:ease-[var(--motion-ease,cubic-bezier(0.22,1,0.36,1))] motion-safe:open:duration-[calc(400ms*var(--motion-tempo,1))] motion-safe:backdrop:transition-[opacity,overlay,display] motion-safe:backdrop:transition-discrete motion-safe:backdrop:duration-[calc(150ms*var(--motion-tempo,1))] motion-safe:data-zoom:duration-500 motion-safe:data-zoom:backdrop:duration-500 not-data-zoom:starting:open:scale-96 not-data-zoom:starting:open:opacity-0 starting:open:backdrop:opacity-0"
                 >
                     <figure>
                         {#if slide.image}
@@ -263,17 +264,18 @@
                             ></div>
                         {/if}
                         <figcaption
-                            class="mt-3 flex items-center justify-between gap-4 text-sm motion-safe:group-data-zoom/zoom:transition-opacity motion-safe:group-data-zoom/zoom:duration-200 group-data-zoom/zoom:group-not-open/zoom:opacity-0 group-data-zoom/zoom:starting:opacity-0"
+                            class="mt-4 flex items-center justify-between gap-4 motion-safe:group-data-zoom/zoom:transition-opacity motion-safe:group-data-zoom/zoom:duration-200 group-data-zoom/zoom:group-not-open/zoom:opacity-0 group-data-zoom/zoom:starting:opacity-0"
                         >
                             <span>{slide.caption}</span>
-                            <button
+                            <Button
+                                size="lg"
                                 type="button"
                                 popovertarget="{uid}-{i}"
                                 popovertargetaction="hide"
-                                class="rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-neutral-900 outline-none hover:bg-white/90 focus-visible:ring-[3px] focus-visible:ring-white/60"
+                                class="bg-white text-neutral-900 hover:bg-white/90 focus-visible:ring-white/60"
                             >
                                 {closeLabel}
-                            </button>
+                            </Button>
                         </figcaption>
                     </figure>
                 </div>

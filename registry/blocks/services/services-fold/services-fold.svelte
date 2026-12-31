@@ -104,25 +104,19 @@
     <ol role="list">
         {#each items as item, i (item.title)}
             <li
-                class="view-progress border-b [--view-progress-range:entry_0%_entry_100%] [perspective:1400px]"
+                class="view-progress border-b [--view-progress-range:entry_0%_entry_100%] perspective-[1400px]"
             >
                 <div
-                    class="grid origin-top grid-cols-[2.5rem_1fr] gap-x-4 gap-y-5 py-8 [transform:rotateX(calc((1-var(--view-progress))*-82deg))] [filter:brightness(calc(0.55+0.45*var(--view-progress)))] sm:grid-cols-[3.5rem_1fr_14rem] sm:items-start sm:gap-x-8 lg:grid-cols-[4rem_1fr_1fr_16rem]"
+                    class="grid origin-top gap-x-4 gap-y-5 py-8 rotate-x-[calc((1-var(--view-progress))*-82deg)] brightness-[calc(0.55+0.45*var(--view-progress))] sm:grid-cols-[1fr_16rem] sm:grid-rows-[auto_1fr] lg:grid-rows-none sm:items-start sm:gap-x-8 lg:grid-cols-[1fr_1fr_20rem]"
                 >
-                    <span
-                        aria-hidden="true"
-                        class="pt-1.5 text-sm text-muted-foreground tabular-nums"
-                    >
-                        {String(i + 1).padStart(2, '0')}
-                    </span>
                     <Heading
                         as="h3"
-                        class="mb-0 text-[clamp(1.75rem,1.2rem+2vw,3rem)]/[1.05] font-semibold tracking-[-0.03em]"
+                        class="mb-0 text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)]/[1.1]"
                     >
                         {item.title}
                     </Heading>
                     <div
-                        class="col-start-2 sm:row-start-2 lg:col-start-3 lg:row-start-1 lg:pt-1.5"
+                        class="sm:row-start-2 lg:col-start-2 lg:row-start-1 lg:pt-1.5"
                     >
                         {#if item.description}
                             <p class="text-pretty text-muted-foreground">
@@ -130,19 +124,18 @@
                             </p>
                         {/if}
                         {#if item.tags?.length}
-                            <ul role="list" class="mt-4 flex flex-wrap gap-2">
+                            <ul
+                                role="list"
+                                class="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-medium"
+                            >
                                 {#each item.tags as tag (tag)}
-                                    <li
-                                        class="rounded-full border px-3 py-1 text-xs font-medium"
-                                    >
-                                        {tag}
-                                    </li>
+                                    <li>{tag}</li>
                                 {/each}
                             </ul>
                         {/if}
                     </div>
                     <div
-                        class="col-span-2 sm:col-span-1 sm:col-start-3 sm:row-span-2 sm:row-start-1 lg:col-start-4"
+                        class="sm:col-start-2 sm:row-span-2 sm:row-start-1 lg:col-start-3"
                     >
                         {#if item.image}
                             <img
@@ -150,13 +143,13 @@
                                 alt={item.alt ?? ''}
                                 loading="lazy"
                                 decoding="async"
-                                class="aspect-16/9 w-full rounded-[var(--radius)] object-cover sm:aspect-4/3"
+                                class="aspect-16/9 w-full rounded-[calc(var(--radius)*1.5)] object-cover sm:aspect-4/3"
                             />
                         {:else}
                             <div
                                 aria-hidden="true"
-                                style:--shade="{((i % 5) + 1) * 3 + 4}%"
-                                class="aspect-16/9 rounded-[var(--radius)] bg-[color-mix(in_oklab,var(--foreground)_var(--shade),transparent)] sm:aspect-4/3"
+                                style:--shade="{12 + (i % 4) * 5}%"
+                                class="aspect-16/9 rounded-[calc(var(--radius)*1.5)] bg-[color-mix(in_oklab,var(--foreground)_var(--shade),transparent)] sm:aspect-4/3"
                             ></div>
                         {/if}
                     </div>

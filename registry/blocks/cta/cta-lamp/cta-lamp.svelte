@@ -1,6 +1,9 @@
 <script lang="ts" module>
     import type { HTMLAttributes } from 'svelte/elements';
-    import type { ActionLink } from '@/components/action-button';
+    import type {
+        ActionButtonEffect,
+        ActionLink,
+    } from '@/components/action-button';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type CtaLampProps = WithElementRef<HTMLAttributes<HTMLElement>> & {
@@ -10,6 +13,7 @@
         description?: string;
         cordLabel?: string;
         link?: ActionLink | null;
+        effect?: ActionButtonEffect;
     };
 </script>
 
@@ -27,6 +31,7 @@
         description = 'Send us your last bill. We tell you in plain words what you pay for, and what you could drop.',
         cordLabel = 'Light',
         link = { label: 'Send us your bill', href: '#' },
+        effect = 'none',
         class: className,
         ...restProps
     }: CtaLampProps = $props();
@@ -37,10 +42,10 @@
     data-tlxk="cta-lamp"
     data-lit={lit || undefined}
     {...restProps}
-    class={cn('group mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('group mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24', className)}
 >
     <div
-        class="relative isolate flex flex-col items-center overflow-clip rounded-[calc(var(--radius)*3)] bg-[oklch(0.2_0.02_70)] px-6 pb-16 text-center text-[oklch(0.95_0.02_90)] group-data-lit:bg-[oklch(0.92_0.09_92)] group-data-lit:text-[oklch(0.22_0.03_70)] before:absolute before:inset-0 before:-z-1 before:bg-[radial-gradient(60%_80%_at_50%_10rem,oklch(0.99_0.05_95),transparent)] before:opacity-0 group-data-lit:before:opacity-100 motion-safe:transition-colors motion-safe:duration-300 motion-safe:before:transition-opacity motion-safe:before:duration-300 sm:px-12 sm:pb-20"
+        class="relative isolate flex flex-col items-center overflow-clip rounded-[calc(var(--radius)*3)] bg-[oklch(0.2_0.02_70)] px-6 pb-16 text-center text-[oklch(0.95_0.02_90)] group-data-lit:bg-[oklch(0.92_0.09_92)] group-data-lit:text-[oklch(0.22_0.03_70)] before:absolute before:inset-0 before:-z-1 before:bg-[radial-gradient(60%_80%_at_50%_10rem,oklch(0.99_0.05_95),transparent)] before:opacity-0 group-data-lit:before:opacity-100 motion-safe:transition-colors motion-safe:duration-900 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:before:transition-opacity motion-safe:before:duration-900 motion-safe:before:ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-12 sm:pb-24"
     >
         <div
             class="relative mb-10 flex h-60 w-44 flex-col items-center before:h-20 before:w-0.5 before:bg-current after:h-20 after:w-full after:bg-[oklch(0.62_0.19_35)] after:[clip-path:polygon(32%_0,68%_0,100%_100%,0_100%)]"
@@ -52,24 +57,34 @@
             />
         </div>
         <Heading
+            display
             as="h2"
-            class="mb-0 grid max-w-2xl text-balance text-current *:[grid-area:1/1] sm:text-5xl"
+            class="mb-0 grid max-w-4xl text-balance text-current *:col-start-1 *:row-start-1"
         >
-            <span class="group-data-lit:invisible">{title}</span>
-            <span class="invisible group-data-lit:visible">{litTitle}</span>
+            <span
+                class="group-not-data-lit:delay-150 group-data-lit:invisible group-data-lit:opacity-0 motion-safe:transition-[opacity,visibility] motion-safe:duration-300"
+            >
+                {title}
+            </span>
+            <span
+                class="invisible opacity-0 group-data-lit:visible group-data-lit:opacity-100 group-data-lit:delay-150 motion-safe:transition-[opacity,visibility] motion-safe:duration-300"
+            >
+                {litTitle}
+            </span>
         </Heading>
         {#if description}
-            <p class="mt-5 max-w-lg text-lg text-pretty">{description}</p>
+            <p class="mt-6 max-w-lg text-pretty">{description}</p>
         {/if}
         {#if link}
             <ActionButton
+                size="lg"
                 href={link.href}
                 variant={link.variant}
-                effect={link.effect ?? 'none'}
+                effect={link.effect ?? effect}
                 class={cn(
-                    'mt-8 h-12 rounded-full px-7 text-base font-semibold focus-visible:ring-current/50',
+                    'mt-9 rounded-full font-semibold focus-visible:ring-current/50',
                     !link.variant &&
-                        'bg-[oklch(0.95_0.02_90)] text-[oklch(0.22_0.03_70)] group-data-lit:bg-[oklch(0.22_0.03_70)] group-data-lit:text-[oklch(0.95_0.02_90)] hover:opacity-90',
+                        'bg-[oklch(0.95_0.02_90)] text-[oklch(0.22_0.03_70)] group-data-lit:bg-[oklch(0.22_0.03_70)] group-data-lit:text-[oklch(0.95_0.02_90)] [--action-fill-text:oklch(0.97_0.02_90)] [--action-fill:oklch(0.5_0.16_35)] hover:bg-[oklch(0.88_0.03_90)] group-data-lit:hover:bg-[oklch(0.32_0.03_70)]',
                 )}
             >
                 {link.label}

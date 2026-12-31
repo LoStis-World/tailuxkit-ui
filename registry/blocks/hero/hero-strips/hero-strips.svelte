@@ -1,4 +1,5 @@
 <script lang="ts" module>
+    import type { ActionButtonEffect } from '@/components/action-button';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { WithElementRef } from '@/lib/utils.js';
@@ -17,6 +18,7 @@
             title?: string;
             description?: string;
             primary?: HeroLink;
+            effect?: ActionButtonEffect;
             secondary?: HeroLink | null;
             actions?: Snippet;
             strips?: T[];
@@ -27,6 +29,7 @@
 <script lang="ts" generics="T extends HeroStrip = HeroStrip">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { ActionButton } from '@/components/action-button';
     import { Heading } from '@/components/heading';
 
     const defaultStrips: HeroStrip[] = [
@@ -53,6 +56,7 @@
         actions,
         strips = defaultStrips as T[],
         media,
+        effect = 'none',
         class: className,
         ...restProps
     }: HeroStripsProps<T> = $props();
@@ -72,16 +76,18 @@
     >
         {#if eyebrow}
             <p
-                class="mb-6 self-start rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground"
+                class="mb-5 self-start text-sm font-medium text-muted-foreground"
             >
                 {eyebrow}
             </p>
         {/if}
 
-        <Heading as="h1" display class="mb-0 max-w-[14ch]">{title}</Heading>
+        <Heading display as="h1" class="mb-0 max-w-[14ch] text-balance">
+            {title}
+        </Heading>
 
         {#if description}
-            <p class="mt-6 max-w-md text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-md text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
@@ -90,9 +96,11 @@
             {#if actions}
                 {@render actions()}
             {:else}
-                <Button href={primary.href} size="lg">{primary.label}</Button>
+                <ActionButton size="lg" href={primary.href} {effect}>
+                    {primary.label}
+                </ActionButton>
                 {#if secondary}
-                    <Button href={secondary.href} size="lg" variant="outline">
+                    <Button size="lg" href={secondary.href} variant="outline">
                         {secondary.label}
                     </Button>
                 {/if}
@@ -134,13 +142,13 @@
                     class="relative flex h-full flex-col justify-between p-4 text-white outline-none focus-visible:ring-[3px] focus-visible:ring-white/60 focus-visible:ring-inset sm:p-5"
                 >
                     <span
-                        class="text-xs tracking-wide whitespace-nowrap uppercase [writing-mode:vertical-rl] rotate-180 self-start"
+                        class="font-medium tracking-tight whitespace-nowrap [writing-mode:vertical-rl] rotate-180 self-start"
                     >
                         {strip.title}
                     </span>
                     {#if strip.caption}
                         <span
-                            class="text-sm whitespace-nowrap opacity-(--open) transition-opacity [transition-duration:calc(150ms+350ms*var(--open))] [transition-delay:calc(200ms*var(--open))] motion-reduce:transition-none"
+                            class="whitespace-nowrap opacity-(--open) transition-opacity duration-[calc(150ms+350ms*var(--open))] delay-[calc(200ms*var(--open))] motion-reduce:transition-none"
                         >
                             {strip.caption}
                         </span>

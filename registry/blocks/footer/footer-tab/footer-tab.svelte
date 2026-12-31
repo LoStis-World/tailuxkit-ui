@@ -22,24 +22,24 @@
 
     let {
         ref = $bindable(null),
-        brand = 'YourProject',
-        tagline = 'Websites for people who make things, planned, built and looked after in one place.',
+        brand = 'Northlight',
+        tagline = 'Nine cabins by the fjord, open all year.',
         top = { label: 'Back to top', href: '#top' },
         columns = [
             {
-                title: 'Studio',
+                title: 'Stay',
                 links: [
-                    { label: 'Work', href: '#' },
-                    { label: 'Services', href: '#' },
-                    { label: 'About', href: '#' },
+                    { label: 'Cabins', href: '#' },
+                    { label: 'Sauna', href: '#' },
+                    { label: 'Winter rates', href: '#' },
                 ],
             },
             {
-                title: 'Read',
+                title: 'Visit',
                 links: [
-                    { label: 'Journal', href: '#' },
-                    { label: 'Case studies', href: '#' },
-                    { label: 'Newsletter', href: '#' },
+                    { label: 'Getting here', href: '#' },
+                    { label: 'Walks nearby', href: '#' },
+                    { label: 'Gift cards', href: '#' },
                 ],
             },
             {
@@ -49,22 +49,26 @@
                         label: 'hello@example.com',
                         href: 'mailto:hello@example.com',
                     },
-                    { label: 'Book a call', href: '#' },
+                    {
+                        label: '+1 555 0100',
+                        href: 'tel:+15550100',
+                    },
+                    { label: 'Instagram', href: '#' },
                 ],
             },
         ],
         legal = [
-            { label: 'Imprint', href: '#' },
+            { label: 'Legal notice', href: '#' },
             { label: 'Privacy', href: '#' },
         ],
-        copyright = '© 2026 YourProject',
+        copyright = `© ${new Date().getFullYear()} Northlight`,
         legalLabel = 'Legal',
         class: className,
         ...restProps
     }: FooterTabProps = $props();
 
     const link =
-        'rounded-sm underline-offset-4 outline-none hover:text-white hover:underline focus-visible:ring-[3px] focus-visible:ring-white/40';
+        'rounded-sm bg-linear-to-r from-current to-current bg-size-[0_1px] bg-position-[0_100%] bg-no-repeat wrap-anywhere transition-[background-size,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none hover:bg-size-[100%_1px] hover:text-white focus-visible:ring-[3px] focus-visible:ring-white/60 motion-reduce:transition-none';
 </script>
 
 <footer
@@ -82,7 +86,9 @@
     >
         <div class="grid gap-12 lg:grid-cols-[1fr_2fr]">
             <div>
-                <p class="font-heading text-2xl font-semibold text-white">
+                <p
+                    class="font-heading text-2xl font-semibold tracking-tight text-white"
+                >
                     {brand}
                 </p>
                 {#if tagline}
@@ -91,19 +97,22 @@
             </div>
             <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
                 {#each columns as column (column.title)}
-                    <nav aria-label={column.title}>
-                        <p class="text-sm font-medium text-white">
+                    <nav
+                        aria-label={column.title}
+                        class="max-sm:last:odd:col-span-full"
+                    >
+                        <p class="text-sm">
                             {column.title}
                         </p>
-                        <ul role="list" class="mt-4 space-y-2.5 text-sm">
+                        <ul
+                            role="list"
+                            class="mt-4 flex flex-col items-start gap-2.5"
+                        >
                             {#each column.links as item (item.href + item.label)}
                                 <li>
                                     <a
                                         href={item.href}
-                                        class={cn(
-                                            link,
-                                            '[overflow-wrap:anywhere]',
-                                        )}
+                                        class={cn(link, 'text-white')}
                                     >
                                         {item.label}
                                     </a>
@@ -133,10 +142,21 @@
         <a
             data-tlxk="footer-tab-top"
             href={top.href}
-            class="absolute top-0 right-[calc(0.5rem+var(--tab-end))] flex h-(--tab-h) w-(--tab-w) items-center justify-center gap-2 rounded-full text-sm font-medium outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            class="absolute top-0 right-[calc(0.5rem+var(--tab-end))] flex h-(--tab-h) w-(--tab-w) items-center justify-center group/top gap-2 rounded-full font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
             {top.label}
-            <span aria-hidden="true">↑</span>
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                class="size-4 transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/top:-translate-y-1 motion-reduce:transition-none"
+            >
+                <path d="M12 19V5m-6 6 6-6 6 6" />
+            </svg>
         </a>
     {/if}
 </footer>

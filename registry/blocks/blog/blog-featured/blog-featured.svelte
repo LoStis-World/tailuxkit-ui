@@ -34,7 +34,7 @@
         featured = {
             title: 'What two years of runs taught us about getting faster',
             excerpt:
-                'We studied 1.2 million runs logged in YourProject. The clearest pattern: runners who kept most runs easy improved their 10 km time the most.',
+                'We studied 1.2 million runs logged in Longstride. The clearest pattern: runners who kept most runs easy improved their 10 km time the most.',
             href: '#',
             date: '2026-11-18',
             category: 'Research',
@@ -71,7 +71,7 @@
     });
 
     const stretched =
-        'static outline-none after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4';
+        'static outline-none after:absolute after:inset-0 bg-linear-to-r from-current to-current bg-size-[0_1px] bg-position-[0_100%] bg-no-repeat transition-[background-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-size-[100%_1px] motion-reduce:transition-none';
     const focusRing =
         'group relative rounded-[calc(var(--radius)*1.5)] outline-offset-4 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring';
 </script>
@@ -80,7 +80,7 @@
     bind:this={ref}
     data-tlxk="blog-featured"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <Heading as="h2" class="mb-10">{title}</Heading>
 
@@ -88,7 +88,7 @@
         <article class={focusRing}>
             {#if media}
                 <div
-                    class="aspect-16/9 w-full overflow-clip rounded-[calc(var(--radius)*1.5)] [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+                    class="min-h-0 aspect-16/10 relative w-full overflow-clip rounded-[calc(var(--radius)*2)] [&_img]:absolute [&_img]:inset-0 [&_img]:size-full [&_img]:object-cover [&_picture]:contents [&_img]:transition-[scale] [&_img]:duration-900 [&_img]:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:[&_img]:scale-104"
                 >
                     {@render media(featured, -1)}
                 </div>
@@ -97,12 +97,12 @@
                     src={featured.image}
                     alt={featured.alt ?? ''}
                     loading="lazy"
-                    class="aspect-16/9 w-full rounded-[calc(var(--radius)*1.5)] object-cover"
+                    class="aspect-16/10 w-full rounded-[calc(var(--radius)*2)] object-cover"
                 />
             {:else}
                 <div
                     aria-hidden="true"
-                    class="aspect-16/9 w-full rounded-[calc(var(--radius)*1.5)] bg-foreground/10"
+                    class="aspect-16/10 w-full rounded-[calc(var(--radius)*2)] bg-foreground/10"
                 ></div>
             {/if}
             <p
@@ -118,16 +118,11 @@
                     {formatDate.format(new Date(featured.date))}
                 </time>
             </p>
-            <Heading
-                as="h3"
-                class="mt-3 mb-0 text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)]/[1.15] text-balance"
-            >
+            <Heading as="h3" class="mt-3 mb-0 text-balance">
                 <a href={featured.href} class={stretched}>{featured.title}</a>
             </Heading>
             {#if featured.excerpt}
-                <p
-                    class="mt-4 max-w-2xl text-lg text-pretty text-muted-foreground"
-                >
+                <p class="mt-4 max-w-2xl text-pretty text-muted-foreground">
                     {featured.excerpt}
                 </p>
             {/if}
@@ -136,7 +131,7 @@
         <div>
             <Heading
                 as="h3"
-                class="mb-2 text-sm font-medium tracking-wide text-muted-foreground uppercase"
+                class="mb-0 border-b pb-4 text-base font-medium text-muted-foreground"
             >
                 {listLabel}
             </Heading>

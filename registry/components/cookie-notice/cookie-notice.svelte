@@ -31,6 +31,7 @@
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
     import { Button } from '@/components/ui/button';
+    import { Checkbox } from '../checkbox/index.js';
     import { readConsent, saveConsent } from './consent.js';
 
     const uid = $props.id();
@@ -141,13 +142,11 @@
             <div class="mt-3 grid gap-3">
                 {#each categories as category (category.id)}
                     <label class="flex items-start gap-3">
-                        <input
-                            type="checkbox"
+                        <Checkbox
                             name={category.id}
                             checked={category.required ||
                                 stored?.[category.id] === true}
                             disabled={category.required}
-                            class="mt-0.5 size-4 shrink-0 accent-primary"
                         />
                         <span>
                             <span class="block font-medium">

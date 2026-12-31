@@ -4,18 +4,6 @@
     initial-value: 0%;
 }
 
-[data-tlxk='cta-type-word'] {
-    opacity: 0;
-}
-
-[data-tlxk='cta-type-word']:last-child {
-    opacity: 1;
-}
-
-[data-tlxk='cta-type-caret'] {
-    display: none;
-}
-
 @media (prefers-reduced-motion: no-preference) {
     [data-tlxk='cta-type-word'] {
         animation: cta-type-word var(--cta-type-step, 2.2s) both;
@@ -27,11 +15,6 @@
     [data-tlxk='cta-type-word']:last-child {
         animation-name: cta-type-last;
         animation-duration: calc(var(--cta-type-step, 2.2s) * 0.4);
-    }
-
-    [data-tlxk='cta-type-caret'] {
-        display: block;
-        right: var(--cta-cut);
     }
 
     [data-tlxk='cta-type-word']:last-child [data-tlxk='cta-type-caret'] {

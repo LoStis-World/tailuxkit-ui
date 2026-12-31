@@ -10,28 +10,30 @@ All variants with live previews: https://tailuxkit.com/blocks/features
 
 ### Grid (`features-grid`)
 
-A section heading above a grid of short feature points, three columns on wide screens. Items show a number or an icon snippet.
+A section heading above a panel of short feature points. A light plate rests on the first point and glides to the one you point at. No JavaScript.
 
-- Give an item an icon snippet to replace its number with your own icon.
-- The grid has three columns on wide screens; plan the number of items in threes.
+- The plate uses CSS anchor positioning. In browsers without it, each point gets its own background instead.
+- Give an item an icon snippet to show your own icon in place of the dot.
+- Three columns on wide screens, so a number of items in threes fills the panel.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/features-grid.json`
 
 ### Bento (`features-bento`)
 
-A section heading above five feature cards in the Bento Grid features layout. Any card can take a media snippet for a screenshot or chart.
+A bento of feature cards with a large first card. Its week fills with bookings as you scroll, and the other cards show small drawn visuals. Any card can take a media snippet. No JavaScript.
 
-- The card shapes come from the Bento Grid features layout, so the order of the items decides which card is large.
+- The first item is the large card; the rest are smaller cards of equal width. Five items fill two rows.
 - Every card can take a media snippet for a screenshot or chart. The built-in visuals are decoration.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/features-bento.json`
 
 ### Alternating (`features-alternating`)
 
-One row per feature with text and media switching sides, an eyebrow and an optional link. Pass a media snippet per item or keep the placeholder.
+One row per feature with text and media switching sides. A line runs from each picture to the next as you scroll. Pass a media snippet per item or keep the placeholder. No JavaScript.
 
 - Every second row puts its media first on wide screens. On phones text always comes before media.
-- Pass a media snippet per item; without it the row shows a sample list that is hidden from screen readers.
+- Pass a media snippet per item; without it the row shows a plain drawing that is hidden from screen readers.
+- The line only shows from the lg breakpoint. It meets the middle of each picture, so keep the media as wide as its column.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/features-alternating.json`
 
@@ -39,10 +41,10 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Sticky (`features-sticky`)
 
-A long list of numbered features beside a heading that stays in view, with the feature count set large underneath it. No JavaScript.
+A long feature list beside a heading that stays in view. A row of bars under the heading fills up, one bar per feature, as you scroll through the list. No JavaScript.
 
-- The intro column is sticky from the lg breakpoint; on smaller screens it sits above the list.
-- The large count is worked out from the number of items and hidden from screen readers.
+- The intro column is sticky from the lg breakpoint; on smaller screens it sits above the list and the bars are hidden.
+- There is one bar for each item, and both fill at the same moment as the dot of that item.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/features-sticky.json`
 
@@ -50,7 +52,7 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Fan (`features-fan`)
 
-A section heading beside three cards fanned out like a hand. Point at them and they line up one after another; on small screens they sit in a plain grid.
+A section heading above three large cards fanned out like a hand. Point at them and they line up one after another; on small screens they sit in a plain grid.
 
 - The fan and the line-up are CSS. Browsers without sibling-index() load a small script that numbers the cards instead.
 - On small screens the cards sit in a plain grid without the fan.
@@ -80,16 +82,16 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Checklist (`features-checklist`)
 
-Three cards, each with a title, a sentence and a checklist of points with a short note. Made for security, access or privacy pages.
+Groups of checked points in open rows, the group name on the left and its points beside it. The checks draw themselves as you scroll. Made for security, access or privacy pages. No JavaScript.
 
-- Each card is a list, and each point inside it is a list item with its note, so screen readers announce how many points a card has.
-- The cards sit in three columns from the md breakpoint and stack below it.
+- Each group is a list, and each point inside it is a list item with its note, so screen readers announce how many points a group has.
+- Three points a group fill a row from the sm breakpoint.
 
 JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/features-checklist.json`
 
 ### Metrics (`features-metrics`)
 
-A bento of metric cards: scores as rings that fill when they scroll into view, two large figures, a file tree and a row of checked chips. All content is props; the rings are CSS only and hidden from screen readers, which read each score as text.
+A bento of metric cards: one figure very large on a dark card, scores as rings that fill when they scroll into view, more figures, a file tree and a list of checks. All content is props.
 
 - The rings are decoration and hidden from screen readers. Each score is read as text after its label, for example Performance: 98.
 - The rings fill when they scroll into view where the browser supports view timelines, and play once on load elsewhere.
@@ -98,12 +100,13 @@ JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r
 
 ### Shortcuts (`features-shortcuts`)
 
-Features shown as keyboard shortcuts: each cell has its keys as keycaps, a title and a line of text, in a grid with fine dividers. No JavaScript.
+Features shown on a drawn keyboard. Point at a feature and its keys light up, or press the keys on your own keyboard. Below it stands each shortcut with a title and a line of text.
 
 - Keys are kbd elements. Set sequence for keys pressed one after another, which puts "then" between them; otherwise a plus sign joins them.
-- The grid has one column on phones, two from sm and three from lg.
+- The drawn keyboard has the US layout and is hidden from screen readers. Keys it does not have still show in the list.
+- Pressing a key only lights it up. It never blocks the shortcuts of your page.
 
-JavaScript: none. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/features-shortcuts.json`
+JavaScript: enhance. Install: `npx shadcn-svelte@latest add https://tailuxkit.com/r/features-shortcuts.json`
 
 ### Hub (`features-hub`)
 

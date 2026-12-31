@@ -89,7 +89,7 @@
         >
             {#each { length: layers }, i (i)}
                 <div
-                    class="absolute inset-0 [mask-image:linear-gradient(var(--pb-dir),transparent_var(--pb-a),#000_var(--pb-b),#000_var(--pb-c),transparent_var(--pb-d))] backdrop-blur-(--pb-blur) group-data-scroll/pb:opacity-[calc(1-var(--view-progress))]"
+                    class="absolute inset-0 mask-[linear-gradient(var(--pb-dir),transparent_var(--pb-a),#000_var(--pb-b),#000_var(--pb-c),transparent_var(--pb-d))] backdrop-blur-(--pb-blur) group-data-scroll/pb:opacity-[calc(1-var(--view-progress))]"
                     style:--pb-blur="{strength / 2 ** (layers - 1 - i)}px"
                     style:--pb-a="{i * step}%"
                     style:--pb-b="{(i + 1) * step}%"

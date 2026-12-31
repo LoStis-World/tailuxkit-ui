@@ -57,7 +57,14 @@
         ? () => ctx.goto(position)
         : undefined}
     {...restProps}
-    class={cn(ctx.mode === 'step' && !isActive && 'cursor-pointer', className)}
+    class={cn(
+        '*:[--coverflow-progress:0] *:[--coverflow-active:0] *:[--cf-offset:0]',
+        'col-start-1 row-start-1 [--cf-offset:calc(mod(var(--cf-position,0)_-_var(--coverflow-active,0)_+_max(1,var(--cf-count,1))/2,max(1,var(--cf-count,1)))_-_max(1,var(--cf-count,1))/2)]',
+        'z-[round(nearest,1_-_abs(var(--cf-offset)),1)] opacity-[clamp(0,var(--coverflow-visible,2)_+_1_-_abs(var(--cf-offset)),1)]',
+        'translate-x-[calc(var(--cf-offset)*var(--coverflow-spacing,55%))] translate-z-[calc(abs(var(--cf-offset))*var(--coverflow-depth,10rem)*-1)] translate-3d rotate-y-[calc(clamp(-1,var(--cf-offset),1)*var(--coverflow-angle,45deg)*-1)]',
+        ctx.mode === 'step' && !isActive && 'cursor-pointer',
+        className,
+    )}
 >
     {@render children()}
 </svelte:element>

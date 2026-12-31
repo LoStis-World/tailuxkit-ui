@@ -61,27 +61,35 @@
     bind:this={ref}
     data-tlxk="faq-columns"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-32', className)}
 >
-    <div class="mb-14 max-w-2xl">
+    <div class="max-w-3xl">
         {#if eyebrow}
-            <p class="mb-4 text-sm font-medium text-primary">{eyebrow}</p>
+            <p class="mb-5 text-sm font-medium text-muted-foreground">
+                {eyebrow}
+            </p>
         {/if}
-        <Heading as="h2" class="mb-0">{title}</Heading>
+        <Heading display as="h2" class="mb-0 text-balance">
+            {title}
+        </Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-6 max-w-xl text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
 
-    <dl class="grid gap-x-12 gap-y-10 md:grid-cols-2">
+    <dl
+        class="relative mt-16 grid gap-x-24 gap-y-12 before:absolute before:inset-y-0 before:left-1/2 before:w-px before:bg-linear-to-b before:from-foreground/25 before:to-transparent max-md:before:hidden sm:mt-24 md:grid-cols-2 md:gap-y-16"
+    >
         {#each items as item (item.question)}
-            <div class="border-t pt-6">
-                <dt class="font-heading text-lg/snug font-semibold">
+            <div>
+                <dt
+                    class="font-heading text-2xl/tight font-medium tracking-tight text-balance lg:text-3xl/tight"
+                >
                     {item.question}
                 </dt>
-                <dd class="mt-3 text-pretty text-muted-foreground">
+                <dd class="mt-4 text-pretty text-muted-foreground">
                     {item.answer}
                 </dd>
             </div>

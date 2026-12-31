@@ -39,7 +39,7 @@
             {
                 title: 'Make the first sale',
                 description:
-                    'A customer pays online and YourProject sends you the order.',
+                    'A customer pays online and Shopkeep sends you the order.',
             },
         ],
         class: className,
@@ -51,7 +51,7 @@
     bind:this={ref}
     data-tlxk="steps-cards"
     {...restProps}
-    class={cn('mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24', className)}
+    class={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
 >
     <div class="mx-auto mb-14 max-w-2xl text-center">
         {#if eyebrow}
@@ -59,29 +59,35 @@
         {/if}
         <Heading as="h2" class="mb-0">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
     </div>
 
-    <ol role="list" class="grid gap-6 md:grid-cols-3">
+    <ol
+        role="list"
+        class="view-track grid gap-1 overflow-clip rounded-[calc(var(--radius)*2.5)] md:grid-cols-3"
+    >
         {#each steps as step, i (step.title)}
             <li
-                class="relative overflow-clip rounded-[calc(var(--radius)*2)] border bg-card p-6 pt-28 text-card-foreground sm:p-8 sm:pt-32"
+                class="flex flex-col overflow-clip bg-muted p-6 pb-0 sm:p-8 sm:pb-0 md:min-h-104"
             >
+                <Heading as="h3" class="mb-0 text-2xl/snug text-current">
+                    {step.title}
+                </Heading>
+                <p class="mt-2 max-w-xs text-pretty text-muted-foreground">
+                    {step.description}
+                </p>
                 <span
                     aria-hidden="true"
-                    class="absolute top-2 right-5 font-heading text-[7rem]/none font-bold text-transparent [-webkit-text-stroke:2px_color-mix(in_oklab,var(--primary)_55%,transparent)] tabular-nums"
+                    data-number={i + 1}
+                    style:--view-from={0.14 + (i / steps.length) * 0.26}
+                    style:--view-to={0.32 + (i / steps.length) * 0.26}
+                    class="relative mt-auto -mb-[0.13em] w-fit pt-10 font-heading text-[11rem]/[0.8] font-bold tracking-tighter text-foreground/10 tabular-nums after:absolute after:inset-x-0 after:top-10 after:text-primary after:content-[attr(data-number)] after:view-steps after:[--clip-from:inset(100%_-10%_0_-10%)] after:[--clip-to:inset(-10%_-10%_0_-10%)] after:[--view-edge:cover] after:[--view-ease:cubic-bezier(0.3,0.3,0.3,1)] after:[--view-steps:view-clip]"
                 >
                     {i + 1}
                 </span>
-                <Heading as="h3" class="mb-0 text-xl/snug text-current">
-                    {step.title}
-                </Heading>
-                <p class="mt-2 text-pretty text-muted-foreground">
-                    {step.description}
-                </p>
             </li>
         {/each}
     </ol>

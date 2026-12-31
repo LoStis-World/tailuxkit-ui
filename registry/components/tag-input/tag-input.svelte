@@ -126,7 +126,7 @@
     data-tlxk="tag-input"
     data-disabled={disabled ? '' : undefined}
     class={cn(
-        'flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-2xl border border-input bg-input/30 px-2 py-1.5 text-base transition-colors has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring/50 has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:ring-[3px] has-[input[aria-invalid=true]]:ring-destructive/20 data-disabled:opacity-50 md:text-sm',
+        'flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-2xl border border-input bg-card dark:bg-input/30 px-2 py-1.5 text-base transition-colors has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring/50 has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:ring-[3px] has-[input[aria-invalid=true]]:ring-destructive/20 data-disabled:opacity-50 md:text-sm',
         className,
     )}
 >

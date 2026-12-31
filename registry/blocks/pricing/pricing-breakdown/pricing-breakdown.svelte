@@ -1,6 +1,9 @@
 <script lang="ts" module>
     import type { HTMLAttributes } from 'svelte/elements';
-    import type { ActionLink } from '@/components/action-button';
+    import type {
+        ActionButtonEffect,
+        ActionLink,
+    } from '@/components/action-button';
     import type { WithElementRef } from '@/lib/utils.js';
 
     export type PricingBreakdownPart = {
@@ -19,6 +22,7 @@
         currency?: string;
         parts?: PricingBreakdownPart[];
         link?: ActionLink | null;
+        effect?: ActionButtonEffect;
     };
 </script>
 
@@ -62,6 +66,7 @@
             },
         ],
         link = { label: 'Order a bag', href: '#' },
+        effect = 'none',
         class: className,
         ...restProps
     }: PricingBreakdownProps = $props();
@@ -86,14 +91,14 @@
         {/if}
         <Heading as="h2" class="mb-0 text-balance">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
         <p class="mt-10 lg:mt-auto lg:pt-12">
             <span
                 data-tlxk="pricing-breakdown-total"
-                class="block font-heading text-7xl font-semibold tracking-tight tabular-nums sm:text-8xl"
+                class="block font-heading text-7xl font-semibold tracking-tighter tabular-nums sm:text-9xl"
             >
                 {money.format(
                     parts.reduce((sum, part) => sum + part.amount, 0),
@@ -105,11 +110,12 @@
         </p>
         {#if link}
             <ActionButton
+                size="lg"
                 href={link.href}
                 variant={link.variant}
-                effect={link.effect ?? 'none'}
+                effect={link.effect ?? effect}
                 class={cn(
-                    'mt-8 h-11 rounded-full px-6 font-semibold',
+                    'mt-8 rounded-full font-semibold',
                     !link.variant &&
                         'bg-primary text-primary-foreground hover:bg-primary/90',
                 )}
@@ -121,7 +127,7 @@
     <ul
         role="list"
         style:--parts={Math.max(1, parts.length - 1)}
-        class="flex min-h-128 flex-col gap-1"
+        class="flex min-h-144 flex-col gap-1"
     >
         {#each parts as part, i (part.label)}
             <li
@@ -136,14 +142,12 @@
                     <div>
                         <p class="font-medium">{part.label}</p>
                         {#if part.note}
-                            <p
-                                class="text-sm text-pretty text-muted-foreground"
-                            >
+                            <p class="text-pretty text-muted-foreground">
                                 {part.note}
                             </p>
                         {/if}
                     </div>
-                    <p class="font-heading text-lg font-semibold tabular-nums">
+                    <p class="font-heading text-xl font-semibold tabular-nums">
                         {money.format(part.amount)}
                     </p>
                 </div>

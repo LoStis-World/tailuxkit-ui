@@ -71,7 +71,7 @@
     data-tlxk="steps-terminal"
     {...restProps}
     class={cn(
-        'mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-center lg:gap-16',
+        'mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-center lg:gap-16',
         className,
     )}
 >
@@ -81,20 +81,20 @@
         {/if}
         <Heading as="h2" class="mb-0 text-balance">{title}</Heading>
         {#if description}
-            <p class="mt-4 text-lg text-pretty text-muted-foreground">
+            <p class="mt-4 text-pretty text-muted-foreground">
                 {description}
             </p>
         {/if}
-        <ol role="list" class="mt-10 grid gap-6 [counter-reset:step]">
+        <ol role="list" class="mt-10 grid gap-7 [counter-reset:step]">
             {#each steps as step (step.title)}
                 <li
                     data-tlxk="steps-terminal-item"
-                    class="flex gap-4 [counter-increment:step] before:grid before:size-8 before:shrink-0 before:place-items-center before:rounded-md before:border before:border-input before:text-sm before:font-semibold before:tabular-nums before:content-[counter(step)]"
+                    class="flex gap-4 [counter-increment:step] before:grid before:size-10 before:shrink-0 before:place-items-center before:rounded-full before:bg-muted before:font-semibold before:tabular-nums before:content-[counter(step)]"
                 >
                     <div class="min-w-0">
                         <Heading
                             as="h3"
-                            class="mt-0.5 mb-0 text-lg font-semibold"
+                            class="mt-1.5 mb-0 text-lg/snug font-semibold"
                         >
                             {step.title}
                         </Heading>

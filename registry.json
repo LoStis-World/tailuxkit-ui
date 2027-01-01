@@ -688,6 +688,16 @@
                     "target": "text-motion/text-motion.svelte"
                 },
                 {
+                    "path": "registry/components/text-motion/text-motion-group.svelte",
+                    "type": "registry:component",
+                    "target": "text-motion/text-motion-group.svelte"
+                },
+                {
+                    "path": "registry/components/text-motion/animate-texts.ts",
+                    "type": "registry:component",
+                    "target": "text-motion/animate-texts.ts"
+                },
+                {
                     "path": "registry/components/text-motion/index.ts",
                     "type": "registry:component",
                     "target": "text-motion/index.ts"
@@ -705,8 +715,8 @@
                 "js": "fallback",
                 "jsNote": "Runs on CSS. A small script starts the animation in browsers without animation-trigger or animation-timeline.",
                 "added": "2026-12-30",
-                "updated": "2026-12-31",
-                "updateNote": "three new effects: wave, echo and fill"
+                "updated": "2027-01-01",
+                "updateNote": "TextMotionGroup animates the titles and texts of whole blocks"
             }
         },
         {
@@ -8096,6 +8106,424 @@
             }
         },
         {
+            "name": "content-article",
+            "type": "registry:block",
+            "title": "Content — Article",
+            "description": "A long text that is pleasant to read: a large first letter, a table of contents that follows along, notes in the margin and a small square that marks the end.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./heading.json",
+                "./picture.json",
+                "./sidenote.json",
+                "./table-of-contents.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/content/content-article/content-article.svelte",
+                    "type": "registry:component",
+                    "target": "content-article/content-article.svelte"
+                },
+                {
+                    "path": "registry/blocks/content/content-article/index.ts",
+                    "type": "registry:component",
+                    "target": "content-article/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "fallback",
+                "jsNote": "The text, the notes and the table of contents are plain HTML. A small script marks the current section in browsers without scroll-target-group.",
+                "notes": [
+                    "Separate paragraphs with an empty line. For HTML from a CMS or Markdown, pass it as children: it is styled by rich-text and replaces the sections.",
+                    "Each note is anchored to the first paragraph of its section. On narrow screens the number opens it under the line.",
+                    "The table of contents appears from two sections on and sticks below 6rem, so a sticky header has room."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "content-walkthrough",
+            "type": "registry:block",
+            "title": "Content — Walkthrough",
+            "description": "Code that explains itself: the file stays in place while the steps scroll past, and a band glides to the lines each step talks about.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./code-block.json",
+                "./heading.json",
+                "./observer.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/content/content-walkthrough/content-walkthrough.svelte",
+                    "type": "registry:component",
+                    "target": "content-walkthrough/content-walkthrough.svelte"
+                },
+                {
+                    "path": "registry/blocks/content/content-walkthrough/index.ts",
+                    "type": "registry:component",
+                    "target": "content-walkthrough/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript the code and every step are there at full strength. The script follows the scroll position, and the copy button needs it too.",
+                "notes": [
+                    "lines takes a number or a range such as 2-5, counted from 1.",
+                    "Import the file with ?shiki to get real syntax colors, made while you build. A plain string works too and is shown in one color.",
+                    "Long files scroll inside their frame, and the lines of the current step are moved to its middle."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "content-result",
+            "type": "registry:block",
+            "title": "Content — Code and result",
+            "description": "Code and what it turns into, on top of each other in one window. Drag the line between them.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "button",
+                "utils",
+                "./code-block.json",
+                "./compare-slider.json",
+                "./copy-to-clipboard.json",
+                "./heading.json",
+                "./picture.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/content/content-result/content-result.svelte",
+                    "type": "registry:component",
+                    "target": "content-result/content-result.svelte"
+                },
+                {
+                    "path": "registry/blocks/content/content-result/index.ts",
+                    "type": "registry:component",
+                    "target": "content-result/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript both halves are visible side by side. Dragging the line and copying the code need it.",
+                "notes": [
+                    "Import the file with ?shiki to get real syntax colors, made while you build. A plain string works too and is shown in one color.",
+                    "The result is a snippet or a picture. Code is only shown and never run.",
+                    "The slider lies over both halves, so buttons inside the result cannot be clicked.",
+                    "The frame is as tall as the code. Keep lines short: on phones long lines are cut off at the edge."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "content-picture",
+            "type": "registry:block",
+            "title": "Content — Text and picture",
+            "description": "A tall picture that stays beside the text while you read, with its caption cut into the corner, and a few figures below the text.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "button",
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/content/content-picture/content-picture.svelte",
+                    "type": "registry:component",
+                    "target": "content-picture/content-picture.svelte"
+                },
+                {
+                    "path": "registry/blocks/content/content-picture/index.ts",
+                    "type": "registry:component",
+                    "target": "content-picture/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "notes": [
+                    "side puts the picture on the left or the right. On phones it always comes first.",
+                    "The caption takes the background color of the page. On a colored section, set --background there.",
+                    "Without image the frame is flat gray."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "content-quote",
+            "type": "registry:block",
+            "title": "Content — Quote mark",
+            "description": "One large quote beside a picture that is cut into the shape of a quotation mark.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./picture.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/content/content-quote/content-quote.svelte",
+                    "type": "registry:component",
+                    "target": "content-quote/content-quote.svelte"
+                },
+                {
+                    "path": "registry/blocks/content/content-quote/index.ts",
+                    "type": "registry:component",
+                    "target": "content-quote/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "notes": [
+                    "The picture is clipped by an SVG path, so nothing outside the mark can be seen. Pictures with their subject in the middle work best.",
+                    "Without image the mark is flat gray."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "content-facts",
+            "type": "registry:block",
+            "title": "Content — Facts",
+            "description": "The short version of a long text: one clear sentence on the left, and the facts behind it on the right.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["button", "utils", "./heading.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/content/content-facts/content-facts.svelte",
+                    "type": "registry:component",
+                    "target": "content-facts/content-facts.svelte"
+                },
+                {
+                    "path": "registry/blocks/content/content-facts/index.ts",
+                    "type": "registry:component",
+                    "target": "content-facts/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "notes": [
+                    "The block is an aside with a heading, so it can stand between the sections of an article.",
+                    "Leave out detail, source or link and their space closes up."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "content-changelog",
+            "type": "registry:block",
+            "title": "Content — Changelog",
+            "description": "Releases as a list that stays short: the latest one is open, older ones unfold. Every change says whether it is new, better or fixed.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./heading.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/content/content-changelog/content-changelog.svelte",
+                    "type": "registry:component",
+                    "target": "content-changelog/content-changelog.svelte"
+                },
+                {
+                    "path": "registry/blocks/content/content-changelog/index.ts",
+                    "type": "registry:component",
+                    "target": "content-changelog/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "notes": [
+                    "Each release is a native details element, so the search of the browser finds text in closed ones where that is supported.",
+                    "The first release in the list is the open one, so pass the newest first."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "content-columns",
+            "type": "registry:block",
+            "title": "Content — Newspaper",
+            "description": "A text set like a newspaper page: a masthead, a large headline and columns with thin lines between them. The picture and a quote sit inside the columns.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./heading.json", "./picture.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/content/content-columns/content-columns.svelte",
+                    "type": "registry:component",
+                    "target": "content-columns/content-columns.svelte"
+                },
+                {
+                    "path": "registry/blocks/content/content-columns/index.ts",
+                    "type": "registry:component",
+                    "target": "content-columns/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "notes": [
+                    "The browser splits the text into one, two or three columns by the width of the page.",
+                    "Columns are for short texts. In a long one people have to scroll back up for every column, so use Article there.",
+                    "Long words are hyphenated in the language of the page. Set lang on the html element."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "content-interview",
+            "type": "registry:block",
+            "title": "Content — Interview",
+            "description": "A conversation to read: a portrait, questions on the left and answers on the right. Each question stays in place until its answer ends.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "button",
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/content/content-interview/content-interview.svelte",
+                    "type": "registry:component",
+                    "target": "content-interview/content-interview.svelte"
+                },
+                {
+                    "path": "registry/blocks/content/content-interview/index.ts",
+                    "type": "registry:component",
+                    "target": "content-interview/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "notes": [
+                    "highlight is a sentence from the answer, word for word. It is set large at the place where it was said, so nothing is repeated.",
+                    "An empty line starts a new paragraph in an answer."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "content-files",
+            "type": "registry:block",
+            "title": "Content — Files",
+            "description": "A small project to look through: pick a file on the left, and read on the right what it does and what is in it.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./code-block.json", "./heading.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/content/content-files/content-files.svelte",
+                    "type": "registry:component",
+                    "target": "content-files/content-files.svelte"
+                },
+                {
+                    "path": "registry/blocks/content/content-files/index.ts",
+                    "type": "registry:component",
+                    "target": "content-files/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript the first file is there. Changing the file and copying it need it.",
+                "notes": [
+                    "Import the file with ?shiki to get real syntax colors, made while you build. A plain string works too and is shown in one color.",
+                    "path sorts files into folders. Keep files of one folder next to each other in the list.",
+                    "The window is as tall as the longest file, so the page does not jump when you change files."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "content-guide",
+            "type": "registry:block",
+            "title": "Content — How-to",
+            "description": "Instructions people follow with dirty hands: what to have ready, how long it takes, and steps to tick off. A line grows from step to step.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./checkbox.json", "./heading.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/content/content-guide/content-guide.svelte",
+                    "type": "registry:component",
+                    "target": "content-guide/content-guide.svelte"
+                },
+                {
+                    "path": "registry/blocks/content/content-guide/index.ts",
+                    "type": "registry:component",
+                    "target": "content-guide/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "The steps can be ticked without JavaScript. The line that says how many are done needs it.",
+                "notes": [
+                    "done holds the numbers of the finished steps, counted from 0. Bind it to save them.",
+                    "Give a step a hint for the mistake most people make there."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "content-wrap",
+            "type": "registry:block",
+            "title": "Content — Round picture",
+            "description": "Two columns of text that bend around a round picture in the middle.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./heading.json", "./picture.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/content/content-wrap/content-wrap.svelte",
+                    "type": "registry:component",
+                    "target": "content-wrap/content-wrap.svelte"
+                },
+                {
+                    "path": "registry/blocks/content/content-wrap/index.ts",
+                    "type": "registry:component",
+                    "target": "content-wrap/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "notes": [
+                    "start is the left column and end the right one. Give both about the same length, and enough lines to reach below the picture.",
+                    "Pictures with their subject in the middle work best, because the corners are cut off."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "content-letter",
+            "type": "registry:block",
+            "title": "Content — Letter",
+            "description": "A personal letter on a sheet of paper, for a note from the founders, an apology or a thank you.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./heading.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/content/content-letter/content-letter.svelte",
+                    "type": "registry:component",
+                    "target": "content-letter/content-letter.svelte"
+                },
+                {
+                    "path": "registry/blocks/content/content-letter/index.ts",
+                    "type": "registry:component",
+                    "target": "content-letter/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "notes": [
+                    "Put your real signature into the signature snippet, as an SVG or a picture with an alt text.",
+                    "Write it like a letter to one person. Lists and buttons look wrong on the paper."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
             "name": "features-grid",
             "type": "registry:block",
             "title": "Features — Grid",
@@ -15313,6 +15741,11 @@
                     "target": "code-block/code-block.svelte"
                 },
                 {
+                    "path": "registry/components/code-block/code-block-text.svelte",
+                    "type": "registry:component",
+                    "target": "code-block/code-block-text.svelte"
+                },
+                {
                     "path": "registry/components/code-block/index.ts",
                     "type": "registry:component",
                     "target": "code-block/index.ts"
@@ -15328,8 +15761,10 @@
             },
             "meta": {
                 "js": "enhance",
-                "jsNote": "The code is static HTML. Only the copy button needs JavaScript.",
-                "added": "2026-09-14"
+                "jsNote": "The code is static HTML. The copy button and focus need JavaScript.",
+                "added": "2026-09-14",
+                "updated": "2027-01-01",
+                "updateNote": "takes plain text too, and focus moves a band to the lines you talk about"
             }
         },
         {
@@ -19069,6 +19504,668 @@
             "meta": {
                 "js": "none",
                 "added": "2026-12-15"
+            }
+        },
+        {
+            "name": "dashboard-shell",
+            "type": "registry:block",
+            "title": "Dashboard — Shell",
+            "description": "The frame of an app, built on the shadcn sidebar. Five looks change how the sidebar sits and how the current page is marked, and on phones it becomes a menu.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "avatar",
+                "button",
+                "sidebar",
+                "utils",
+                "./get-initials.json",
+                "./heading.json",
+                "./skip-link.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/dashboard/dashboard-shell/dashboard-shell-sidebar.svelte",
+                    "type": "registry:component",
+                    "target": "dashboard-shell/dashboard-shell-sidebar.svelte"
+                },
+                {
+                    "path": "registry/blocks/dashboard/dashboard-shell/dashboard-shell.svelte",
+                    "type": "registry:component",
+                    "target": "dashboard-shell/dashboard-shell.svelte"
+                },
+                {
+                    "path": "registry/blocks/dashboard/dashboard-shell/index.ts",
+                    "type": "registry:component",
+                    "target": "dashboard-shell/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript the sidebar and its links are there on large screens. The menu on phones and the narrow sidebar need it.",
+                "notes": [
+                    "look is inset, floating, rail, joined or line. With joined the current link runs into the page with rounded corners, rail starts narrow, and floating lifts the sidebar off the edge.",
+                    "Set current on the item of the open page. In a single page app the marker glides to it, because the sidebar stays in place.",
+                    "icon takes the path of a 24 by 24 icon. Use the icon snippet for your own icon components.",
+                    "The block contains the h1 and the main element, so use it once per page and pass the page as children.",
+                    "Built on the shadcn sidebar, so Ctrl+B or Cmd+B opens and closes it, and its state is kept in the sidebar_state cookie. Read the cookie on the server and pass it as open."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "dashboard-metrics",
+            "type": "registry:block",
+            "title": "Dashboard — Metrics",
+            "description": "One large figure with its curve and smaller ones beside it. Each shows the trend, the time before as a dotted line and the change in words.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["card", "utils", "./heading.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/dashboard/dashboard-metrics/dashboard-metrics.svelte",
+                    "type": "registry:component",
+                    "target": "dashboard-metrics/dashboard-metrics.svelte"
+                },
+                {
+                    "path": "registry/blocks/dashboard/dashboard-metrics/index.ts",
+                    "type": "registry:component",
+                    "target": "dashboard-metrics/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "notes": [
+                    "The first metric gets the large cell, so put the one that matters most first.",
+                    "Set good to down for figures that should fall, such as overdue items. It decides the color of the change, and the words say it as well.",
+                    "Every curve is scaled to its own values, so heights cannot be compared between metrics."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "dashboard-chart",
+            "type": "registry:block",
+            "title": "Dashboard — Chart",
+            "description": "A curve over a day, a week or a year. When the period changes, the line bends into its new shape. Every value can be read with the mouse, a finger or the arrow keys.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "card",
+                "table",
+                "utils",
+                "./heading.json",
+                "./segmented-control.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/dashboard/dashboard-chart/dashboard-chart.svelte",
+                    "type": "registry:component",
+                    "target": "dashboard-chart/dashboard-chart.svelte"
+                },
+                {
+                    "path": "registry/blocks/dashboard/dashboard-chart/index.ts",
+                    "type": "registry:component",
+                    "target": "dashboard-chart/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript the first period, its sum and the table are there. Changing the period and reading single values need it.",
+                "notes": [
+                    "The large number is the sum of all values in the period. Pass totals such as loans or visits, not averages.",
+                    "previous draws the time before as a dotted line. It needs as many values as the period itself.",
+                    "In browsers that cannot animate the path of a curve, the line changes at once."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "dashboard-hours",
+            "type": "registry:block",
+            "title": "Dashboard — Busy hours",
+            "description": "The week as a grid of dots, one per hour. The bigger the dot, the more happens, and the busiest hour stands out.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["card", "utils", "./heading.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/dashboard/dashboard-hours/dashboard-hours.svelte",
+                    "type": "registry:component",
+                    "target": "dashboard-hours/dashboard-hours.svelte"
+                },
+                {
+                    "path": "registry/blocks/dashboard/dashboard-hours/index.ts",
+                    "type": "registry:component",
+                    "target": "dashboard-hours/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "notes": [
+                    "It is a real table: screen readers read the number in every cell, and the mouse shows it.",
+                    "0 means closed and is left out of the quietest hour.",
+                    "Give every row as many values as there are hours."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "dashboard-table",
+            "type": "registry:block",
+            "title": "Dashboard — Table",
+            "description": "A table for records: search, filter by status, sort by column and act on several rows at once. A click with Shift selects everything in between.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "badge",
+                "button",
+                "card",
+                "input",
+                "table",
+                "utils",
+                "./checkbox.json",
+                "./heading.json",
+                "./segmented-control.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/dashboard/dashboard-table/dashboard-table.svelte",
+                    "type": "registry:component",
+                    "target": "dashboard-table/dashboard-table.svelte"
+                },
+                {
+                    "path": "registry/blocks/dashboard/dashboard-table/index.ts",
+                    "type": "registry:component",
+                    "target": "dashboard-table/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript all rows and links are there. Search, sorting, the filter and the actions for several rows need it.",
+                "notes": [
+                    "An action only gets the selected rows that are visible. Rows hidden by the search or the filter stay out of it.",
+                    "onaction gives you the ids. Check on the server again that the person may change these records.",
+                    "Search and sorting work on the rows you pass. For large tables, load pages from the server and put the page links into the footer snippet."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "dashboard-activity",
+            "type": "registry:block",
+            "title": "Dashboard — Activity",
+            "description": "What happened, by day. A line shows how far you have read, and several actions of the same kind fold into one entry.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "avatar",
+                "button",
+                "card",
+                "utils",
+                "./get-initials.json",
+                "./heading.json",
+                "./picture.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/dashboard/dashboard-activity/dashboard-activity.svelte",
+                    "type": "registry:component",
+                    "target": "dashboard-activity/dashboard-activity.svelte"
+                },
+                {
+                    "path": "registry/blocks/dashboard/dashboard-activity/index.ts",
+                    "type": "registry:component",
+                    "target": "dashboard-activity/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "notes": [
+                    "Mark new entries with unseen. The line appears after the last one.",
+                    "more holds further items of the same action. They open below the entry.",
+                    "Names and titles are shown as text, so entries written by users cannot add markup."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "dashboard-tasks",
+            "type": "registry:block",
+            "title": "Dashboard — Open tasks",
+            "description": "Tasks with the time they take. The bar above is the whole list, each part as long as its task, and it fills as you tick things off.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "card",
+                "utils",
+                "./checkbox.json",
+                "./heading.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/dashboard/dashboard-tasks/dashboard-tasks.svelte",
+                    "type": "registry:component",
+                    "target": "dashboard-tasks/dashboard-tasks.svelte"
+                },
+                {
+                    "path": "registry/blocks/dashboard/dashboard-tasks/index.ts",
+                    "type": "registry:component",
+                    "target": "dashboard-tasks/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript the list and its checkboxes are there. The bar and the time that is left follow with it.",
+                "notes": [
+                    "done holds the ids of finished tasks and can be bound. onchange tells you about each change, so you can save it.",
+                    "The groups appear in the order of the tasks."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "dashboard-empty",
+            "type": "registry:block",
+            "title": "Dashboard — Empty state",
+            "description": "A list that has nothing in it yet. The first row is the button that fills it, and pale rows below show what it will look like.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "button",
+                "card",
+                "empty",
+                "utils",
+                "./heading.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/dashboard/dashboard-empty/dashboard-empty.svelte",
+                    "type": "registry:component",
+                    "target": "dashboard-empty/dashboard-empty.svelte"
+                },
+                {
+                    "path": "registry/blocks/dashboard/dashboard-empty/index.ts",
+                    "type": "registry:component",
+                    "target": "dashboard-empty/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "notes": [
+                    "Use the column names of the real list, so nothing jumps once the first entry is there.",
+                    "Use the actions snippet when the button has to open a dialog or send a form."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "profile-header",
+            "type": "registry:block",
+            "title": "Profile — Header",
+            "description": "The top of a profile: a wide cover picture with a round cutout for the portrait, name, bio, figures, actions and tabs.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "button",
+                "utils",
+                "./get-initials.json",
+                "./heading.json",
+                "./picture.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/profile/profile-header/profile-header.svelte",
+                    "type": "registry:component",
+                    "target": "profile-header/profile-header.svelte"
+                },
+                {
+                    "path": "registry/blocks/profile/profile-header/index.ts",
+                    "type": "registry:component",
+                    "target": "profile-header/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "notes": [
+                    "The cutout is a real hole in the cover, so it fits any page background.",
+                    "width set to full takes the cover from one edge of the browser to the other. The text below keeps its width.",
+                    "The name is the h1 of the page. The tabs are links; set current on the open one."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "profile-links",
+            "type": "registry:block",
+            "title": "Profile — Link card",
+            "description": "One card with everything somebody wants to share: a picture, a few links and a button that saves the contact to the phone.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "button",
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/profile/profile-links/profile-links.svelte",
+                    "type": "registry:component",
+                    "target": "profile-links/profile-links.svelte"
+                },
+                {
+                    "path": "registry/blocks/profile/profile-links/index.ts",
+                    "type": "registry:component",
+                    "target": "profile-links/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "notes": [
+                    "Links are only shown when they start with http, https, mailto or tel, or point to your own site. Others are left out, so links written by users cannot run code.",
+                    "The contact file is built from contact without a server. Everybody who opens the page can read what is in it."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "profile-works",
+            "type": "registry:block",
+            "title": "Profile — Works",
+            "description": "What somebody has made, next to a few words about them. The first work is pinned and large, and the text stays in view while you scroll.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "button",
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/profile/profile-works/profile-works.svelte",
+                    "type": "registry:component",
+                    "target": "profile-works/profile-works.svelte"
+                },
+                {
+                    "path": "registry/blocks/profile/profile-works/index.ts",
+                    "type": "registry:component",
+                    "target": "profile-works/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "notes": [
+                    "The first work is the pinned one. Set pinnedLabel to an empty text to leave out the label.",
+                    "The text sticks 3rem below the top. With a sticky header, raise lg:top-12 in the block."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "profile-activity",
+            "type": "registry:block",
+            "title": "Profile — Activity calendar",
+            "description": "A year of days. Active days that follow each other grow together into one shape, so a good run is visible at a glance.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["utils", "./heading.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/profile/profile-activity/profile-activity.svelte",
+                    "type": "registry:component",
+                    "target": "profile-activity/profile-activity.svelte"
+                },
+                {
+                    "path": "registry/blocks/profile/profile-activity/index.ts",
+                    "type": "registry:component",
+                    "target": "profile-activity/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "The calendar and its figures are there without JavaScript. Reading a single day needs it.",
+                "notes": [
+                    "values holds one number per day from start on, 0 for a day without activity. The darkest tone is the highest value.",
+                    "In narrow places only the last 20 weeks are shown. The figures still count the whole year.",
+                    "The arrow keys go through the days and read each one out."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "profile-edit",
+            "type": "registry:block",
+            "title": "Profile — Edit profile",
+            "description": "The form behind a profile: portrait, cover, details, topics and social links, with a card that shows the result while you type. Pictures are cropped and recolored before they are sent.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "badge",
+                "button",
+                "field",
+                "input",
+                "input-group",
+                "utils",
+                "./dialog.json",
+                "./get-initials.json",
+                "./heading.json",
+                "./image-editor.json",
+                "./picture.json",
+                "./tag-input.json",
+                "./textarea-counter.json",
+                "./unsaved-bar.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/profile/profile-edit/profile-edit-upload.svelte",
+                    "type": "registry:component",
+                    "target": "profile-edit/profile-edit-upload.svelte"
+                },
+                {
+                    "path": "registry/blocks/profile/profile-edit/profile-edit.svelte",
+                    "type": "registry:component",
+                    "target": "profile-edit/profile-edit.svelte"
+                },
+                {
+                    "path": "registry/blocks/profile/profile-edit/index.ts",
+                    "type": "registry:component",
+                    "target": "profile-edit/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "The form can be filled in and sent without JavaScript. The picture editor, the preview and the bar for unsaved changes need it.",
+                "notes": [
+                    "The check of picture type and size in the browser is only for convenience. Check both again on the server.",
+                    "Put hidden fields such as the CSRF token into the fields snippet.",
+                    "Set networks to the services you support. A pasted profile address is cut down to the name, and the form sends only that name as social[key].",
+                    "The editor is loaded when somebody picks a picture. The form then sends the edited file as picture or cover, and remove_picture or remove_cover when one was removed."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "profile-security",
+            "type": "registry:block",
+            "title": "Profile — Sign-in and devices",
+            "description": "How safe an account is: what is set up, what is missing, and every device that is logged in. An unusual place is marked, and logging out asks once more.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": ["button", "utils", "./heading.json"],
+            "files": [
+                {
+                    "path": "registry/blocks/profile/profile-security/profile-security.svelte",
+                    "type": "registry:component",
+                    "target": "profile-security/profile-security.svelte"
+                },
+                {
+                    "path": "registry/blocks/profile/profile-security/index.ts",
+                    "type": "registry:component",
+                    "target": "profile-security/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript the list and the links to the settings are there. Logging out a device needs it.",
+                "notes": [
+                    "onlogout gets the ids of the devices. Ask for the password on the server before you end sessions.",
+                    "Use an id that is not the session id itself, because it is part of the page.",
+                    "While processing holds a value, all log out buttons are disabled."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "profile-notifications",
+            "type": "registry:block",
+            "title": "Profile — Notifications",
+            "description": "Topics by channel in one table. The last row adds up how many messages a week your choice means, before you save it.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "button",
+                "utils",
+                "./checkbox.json",
+                "./heading.json",
+                "./number-ticker.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/profile/profile-notifications/profile-notifications.svelte",
+                    "type": "registry:component",
+                    "target": "profile-notifications/profile-notifications.svelte"
+                },
+                {
+                    "path": "registry/blocks/profile/profile-notifications/index.ts",
+                    "type": "registry:component",
+                    "target": "profile-notifications/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "The form can be filled in and sent without JavaScript. Switching a whole column and the weekly count need it.",
+                "notes": [
+                    "Every checked box is sent as notifications[] with topic:channel as its value. Accept only known values on the server.",
+                    "always locks a topic for a channel. It is shown with a lock and not sent.",
+                    "For saving at once, use onchange and set saveLabel to null."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "profile-portrait",
+            "type": "registry:block",
+            "title": "Profile — Portrait",
+            "description": "A name in very large letters with the portrait in the middle of it. Where the letters cross the picture they turn white. Facts and links follow below.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "badge",
+                "button",
+                "utils",
+                "./heading.json",
+                "./picture.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/profile/profile-portrait/profile-portrait.svelte",
+                    "type": "registry:component",
+                    "target": "profile-portrait/profile-portrait.svelte"
+                },
+                {
+                    "path": "registry/blocks/profile/profile-portrait/index.ts",
+                    "type": "registry:component",
+                    "target": "profile-portrait/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "notes": [
+                    "The size of the name follows its length, so short and long names both fill the width.",
+                    "With cutout, pass a picture with a transparent background. The person then stands in front of the name.",
+                    "Links are only shown when they start with http, https, mailto or tel, or point to your own site. Others are left out, so links written by users cannot run code."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "profile-people",
+            "type": "registry:block",
+            "title": "Profile — Followers",
+            "description": "Followers and the people somebody follows, in one list with a search. A person you unfollow stays in place until you switch the list, so a wrong click is easy to undo.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "badge",
+                "button",
+                "input",
+                "utils",
+                "./filter-transition.json",
+                "./get-initials.json",
+                "./heading.json",
+                "./picture.json",
+                "./segmented-control.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/profile/profile-people/profile-people.svelte",
+                    "type": "registry:component",
+                    "target": "profile-people/profile-people.svelte"
+                },
+                {
+                    "path": "registry/blocks/profile/profile-people/index.ts",
+                    "type": "registry:component",
+                    "target": "profile-people/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript the list of followers and the links to their profiles are there. Switching the list, the search and the follow buttons need it.",
+                "notes": [
+                    "onfollow gets the person and the new state. Save it there. To go back after an error, pass people again.",
+                    "The row links to the profile, and the button lies above that link.",
+                    "The list is filtered in the browser. For very long lists, load and search on the server."
+                ],
+                "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "profile-privacy",
+            "type": "registry:block",
+            "title": "Profile — Privacy",
+            "description": "Who sees which part of a profile. A card beside the form shows the profile as a stranger, a follower or you would see it.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "button",
+                "utils",
+                "./get-initials.json",
+                "./heading.json",
+                "./segmented-control.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/profile/profile-privacy/profile-privacy.svelte",
+                    "type": "registry:component",
+                    "target": "profile-privacy/profile-privacy.svelte"
+                },
+                {
+                    "path": "registry/blocks/profile/profile-privacy/index.ts",
+                    "type": "registry:component",
+                    "target": "profile-privacy/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "The form can be filled in and sent without JavaScript. The card that shows the result for another person needs it.",
+                "notes": [
+                    "List levels from the widest circle to the smallest. Somebody in a smaller circle also sees what the wider ones see.",
+                    "A part without a valid value counts as the smallest circle, so nothing becomes public by mistake.",
+                    "The card is only a preview. Leave hidden parts out of the page on the server.",
+                    "Fields are sent as visibility[key]. Change the name with fieldName."
+                ],
+                "added": "2027-01-01"
             }
         }
     ]

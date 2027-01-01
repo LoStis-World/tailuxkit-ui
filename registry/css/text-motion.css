@@ -13,6 +13,18 @@
         animation-fill-mode: backwards;
     }
 
+    [data-tlxk='text-motion-group']:not([data-ready]) {
+        &[data-title] :is(h1, h2).font-heading,
+        &[data-headings] .font-heading:not(h1, h2, :is(h1, h2).font-heading *),
+        &[data-text] p:not(.font-heading, .font-heading *) {
+            animation: text-motion-hold 2.5s step-end;
+        }
+    }
+
+    [data-text-motion='wait'] {
+        opacity: 0;
+    }
+
     [data-tlxk='text-motion'][data-state='wait']
         [data-tlxk='text-motion-part'] {
         animation-play-state: paused;
@@ -62,6 +74,12 @@
                 animation-range: cover 5% cover 50%;
             }
         }
+    }
+}
+
+@keyframes text-motion-hold {
+    from {
+        opacity: 0;
     }
 }
 

@@ -55,10 +55,12 @@ When a project has its own conventions, they win. Read nearby components first a
 ## Payload and performance
 
 1. **No runtime dependency without a reason.** Every package is an install step and bytes for the user. Svelte and the platform cover animation (`svelte/motion`, `svelte/transition`, the Web Animations API, CSS), observers (`IntersectionObserver`, `ResizeObserver`) and drag (`PointerEvent`).
-2. **No layout shift.** Reserve space with `aspect-ratio` or fixed sizes.
+2. **No layout shift.** Reserve space with `aspect-ratio` or fixed sizes. A web font shifts text too: give it a fallback `@font-face` on a local font with `size-adjust`, `ascent-override` and `descent-override` set to match. Controls whose label can change get a fixed width and `truncate`.
 3. **Do not put a value that changes every frame on a large container.** An inherited custom property, such as a scroll progress on a whole section, makes the browser restyle everything inside it on each frame. Animate `transform`, `translate`, `scale`, `opacity` or `clip-path` with `@keyframes` on the element that moves, and tie it to a named `view-timeline` on the section. If the number has to be inherited, reset it on the content that does not read it (`*:[--progress:0]`).
-4. **Nothing loads before it is visible:** no eager offscreen images, fonts or scripts.
+4. **Nothing loads before it is visible:** no eager offscreen images, fonts or scripts. On long pages this also goes for markup. Build heavy toolbars, option lists and previews when they come close, and keep their height free until then.
 5. **Server-render meaningful HTML:** real headings, links with a real `href`, `alt` on informative images and `alt=""` on decorative ones.
+6. **Load the next page before the click.** Fetch its code when the pointer rests on a link.
+7. **Measure on a production build.** The dev server loads single files and hides import cycles that only crash the built site.
 
 ## Using tailuxkit items
 

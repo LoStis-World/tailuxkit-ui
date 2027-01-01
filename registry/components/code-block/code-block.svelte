@@ -1,39 +1,26 @@
 <script lang="ts" module>
     import { cn } from '@/lib/utils.js';
+    import type { CodeBlockTextProps } from './code-block-text.svelte';
 
-    export type HighlightedCode = {
-        readonly html: string;
-        readonly code: string;
-        readonly lang: string;
-    };
-
-    export type CodeBlockProps = {
-        code: HighlightedCode;
-        title?: string;
-        lineNumbers?: boolean;
-        startLine?: number;
-        wrap?: boolean;
-        class?: string;
-    };
+    export type CodeBlockProps = CodeBlockTextProps & { title?: string };
 </script>
 
 <script lang="ts">
     import { copyToClipboard } from '@/lib/copy-to-clipboard.js';
+    import CodeBlockText from './code-block-text.svelte';
 
     let {
         code,
         title,
-        lineNumbers = false,
-        startLine = 1,
-        wrap = false,
         class: className,
+        ...textProps
     }: CodeBlockProps = $props();
 
     let copied = $state(false);
     let resetTimer: ReturnType<typeof setTimeout> | undefined;
 
     function copy(): void {
-        copyToClipboard(code.code, () => {
+        copyToClipboard(typeof code === 'string' ? code : code.code, () => {
             copied = true;
             clearTimeout(resetTimer);
             resetTimer = setTimeout(() => (copied = false), 2000);
@@ -43,9 +30,6 @@
 
 <figure
     data-tlxk="code-block"
-    data-line-numbers={lineNumbers || undefined}
-    data-wrap={wrap || undefined}
-    style:counter-reset={lineNumbers ? `line ${startLine - 1}` : undefined}
     class={cn(
         'group relative overflow-hidden rounded-xl border bg-card',
         className,
@@ -64,8 +48,7 @@
         )}
     {/if}
 
-    <!-- eslint-disable-next-line svelte/no-at-html-tags -- build-time Shiki output -->
-    {@html code.html}
+    <CodeBlockText {code} {...textProps} />
 </figure>
 
 {#snippet copyButton(placement: string)}

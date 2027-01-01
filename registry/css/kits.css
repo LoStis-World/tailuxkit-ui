@@ -518,6 +518,10 @@
         --border: oklch(0.632 0.017 260.7);
         --input: oklch(0.632 0.017 260.7);
     }
+
+    :where(&) :where(.bg-card, [data-slot='card']) {
+        color: var(--foreground);
+    }
 }
 
 @utility kit-studio {
@@ -2277,4 +2281,19 @@
         --border: oklch(0.528 0.005 91.5);
         --input: oklch(0.528 0.005 91.5);
     }
+
+    :where(&) :where(.bg-card, [data-slot='card']) {
+        color: var(--foreground);
+    }
+}
+
+[class*='kit-'] {
+    --sidebar: var(--card);
+    --sidebar-foreground: var(--card-foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--muted);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
 }

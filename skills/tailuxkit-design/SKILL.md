@@ -30,6 +30,15 @@ A landing page is read from top to bottom, so plan it as one story before you de
 5. **Vary the pace.** Follow a dense section with a quiet one and save the strongest moment for the turn. A pinned scroll scene belongs there, not in every section.
 6. **Tell it with true material.** Use the real product, real steps and real people. Leave a placeholder where something is missing.
 
+## First screen and tools
+
+1. **Fill the first screen with real material.** An empty area next to the headline looks unfinished. Show names, numbers or parts of the actual product there, and keep bars that sit next to each other on one scale.
+2. **Heading, one sentence and the main button fit on a small laptop** (1366 × 650) without scrolling.
+3. **A demo lets people try the real thing.** Changing one word or one color convinces more than a picture of the feature.
+4. **Long navigation gets a filter.** `/` moves the cursor there, arrow keys walk the results, Enter opens one, Escape clears it. The current entry stays in view.
+5. **Link the list and the page.** Hovering an entry outlines what it stands for, and hovering the page marks the entry.
+6. **Side panels can be resized and hidden.** The handle also works with the keyboard, and the app remembers the width.
+
 ## Tokens
 
 1. **Colors come from theme tokens, in OKLCH.** Use `primary`, `foreground`, `muted`, `border`, `destructive` and the other shadcn tokens instead of literal colors. A hard-coded color looks right in one theme and wrong in the next.
@@ -78,7 +87,7 @@ A landing page is read from top to bottom, so plan it as one story before you de
 
 The `sections/` folder holds one file per kind of section, with every layout tailuxkit ships as a block: what it looks like, when to pick it, its notes and its install command. Open only the file for the section you are building. The commands are for Laravel: in SvelteKit put `sveltekit/` after `/r/`, in Astro `astro/`.
 
-[header](sections/header.md), [announcement](sections/announcement.md), [hero](sections/hero.md), [services](sections/services.md), [schedule](sections/schedule.md), [features](sections/features.md), [product](sections/product.md), [scroll](sections/scroll.md), [cta](sections/cta.md), [newsletter](sections/newsletter.md), [pricing](sections/pricing.md), [stats](sections/stats.md), [testimonials](sections/testimonials.md), [logos](sections/logos.md), [faq](sections/faq.md), [gallery](sections/gallery.md), [blog](sections/blog.md), [steps](sections/steps.md), [comparison](sections/comparison.md), [contact](sections/contact.md), [portfolio](sections/portfolio.md), [team](sections/team.md), [footer](sections/footer.md), [error](sections/error.md), [auth](sections/auth.md).
+[header](sections/header.md), [announcement](sections/announcement.md), [hero](sections/hero.md), [services](sections/services.md), [schedule](sections/schedule.md), [content](sections/content.md), [features](sections/features.md), [product](sections/product.md), [scroll](sections/scroll.md), [cta](sections/cta.md), [newsletter](sections/newsletter.md), [pricing](sections/pricing.md), [stats](sections/stats.md), [testimonials](sections/testimonials.md), [logos](sections/logos.md), [faq](sections/faq.md), [gallery](sections/gallery.md), [blog](sections/blog.md), [steps](sections/steps.md), [comparison](sections/comparison.md), [contact](sections/contact.md), [portfolio](sections/portfolio.md), [team](sections/team.md), [footer](sections/footer.md), [error](sections/error.md), [auth](sections/auth.md), [dashboard](sections/dashboard.md), [profile](sections/profile.md).
 
 Each file sorts its layouts by style: calm, bold, playful and technical. Pick the style that matches the tone of the page. You can build a layout yourself from its description, or install the block.
 

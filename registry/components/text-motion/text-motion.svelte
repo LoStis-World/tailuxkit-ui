@@ -23,6 +23,7 @@
         as?: 'span' | 'p' | 'div' | 'h1' | 'h2' | 'h3' | 'h4';
         effect?: TextMotionEffect;
         trigger?: TextMotionTrigger;
+        by?: 'letters' | 'words';
         duration?: number;
         step?: number;
         delay?: number;
@@ -91,6 +92,7 @@
         as = 'span',
         effect = 'bar',
         trigger = 'view',
+        by = 'letters',
         duration,
         step,
         delay,
@@ -99,7 +101,9 @@
         ...restProps
     }: TextMotionProps = $props();
 
-    const split = $derived(splitText(text, LETTERS.includes(effect)));
+    const split = $derived(
+        splitText(text, by === 'letters' && LETTERS.includes(effect)),
+    );
 
     function playInView(node: HTMLElement) {
         const native =

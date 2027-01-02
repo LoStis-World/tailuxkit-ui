@@ -12,7 +12,22 @@
 
 @supports (clip-path: shape(from 0% 0%, line to 100% 100%)) {
     [data-tlxk='compare-slider'][data-edge='wave'] {
-        [data-tlxk='compare-slider-before'] {
+        [data-tlxk='compare-slider-after']::before,
+        [data-tlxk='compare-slider-after']::after {
+            display: block;
+        }
+
+        [data-tlxk='compare-slider-after']::before {
+            --cs-line: 3px;
+        }
+
+        [data-tlxk='compare-slider-after']::after {
+            --cs-line: 2px;
+        }
+
+        [data-tlxk='compare-slider-before'],
+        [data-tlxk='compare-slider-after']::before,
+        [data-tlxk='compare-slider-after']::after {
             --cs-near-lag: var(--compare);
             --cs-far-lag: var(--compare);
             --cs-near-gap: clamp(
@@ -21,48 +36,58 @@
                 12%
             );
             --cs-far-gap: clamp(-12%, var(--cs-far-lag) - var(--compare), 12%);
-            --cs-near: calc(var(--compare) + var(--cs-near-gap));
-            --cs-far: calc(var(--compare) + var(--cs-far-gap));
+            --cs-at: calc(var(--compare) + var(--cs-line, 0px));
+            --cs-bend: calc(var(--cs-line, 0px) * 0.5);
+            --cs-near: calc(var(--cs-at) + var(--cs-near-gap));
+            --cs-far: calc(var(--cs-at) + var(--cs-far-gap));
 
             clip-path: shape(
                 from 0% 0%,
                 line to var(--cs-near) 0%,
-                curve to var(--compare) calc(50% - 3.5rem) with var(--cs-near)
-                    18% / calc(var(--compare) - var(--cs-near-gap) * 0.32)
+                curve to var(--cs-at) calc(50% - 3.5rem) with var(--cs-near)
+                    18% / calc(var(--cs-at) - var(--cs-near-gap) * 0.32)
                     calc(50% - 7.5rem),
-                curve to calc(var(--compare) - 1.75rem) 50% with
-                    calc(var(--compare) + var(--cs-near-gap) * 0.12)
-                    calc(50% - 2rem) / calc(var(--compare) - 1.75rem)
-                    calc(50% - 1.25rem),
-                curve to var(--compare) calc(50% + 3.5rem) with
-                    calc(var(--compare) - 1.75rem) calc(50% + 1.25rem) /
-                    calc(var(--compare) + var(--cs-far-gap) * 0.12)
-                    calc(50% + 2rem),
+                curve to calc(var(--cs-at) - 1.75rem) 50% with
+                    calc(var(--cs-at) + var(--cs-near-gap) * 0.12)
+                    calc(50% - 2rem + var(--cs-bend)) /
+                    calc(var(--cs-at) - 1.75rem)
+                    calc(50% - 1.25rem + var(--cs-bend)),
+                curve to var(--cs-at) calc(50% + 3.5rem) with
+                    calc(var(--cs-at) - 1.75rem)
+                    calc(50% + 1.25rem - var(--cs-bend)) /
+                    calc(var(--cs-at) + var(--cs-far-gap) * 0.12)
+                    calc(50% + 2rem - var(--cs-bend)),
                 curve to var(--cs-far) 100% with
-                    calc(var(--compare) - var(--cs-far-gap) * 0.32)
+                    calc(var(--cs-at) - var(--cs-far-gap) * 0.32)
                     calc(50% + 7.5rem) / var(--cs-far) 82%,
                 line to 0% 100%,
                 close
             );
         }
 
-        &[data-orientation='vertical'] [data-tlxk='compare-slider-before'] {
+        &[data-orientation='vertical'] [data-tlxk='compare-slider-before'],
+        &[data-orientation='vertical']
+            [data-tlxk='compare-slider-after']::before,
+        &[data-orientation='vertical']
+            [data-tlxk='compare-slider-after']::after {
             clip-path: shape(
                 from 0% 0%,
                 line to 0% var(--cs-near),
-                curve to calc(50% - 3.5rem) var(--compare) with 18%
+                curve to calc(50% - 3.5rem) var(--cs-at) with 18%
                     var(--cs-near) / calc(50% - 7.5rem)
-                    calc(var(--compare) - var(--cs-near-gap) * 0.32),
-                curve to 50% calc(var(--compare) - 1.75rem) with
-                    calc(50% - 2rem)
-                    calc(var(--compare) + var(--cs-near-gap) * 0.12) /
-                    calc(50% - 1.25rem) calc(var(--compare) - 1.75rem),
-                curve to calc(50% + 3.5rem) var(--compare) with
-                    calc(50% + 1.25rem) calc(var(--compare) - 1.75rem) /
-                    calc(50% + 2rem)
-                    calc(var(--compare) + var(--cs-far-gap) * 0.12),
+                    calc(var(--cs-at) - var(--cs-near-gap) * 0.32),
+                curve to 50% calc(var(--cs-at) - 1.75rem) with
+                    calc(50% - 2rem + var(--cs-bend))
+                    calc(var(--cs-at) + var(--cs-near-gap) * 0.12) /
+                    calc(50% - 1.25rem + var(--cs-bend))
+                    calc(var(--cs-at) - 1.75rem),
+                curve to calc(50% + 3.5rem) var(--cs-at) with
+                    calc(50% + 1.25rem - var(--cs-bend))
+                    calc(var(--cs-at) - 1.75rem) /
+                    calc(50% + 2rem - var(--cs-bend))
+                    calc(var(--cs-at) + var(--cs-far-gap) * 0.12),
                 curve to 100% var(--cs-far) with calc(50% + 7.5rem)
-                    calc(var(--compare) - var(--cs-far-gap) * 0.32) / 82%
+                    calc(var(--cs-at) - var(--cs-far-gap) * 0.32) / 82%
                     var(--cs-far),
                 line to 100% 0%,
                 close
@@ -75,7 +100,9 @@
         }
 
         @media (prefers-reduced-motion: no-preference) {
-            [data-tlxk='compare-slider-before'] {
+            [data-tlxk='compare-slider-before'],
+            [data-tlxk='compare-slider-after']::before,
+            [data-tlxk='compare-slider-after']::after {
                 transition:
                     --cs-near-lag 1s
                         linear(

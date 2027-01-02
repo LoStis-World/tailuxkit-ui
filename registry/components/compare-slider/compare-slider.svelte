@@ -48,7 +48,8 @@
     )}
 >
     <div
-        class="absolute inset-0 *:size-full *:object-cover [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
+        data-tlxk="compare-slider-after"
+        class="absolute inset-0 isolate before:absolute before:inset-0 before:z-1 before:hidden before:bg-black/25 after:absolute after:inset-0 after:z-1 after:hidden after:bg-white *:size-full *:object-cover [&_img]:size-full [&_img]:object-cover [&_picture]:contents"
     >
         {@render after()}
     </div>

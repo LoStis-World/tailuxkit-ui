@@ -20,12 +20,14 @@
         format?: (count: number) => string;
         disabled?: boolean;
         sparkle?: boolean;
+        roll?: boolean;
         onvote?: (value: Vote) => void;
     };
 </script>
 
 <script lang="ts">
     import { cn } from '@/lib/utils.js';
+    import { NumberTicker } from '@/components/number-ticker';
 
     const uid = $props.id();
 
@@ -43,6 +45,7 @@
         format = String,
         disabled = false,
         sparkle = false,
+        roll = false,
         onvote,
         class: className,
         ...restProps
@@ -123,6 +126,14 @@
     </svg>
 {/snippet}
 
+{#snippet figure(count: number)}
+    {#if roll}
+        <NumberTicker value={count} variant="roll" duration={450} />
+    {:else}
+        {format(count)}
+    {/if}
+{/snippet}
+
 {#snippet button(direction: 1 | -1, count?: number)}
     <button
         type="button"
@@ -150,7 +161,7 @@
                 id="{uid}-{direction === 1 ? 'up' : 'down'}"
                 class="tabular-nums"
             >
-                {format(count + (value === direction ? 1 : 0))}
+                {@render figure(count + (value === direction ? 1 : 0))}
             </span>
         {/if}
     </button>
@@ -184,7 +195,7 @@
                 id="{uid}-score"
                 class="min-w-6 px-0.5 text-center tabular-nums in-data-[orientation=vertical]:py-0.5"
             >
-                {format(score + value)}
+                {@render figure(score + value)}
             </span>
         {/if}
         {@render button(-1)}

@@ -3392,13 +3392,75 @@
             }
         },
         {
+            "name": "comment",
+            "type": "registry:block",
+            "title": "Comment",
+            "description": "One comment: avatar, name, badge, time, text and a row for buttons. The comment blocks are made of it, and it fits below any page of yours.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "badge",
+                "utils",
+                "./get-initials.json",
+                "./picture.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/components/comment/comment.svelte",
+                    "type": "registry:component",
+                    "target": "comment/comment.svelte"
+                },
+                {
+                    "path": "registry/components/comment/index.ts",
+                    "type": "registry:component",
+                    "target": "comment/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "none",
+                "added": "2027-01-02"
+            }
+        },
+        {
+            "name": "comment-field",
+            "type": "registry:block",
+            "title": "Comment Field",
+            "description": "A field that is one line high until someone starts to write, then grows and shows its buttons. It sends with Ctrl or Cmd and Enter, keeps the text when sending fails, and can hand over to a rich text editor such as Edra.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "button",
+                "textarea",
+                "utils",
+                "./get-initials.json",
+                "./picture.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/components/comment-field/comment-field.svelte",
+                    "type": "registry:component",
+                    "target": "comment-field/comment-field.svelte"
+                },
+                {
+                    "path": "registry/components/comment-field/index.ts",
+                    "type": "registry:component",
+                    "target": "comment-field/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript it is a form with a text area and a send button that posts to your action. Growing, the shortcut, onsend and an editor need it.",
+                "added": "2027-01-02"
+            }
+        },
+        {
             "name": "vote-buttons",
             "type": "registry:block",
             "title": "Vote Buttons",
             "description": "Upvote and downvote with a score, or thumbs up and down with two counts. Pressing the same button again takes the vote back.",
             "author": "LoStisWorld <https://tailuxkit.com>",
             "dependencies": [],
-            "registryDependencies": ["utils"],
+            "registryDependencies": ["utils", "./number-ticker.json"],
             "files": [
                 {
                     "path": "registry/components/vote-buttons/vote-buttons.svelte",
@@ -3414,7 +3476,9 @@
             "meta": {
                 "js": "required",
                 "jsNote": "The buttons switch the vote in the browser and report it through onvote.",
-                "added": "2026-12-23"
+                "added": "2026-12-23",
+                "updated": "2027-01-02",
+                "updateNote": "numbers that roll"
             }
         },
         {
@@ -5299,8 +5363,8 @@
                 "js": "required",
                 "jsNote": "CSS cannot read the value of a range input, so a few lines of Svelte move the handle.",
                 "added": "2026-11-29",
-                "updated": "2026-12-27",
-                "updateNote": "new wave edge"
+                "updated": "2027-01-02",
+                "updateNote": "a line along the wave edge"
             }
         },
         {
@@ -20166,6 +20230,283 @@
                     "Fields are sent as visibility[key]. Change the name with fieldName."
                 ],
                 "added": "2027-01-01"
+            }
+        },
+        {
+            "name": "comments-thread",
+            "type": "registry:block",
+            "title": "Comments — Thread",
+            "description": "Replies hang on curved lines that run from avatar to avatar. Point at a reply and the path back to the first comment lights up. Every branch folds away.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "button",
+                "utils",
+                "./comment.json",
+                "./comment-field.json",
+                "./get-initials.json",
+                "./heading.json",
+                "./like-button.json",
+                "./picture.json",
+                "./vote-buttons.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/comments/comments-thread/comments-thread.svelte",
+                    "type": "registry:component",
+                    "target": "comments-thread/comments-thread.svelte"
+                },
+                {
+                    "path": "registry/blocks/comments/comments-thread/index.ts",
+                    "type": "registry:component",
+                    "target": "comments-thread/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Reading, the lit path and folding work without JavaScript. Replying and sending through onsend need it.",
+                "notes": [
+                    "onsend gets the text and the comment it answers, or null. Save it there and return the saved comment. When it throws, the text stays in the field with a message.",
+                    "The comment with the most votes is highlighted. Pass its id to highlight to pick one yourself, or false for none.",
+                    "After three levels, deeper replies stay at the same depth and name the person they answer. levels changes that.",
+                    "Text is printed as plain text. For formatted comments, pass a body snippet and only print HTML your server has cleaned."
+                ],
+                "added": "2027-01-02"
+            }
+        },
+        {
+            "name": "comments-stack",
+            "type": "registry:block",
+            "title": "Comments — Stack",
+            "description": "Replies lie under their comment like a pile of cards, with only the edges showing. A click deals them out.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "button",
+                "utils",
+                "./comment.json",
+                "./comment-field.json",
+                "./get-initials.json",
+                "./heading.json",
+                "./like-button.json",
+                "./picture.json",
+                "./vote-buttons.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/comments/comments-stack/comments-stack.svelte",
+                    "type": "registry:component",
+                    "target": "comments-stack/comments-stack.svelte"
+                },
+                {
+                    "path": "registry/blocks/comments/comments-stack/index.ts",
+                    "type": "registry:component",
+                    "target": "comments-stack/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript every pile lies open. Opening and closing, replying and sending through onsend need it.",
+                "notes": [
+                    "onsend gets the text and the comment it answers, or null. Save it there and return the saved comment. When it throws, the text stays in the field with a message.",
+                    "The comment with the most votes is highlighted. Pass its id to highlight to pick one yourself, or false for none.",
+                    "Replies to replies are shown in one row, so it suits short answers. For long discussions use Thread.",
+                    "open holds the ids of the open piles and can be bound."
+                ],
+                "added": "2027-01-02"
+            }
+        },
+        {
+            "name": "comments-margin",
+            "type": "registry:block",
+            "title": "Comments — Margin",
+            "description": "Comments beside the passage they are about. Point at one and both light up. On narrow screens a comment opens below its paragraph.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "button",
+                "utils",
+                "./comment.json",
+                "./comment-field.json",
+                "./heading.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/comments/comments-margin/comments-margin.svelte",
+                    "type": "registry:component",
+                    "target": "comments-margin/comments-margin.svelte"
+                },
+                {
+                    "path": "registry/blocks/comments/comments-margin/index.ts",
+                    "type": "registry:component",
+                    "target": "comments-margin/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript all comments are visible and linked to their passages. Lighting up, replying and resolving need it.",
+                "notes": [
+                    "quote has to match the words in the text exactly. A comment whose words are gone moves below the last paragraph.",
+                    "onsend and onresolve report replies and resolved comments. Save them there.",
+                    "Selecting text to start a new comment is not included."
+                ],
+                "added": "2027-01-02"
+            }
+        },
+        {
+            "name": "comments-wall",
+            "type": "registry:block",
+            "title": "Comments — Wall",
+            "description": "Comments as tiles that fill every row. A long one gets a wide card, a few words become a small note, and the writing field is a tile of its own.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./comment.json",
+                "./comment-field.json",
+                "./get-initials.json",
+                "./heading.json",
+                "./like-button.json",
+                "./picture.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/comments/comments-wall/comments-wall.svelte",
+                    "type": "registry:component",
+                    "target": "comments-wall/comments-wall.svelte"
+                },
+                {
+                    "path": "registry/blocks/comments/comments-wall/index.ts",
+                    "type": "registry:component",
+                    "target": "comments-wall/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript the whole wall is laid out and readable. Liking and sending through onsend need it.",
+                "notes": [
+                    "It shows no replies. For discussions use Thread or Stack.",
+                    "Comments up to short characters (32 by default) become small notes. They are grouped, so a note can move a little ahead of its place in the order.",
+                    "onsend gets the text. Save it there and return the saved comment. When it throws, the text stays in the field with a message."
+                ],
+                "added": "2027-01-02"
+            }
+        },
+        {
+            "name": "comments-letters",
+            "type": "registry:block",
+            "title": "Comments — Letters",
+            "description": "Comments set like letters to a magazine, without cards. The name stays beside its text while you read and the next one takes its place.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "utils",
+                "./comment.json",
+                "./comment-field.json",
+                "./heading.json",
+                "./like-button.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/comments/comments-letters/comments-letters.svelte",
+                    "type": "registry:component",
+                    "target": "comments-letters/comments-letters.svelte"
+                },
+                {
+                    "path": "registry/blocks/comments/comments-letters/index.ts",
+                    "type": "registry:component",
+                    "target": "comments-letters/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript everything is readable, and the names stay in place through CSS. Liking and sending through onsend need it.",
+                "notes": [
+                    "Made for long texts. With one or two lines per comment the names have no room to stay.",
+                    "Set --letters-top to the height of a sticky header, so the names stop below it.",
+                    "Readers cannot reply. Replies you pass in, such as an answer from the editors, stand below the letter.",
+                    "New letters go to the end, above the field."
+                ],
+                "added": "2027-01-02"
+            }
+        },
+        {
+            "name": "comments-drawer",
+            "type": "registry:block",
+            "title": "Comments — Drawer",
+            "description": "A slim bar below the article with the latest comment. It opens a panel at the side, or from the bottom on phones, and the article stays readable next to it.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "button",
+                "utils",
+                "./comment.json",
+                "./comment-field.json",
+                "./get-initials.json",
+                "./heading.json",
+                "./like-button.json",
+                "./picture.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/comments/comments-drawer/comments-drawer.svelte",
+                    "type": "registry:component",
+                    "target": "comments-drawer/comments-drawer.svelte"
+                },
+                {
+                    "path": "registry/blocks/comments/comments-drawer/index.ts",
+                    "type": "registry:component",
+                    "target": "comments-drawer/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "The bar opens and closes the panel without JavaScript. Liking, replying and sending through onsend need it.",
+                "notes": [
+                    "Put the article inside the block. The bar then stays at the bottom of the screen while somebody reads it.",
+                    "The bar shows the first comment of the list, so pass the newest one first.",
+                    "On wide screens the article moves aside for the panel. aside={false} turns that off, for pages where the article is not centered.",
+                    "The panel is a native popover: Escape or a click outside closes it."
+                ],
+                "added": "2027-01-02"
+            }
+        },
+        {
+            "name": "comments-answer",
+            "type": "registry:block",
+            "title": "Comments — Answer",
+            "description": "A question and its answers. The one that solved it moves up and joins the question as one card.",
+            "author": "LoStisWorld <https://tailuxkit.com>",
+            "dependencies": [],
+            "registryDependencies": [
+                "button",
+                "utils",
+                "./comment.json",
+                "./comment-field.json",
+                "./heading.json",
+                "./vote-buttons.json"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/comments/comments-answer/comments-answer.svelte",
+                    "type": "registry:component",
+                    "target": "comments-answer/comments-answer.svelte"
+                },
+                {
+                    "path": "registry/blocks/comments/comments-answer/index.ts",
+                    "type": "registry:component",
+                    "target": "comments-answer/index.ts"
+                }
+            ],
+            "meta": {
+                "js": "enhance",
+                "jsNote": "Without JavaScript the question, the solution and the other answers are readable in the right order. Voting, accepting and sending need it.",
+                "notes": [
+                    "canAccept shows the button that picks the solution. Pass true only for the person who asked, and check it on the server as well.",
+                    "accepted holds the id of the solution or null and can be bound. onaccept gets the answer, or null when it is undone.",
+                    "Answers keep the order you pass. Sort them by votes on the server if you want that."
+                ],
+                "added": "2027-01-02"
             }
         }
     ]
